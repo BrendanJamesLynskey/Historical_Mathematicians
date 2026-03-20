@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arthur Cayley — Matrix Algebra, Cayley Graphs & Higher Geometry</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #3ec9b0;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 140 140">
+            <!-- Cayley graph of Z_3 hint -->
+            <polygon points="70,25 110,95 30,95" fill="none" stroke="#3ec9b0" stroke-width="1.5" opacity="0.4"/>
+            <circle cx="70" cy="25" r="8" fill="#161622" stroke="#3ec9b0" stroke-width="1.2"/>
+            <circle cx="110" cy="95" r="8" fill="#161622" stroke="#3ec9b0" stroke-width="1.2"/>
+            <circle cx="30" cy="95" r="8" fill="#161622" stroke="#3ec9b0" stroke-width="1.2"/>
+            <text x="70" y="29" text-anchor="middle" fill="#3ec9b0" font-family="JetBrains Mono, monospace" font-size="8">e</text>
+            <text x="110" y="99" text-anchor="middle" fill="#3ec9b0" font-family="JetBrains Mono, monospace" font-size="8">a</text>
+            <text x="30" y="99" text-anchor="middle" fill="#3ec9b0" font-family="JetBrains Mono, monospace" font-size="8">b</text>
+            <text x="70" y="120" text-anchor="middle" fill="#3ec9b0" font-family="Playfair Display, serif" font-size="14" font-weight="700">C</text>
+        </svg>
+    </div>
+    <h1>Arthur Cayley</h1>
+    <p class="subtitle">1821 &ndash; 1895</p>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:600px; margin:0.4em auto;">Matrix Algebra, the Cayley-Hamilton Theorem, Cayley Graphs &amp; n-Dimensional Geometry</p>
+    <div style="margin-top:0.8em;">
+        <span class="tag green">Matrix Algebra</span>
+        <span class="tag amber">Group Theory</span>
+        <span class="tag">Invariant Theory</span>
+        <span class="tag rose">Higher Geometry</span>
+    </div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Arthur Cayley was born on <strong class="accent">16 August 1821</strong> in Richmond, Surrey, England. He spent his first eight years in St Petersburg, Russia, where his father was a merchant.</p>
+            <p>Returning to England, he attended King's College School in London, where his mathematical abilities were immediately apparent. At age 17, he entered <strong class="accent-amber">Trinity College, Cambridge</strong>, where he became Senior Wrangler (first in the Mathematical Tripos) in 1842 and won the Smith's Prize.</p>
+            <p>He was elected a Fellow of Trinity and began an extraordinarily productive period. In just a few years, he published dozens of papers on invariant theory, geometry, and algebra.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Senior Wrangler</h4>
+                <p>First place in the 1842 Mathematical Tripos at Cambridge &mdash; the highest academic honour in British mathematics.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">Early Productivity</h4>
+                <p>Published 28 papers before leaving Cambridge for the law in 1846. His output was staggering from the start.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-green">Childhood in Russia</h4>
+                <p>Eight years in St Petersburg may have exposed young Cayley to the Continental mathematical tradition, unusual for an Englishman of that era.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>When his Trinity fellowship expired in 1846, Cayley turned to law, being admitted to the bar at Lincoln's Inn in <strong class="accent">1849</strong>. There he met Sylvester, beginning their legendary collaboration.</p>
+            <p>For 14 years, Cayley practised as a conveyancer while publishing mathematics at an extraordinary rate &mdash; over 200 papers during his legal career. He viewed the law merely as a means of livelihood.</p>
+            <p>In <strong class="accent-amber">1863</strong>, he was appointed the first Sadleirian Professor of Pure Mathematics at Cambridge, taking a large pay cut to return to mathematics full-time. He held this chair until his death.</p>
+            <p>Over his lifetime, Cayley published <strong class="accent-green">966 papers</strong> &mdash; one of the most prolific outputs in the history of mathematics.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">1849</h4>
+                <p>Meets Sylvester at Lincoln's Inn. Their collaboration on invariant theory begins.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">1854</h4>
+                <p>Publishes "On the Theory of Groups" &mdash; one of the first papers to study abstract groups.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">1858</h4>
+                <p>"A Memoir on the Theory of Matrices" &mdash; establishes matrix algebra as a subject.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">1863</h4>
+                <p>First Sadleirian Professor at Cambridge. Finally a full-time mathematician.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:700px; margin:0.3em auto;">Cayley worked during the emergence of abstract algebra, when concrete calculations with equations gave way to structural thinking about algebraic systems.</p>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Abstract Algebra's Birth</h4>
+            <p>The 1850s saw the transition from "algebra = equation solving" to "algebra = study of structures." Cayley's groups and matrices were central to this shift.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">British Mathematics</h4>
+            <p>After Newton, British mathematics declined relative to the Continent. Cayley and Sylvester revived British algebra, making it competitive with German and French schools.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Non-Euclidean Geometry</h4>
+            <p>Lobachevsky, Bolyai, and Riemann opened new geometries. Cayley showed that all geometries could be unified through projective geometry and the "Absolute."</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">966 Papers</h4>
+            <p>Cayley's collected works fill 13 volumes. His breadth &mdash; algebra, geometry, analysis, combinatorics, mechanics &mdash; was unmatched in his generation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">The Legal Interlude</h4>
+            <p>Many Victorian academics faced limited university positions. Cayley's 14 years at the bar were common &mdash; what was uncommon was his simultaneous mathematical productivity.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Internationalisation</h4>
+            <p>Cayley corresponded extensively with Continental mathematicians. His work bridged British and European traditions, especially in invariant theory and group theory.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Matrix Algebra + SVG -->
+<section>
+    <span class="section-number">04</span>
+    <h2>Matrix Algebra</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>In his 1858 paper, Cayley defined <strong class="accent">matrix multiplication</strong>, the <strong class="accent-amber">identity matrix</strong>, and the <strong class="accent-green">inverse</strong> of a matrix, establishing matrices as algebraic objects in their own right.</p>
+            <p>He proved the <strong class="accent-purple">Cayley-Hamilton theorem</strong>: every square matrix satisfies its own characteristic equation. For a 2x2 matrix A with characteristic polynomial <code>p(&lambda;) = &lambda;&sup2; - tr(A)&lambda; + det(A)</code>, we have <code>p(A) = 0</code>.</p>
+            <p>This was revolutionary: it showed that matrices form a non-commutative algebra with rich internal structure.</p>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 350 320" xmlns="http://www.w3.org/2000/svg">
+                <text x="175" y="18" text-anchor="middle" fill="#3ec9b0" font-family="Playfair Display, serif" font-size="13" font-weight="700">Cayley-Hamilton Theorem</text>
+                <!-- Matrix A -->
+                <rect x="30" y="35" width="130" height="65" rx="6" fill="#161622" stroke="#3ec9b0" stroke-width="1.5"/>
+                <text x="95" y="52" text-anchor="middle" fill="#3ec9b0" font-family="DM Sans, sans-serif" font-size="10" font-weight="600">Matrix A</text>
+                <text x="70" y="72" fill="#e8e6e3" font-family="JetBrains Mono, monospace" font-size="11">[ a  b ]</text>
+                <text x="70" y="90" fill="#e8e6e3" font-family="JetBrains Mono, monospace" font-size="11">[ c  d ]</text>
+                <!-- Characteristic polynomial -->
+                <rect x="190" y="35" width="150" height="65" rx="6" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+                <text x="265" y="52" text-anchor="middle" fill="#d4a053" font-family="DM Sans, sans-serif" font-size="9" font-weight="600">Characteristic Polynomial</text>
+                <text x="265" y="72" text-anchor="middle" fill="#e8e6e3" font-family="JetBrains Mono, monospace" font-size="10">det(A - &lambda;I) = 0</text>
+                <text x="265" y="90" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono, monospace" font-size="9">&lambda;&sup2; - (a+d)&lambda; + (ad-bc)</text>
+                <!-- Arrow down -->
+                <line x1="175" y1="100" x2="175" y2="125" stroke="#6a6a7a" stroke-width="1"/>
+                <polygon points="170,125 180,125 175,132" fill="#6a6a7a"/>
+                <!-- Theorem statement -->
+                <rect x="40" y="135" width="270" height="50" rx="6" fill="rgba(62,201,176,0.08)" stroke="#3ec9b0" stroke-width="1.5"/>
+                <text x="175" y="155" text-anchor="middle" fill="#3ec9b0" font-family="DM Sans, sans-serif" font-size="11" font-weight="700">Cayley-Hamilton Theorem</text>
+                <text x="175" y="175" text-anchor="middle" fill="#e8e6e3" font-family="JetBrains Mono, monospace" font-size="10">A&sup2; - (a+d)A + (ad-bc)I = 0</text>
+                <!-- Consequence arrows -->
+                <line x1="100" y1="185" x2="70" y2="215" stroke="#6a6a7a" stroke-width="1"/>
+                <line x1="250" y1="185" x2="280" y2="215" stroke="#6a6a7a" stroke-width="1"/>
+                <!-- Consequence 1 -->
+                <rect x="10" y="215" width="140" height="45" rx="6" fill="#161622" stroke="#9b72cf" stroke-width="1"/>
+                <text x="80" y="232" text-anchor="middle" fill="#9b72cf" font-family="DM Sans, sans-serif" font-size="9" font-weight="600">Inverse Formula</text>
+                <text x="80" y="252" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono, monospace" font-size="8">A&sup2; = (tr A)A - (det A)I</text>
+                <!-- Consequence 2 -->
+                <rect x="200" y="215" width="140" height="45" rx="6" fill="#161622" stroke="#5b8cd4" stroke-width="1"/>
+                <text x="270" y="232" text-anchor="middle" fill="#5b8cd4" font-family="DM Sans, sans-serif" font-size="9" font-weight="600">Minimal Polynomial</text>
+                <text x="270" y="252" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="8">divides characteristic poly</text>
+                <!-- Bottom note -->
+                <text x="175" y="290" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="9">"Every matrix satisfies its own characteristic equation"</text>
+                <text x="175" y="305" text-anchor="middle" fill="#3ec9b0" font-family="DM Sans, sans-serif" font-size="8">Cayley proved for 2&times;2 and 3&times;3; Frobenius gave general proof</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: Core Contribution #1 Deeper Dive -->
+<section>
+    <span class="section-number">05</span>
+    <h2>Matrix Algebra — Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Cayley's 1858 "Memoir on the Theory of Matrices" defined matrix multiplication via the composition of linear substitutions, showed that multiplication is <strong class="accent">associative but not commutative</strong>, and established the zero and identity matrices.</p>
+            <p>He introduced the <strong class="accent-amber">notation</strong> for matrix operations that is still standard: A + B, AB, A&sup2;, A<sup>-1</sup>. He showed that 2x2 matrices form a non-commutative ring, anticipating the general theory of rings and algebras.</p>
+            <p>The Cayley-Hamilton theorem was proved for 2x2 and 3x3 matrices by Cayley. He stated it for general n but admitted he had not proved it &mdash; the full proof was given by Frobenius in 1878.</p>
+            <p>Cayley also studied <strong class="accent-purple">octonions</strong> and their matrix representations, anticipating modern work in non-associative algebra.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Non-Commutativity</h4>
+                <p>Cayley was among the first to study a natural algebraic system where AB &ne; BA. This was shocking to contemporaries raised on commutative number systems.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">Matrix Groups</h4>
+                <p>Cayley implicitly studied GL(n), the group of invertible matrices. This connection between matrices and groups became fundamental.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-green">Applications</h4>
+                <p>Matrix algebra now underpins quantum mechanics, computer graphics, machine learning, control theory, and virtually all of modern science.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Cayley Graphs + SVG -->
+<section>
+    <span class="section-number">06</span>
+    <h2>Cayley Graphs &amp; Group Theory</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>In 1854, Cayley wrote one of the first papers on <strong class="accent">abstract group theory</strong>, defining a group as a set with a multiplication table satisfying closure, associativity, identity, and inverses.</p>
+            <p>He introduced <strong class="accent-amber">Cayley's theorem</strong>: every group is isomorphic to a subgroup of a symmetric group. This fundamental result shows that abstract groups always have concrete realisations as permutations.</p>
+            <p>The <strong class="accent-green">Cayley graph</strong> of a group G with generating set S is a directed graph where vertices are group elements and edges represent multiplication by generators.</p>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 350 320" xmlns="http://www.w3.org/2000/svg">
+                <text x="175" y="18" text-anchor="middle" fill="#3ec9b0" font-family="Playfair Display, serif" font-size="12" font-weight="700">Cayley Graph of S&#x2083;</text>
+                <text x="175" y="33" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="8">Generators: s = (12), r = (123)</text>
+                <!-- S3 has 6 elements: e, r, r2, s, sr, sr2 -->
+                <!-- Arrange in hexagonal pattern -->
+                <!-- e at top -->
+                <circle cx="175" cy="65" r="18" fill="#161622" stroke="#3ec9b0" stroke-width="2"/>
+                <text x="175" y="69" text-anchor="middle" fill="#3ec9b0" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500">e</text>
+                <!-- r at upper right -->
+                <circle cx="270" cy="110" r="18" fill="#161622" stroke="#3ec9b0" stroke-width="1.5"/>
+                <text x="270" y="114" text-anchor="middle" fill="#3ec9b0" font-family="JetBrains Mono, monospace" font-size="10">r</text>
+                <!-- r2 at lower right -->
+                <circle cx="270" cy="200" r="18" fill="#161622" stroke="#3ec9b0" stroke-width="1.5"/>
+                <text x="270" y="204" text-anchor="middle" fill="#3ec9b0" font-family="JetBrains Mono, monospace" font-size="10">r&sup2;</text>
+                <!-- s at upper left -->
+                <circle cx="80" cy="110" r="18" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+                <text x="80" y="114" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono, monospace" font-size="10">s</text>
+                <!-- sr at lower left -->
+                <circle cx="80" cy="200" r="18" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+                <text x="80" y="204" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono, monospace" font-size="10">sr</text>
+                <!-- sr2 at bottom -->
+                <circle cx="175" cy="245" r="18" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+                <text x="175" y="249" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono, monospace" font-size="9">sr&sup2;</text>
+                <!-- r-edges (rotation): e->r, r->r2, r2->e (green) -->
+                <line x1="191" y1="72" x2="254" y2="103" stroke="#3ec9b0" stroke-width="1.2" opacity="0.7"/>
+                <line x1="270" y1="128" x2="270" y2="182" stroke="#3ec9b0" stroke-width="1.2" opacity="0.7"/>
+                <line x1="254" y1="207" x2="191" y2="238" stroke="#3ec9b0" stroke-width="1.2" opacity="0.5"/>
+                <!-- s-edges (reflection): e<->s, r<->sr2, r2<->sr (amber, dashed) -->
+                <line x1="159" y1="72" x2="96" y2="103" stroke="#d4a053" stroke-width="1.2" opacity="0.7" stroke-dasharray="4,3"/>
+                <line x1="254" y1="117" x2="191" y2="238" stroke="#d4a053" stroke-width="0.8" opacity="0.4" stroke-dasharray="4,3"/>
+                <line x1="254" y1="193" x2="96" y2="193" stroke="#d4a053" stroke-width="0.8" opacity="0.4" stroke-dasharray="4,3"/>
+                <!-- r-edges on s side: s->sr, sr->sr2, sr2->s -->
+                <line x1="80" y1="128" x2="80" y2="182" stroke="#3ec9b0" stroke-width="1.2" opacity="0.5"/>
+                <line x1="96" y1="207" x2="159" y2="238" stroke="#3ec9b0" stroke-width="1.2" opacity="0.5"/>
+                <line x1="159" y1="238" x2="96" y2="117" stroke="#3ec9b0" stroke-width="0.6" opacity="0.3"/>
+                <!-- Legend -->
+                <line x1="100" y1="285" x2="130" y2="285" stroke="#3ec9b0" stroke-width="1.5"/>
+                <text x="135" y="289" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="8">r = rotation (123)</text>
+                <line x1="220" y1="285" x2="250" y2="285" stroke="#d4a053" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="255" y="289" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="8">s = reflection (12)</text>
+                <text x="175" y="310" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans, sans-serif" font-size="8">|S&#x2083;| = 6 elements, generated by one rotation and one reflection</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: Cayley Graphs Deeper Dive -->
+<section>
+    <span class="section-number">07</span>
+    <h2>Cayley Graphs — Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p><strong class="accent">Cayley's theorem</strong> (1854) was a foundational insight: every abstract group G can be embedded in Sym(G), the symmetric group on the elements of G, via the left-regular representation g &rarr; (x &mapsto; gx).</p>
+            <p>Cayley graphs have become essential tools in <strong class="accent-amber">geometric group theory</strong>, where groups are studied through the geometric and topological properties of their Cayley graphs.</p>
+            <p>Key properties of a group &mdash; growth rate, amenability, hyperbolicity &mdash; can be read from its Cayley graph. Gromov's programme of studying groups as geometric objects relies fundamentally on this correspondence.</p>
+            <p>Cayley also enumerated <strong class="accent-green">labelled trees</strong>: the number of labelled trees on n vertices is n<sup>n-2</sup>. This is <strong class="accent-purple">Cayley's formula</strong>, a cornerstone of combinatorics.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Cayley's Theorem</h4>
+                <p>Every group of order n is isomorphic to a subgroup of S_n. Provides concrete permutation representations of abstract groups.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">Geometric Group Theory</h4>
+                <p>Gromov, Thurston, and others study groups via the large-scale geometry of their Cayley graphs. This field is one of the most active in modern mathematics.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">Cayley's Tree Formula</h4>
+                <p>n^(n-2) labelled trees on n vertices. Proved by Cayley (1889). Multiple beautiful proofs exist (Prufer, Kirchhoff, bijective).</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Network Science</h4>
+                <p>Cayley graphs of groups provide optimal network topologies. They are used in the design of interconnection networks for parallel computers.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 — Higher Geometry -->
+<section>
+    <span class="section-number">08</span>
+    <h2>n-Dimensional &amp; Projective Geometry</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Cayley was a pioneer of <strong class="accent">higher-dimensional geometry</strong>. He systematically studied geometry in n dimensions, developing the theory of n-dimensional determinants, volumes, and projective spaces.</p>
+            <p>In projective geometry, Cayley introduced the concept of the <strong class="accent-amber">"Absolute"</strong> &mdash; a fixed conic in the projective plane with respect to which metric properties can be defined. This remarkable insight showed that <strong class="accent-green">Euclidean, hyperbolic, and elliptic geometries</strong> are all special cases of projective geometry.</p>
+            <p>As Klein later formulated in the Erlangen programme, Cayley's observation that "projective geometry is all geometry" became one of the great unifying principles of 19th-century mathematics.</p>
+            <p>He also studied <strong class="accent-purple">algebraic curves</strong> extensively, contributing to the Plucker formulas and the classification of cubic surfaces (discovering the 27 lines on a cubic surface).</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">The Absolute</h4>
+                <p>A conic in the projective plane that determines a metric geometry: real conic &rarr; hyperbolic, imaginary conic &rarr; elliptic, degenerate &rarr; Euclidean.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">27 Lines</h4>
+                <p>Every smooth cubic surface in P&sup3; contains exactly 27 straight lines. Cayley and Salmon discovered this remarkable fact in 1849.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">n-Dimensional Thinking</h4>
+                <p>Before Riemann's lecture (1854), Cayley was already working algebraically in n dimensions, treating n as a variable rather than fixing it at 2 or 3.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Cayley-Menger Determinant</h4>
+                <p>Computes the volume of a simplex from its edge lengths. Used today in distance geometry, molecular biology, and robotics.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">09</span>
+    <h2>The Method</h2>
+    <div class="separator"></div>
+    <div class="quote-box">
+        <p>"As for everything else, so for a mathematical theory: beauty can be perceived but not explained."</p>
+        <span class="attribution">&mdash; Arthur Cayley</span>
+    </div>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Abstract</h4>
+            <p>Extract algebraic structure from concrete examples</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-amber">Compute</h4>
+            <p>Massive explicit calculations to verify patterns</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Unify</h4>
+            <p>Seek connections between algebra and geometry</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Generalise</h4>
+            <p>Extend from n=2,3 to arbitrary n</p>
+        </div>
+    </div>
+    <p style="text-align:center; max-width:700px; margin:0.5em auto;">Cayley's style was the opposite of Sylvester's: <strong class="accent">terse, systematic, and relentlessly productive</strong>. Where Sylvester was discursive, Cayley was concise. He wrote short, dense papers &mdash; sometimes several in a week &mdash; each advancing a specific point. His method was to compute extensively, find patterns, and then state general results with minimal commentary. He was perhaps the supreme calculator of his age.</p>
+</section>
+
+<!-- Slide 11: Connections & Collaborations -->
+<section>
+    <span class="section-number">10</span>
+    <h2>Connections &amp; Collaborations</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="300" cy="140" r="35" fill="#161622" stroke="#3ec9b0" stroke-width="2"/>
+            <text x="300" y="137" text-anchor="middle" fill="#3ec9b0" font-family="Playfair Display, serif" font-size="12" font-weight="700">Cayley</text>
+            <text x="300" y="152" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="8">1821&ndash;1895</text>
+            <!-- Sylvester -->
+            <line x1="265" y1="130" x2="120" y2="65" stroke="#e8b84b" stroke-width="1.5" opacity="0.7"/>
+            <circle cx="100" cy="55" r="30" fill="#161622" stroke="#e8b84b" stroke-width="1.5"/>
+            <text x="100" y="52" text-anchor="middle" fill="#e8b84b" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">Sylvester</text>
+            <text x="100" y="65" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="7">closest collaborator</text>
+            <!-- Salmon -->
+            <line x1="270" y1="120" x2="150" y2="30" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+            <circle cx="140" cy="22" r="22" fill="#161622" stroke="#5b8cd4" stroke-width="1"/>
+            <text x="140" y="25" text-anchor="middle" fill="#5b8cd4" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">Salmon</text>
+            <!-- Klein -->
+            <line x1="335" y1="130" x2="480" y2="70" stroke="#c97b4b" stroke-width="1" opacity="0.6"/>
+            <circle cx="500" cy="60" r="28" fill="#161622" stroke="#c97b4b" stroke-width="1.5"/>
+            <text x="500" y="57" text-anchor="middle" fill="#c97b4b" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">Klein</text>
+            <text x="500" y="70" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="7">Erlangen programme</text>
+            <!-- Hilbert -->
+            <line x1="335" y1="155" x2="500" y2="185" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+            <circle cx="520" cy="190" r="25" fill="#161622" stroke="#9b72cf" stroke-width="1"/>
+            <text x="520" y="188" text-anchor="middle" fill="#9b72cf" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">Hilbert</text>
+            <text x="520" y="200" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="7">invariant theory heir</text>
+            <!-- Noether -->
+            <line x1="310" y1="175" x2="400" y2="260" stroke="#cf7272" stroke-width="1" opacity="0.4" stroke-dasharray="4,3"/>
+            <circle cx="415" cy="265" r="25" fill="#161622" stroke="#cf7272" stroke-width="1"/>
+            <text x="415" y="263" text-anchor="middle" fill="#cf7272" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">E. Noether</text>
+            <text x="415" y="275" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="7">abstract algebra</text>
+            <!-- Hamilton -->
+            <line x1="280" y1="110" x2="220" y2="30" stroke="#d4a053" stroke-width="1" opacity="0.4" stroke-dasharray="4,3"/>
+            <circle cx="210" cy="22" r="22" fill="#161622" stroke="#d4a053" stroke-width="1"/>
+            <text x="210" y="25" text-anchor="middle" fill="#d4a053" font-family="DM Sans, sans-serif" font-size="8" font-weight="700">Hamilton</text>
+        </svg>
+    </div>
+    <p style="text-align:center; max-width:650px; margin:0.3em auto;">Cayley's vast correspondence connected British, French, and German mathematics. His work directly influenced Klein's Erlangen programme and Hilbert's invariant theory.</p>
+</section>
+
+<!-- Slide 12: Rivalry/Controversy -->
+<section>
+    <span class="section-number">11</span>
+    <h2>The Quiet Contrarian</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Cayley was not temperamentally inclined to controversy, but his work placed him at the centre of several disputes. The most significant was the <strong class="accent">British vs. German approach to invariant theory</strong>.</p>
+            <p>Cayley and Sylvester's computational, constructive approach was challenged by Hilbert's 1890 proof that invariant rings are finitely generated &mdash; a proof that was <strong class="accent-rose">non-constructive</strong>, using what Gordan famously called "theology, not mathematics."</p>
+            <p>Cayley also disagreed with the trend toward <strong class="accent-amber">abstraction for its own sake</strong>. He valued explicit computation and believed that mathematics should remain connected to concrete problems.</p>
+            <p>His quiet persistence in publishing nearly 1000 papers, many treating topics others considered exhausted, was itself a statement: that <strong class="accent-green">systematic exploration</strong> of particular cases was as valuable as grand generalisations.</p>
+        </div>
+        <div>
+            <div class="quote-box">
+                <p>"Cayley was so prolific that many mathematicians simply could not keep up with his output."</p>
+                <span class="attribution">&mdash; E.T. Bell</span>
+            </div>
+            <div class="card" style="margin-top:0.5em; margin-bottom:0.4em;">
+                <h4 class="accent-rose">British vs. German Schools</h4>
+                <p>The British computed invariants; the Germans proved existence theorems. Hilbert's Basis Theorem (1890) ended the calculational era but validated its results.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-green">966 Papers</h4>
+                <p>Cayley's collected works (13 volumes, 1889&ndash;98) remain a treasure trove. Many results were independently rediscovered decades later by mathematicians unaware of his work.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Legacy -->
+<section>
+    <span class="section-number">12</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Linear Algebra</h4>
+            <p>Matrix algebra as Cayley defined it is the foundation of modern linear algebra. The Cayley-Hamilton theorem appears in every textbook.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Group Theory</h4>
+            <p>Cayley's theorem and Cayley graphs are fundamental. Geometric group theory, born from studying groups via their graphs, is a major 21st-century field.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Algebraic Geometry</h4>
+            <p>The 27 lines on a cubic surface, Cayley's work on algebraic curves, and the Cayley-Bacharach theorem remain central to algebraic geometry.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Combinatorics</h4>
+            <p>Cayley's tree formula n^(n-2) is a cornerstone of combinatorics. His enumeration of chemical isomers pioneered chemical graph theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Non-Euclidean Geometry</h4>
+            <p>Cayley's "Absolute" showed that metric geometries are special cases of projective geometry &mdash; a unification that Klein extended in his Erlangen programme.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Computer Science</h4>
+            <p>Cayley graphs provide optimal network topologies for parallel computing. The Cayley-Dickson construction generates quaternions, octonions, and beyond.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Applications -->
+<section>
+    <span class="section-number">13</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Quantum Mechanics</h4>
+            <p>Matrix mechanics (Heisenberg, Born, Jordan) uses Cayley's matrix algebra as its mathematical language. Every quantum observable is a matrix (operator).</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Computer Graphics</h4>
+            <p>Cayley transforms and matrix representations of rotations are fundamental to 3D rendering, animation, and virtual reality systems.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Robotics</h4>
+            <p>The Cayley-Menger determinant computes distances and volumes from inter-point distances, essential for robot kinematics and molecular distance geometry.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Network Design</h4>
+            <p>Cayley graphs of groups provide optimal interconnection networks for supercomputers. The hypercube network is a Cayley graph of (Z/2Z)^n.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15: Timeline -->
+<section>
+    <span class="section-number">14</span>
+    <h2>Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50" y1="25" x2="50" y2="320" stroke="#2a2a3a" stroke-width="2"/>
+            <circle cx="50" cy="25" r="5" fill="#3ec9b0"/>
+            <text x="70" y="23" fill="#3ec9b0" font-family="JetBrains Mono, monospace" font-size="10">1821</text>
+            <text x="130" y="23" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="9">Born in Richmond, Surrey</text>
+
+            <circle cx="50" cy="62" r="4" fill="#d4a053"/>
+            <text x="70" y="60" fill="#d4a053" font-family="JetBrains Mono, monospace" font-size="10">1842</text>
+            <text x="130" y="60" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="9">Senior Wrangler at Cambridge; Smith's Prize</text>
+
+            <circle cx="50" cy="99" r="4" fill="#5b8cd4"/>
+            <text x="70" y="97" fill="#5b8cd4" font-family="JetBrains Mono, monospace" font-size="10">1849</text>
+            <text x="130" y="97" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="9">Called to the bar; meets Sylvester at Lincoln's Inn</text>
+
+            <circle cx="50" cy="136" r="5" fill="#3ec9b0"/>
+            <text x="70" y="134" fill="#3ec9b0" font-family="JetBrains Mono, monospace" font-size="10">1854</text>
+            <text x="130" y="134" fill="#e8e6e3" font-family="DM Sans, sans-serif" font-size="9" font-weight="500">"On the Theory of Groups" &mdash; abstract group theory</text>
+
+            <circle cx="50" cy="173" r="5" fill="#e8b84b"/>
+            <text x="70" y="171" fill="#e8b84b" font-family="JetBrains Mono, monospace" font-size="10">1858</text>
+            <text x="130" y="171" fill="#e8e6e3" font-family="DM Sans, sans-serif" font-size="9" font-weight="500">"Memoir on the Theory of Matrices" &mdash; matrix algebra, Cayley-Hamilton</text>
+
+            <circle cx="50" cy="210" r="4" fill="#9b72cf"/>
+            <text x="70" y="208" fill="#9b72cf" font-family="JetBrains Mono, monospace" font-size="10">1863</text>
+            <text x="130" y="208" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="9">First Sadleirian Professor at Cambridge</text>
+
+            <circle cx="50" cy="247" r="4" fill="#d4a053"/>
+            <text x="70" y="245" fill="#d4a053" font-family="JetBrains Mono, monospace" font-size="10">1876</text>
+            <text x="130" y="245" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="9">Lectures at Johns Hopkins; Copley Medal (1882)</text>
+
+            <circle cx="50" cy="284" r="4" fill="#4ecca3"/>
+            <text x="70" y="282" fill="#4ecca3" font-family="JetBrains Mono, monospace" font-size="10">1889</text>
+            <text x="130" y="282" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="9">Collected Mathematical Papers begin publication (13 vols)</text>
+
+            <circle cx="50" cy="318" r="4" fill="#3ec9b0"/>
+            <text x="70" y="316" fill="#3ec9b0" font-family="JetBrains Mono, monospace" font-size="10">1895</text>
+            <text x="130" y="316" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="9">Dies in Cambridge, aged 73. 966 papers published.</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">15</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Arthur Cayley: Mathematician Laureate of the Victorian Age</h4>
+            <p><strong>Tony Crilly</strong> (2006). The definitive biography, covering Cayley's mathematics, legal career, and role in Victorian science.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Collected Mathematical Papers of Arthur Cayley</h4>
+            <p><strong>Cambridge University Press</strong> (13 volumes, 1889&ndash;1898). The complete works, showcasing the extraordinary range of 966 papers.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Visual Group Theory</h4>
+            <p><strong>Nathan Carter</strong> (2009). An accessible introduction to group theory featuring Cayley diagrams (graphs) as the primary tool.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Matrix Analysis</h4>
+            <p><strong>Roger Horn &amp; Charles Johnson</strong> (2012). The standard reference for matrix theory, building on foundations Cayley laid.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="display:flex; align-items:center; justify-content:center; min-height:60vh; flex-direction:column;">
+        <div class="quote-box" style="max-width:70%;">
+            <p>"Projective geometry is all geometry."</p>
+            <span class="attribution">&mdash; Arthur Cayley</span>
+        </div>
+        <div class="separator" style="margin-top:1.5em;"></div>
+        <p style="text-align:center; margin-top:0.8em;"><span class="accent">Arthur Cayley</span></p>
+        <p style="text-align:center; font-size:0.48em; color:var(--text-muted);">1821 &ndash; 1895</p>
+        <p style="text-align:center; font-size:0.44em; color:var(--text-muted); margin-top:0.5em;">The most prolific mathematician of the Victorian age, whose matrices and groups became the language of modern science.</p>
+    </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

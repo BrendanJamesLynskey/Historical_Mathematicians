@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descartes — The Geometry of Reason</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #9b72cf;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 200 200">
+  <!-- Coordinate axes -->
+  <line x1="20" y1="180" x2="180" y2="180" stroke="#9b72cf" stroke-width="1.5" opacity="0.7"/>
+  <line x1="20" y1="180" x2="20" y2="20" stroke="#9b72cf" stroke-width="1.5" opacity="0.7"/>
+  <!-- Arrowheads -->
+  <polygon points="180,180 174,176 174,184" fill="#9b72cf" opacity="0.7"/>
+  <polygon points="20,20 16,26 24,26" fill="#9b72cf" opacity="0.7"/>
+  <!-- Parabola -->
+  <path d="M 25 170 Q 60 30 180 60" fill="none" stroke="#9b72cf" stroke-width="2" opacity="0.8"/>
+  <!-- Circle -->
+  <circle cx="100" cy="120" r="40" fill="none" stroke="#9b72cf" stroke-width="1" opacity="0.4"/>
+  <!-- Grid lines -->
+  <line x1="60" y1="20" x2="60" y2="180" stroke="#9b72cf" stroke-width="0.3" opacity="0.3"/>
+  <line x1="100" y1="20" x2="100" y2="180" stroke="#9b72cf" stroke-width="0.3" opacity="0.3"/>
+  <line x1="140" y1="20" x2="140" y2="180" stroke="#9b72cf" stroke-width="0.3" opacity="0.3"/>
+  <line x1="20" y1="140" x2="180" y2="140" stroke="#9b72cf" stroke-width="0.3" opacity="0.3"/>
+  <line x1="20" y1="100" x2="180" y2="100" stroke="#9b72cf" stroke-width="0.3" opacity="0.3"/>
+  <line x1="20" y1="60" x2="180" y2="60" stroke="#9b72cf" stroke-width="0.3" opacity="0.3"/>
+  <!-- Labels -->
+  <text x="185" y="195" font-family="Playfair Display, serif" font-size="14" fill="#9b72cf" opacity="0.7">x</text>
+  <text x="8" y="15" font-family="Playfair Display, serif" font-size="14" fill="#9b72cf" opacity="0.7">y</text>
+</svg>
+</div>
+<h1>Rene Descartes</h1>
+<p class="subtitle">1596 &ndash; 1650 &bull; The Geometry of Reason</p>
+<div class="separator"></div>
+<p style="max-width:70%; margin:0.5em auto;">Philosopher, scientist, and mathematician who united algebra and geometry through the Cartesian coordinate system, transforming both fields forever.</p>
+<div style="margin-top:0.8em;">
+<span class="tag">Analytic Geometry</span>
+<span class="tag amber">Philosophy</span>
+<span class="tag green">Optics</span>
+<span class="tag rose">Algebraic Notation</span>
+</div>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+<span class="section-number">01 &mdash; BIOGRAPHY</span>
+<h2>Early Life</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Rene Descartes was born March 31, 1596, in La Haye en Touraine, France (now renamed Descartes in his honor). His mother died when he was one year old, and he was raised by his grandmother and a nurse.</p>
+<p>From age 10 he attended the Jesuit College Royal Henry-Le-Grand at La Fleche, one of the finest schools in Europe. His teachers recognized his brilliance and reportedly allowed him to stay in bed late each morning &mdash; a lifelong habit he claimed was when he did his best thinking.</p>
+<p>He studied law at the University of Poitiers (1614&ndash;1616) but never practiced. Instead, he enlisted in various armies to see the world, beginning with the army of Maurice of Nassau in the Dutch Republic.</p>
+</div>
+<div>
+<ul>
+<li>Born 1596 in La Haye en Touraine, France</li>
+<li>Mother died shortly after his birth</li>
+<li>Educated by Jesuits at La Fleche</li>
+<li>Law degree from Poitiers, 1616</li>
+<li>Enlisted as a gentleman soldier, 1618</li>
+<li>Famous dream of November 10, 1619: vision of a "wonderful science"</li>
+<li>Settled in the Dutch Republic for 20 years</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 3: Career & Key Moments -->
+<section>
+<span class="section-number">02 &mdash; BIOGRAPHY</span>
+<h2>Career & Key Moments</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>After years of travel, Descartes settled in the Netherlands in 1628, where he lived for over 20 years in relative seclusion. There he produced his most important works.</p>
+<p>His <em>Discourse on the Method</em> (1637) included three appendices demonstrating his philosophical method: <em>La Dioptrique</em> (optics), <em>Les Meteores</em> (meteorology), and <em>La Geometrie</em> (geometry). The last of these revolutionized mathematics.</p>
+<p>In 1649, he accepted an invitation from Queen Christina of Sweden to tutor her in philosophy. The queen demanded lessons at 5 AM in an unheated library during a harsh Swedish winter. Descartes, accustomed to late mornings, contracted pneumonia and died on February 11, 1650.</p>
+</div>
+<div>
+<ul>
+<li><em>Discourse on the Method</em> (1637) &mdash; "Cogito, ergo sum"</li>
+<li><em>La Geometrie</em> (1637) &mdash; analytic geometry</li>
+<li><em>Meditations on First Philosophy</em> (1641)</li>
+<li><em>Principia Philosophiae</em> (1644)</li>
+<li>Developed Snell's law of refraction independently</li>
+<li>Proposed a vortex theory of planetary motion</li>
+<li>Died in Stockholm, February 11, 1650</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>The Scientific Revolution</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">New Philosophy</h4>
+<p>The early 17th century saw the breakdown of Aristotelian scholasticism. Descartes sought to rebuild all knowledge from scratch using reason alone, producing the most influential philosophical system since Aristotle.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Galileo's Revolution</h4>
+<p>Galileo's telescopic observations and mathematical physics inspired Descartes. When Galileo was condemned in 1633, Descartes suppressed his own cosmological work, <em>Le Monde</em>, and recast his ideas more cautiously.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Dutch Golden Age</h4>
+<p>The Dutch Republic offered intellectual freedom rare in Europe. Descartes chose to live there precisely because its tolerance allowed him to think and publish freely, away from French political turmoil and Church censorship.</p>
+</div>
+</div>
+<div class="quote-box">
+<p>"I think, therefore I am."</p>
+<span class="attribution">&mdash; Rene Descartes, Discourse on the Method (1637)</span>
+</div>
+</section>
+
+<!-- SLIDE 5: Core Contribution #1 — Cartesian Coordinates -->
+<section>
+<span class="section-number">04 &mdash; ANALYTIC GEOMETRY</span>
+<h2>The Cartesian Coordinate Plane</h2>
+<div class="separator"></div>
+<p>Descartes' key insight: every geometric curve can be described by an algebraic equation, and every algebraic equation can be visualized as a geometric curve.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 800 400" style="width:100%; max-width:800px;">
+  <rect x="20" y="10" width="760" height="380" rx="12" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+  <!-- Axes -->
+  <line x1="100" y1="350" x2="750" y2="350" stroke="#e8e6e3" stroke-width="1.5"/>
+  <line x1="100" y1="350" x2="100" y2="30" stroke="#e8e6e3" stroke-width="1.5"/>
+  <polygon points="750,350 744,346 744,354" fill="#e8e6e3"/>
+  <polygon points="100,30 96,36 104,36" fill="#e8e6e3"/>
+  <text x="760" y="355" font-family="Playfair Display, serif" font-size="16" fill="#e8e6e3">x</text>
+  <text x="90" y="25" font-family="Playfair Display, serif" font-size="16" fill="#e8e6e3">y</text>
+  <!-- Grid -->
+  <line x1="200" y1="30" x2="200" y2="350" stroke="#2a2a3a" stroke-width="0.5"/>
+  <line x1="300" y1="30" x2="300" y2="350" stroke="#2a2a3a" stroke-width="0.5"/>
+  <line x1="400" y1="30" x2="400" y2="350" stroke="#2a2a3a" stroke-width="0.5"/>
+  <line x1="500" y1="30" x2="500" y2="350" stroke="#2a2a3a" stroke-width="0.5"/>
+  <line x1="600" y1="30" x2="600" y2="350" stroke="#2a2a3a" stroke-width="0.5"/>
+  <line x1="700" y1="30" x2="700" y2="350" stroke="#2a2a3a" stroke-width="0.5"/>
+  <line x1="100" y1="250" x2="750" y2="250" stroke="#2a2a3a" stroke-width="0.5"/>
+  <line x1="100" y1="150" x2="750" y2="150" stroke="#2a2a3a" stroke-width="0.5"/>
+  <!-- Parabola y = x^2 -->
+  <path d="M 100 350 Q 200 250 250 200 Q 350 80 400 50" fill="none" stroke="#9b72cf" stroke-width="2.5"/>
+  <text x="410" y="50" font-family="JetBrains Mono, monospace" font-size="14" fill="#9b72cf">y = x&sup2;</text>
+  <!-- Line y = 2x -->
+  <line x1="100" y1="350" x2="600" y2="50" stroke="#d4a053" stroke-width="2"/>
+  <text x="610" y="55" font-family="JetBrains Mono, monospace" font-size="14" fill="#d4a053">y = 2x</text>
+  <!-- Circle -->
+  <circle cx="450" cy="220" r="80" fill="none" stroke="#4ecca3" stroke-width="2"/>
+  <text x="540" y="200" font-family="JetBrains Mono, monospace" font-size="13" fill="#4ecca3">(x&minus;a)&sup2;+(y&minus;b)&sup2;=r&sup2;</text>
+  <!-- Intersection point -->
+  <circle cx="300" cy="150" r="5" fill="#cf7272"/>
+  <text x="310" y="145" font-family="DM Sans, sans-serif" font-size="12" fill="#cf7272">Intersection = algebraic solution</text>
+  <!-- Labels -->
+  <text x="400" y="385" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#6a6a7a">Geometry becomes algebra; algebra becomes geometry</text>
+</svg>
+</div>
+</section>
+
+<!-- SLIDE 6: Analytic Geometry — Deeper Dive -->
+<section>
+<span class="section-number">05 &mdash; ANALYTIC GEOMETRY</span>
+<h2>La Geometrie: Unifying Two Worlds</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>In <em>La Geometrie</em> (1637), Descartes showed that <strong>every geometric problem</strong> about curves can be translated into an <strong>algebraic equation</strong>, and vice versa. This was revolutionary because:</p>
+<ul>
+<li>Geometry and algebra had been separate disciplines for 2000 years</li>
+<li>Greek geometry was visual but limited in technique</li>
+<li>Algebra was powerful but lacked geometric intuition</li>
+<li>Descartes unified both, making each strengthen the other</li>
+</ul>
+<p>He classified curves by the degree of their equations: lines (degree 1), conics (degree 2), cubics (degree 3), and so on &mdash; replacing the Greek classification by construction method.</p>
+</div>
+<div>
+<h3>Key Innovations in La Geometrie</h3>
+<ul>
+<li>Used <code>x, y, z</code> for unknowns and <code>a, b, c</code> for knowns (our modern convention)</li>
+<li>Introduced superscript notation: <code>x&sup2;, x&sup3;, x&sup4;</code></li>
+<li>Showed how to multiply and divide line segments algebraically</li>
+<li>Solved Pappus' locus problem for any number of lines</li>
+<li>Classified "geometric" (algebraic) vs "mechanical" (transcendental) curves</li>
+</ul>
+<p>The notation <code>x, y, z</code> for unknowns, <code>a, b, c</code> for knowns, and <code>x&sup2;</code> for squares &mdash; all introduced by Descartes &mdash; are used universally today.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 7: Core Contribution #2 — Rule of Signs -->
+<section>
+<span class="section-number">06 &mdash; ALGEBRA</span>
+<h2>Descartes' Rule of Signs</h2>
+<div class="separator"></div>
+<p>A method to determine the possible number of positive and negative real roots of a polynomial.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 800 320" style="width:100%; max-width:800px;">
+  <rect x="30" y="10" width="740" height="300" rx="12" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+  <!-- Example polynomial -->
+  <text x="400" y="45" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="16" font-weight="700" fill="#e8e6e3">Example: f(x) = x&sup3; &minus; 2x&sup2; &minus; 5x + 6</text>
+  <!-- Sign sequence for positive roots -->
+  <text x="60" y="85" font-family="DM Sans, sans-serif" font-size="14" font-weight="700" fill="#9b72cf">Positive roots: count sign changes in f(x)</text>
+  <text x="100" y="115" font-family="JetBrains Mono, monospace" font-size="16" fill="#e8e6e3">+ &minus; &minus; +</text>
+  <!-- Sign change arrows -->
+  <path d="M 115 125 Q 135 145 155 125" fill="none" stroke="#cf7272" stroke-width="2"/>
+  <text x="135" y="155" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#cf7272">change</text>
+  <path d="M 200 125 Q 220 135 240 125" fill="none" stroke="#4ecca3" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <text x="220" y="150" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#4ecca3">same</text>
+  <path d="M 255 125 Q 275 145 295 125" fill="none" stroke="#cf7272" stroke-width="2"/>
+  <text x="275" y="155" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#cf7272">change</text>
+  <text x="350" y="140" font-family="DM Sans, sans-serif" font-size="14" fill="#9b72cf">2 sign changes &rarr; 2 or 0 positive roots</text>
+  <!-- Negative roots -->
+  <text x="60" y="195" font-family="DM Sans, sans-serif" font-size="14" font-weight="700" fill="#d4a053">Negative roots: count sign changes in f(&minus;x)</text>
+  <text x="100" y="220" font-family="JetBrains Mono, monospace" font-size="14" fill="#9a9a9a">f(&minus;x) = &minus;x&sup3; &minus; 2x&sup2; + 5x + 6</text>
+  <text x="100" y="245" font-family="JetBrains Mono, monospace" font-size="16" fill="#e8e6e3">&minus; &minus; + +</text>
+  <path d="M 155 255 Q 175 275 195 255" fill="none" stroke="#cf7272" stroke-width="2"/>
+  <text x="350" y="260" font-family="DM Sans, sans-serif" font-size="14" fill="#d4a053">1 sign change &rarr; exactly 1 negative root</text>
+  <!-- Actual roots -->
+  <rect x="100" y="275" width="600" height="28" rx="6" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="1"/>
+  <text x="400" y="295" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#4ecca3">Actual roots: x = 1, x = 3, x = &minus;2 &check; (2 positive, 1 negative)</text>
+</svg>
+</div>
+</section>
+
+<!-- SLIDE 8: Rule of Signs — Deeper Dive -->
+<section>
+<span class="section-number">07 &mdash; ALGEBRA</span>
+<h2>Polynomials & Modern Algebraic Notation</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Descartes' contributions to algebraic notation went far beyond the coordinate system. In <em>La Geometrie</em>, he established conventions that are now universal:</p>
+<ul>
+<li><strong>x, y, z</strong> for unknowns (end of alphabet)</li>
+<li><strong>a, b, c</strong> for known quantities (beginning of alphabet)</li>
+<li><strong>Superscript exponents:</strong> x&sup2;, x&sup3; instead of Viete's "A quadratum," "A cubus"</li>
+<li><strong>Juxtaposition for multiplication:</strong> xy instead of "x in y"</li>
+<li>The <strong>equals sign</strong> and <strong>inequality notation</strong></li>
+</ul>
+<p>He also contributed the Factor Theorem: if <code>r</code> is a root of polynomial <code>f(x)</code>, then <code>(x &minus; r)</code> divides <code>f(x)</code>. This connected roots to factorization.</p>
+</div>
+<div>
+<p>Descartes recognized that a polynomial of degree <em>n</em> has exactly <em>n</em> roots (counting multiplicity and including what he called "imaginary" roots). He wrote:</p>
+<div class="quote-box">
+<p>"Every equation can have as many distinct roots as the number of dimensions of the unknown quantity in the equation."</p>
+<span class="attribution">&mdash; La Geometrie, Book III</span>
+</div>
+<p>This was an early statement of the Fundamental Theorem of Algebra, though Descartes did not prove it. The complete proof would wait until Gauss in 1799.</p>
+<p>Descartes also introduced the term "imaginary" for complex numbers, reflecting his view that they were not "real" &mdash; a terminology that persists despite our understanding that complex numbers are perfectly legitimate.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 9: Core Contribution #3 — Philosophy of Method -->
+<section>
+<span class="section-number">08 &mdash; PHILOSOPHY</span>
+<h2>The Method of Doubt & Mathematical Certainty</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Descartes' mathematical work was inseparable from his philosophy. His <em>Discourse on the Method</em> (1637) proposed four rules for reasoning:</p>
+<ul>
+<li><strong>Doubt:</strong> Accept nothing unless clearly true</li>
+<li><strong>Divide:</strong> Break problems into smaller parts</li>
+<li><strong>Order:</strong> Proceed from simple to complex</li>
+<li><strong>Enumerate:</strong> Review thoroughly to ensure completeness</li>
+</ul>
+<p>These principles shaped not only his philosophy but his approach to mathematics. La Geometrie was meant to <em>demonstrate</em> the method in action: reducing complex geometric problems to simple algebraic manipulations.</p>
+</div>
+<div>
+<p>Descartes viewed mathematics as the model of certain knowledge. His philosophical program sought to rebuild all of science on foundations as secure as mathematical proof.</p>
+<p>His mechanistic philosophy &mdash; that the physical world operates according to mathematical laws &mdash; was enormously influential. Though his specific physical theories (vortex theory of gravity, for example) were eventually superseded by Newton's, his insistence that nature is fundamentally mathematical remains a cornerstone of modern science.</p>
+<p>The Cartesian separation of mind and body (dualism) continues to be debated in philosophy of mind, making Descartes one of the few figures who permanently shaped both mathematics and philosophy.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 10: The Method -->
+<section>
+<span class="section-number">09 &mdash; METHOD</span>
+<h2>Descartes' Geometric Method</h2>
+<div class="separator"></div>
+<div class="process-flow">
+<div class="process-step">
+<h4 class="accent">Name</h4>
+<p>Assign letters to all known &amp; unknown quantities</p>
+</div>
+<span class="process-arrow">&rarr;</span>
+<div class="process-step">
+<h4 class="accent-amber">Relate</h4>
+<p>Write equations expressing geometric relationships</p>
+</div>
+<span class="process-arrow">&rarr;</span>
+<div class="process-step">
+<h4 class="accent-green">Reduce</h4>
+<p>Manipulate to a single equation in one unknown</p>
+</div>
+<span class="process-arrow">&rarr;</span>
+<div class="process-step">
+<h4 class="accent-purple">Solve</h4>
+<p>Find roots algebraically or by construction</p>
+</div>
+</div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Arithmetic of Segments</h4>
+<p>Descartes showed that line segments can be multiplied, divided, and have roots extracted, just like numbers. The product of two segments is a segment (not an area), freeing algebra from dimensional constraints that had limited Viete.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Compass and Ruler Extended</h4>
+<p>Descartes classified "geometric" (algebraic) curves as those constructible by linkages, versus "mechanical" (transcendental) curves like spirals. This classification anticipated the modern distinction between algebraic and transcendental functions.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 11: Connections & Collaborations -->
+<section>
+<span class="section-number">10 &mdash; CONNECTIONS</span>
+<h2>Connections & Influence</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 800 350" style="width:100%; max-width:800px;">
+  <!-- Central node -->
+  <circle cx="400" cy="175" r="45" fill="rgba(155,114,207,0.15)" stroke="#9b72cf" stroke-width="2"/>
+  <text x="400" y="180" text-anchor="middle" font-family="Playfair Display, serif" font-size="15" fill="#9b72cf">Descartes</text>
+  <!-- Predecessors -->
+  <circle cx="120" cy="80" r="35" fill="rgba(212,160,83,0.1)" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="120" y="85" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#d4a053">Viete</text>
+  <line x1="155" y1="95" x2="358" y2="160" stroke="#d4a053" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="220" y="115" font-family="DM Sans, sans-serif" font-size="10" fill="#6a6a7a">notation system</text>
+
+  <circle cx="120" cy="270" r="35" fill="rgba(212,160,83,0.1)" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="120" y="275" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#d4a053">Euclid</text>
+  <line x1="155" y1="255" x2="358" y2="195" stroke="#d4a053" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="220" y="240" font-family="DM Sans, sans-serif" font-size="10" fill="#6a6a7a">geometric tradition</text>
+
+  <!-- Contemporaries -->
+  <circle cx="400" cy="40" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1"/>
+  <text x="400" y="45" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#5b8cd4">Mersenne</text>
+  <line x1="400" y1="72" x2="400" y2="130" stroke="#5b8cd4" stroke-width="1.5"/>
+  <text x="440" y="105" font-family="DM Sans, sans-serif" font-size="10" fill="#6a6a7a">correspondence hub</text>
+
+  <circle cx="400" cy="320" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1"/>
+  <text x="400" y="325" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#5b8cd4">Fermat</text>
+  <line x1="400" y1="220" x2="400" y2="288" stroke="#5b8cd4" stroke-width="1.5"/>
+  <text x="445" y="260" font-family="DM Sans, sans-serif" font-size="10" fill="#6a6a7a">rival co-inventor</text>
+
+  <!-- Successors -->
+  <circle cx="680" cy="80" r="35" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="680" y="85" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#4ecca3">Newton</text>
+  <line x1="442" y1="158" x2="645" y2="95" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="575" y="112" font-family="DM Sans, sans-serif" font-size="10" fill="#6a6a7a">coordinate geometry</text>
+
+  <circle cx="680" cy="175" r="35" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="680" y="180" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#4ecca3">Leibniz</text>
+  <line x1="445" y1="175" x2="645" y2="175" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="545" y="168" font-family="DM Sans, sans-serif" font-size="10" fill="#6a6a7a">calculus foundations</text>
+
+  <circle cx="680" cy="270" r="35" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="680" y="275" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#4ecca3">Euler</text>
+  <line x1="442" y1="195" x2="645" y2="255" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="570" y="240" font-family="DM Sans, sans-serif" font-size="10" fill="#6a6a7a">analytic methods</text>
+</svg>
+</div>
+</section>
+
+<!-- SLIDE 12: Controversy -->
+<section>
+<span class="section-number">11 &mdash; CONTROVERSY</span>
+<h2>Descartes vs. Fermat</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Both Descartes and Pierre de Fermat independently developed analytic geometry around the same time. Their approaches differed significantly:</p>
+<p><strong>Descartes</strong> started from geometric problems and showed how to solve them algebraically. His coordinates were a tool for geometry. He published his work prominently as part of the <em>Discourse on the Method</em>.</p>
+<p><strong>Fermat</strong> started from equations and investigated the curves they describe. His <em>Ad Locos Planos et Solidos Isagoge</em> (written c. 1636) circulated privately but was not published until 1679.</p>
+<p>When Mersenne showed Descartes a copy of Fermat's work, Descartes reacted with hostility, criticizing Fermat's methods and claiming priority. Their rivalry was mediated (and sometimes inflamed) by Mersenne's correspondence network.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.5em;">
+<h4 class="accent-rose">The Tangent Dispute</h4>
+<p>Descartes and Fermat proposed different methods for finding tangent lines to curves. Descartes used a "double root" technique; Fermat used his method of adequality. Both worked, but Fermat's was closer to the differential calculus that Newton and Leibniz would later develop.</p>
+</div>
+<div class="card" style="margin-bottom:0.5em;">
+<h4 class="accent-amber">Optics Dispute</h4>
+<p>Both independently derived the law of refraction (Snell's law). Descartes published first but used a faulty physical argument. Fermat later derived the same law correctly from his principle of least time.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Historical Verdict</h4>
+<p>Both deserve credit. Fermat's approach was arguably more general and more prescient, but Descartes' publication and systematic notation had far greater immediate impact.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 13: Legacy in Modern Math -->
+<section>
+<span class="section-number">12 &mdash; LEGACY</span>
+<h2>Applications & Legacy in Modern Mathematics</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Algebraic Geometry</h4>
+<p>Descartes' unification of algebra and geometry is the foundation of algebraic geometry, one of the deepest branches of modern mathematics (Grothendieck, Weil conjectures, Fermat's Last Theorem proof).</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Differential Geometry</h4>
+<p>Cartesian coordinates enabled the study of curves and surfaces using calculus. Gauss, Riemann, and Einstein all built on this framework to develop the geometry underlying general relativity.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Linear Algebra</h4>
+<p>Vectors, matrices, and linear transformations are expressed in Cartesian coordinates. The entire framework of linear algebra &mdash; from eigenvalues to SVD &mdash; presupposes coordinate systems.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Topology</h4>
+<p>Coordinate systems enable rigorous definitions of continuity, limits, and dimension. Point-set topology grew from the need to understand what coordinate systems can and cannot capture.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Mathematical Notation</h4>
+<p>Our standard notation (x, y, z for unknowns; a, b, c for constants; superscript exponents) all comes directly from La Geometrie. Descartes gave mathematics its modern written language.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Computer Graphics</h4>
+<p>Every pixel on every screen is addressed by Cartesian coordinates. Computer graphics, CAD, video games, and digital imaging are all built directly on Descartes' framework.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 14: Applications in Science & Engineering -->
+<section>
+<span class="section-number">13 &mdash; APPLICATIONS</span>
+<h2>Applications in Science & Engineering</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Navigation & GPS</h4>
+<p>GPS determines position by computing Cartesian coordinates from satellite signals. Every map, navigation system, and geolocation service translates between coordinate systems descended from Descartes' invention.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Robotics & Manufacturing</h4>
+<p>Industrial robots operate in Cartesian coordinate spaces. CNC machines, 3D printers, and robotic arms all specify positions and trajectories using (x, y, z) coordinates, directly implementing Descartes' framework.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Physics & Engineering</h4>
+<p>Newton's laws, Maxwell's equations, fluid dynamics, and quantum mechanics are all formulated in Cartesian (or derived) coordinate systems. The mathematical framework of physics is fundamentally Cartesian.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Medical Imaging</h4>
+<p>CT scans, MRI, and ultrasound reconstruct 3D images by computing values at Cartesian grid points. Descartes' coordinate system is literally how we see inside the human body.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 15: Timeline -->
+<section>
+<span class="section-number">14 &mdash; TIMELINE</span>
+<h2>Key Events</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 800 400" style="width:100%; max-width:800px;">
+  <line x1="80" y1="25" x2="80" y2="390" stroke="#2a2a3a" stroke-width="2"/>
+
+  <circle cx="80" cy="35" r="5" fill="#9b72cf"/>
+  <text x="100" y="33" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b72cf">1596</text>
+  <text x="170" y="33" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Born in La Haye en Touraine, France</text>
+
+  <circle cx="80" cy="75" r="5" fill="#9b72cf"/>
+  <text x="100" y="73" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b72cf">1607</text>
+  <text x="170" y="73" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Enters Jesuit college at La Fleche</text>
+
+  <circle cx="80" cy="115" r="5" fill="#9b72cf"/>
+  <text x="100" y="113" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b72cf">1618</text>
+  <text x="170" y="113" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Enlists as soldier; meets Isaac Beeckman</text>
+
+  <circle cx="80" cy="155" r="5" fill="#d4a053"/>
+  <text x="100" y="153" font-family="JetBrains Mono, monospace" font-size="13" fill="#d4a053">1619</text>
+  <text x="170" y="153" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Famous dreams: vision of a "wonderful science"</text>
+
+  <circle cx="80" cy="195" r="5" fill="#9b72cf"/>
+  <text x="100" y="193" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b72cf">1628</text>
+  <text x="170" y="193" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Settles in the Dutch Republic</text>
+
+  <circle cx="80" cy="235" r="5" fill="#9b72cf" stroke="#9b72cf" stroke-width="3"/>
+  <text x="100" y="233" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b72cf" font-weight="700">1637</text>
+  <text x="170" y="233" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3" font-weight="700">Discourse on the Method &amp; La Geometrie published</text>
+
+  <circle cx="80" cy="275" r="5" fill="#9b72cf"/>
+  <text x="100" y="273" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b72cf">1641</text>
+  <text x="170" y="273" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Meditations on First Philosophy published</text>
+
+  <circle cx="80" cy="315" r="5" fill="#9b72cf"/>
+  <text x="100" y="313" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b72cf">1644</text>
+  <text x="170" y="313" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Principia Philosophiae published</text>
+
+  <circle cx="80" cy="355" r="5" fill="#d4a053"/>
+  <text x="100" y="353" font-family="JetBrains Mono, monospace" font-size="13" fill="#d4a053">1649</text>
+  <text x="170" y="353" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Moves to Stockholm to tutor Queen Christina</text>
+
+  <circle cx="80" cy="385" r="5" fill="#cf7272"/>
+  <text x="100" y="383" font-family="JetBrains Mono, monospace" font-size="13" fill="#cf7272">1650</text>
+  <text x="170" y="383" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Dies of pneumonia in Stockholm, February 11</text>
+</svg>
+</div>
+</section>
+
+<!-- SLIDE 16: Recommended Reading -->
+<section>
+<span class="section-number">15 &mdash; READING</span>
+<h2>Recommended Reading</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">The Geometry of Rene Descartes</h4>
+<p><strong>Rene Descartes</strong> (tr. David Eugene Smith &amp; Marcia Latham, 1954). Facsimile and translation of La Geometrie with extensive commentary. The essential primary source.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Descartes: An Intellectual Biography</h4>
+<p><strong>Stephen Gaukroger</strong> (1995). Comprehensive biography emphasizing the interplay between Descartes' philosophy, science, and mathematics.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Descartes' Dream</h4>
+<p><strong>Philip J. Davis &amp; Reuben Hersh</strong> (1986). Explores Descartes' vision of mathematizing all knowledge and its consequences for the modern world.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">The World of Mathematics</h4>
+<p><strong>James R. Newman</strong> (1956). Classic anthology including excerpts from La Geometrie with historical context, showing Descartes' place in mathematical history.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Discourse on the Method</h4>
+<p><strong>Rene Descartes</strong> (1637). The philosophical masterwork whose appendix La Geometrie changed mathematics. Many accessible modern translations available.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 17: Closing Quote -->
+<section>
+<div style="display:flex; align-items:center; justify-content:center; min-height:60vh; flex-direction:column;">
+<div class="quote-box" style="max-width:70%;">
+<p>"Each problem that I solved became a rule which served afterwards to solve other problems."</p>
+<span class="attribution">&mdash; Rene Descartes, Discourse on the Method (1637)</span>
+</div>
+<div class="separator" style="margin-top:1.5em;"></div>
+<p style="color:var(--text-muted); font-size:0.42em; margin-top:0.8em;">Rene Descartes (1596&ndash;1650)</p>
+<p style="color:var(--text-muted); font-size:0.38em;">Philosopher &bull; Mathematician &bull; Scientist &bull; "Cogito, ergo sum"</p>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });
+</script>
+<script>
+(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();
+</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

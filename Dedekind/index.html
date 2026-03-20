@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Richard Dedekind — Cuts, Ideals &amp; the Construction of the Real Numbers</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #5b8cd4;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport{background:var(--bg-primary)}.reveal{font-family:'DM Sans',sans-serif;color:var(--text-primary)}.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'Playfair Display',serif;color:var(--text-primary);text-transform:none;letter-spacing:-.01em;line-height:1.15}.reveal h1{font-size:2.2em;font-weight:900;color:var(--accent)}.reveal h2{font-size:1.6em;font-weight:700;color:var(--accent)}.reveal h3{font-size:1.15em;font-weight:700}.reveal p,.reveal li{font-size:.62em;line-height:1.65;color:var(--text-secondary)}.reveal code{font-family:'JetBrains Mono',monospace;font-size:.65em;color:var(--accent-green)}.reveal .slide-number{color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:.48em}.reveal .controls{color:var(--accent)}.reveal .progress span{background:var(--accent)}.accent{color:var(--accent)}.accent-amber{color:var(--accent-amber)}.accent-green{color:var(--accent-green)}.accent-purple{color:var(--accent-purple)}.accent-rose{color:var(--accent-rose)}.accent-blue{color:var(--accent-blue)}.subtitle{font-family:'DM Sans',sans-serif;font-size:.42em!important;font-weight:400;color:var(--text-muted);letter-spacing:.15em;text-transform:uppercase;margin-top:.4em}.quote-box{border-left:3px solid var(--accent);padding:.45em 1em;margin:.8em auto;max-width:80%;text-align:left;background:rgba(255,255,255,.02);border-radius:0 6px 6px 0}.quote-box p{font-family:'Playfair Display',serif;font-style:italic;font-size:.44em!important;color:var(--text-primary);margin:0;line-height:1.6}.quote-box .attribution{font-family:'DM Sans',sans-serif;font-style:normal;font-size:.42em!important;color:var(--text-muted);margin-top:.4em;display:block}.card-grid{display:grid;gap:.45em;margin:.6em auto;max-width:90%}.card-grid.cols-2{grid-template-columns:1fr 1fr}.card-grid.cols-3{grid-template-columns:1fr 1fr 1fr}.card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;padding:.55em .7em;text-align:left}.card:hover{border-color:var(--accent)}.card h4{font-family:'DM Sans',sans-serif;font-size:.60em;font-weight:700;margin:0 0 .3em 0}.card p{font-size:.44em!important;color:var(--text-secondary);margin:0;line-height:1.55}.timeline-item{display:flex;align-items:flex-start;gap:.8em;text-align:left;margin:.25em 0}.timeline-item .year{font-family:'JetBrains Mono',monospace;font-size:.54em;color:var(--accent);min-width:3.2em;padding-top:.15em;font-weight:500}.timeline-item .event{font-size:.50em;color:var(--text-secondary);line-height:1.5;border-left:2px solid var(--border-subtle);padding-left:.8em}.timeline-item .event strong{color:var(--text-primary);display:block;margin-bottom:.1em}.diagram-container{margin:.6em auto;max-width:85%}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5em;align-items:start;text-align:left;max-width:90%;margin:.6em auto}.section-number{font-family:'JetBrains Mono',monospace;font-size:.35em;color:var(--text-muted);letter-spacing:.2em;display:block;margin-bottom:.3em}.separator{width:40px;height:2px;background:var(--accent);margin:.5em auto;border-radius:1px}.mandala-container{position:relative;width:140px;height:140px;margin:0 auto .6em auto}.mandala-container svg{width:100%;height:100%;animation:mandala-rotate 60s linear infinite}@keyframes mandala-rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.process-flow{display:flex;align-items:center;justify-content:center;gap:.4em;margin:.6em auto;flex-wrap:wrap}.process-step{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;padding:.5em .7em;text-align:center;min-width:100px}.process-step h4{font-family:'DM Sans',sans-serif;font-size:.50em;margin:0 0 .15em 0}.process-step p{font-size:.40em!important;margin:0}.process-arrow{color:var(--accent);font-size:1.0em}.reveal ul{list-style:none;padding-left:0}.reveal ul li{padding-left:.5em;position:relative;margin-bottom:.3em}.reveal ul li::before{content:'\203A';color:var(--accent);font-weight:bold;position:absolute;left:-.3em}.reveal .slides>section{overflow-y:auto!important;align-items:flex-start!important;justify-content:flex-start!important}.fullscreen-btn{position:fixed;top:14px;right:14px;z-index:100;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:6px;padding:6px 8px;cursor:pointer;color:var(--text-muted);transition:border-color .3s,color .3s;display:flex;align-items:center;justify-content:center}.fullscreen-btn:hover{border-color:var(--accent);color:var(--text-primary)}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 200 200">
+  <line x1="20" y1="100" x2="180" y2="100" stroke="#5b8cd4" stroke-width="2" opacity="0.6"/>
+  <circle cx="100" cy="100" r="4" fill="none" stroke="#cf7272" stroke-width="2"/>
+  <line x1="20" y1="100" x2="96" y2="100" stroke="#4ecca3" stroke-width="3" opacity="0.4"/>
+  <line x1="104" y1="100" x2="180" y2="100" stroke="#d4a053" stroke-width="3" opacity="0.4"/>
+  <text x="60" y="90" fill="#4ecca3" font-size="10" font-family="JetBrains Mono" opacity="0.6">A</text>
+  <text x="135" y="90" fill="#d4a053" font-size="10" font-family="JetBrains Mono" opacity="0.6">B</text>
+  <text x="95" y="125" fill="#cf7272" font-size="9" font-family="JetBrains Mono">&radic;2</text>
+</svg>
+</div>
+<h1>Richard Dedekind</h1>
+<p class="subtitle">1831 &ndash; 1916 &bull; Cuts, Ideals &amp; the Construction of the Real Numbers</p>
+<div class="separator"></div>
+<p style="max-width:60%;margin:0.5em auto;text-align:center;">The quiet revolutionary who asked "What are numbers?" and built rigorous foundations for all of mathematics &mdash; from the real number line to the ideals of algebraic number theory.</p>
+</section>
+
+<section>
+<span class="section-number">01 &mdash; ORIGINS</span>
+<h2>Gauss's Last Student</h2>
+<div class="two-col">
+<div>
+<p>Born on <strong class="accent">October 6, 1831</strong> in Braunschweig (Brunswick), Richard Dedekind was the youngest of four children of a professor at the Collegium Carolinum. He studied at Gottingen and completed his doctorate under <strong>Gauss</strong> in 1852 &mdash; one of Gauss's last students.</p>
+<p>After Gauss's death, Dedekind attended lectures by <strong class="accent-green">Dirichlet</strong> (Gauss's successor) and became close friends with <strong class="accent-purple">Riemann</strong>. These relationships shaped his mathematical outlook profoundly.</p>
+<p>Dedekind spent most of his career at the Technische Hochschule in Braunschweig (1862-1916), a minor institution. He turned down offers from more prestigious universities, preferring the quiet life of his hometown.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">The Quiet Life</h4>
+<p>Dedekind never married, lived with his sister Julie, and led a remarkably uneventful personal life. His excitement was entirely intellectual. He outlived his own obituary: in 1904, a publication listed him as dead, and he reportedly wrote back saying he was enjoying his coffee.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Key Motivation</h4>
+<p>While teaching calculus in 1858, Dedekind realized he could not rigorously define irrational numbers. This pedagogical frustration led to his construction of the real numbers via "cuts" &mdash; one of the foundational achievements of modern mathematics.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">02 &mdash; CAREER</span>
+<h2>Brunswick's Hidden Treasure</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4 class="accent">Editing Riemann &amp; Dirichlet</h4><p>Dedekind edited and published the collected works of both Riemann and Dirichlet after their deaths. His editions, with extensive supplements, preserved and clarified their legacies. The supplements often contained Dedekind's own original contributions.</p></div>
+<div class="card"><h4 class="accent-blue">Dedekind Cuts (1872)</h4><p>In "Stetigkeit und irrationale Zahlen," Dedekind gave the first rigorous construction of the real numbers. Each real number is defined as a "cut" (A,B) of the rationals: a partition into two non-empty sets where every element of A is less than every element of B.</p></div>
+<div class="card"><h4 class="accent-green">Ideal Theory (1871&ndash;1894)</h4><p>In supplements to Dirichlet's number theory lectures, Dedekind introduced the concept of an ideal in a ring, revolutionizing algebraic number theory. This replaced Kummer's "ideal numbers" with a structural, abstract approach.</p></div>
+<div class="card"><h4 class="accent-purple">What Are Numbers? (1888)</h4><p>"Was sind und was sollen die Zahlen?" gave an axiomatic characterization of the natural numbers using set-theoretic concepts. Dedekind's axioms (later called Peano axioms) define N as the unique structure satisfying certain properties.</p></div>
+</div>
+</section>
+
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>The Foundations of Number</h2>
+<div class="two-col">
+<div>
+<p>By the 1860s, mathematicians used real numbers constantly but could not <em>define</em> them rigorously. What is &radic;2? An infinite decimal? A limit? These answers are circular: they presuppose the very real number system being defined.</p>
+<p>Three mathematicians independently solved this problem in the 1870s: <strong class="accent">Dedekind</strong> (cuts), <strong class="accent-green">Cantor</strong> (Cauchy sequences), and <strong class="accent-amber">Weierstrass</strong> (aggregates). Dedekind's construction was the most conceptually elegant and the most influential for later set-theoretic foundations.</p>
+<p>Simultaneously, algebraic number theory needed better tools for studying factorization in number fields where unique factorization fails. Kummer's "ideal numbers" worked but lacked clear definition. Dedekind's ideals provided the rigorous framework.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-purple">The Abstraction Revolution</h4>
+<p>Dedekind was among the first to think in terms of abstract structures: sets, mappings, and axioms rather than specific formulas and computations. His approach influenced Hilbert, Noether, and the entire 20th-century abstract algebra tradition.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Set Theory Emerges</h4>
+<p>Dedekind's work on numbers and ideals required the language of sets. He was an early adopter and developer of set theory, alongside Cantor. His 1888 monograph uses set-theoretic methods throughout, anticipating Zermelo's later axiomatization.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 5: Dedekind Cuts + SVG -->
+<section>
+<span class="section-number">04 &mdash; DEDEKIND CUTS</span>
+<h2>Constructing the Real Numbers</h2>
+<div class="two-col">
+<div>
+<p>A <strong class="accent">Dedekind cut</strong> is a partition of Q into two non-empty sets (A, B) where every a &isin; A is less than every b &isin; B, and A has no maximum element.</p>
+<p>The cut defining <strong>&radic;2</strong>:</p>
+<div class="card">
+<p style="font-family:'JetBrains Mono';font-size:0.45em !important;color:#5b8cd4;">A = {r &isin; Q : r &lt; 0 or r^2 &lt; 2}<br/>B = {r &isin; Q : r &gt; 0 and r^2 &ge; 2}</p>
+</div>
+<p>The "gap" between A and B IS the irrational number &radic;2. Rational numbers correspond to cuts where B has a minimum element. Arithmetic operations on cuts are defined set-theoretically.</p>
+<p>This construction requires <em>no</em> prior notion of limit, convergence, or real number. It builds R purely from Q using set theory.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+  <text x="150" y="18" fill="#5b8cd4" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Dedekind Cut for &radic;2</text>
+  <!-- Number line -->
+  <line x1="20" y1="100" x2="280" y2="100" stroke="#2a2a3a" stroke-width="2"/>
+  <!-- Tick marks -->
+  <line x1="40" y1="95" x2="40" y2="105" stroke="#6a6a7a" stroke-width="1"/>
+  <text x="40" y="118" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono" text-anchor="middle">0</text>
+  <line x1="100" y1="95" x2="100" y2="105" stroke="#6a6a7a" stroke-width="1"/>
+  <text x="100" y="118" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1</text>
+  <line x1="160" y1="95" x2="160" y2="105" stroke="#6a6a7a" stroke-width="1"/>
+  <text x="160" y="118" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono" text-anchor="middle">&radic;2</text>
+  <line x1="190" y1="95" x2="190" y2="105" stroke="#6a6a7a" stroke-width="1"/>
+  <text x="190" y="118" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1.5</text>
+  <line x1="220" y1="95" x2="220" y2="105" stroke="#6a6a7a" stroke-width="1"/>
+  <text x="220" y="118" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono" text-anchor="middle">2</text>
+  <!-- Set A (left, green) -->
+  <line x1="20" y1="100" x2="157" y2="100" stroke="#4ecca3" stroke-width="4" opacity="0.5"/>
+  <text x="90" y="80" fill="#4ecca3" font-size="12" font-family="JetBrains Mono" text-anchor="middle" font-weight="bold">A</text>
+  <text x="90" y="68" fill="#4ecca3" font-size="8" font-family="DM Sans" text-anchor="middle">{r : r^2 &lt; 2}</text>
+  <!-- Set B (right, amber) -->
+  <line x1="163" y1="100" x2="280" y2="100" stroke="#d4a053" stroke-width="4" opacity="0.5"/>
+  <text x="220" y="80" fill="#d4a053" font-size="12" font-family="JetBrains Mono" text-anchor="middle" font-weight="bold">B</text>
+  <text x="220" y="68" fill="#d4a053" font-size="8" font-family="DM Sans" text-anchor="middle">{r : r^2 &ge; 2}</text>
+  <!-- The gap -->
+  <circle cx="160" cy="100" r="6" fill="none" stroke="#cf7272" stroke-width="2"/>
+  <text x="160" y="140" fill="#cf7272" font-size="10" font-family="DM Sans" text-anchor="middle" font-weight="700">The "gap" IS &radic;2</text>
+  <!-- Rational dots -->
+  <circle cx="45" cy="100" r="2" fill="#4ecca3" opacity="0.6"/>
+  <circle cx="65" cy="100" r="2" fill="#4ecca3" opacity="0.6"/>
+  <circle cx="80" cy="100" r="2" fill="#4ecca3" opacity="0.6"/>
+  <circle cx="110" cy="100" r="2" fill="#4ecca3" opacity="0.6"/>
+  <circle cx="130" cy="100" r="2" fill="#4ecca3" opacity="0.6"/>
+  <circle cx="145" cy="100" r="2" fill="#4ecca3" opacity="0.6"/>
+  <circle cx="175" cy="100" r="2" fill="#d4a053" opacity="0.6"/>
+  <circle cx="200" cy="100" r="2" fill="#d4a053" opacity="0.6"/>
+  <circle cx="240" cy="100" r="2" fill="#d4a053" opacity="0.6"/>
+  <circle cx="260" cy="100" r="2" fill="#d4a053" opacity="0.6"/>
+  <!-- Properties -->
+  <rect x="20" y="160" width="260" height="100" rx="6" fill="#161622" stroke="#5b8cd4" stroke-width="1"/>
+  <text x="150" y="180" fill="#e8e6e3" font-size="10" font-family="Playfair Display" font-weight="700" text-anchor="middle">Properties of Dedekind Cuts</text>
+  <text x="35" y="198" fill="#4ecca3" font-size="9" font-family="DM Sans">1. A &cup; B = Q, A &cap; B = &empty;</text>
+  <text x="35" y="214" fill="#d4a053" font-size="9" font-family="DM Sans">2. Every a &isin; A &lt; every b &isin; B</text>
+  <text x="35" y="230" fill="#cf7272" font-size="9" font-family="DM Sans">3. A has no maximum element</text>
+  <text x="35" y="248" fill="#9b72cf" font-size="9" font-family="DM Sans">4. Arithmetic defined on cuts &rArr; R is complete</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">04 &mdash; DEEPER DIVE</span>
+<h2>Completeness &amp; the Continuum</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4 class="accent">Why Cuts Work</h4><p>The key property: the set of all Dedekind cuts is <strong>complete</strong> &mdash; every bounded set of cuts has a least upper bound (which is itself a cut). This is the Completeness Axiom that distinguishes R from Q and makes calculus work.</p></div>
+<div class="card"><h4 class="accent-green">Comparison with Cauchy's Approach</h4><p>Cantor defined real numbers as equivalence classes of Cauchy sequences of rationals. This is more computational but requires defining an equivalence relation. Dedekind's cuts are more conceptual and set-theoretic.</p></div>
+<div class="card"><h4 class="accent-purple">Foundation for Analysis</h4><p>Once R is rigorously constructed, all of calculus follows: limits, continuity, differentiation, integration all rest on the completeness of R. Dedekind gave calculus its logical foundation.</p></div>
+<div class="card"><h4 class="accent-amber">Dedekind Completion</h4><p>The cut construction can be applied to any totally ordered set, producing its completion. This general technique is used in lattice theory, domain theory (computer science), and formal semantics.</p></div>
+</div>
+</section>
+
+<section>
+<span class="section-number">05 &mdash; IDEALS</span>
+<h2>Ideals in Algebraic Number Theory</h2>
+<div class="two-col">
+<div>
+<p>In many algebraic number fields, unique factorization of elements <strong class="accent-rose">fails</strong>. For example, in Z[&radic;-5]:</p>
+<div class="card"><p style="font-family:'JetBrains Mono';font-size:0.45em !important;color:#cf7272;">6 = 2 &times; 3 = (1+&radic;-5)(1-&radic;-5)</p></div>
+<p>Kummer invented "ideal numbers" to restore unique factorization. Dedekind replaced these with <strong class="accent">ideals</strong>: subsets I of a ring R that are closed under addition and under multiplication by any ring element.</p>
+<p>The key theorem: in the ring of integers of any algebraic number field, every ideal factors <strong>uniquely</strong> into prime ideals. Unique factorization is restored &mdash; not for elements, but for ideals.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 280 260" xmlns="http://www.w3.org/2000/svg">
+  <text x="140" y="18" fill="#5b8cd4" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Ideal Factorization</text>
+  <!-- Element level (fails) -->
+  <rect x="20" y="35" width="240" height="70" rx="6" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
+  <text x="140" y="55" fill="#cf7272" font-size="10" font-family="DM Sans" text-anchor="middle">Element factorization (FAILS)</text>
+  <text x="140" y="75" fill="#e8e6e3" font-size="10" font-family="JetBrains Mono" text-anchor="middle">6 = 2 &times; 3</text>
+  <text x="140" y="92" fill="#e8e6e3" font-size="10" font-family="JetBrains Mono" text-anchor="middle">6 = (1+&radic;-5)(1-&radic;-5)</text>
+  <!-- Arrow -->
+  <text x="140" y="125" fill="#5b8cd4" font-size="16" text-anchor="middle">&darr;</text>
+  <text x="180" y="125" fill="#6a6a7a" font-size="8" font-family="DM Sans">Dedekind's fix</text>
+  <!-- Ideal level (works) -->
+  <rect x="20" y="135" width="240" height="70" rx="6" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="140" y="155" fill="#4ecca3" font-size="10" font-family="DM Sans" text-anchor="middle">Ideal factorization (UNIQUE!)</text>
+  <text x="140" y="175" fill="#e8e6e3" font-size="10" font-family="JetBrains Mono" text-anchor="middle">(6) = P1 &middot; P2 &middot; P3 &middot; P4</text>
+  <text x="140" y="195" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">unique product of prime ideals</text>
+  <!-- Impact -->
+  <text x="140" y="230" fill="#9a9a9a" font-size="9" font-family="DM Sans" text-anchor="middle">Every ideal in O_K factors uniquely into prime ideals</text>
+  <text x="140" y="248" fill="#5b8cd4" font-size="9" font-family="DM Sans" text-anchor="middle" font-weight="700">The Fundamental Theorem of Ideal Theory</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">05 &mdash; DEEPER DIVE</span>
+<h2>The Power of Abstract Algebra</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4 class="accent">Rings, Modules, Fields</h4><p>Dedekind was the first to define rings, fields, and modules as abstract algebraic structures with axioms. His approach through abstract structures rather than specific number systems inaugurated modern algebra.</p></div>
+<div class="card"><h4 class="accent-green">Lattice of Ideals</h4><p>The ideals of a ring form a lattice under inclusion, with operations of sum and intersection. This lattice structure reveals deep algebraic information and connects algebra to order theory and topology.</p></div>
+<div class="card"><h4 class="accent-purple">Dedekind Domains</h4><p>A Dedekind domain is an integral domain where every ideal factors uniquely into prime ideals. The rings of integers of number fields are Dedekind domains &mdash; this is the central concept of algebraic number theory.</p></div>
+<div class="card"><h4 class="accent-amber">Influence on Noether</h4><p>Emmy Noether built directly on Dedekind's ideal theory, generalizing it to create modern commutative algebra. She called Dedekind's work the foundation on which all her contributions rested.</p></div>
+</div>
+</section>
+
+<section>
+<span class="section-number">06 &mdash; NATURAL NUMBERS</span>
+<h2>What Are Numbers?</h2>
+<div class="two-col">
+<div>
+<p>In <em>"Was sind und was sollen die Zahlen?"</em> (1888), Dedekind axiomatically defined the natural numbers. A <strong class="accent">Dedekind-infinite set</strong> is one that can be put in bijection with a proper subset of itself. He defined N as the smallest set containing 1 and closed under a successor function.</p>
+<p>These axioms (equivalent to Peano's, published a year later) provide the foundation for arithmetic and, by extension, all of mathematics. Dedekind proved the recursion theorem: functions on N can be defined by specifying f(1) and f(n+1) in terms of f(n).</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-green">Dedekind-Infinite</h4><p>A set is Dedekind-infinite if |S| = |S \ {x}| for some x. This captures the intuitive idea of "infinity" using only bijections. The natural numbers are the prototypical Dedekind-infinite set.</p></div>
+<div class="card"><h4 class="accent-purple">Set-Theoretic Foundation</h4><p>Dedekind's approach treated numbers as positions in a structure rather than as inherent objects. This structuralist philosophy &mdash; numbers are defined by their relationships, not their intrinsic nature &mdash; anticipates modern mathematical philosophy.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">07 &mdash; METHOD</span>
+<h2>Dedekind's Mathematical Method</h2>
+<div class="quote-box"><p>"Numbers are free creations of the human mind; they serve as a means of apprehending more easily and more sharply the diversity of things."</p><span class="attribution">&mdash; Richard Dedekind, Was sind und was sollen die Zahlen? (1888)</span></div>
+<div class="card-grid cols-2">
+<div class="card"><h4 class="accent">Structural Thinking</h4><p>Dedekind thought in terms of abstract structures and their properties rather than concrete calculations. He asked "what IS a number?" rather than "how do we compute with numbers?" This philosophical depth made his work foundational.</p></div>
+<div class="card"><h4 class="accent-green">Set-Theoretic Methods</h4><p>Dedekind was one of the first to use set theory systematically. His definitions of cuts, ideals, and natural numbers all rely on set-theoretic constructions, anticipating the set-theoretic foundations of 20th-century mathematics.</p></div>
+<div class="card"><h4 class="accent-purple">Conceptual Elegance</h4><p>Dedekind sought the "right" definitions &mdash; ones that made theorems natural and proofs transparent. His ideal theory replaced Kummer's computational approach with a conceptual framework that revealed the underlying structure.</p></div>
+<div class="card"><h4 class="accent-rose">Patience &amp; Precision</h4><p>Dedekind worked slowly and carefully, sometimes taking decades to publish. His 1872 cuts paper describes an idea he had in 1858. This patience produced definitions and theorems of lasting clarity and power.</p></div>
+</div>
+</section>
+
+<section>
+<span class="section-number">08 &mdash; CONNECTIONS</span>
+<h2>Connections &amp; Collaborations</h2>
+<div class="diagram-container">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="350" cy="140" r="35" fill="#5b8cd4" fill-opacity="0.15" stroke="#5b8cd4" stroke-width="2"/>
+  <text x="350" y="138" fill="#5b8cd4" font-size="12" font-family="Playfair Display" font-weight="700" text-anchor="middle">Dede-</text>
+  <text x="350" y="153" fill="#5b8cd4" font-size="12" font-family="Playfair Display" font-weight="700" text-anchor="middle">kind</text>
+  <circle cx="120" cy="70" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="120" y="74" fill="#d4a053" font-size="11" font-family="DM Sans" text-anchor="middle">Gauss</text>
+  <line x1="148" y1="80" x2="315" y2="130" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+  <circle cx="120" cy="210" r="28" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="120" y="214" fill="#4ecca3" font-size="11" font-family="DM Sans" text-anchor="middle">Riemann</text>
+  <line x1="148" y1="200" x2="315" y2="150" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="70" r="28" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
+  <text x="580" y="74" fill="#cf7272" font-size="11" font-family="DM Sans" text-anchor="middle">Cantor</text>
+  <line x1="552" y1="80" x2="385" y2="130" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="210" r="28" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
+  <text x="580" y="214" fill="#9b72cf" font-size="11" font-family="DM Sans" text-anchor="middle">Noether</text>
+  <line x1="552" y1="200" x2="385" y2="150" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+  <circle cx="350" cy="260" r="28" fill="#161622" stroke="#5b8cd4" stroke-width="1.5"/>
+  <text x="350" y="264" fill="#5b8cd4" font-size="11" font-family="DM Sans" text-anchor="middle">Weber</text>
+  <line x1="350" y1="232" x2="350" y2="175" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+  <circle cx="250" cy="35" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="250" y="39" fill="#d4a053" font-size="11" font-family="DM Sans" text-anchor="middle">Dirichlet</text>
+  <line x1="268" y1="55" x2="330" y2="112" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+</svg>
+</div>
+<p style="text-align:center;">Dedekind's friendship with Riemann and his editorial work on Dirichlet's lectures made him a crucial bridge between generations. His correspondence with Cantor helped develop set theory, and his ideals directly inspired Noether's revolution.</p>
+</section>
+
+<section>
+<span class="section-number">09 &mdash; CONTROVERSY</span>
+<h2>Kronecker's Opposition &amp; the Nature of Existence</h2>
+<div class="two-col">
+<div>
+<p>Dedekind's set-theoretic approach to mathematics drew sharp criticism from <strong class="accent-rose">Kronecker</strong>, who rejected non-constructive existence proofs and infinite set constructions. Dedekind's cuts define &radic;2 as an infinite set of rationals &mdash; exactly the kind of object Kronecker considered meaningless.</p>
+<p>The philosophical question Dedekind raised &mdash; <em>Are numbers discovered or created?</em> &mdash; remains central to the philosophy of mathematics. Dedekind explicitly stated that numbers are "free creations of the human mind," placing him in the formalist-structuralist camp.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-purple">Russell's Paradox</h4><p>Dedekind's naive use of set theory was challenged by Russell's paradox (1902). Dedekind reportedly was so shaken that he withdrew his 1888 monograph from circulation temporarily. The resolution required Zermelo's axiomatic set theory.</p></div>
+<div class="card"><h4 class="accent-green">Provincial Isolation</h4><p>Dedekind's choice to remain in Braunschweig meant he worked in relative isolation. While this gave him freedom and peace, it also meant his ideas sometimes reached the mathematical world slowly.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">10 &mdash; LEGACY</span>
+<h2>Legacy in Modern Mathematics</h2>
+<div class="card-grid cols-3">
+<div class="card"><h4 class="accent">Foundations</h4><p>Dedekind cuts and the Peano-Dedekind axioms remain the standard constructions in logic and set theory courses. His work defines what real numbers and natural numbers ARE.</p></div>
+<div class="card"><h4 class="accent-green">Commutative Algebra</h4><p>Dedekind domains, ideals, and modules are central to commutative algebra and algebraic geometry. Noether, Krull, and the entire Bourbaki tradition built on Dedekind's foundations.</p></div>
+<div class="card"><h4 class="accent-purple">Algebraic Number Theory</h4><p>The factorization of ideals into prime ideals, class groups, and the Dedekind zeta function remain fundamental tools in modern number theory.</p></div>
+<div class="card"><h4 class="accent-blue">Lattice Theory</h4><p>Dedekind's work on modular lattices (lattices where a certain distributive-like law holds) initiated lattice theory, now applied in order theory, domain theory, and formal concept analysis.</p></div>
+<div class="card"><h4 class="accent-amber">Computer Science</h4><p>The Dedekind completion is used in domain theory (Scott domains), which provides the mathematical semantics of programming languages. Dedekind's structural thinking directly influenced theoretical CS.</p></div>
+<div class="card"><h4 class="accent-rose">Philosophy</h4><p>Dedekind's structuralism &mdash; numbers are defined by their relations, not their intrinsic nature &mdash; is a major position in contemporary philosophy of mathematics.</p></div>
+</div>
+</section>
+
+<section>
+<span class="section-number">11 &mdash; APPLICATIONS</span>
+<h2>Applications in Science &amp; Engineering</h2>
+<div class="two-col">
+<div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent">Floating-Point Arithmetic</h4><p>The IEEE 754 standard for computer arithmetic is designed to approximate the real number line that Dedekind constructed. Understanding the gaps between floating-point numbers requires understanding completeness.</p></div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-green">Algebraic Number Theory in Crypto</h4><p>Ideal arithmetic in number fields (Dedekind domains) is used in lattice-based cryptography. The class group of a number field provides computational hardness assumptions for post-quantum cryptosystems.</p></div>
+<div class="card"><h4 class="accent-purple">Programming Language Semantics</h4><p>Scott domains (complete partial orders) are Dedekind completions of computation structures. They give meaning to recursive programs and form the foundation of denotational semantics.</p></div>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-amber">Formal Verification</h4><p>The Dedekind-Peano axioms for natural numbers are implemented in proof assistants (Lean, Coq) as the inductive type Nat. All verified arithmetic rests on Dedekind's characterization.</p></div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-rose">Algebraic Geometry</h4><p>Schemes in algebraic geometry are built from commutative rings and their prime ideals &mdash; a direct generalization of Dedekind's ideal theory to geometric settings (Grothendieck, 1960s).</p></div>
+<div class="card"><h4 class="accent-blue">Database Theory</h4><p>Lattice-theoretic structures inspired by Dedekind appear in formal concept analysis, a method for extracting conceptual hierarchies from data, with applications in knowledge management and data mining.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">12 &mdash; TIMELINE</span>
+<h2>Life &amp; Works</h2>
+<div class="diagram-container">
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg">
+  <line x1="50" y1="170" x2="750" y2="170" stroke="#2a2a3a" stroke-width="2"/>
+  <circle cx="70" cy="170" r="5" fill="#5b8cd4"/><text x="70" y="200" fill="#5b8cd4" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1831</text><text x="70" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Born</text>
+  <circle cx="170" cy="170" r="5" fill="#d4a053"/><text x="170" y="200" fill="#d4a053" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1852</text><text x="170" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">PhD under</text><text x="170" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Gauss</text>
+  <circle cx="280" cy="170" r="5" fill="#4ecca3"/><text x="280" y="200" fill="#4ecca3" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1862</text><text x="280" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Brunswick</text>
+  <circle cx="380" cy="170" r="5" fill="#9b72cf"/><text x="380" y="200" fill="#9b72cf" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1871</text><text x="380" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Ideal</text><text x="380" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">theory</text>
+  <circle cx="440" cy="170" r="7" fill="#5b8cd4"/><text x="440" y="200" fill="#5b8cd4" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1872</text><text x="440" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Dedekind</text><text x="440" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">cuts</text>
+  <circle cx="550" cy="170" r="5" fill="#cf7272"/><text x="550" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1888</text><text x="550" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Natural</text><text x="550" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">numbers</text>
+  <circle cx="700" cy="170" r="5" fill="#cf7272"/><text x="700" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1916</text><text x="700" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Dies at 84</text>
+  <rect x="280" y="230" width="420" height="6" rx="3" fill="#5b8cd4" opacity="0.3"/>
+  <text x="490" y="255" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Brunswick years (1862&ndash;1916)</text>
+</svg>
+</div>
+</section>
+
+<section>
+<span class="section-number">13 &mdash; READING</span>
+<h2>Recommended Reading</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4 class="accent">Essays on the Theory of Numbers</h4><p><strong>Richard Dedekind (1872/1888)</strong> &mdash; Dedekind's own presentation of cuts and natural numbers. Beautifully clear and still worth reading in the original.</p></div>
+<div class="card"><h4 class="accent-green">Dedekind's Invention of Ideals</h4><p><strong>Harold Edwards, in various publications</strong> &mdash; Edwards provides the best modern exposition of Dedekind's ideal theory in its original algebraic number theory context.</p></div>
+<div class="card"><h4 class="accent-purple">Theory of Algebraic Integers</h4><p><strong>Richard Dedekind / tr. Stillwell (1996)</strong> &mdash; Stillwell's translation of Dedekind's 11th supplement to Dirichlet's Vorlesungen, where ideal theory was first developed.</p></div>
+<div class="card"><h4 class="accent-amber">The Real Numbers</h4><p><strong>John Stillwell (2013)</strong> &mdash; A modern treatment of the construction of the reals, with extensive coverage of Dedekind's approach and its historical context.</p></div>
+</div>
+</section>
+
+<section>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;">
+<div class="mandala-container">
+<svg viewBox="0 0 200 200">
+  <line x1="20" y1="100" x2="180" y2="100" stroke="#5b8cd4" stroke-width="1.5" opacity="0.4"/>
+  <circle cx="100" cy="100" r="5" fill="none" stroke="#5b8cd4" stroke-width="2" opacity="0.6"/>
+  <circle cx="100" cy="100" r="30" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.2"/>
+  <circle cx="100" cy="100" r="55" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.15"/>
+</svg>
+</div>
+<div class="quote-box" style="max-width:70%;"><p>"Numbers are free creations of the human mind; they serve as a means of apprehending more easily and more sharply the diversity of things."</p><span class="attribution">&mdash; Richard Dedekind</span></div>
+<div class="separator"></div>
+<p style="text-align:center;color:var(--text-muted);font-size:0.42em;">Was sind und was sollen die Zahlen? &mdash; What are numbers, and what are they for?</p>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srinivasa Ramanujan — The Man Who Knew Infinity</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #c97b4b;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#c97b4b" stroke-width="0.8" opacity="0.3"/>
+            <circle cx="100" cy="100" r="55" fill="none" stroke="#c97b4b" stroke-width="0.6" opacity="0.4"/>
+            <circle cx="100" cy="100" r="40" fill="none" stroke="#c97b4b" stroke-width="0.5" opacity="0.5"/>
+            <!-- Infinity-like pattern -->
+            <path d="M60,100 Q80,70 100,100 Q120,130 140,100 Q120,70 100,100 Q80,130 60,100Z" fill="none" stroke="#c97b4b" stroke-width="1.2" opacity="0.6"/>
+            <text x="100" y="106" text-anchor="middle" fill="#c97b4b" font-size="18" font-family="serif" font-weight="bold">&infin;</text>
+        </svg>
+    </div>
+    <h1>Srinivasa Ramanujan</h1>
+    <p class="subtitle">1887 &ndash; 1920 &bull; The Man Who Knew Infinity</p>
+    <div class="separator"></div>
+    <p style="max-width:600px;margin:0.5em auto;text-align:center;">A self-taught genius from colonial India who produced results of extraordinary depth and beauty, filling notebooks with thousands of formulas that mathematicians are still proving a century later.</p>
+    <div style="margin-top:0.6em;">
+        <span class="tag amber">Infinite Series</span>
+        <span class="tag green">Partitions</span>
+        <span class="tag">Continued Fractions</span>
+        <span class="tag rose">1729</span>
+    </div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; ORIGINS</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Srinivasa Ramanujan was born on <strong class="accent">22 December 1887</strong> in Erode, Tamil Nadu, into a Tamil Brahmin Iyengar family. His father worked as a clerk in a sari shop, and the family was poor.</p>
+            <p>By age 12, he had mastered trigonometry. At 15, he obtained a copy of <strong class="accent-amber">Carr's "Synopsis of Elementary Results in Pure Mathematics"</strong> &mdash; a bare compendium of 5,000 formulas without proofs. This became his mathematical bible, and he set out to prove every result himself.</p>
+            <p>His obsession with mathematics cost him: he <strong class="accent-rose">failed his college exams</strong> twice because he neglected all other subjects. He lived in poverty, dependent on the goodwill of patrons, while filling notebooks with extraordinary results.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">The Notebooks</h4>
+                <p>Ramanujan filled three notebooks with nearly 3,900 results &mdash; mostly without proofs. Many were rediscoveries of known theorems; many others were decades ahead of their time.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-green">Kumbakonam</h4>
+                <p>He grew up in Kumbakonam, a temple town known as "the Cambridge of South India." His devout mother deeply influenced his spiritual outlook on mathematics.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 &mdash; CAREER</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="timeline-item">
+        <div class="year">1903</div>
+        <div class="event"><strong>Carr's Synopsis</strong>Obtained the book that would shape his mathematical development, working through 5,000 formulas independently.</div>
+    </div>
+    <div class="timeline-item">
+        <div class="year">1911</div>
+        <div class="event"><strong>First Publication</strong>Published "Some Properties of Bernoulli's Numbers" in the Journal of the Indian Mathematical Society.</div>
+    </div>
+    <div class="timeline-item">
+        <div class="year">1913</div>
+        <div class="event"><strong>The Letter to Hardy</strong>Wrote to G.H. Hardy at Cambridge, enclosing 120 theorems. Hardy recognised genius and invited him to England.</div>
+    </div>
+    <div class="timeline-item">
+        <div class="year">1914</div>
+        <div class="event"><strong>Arrives in Cambridge</strong>Overcame religious taboos against crossing the ocean. Began the most productive collaboration in mathematical history.</div>
+    </div>
+    <div class="timeline-item">
+        <div class="year">1918</div>
+        <div class="event"><strong>Fellow of the Royal Society</strong>Elected FRS at age 30, one of the youngest in history. Also elected Fellow of Trinity College.</div>
+    </div>
+    <div class="timeline-item">
+        <div class="year">1920</div>
+        <div class="event"><strong>Death at 32</strong>Died on 26 April 1920 in Kumbakonam, likely of hepatic amoebiasis, leaving behind the legendary "Lost Notebook."</div>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Ramanujan emerged from <strong class="accent">colonial India</strong>, where access to advanced mathematical literature was extremely limited. The Indian mathematical tradition, while ancient (Aryabhata, Brahmagupta, Bhaskara), had been in decline for centuries.</p>
+            <p>In early 20th-century <strong class="accent-blue">Cambridge</strong>, Hardy and Littlewood were leading a revolution in rigorous analytic number theory. Hardy's emphasis on proof stood in stark contrast to Ramanujan's intuitive, formula-driven approach.</p>
+            <p>World War I (1914-1918) coincided almost exactly with Ramanujan's time in England, adding hardship: vegetarian food was scarce, the climate was brutal for a South Indian, and loneliness compounded his declining health.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-rose">Culture Shock</h4>
+                <p>A devout Hindu Brahmin in wartime England, Ramanujan struggled with food, weather, isolation, and racism. He attempted suicide at least once during his time at Cambridge.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-amber">Two Mathematical Worlds</h4>
+                <p>Ramanujan's style &mdash; intuitive, formula-based, often without proof &mdash; clashed with the rigorous Cambridge tradition. Hardy's greatest achievement may have been bridging these two worlds without destroying Ramanujan's genius.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Partition Function -->
+<section>
+    <span class="section-number">04 &mdash; CONTRIBUTION I</span>
+    <h2>The Partition Function</h2>
+    <div class="separator"></div>
+    <p style="text-align:center;max-width:80%;margin:0 auto 0.3em;">p(n) counts the number of ways to write n as a sum of positive integers. Ramanujan discovered astonishing congruences and, with Hardy, an exact formula.</p>
+    <div class="diagram-container">
+        <svg viewBox="0 0 800 340" style="width:100%;font-family:'DM Sans',sans-serif;">
+            <!-- Partition visualisation for n=5: p(5)=7 -->
+            <text x="200" y="30" text-anchor="middle" fill="#c97b4b" font-size="15" font-weight="700">Partitions of 5 &mdash; p(5) = 7</text>
+
+            <!-- Young diagrams for each partition -->
+            <!-- 5 -->
+            <g transform="translate(30,50)">
+                <rect x="0" y="0" width="20" height="20" fill="#c97b4b" opacity="0.3" stroke="#c97b4b" stroke-width="1"/>
+                <rect x="20" y="0" width="20" height="20" fill="#c97b4b" opacity="0.3" stroke="#c97b4b" stroke-width="1"/>
+                <rect x="40" y="0" width="20" height="20" fill="#c97b4b" opacity="0.3" stroke="#c97b4b" stroke-width="1"/>
+                <rect x="60" y="0" width="20" height="20" fill="#c97b4b" opacity="0.3" stroke="#c97b4b" stroke-width="1"/>
+                <rect x="80" y="0" width="20" height="20" fill="#c97b4b" opacity="0.3" stroke="#c97b4b" stroke-width="1"/>
+                <text x="50" y="40" text-anchor="middle" fill="#9a9a9a" font-size="10">5</text>
+            </g>
+            <!-- 4+1 -->
+            <g transform="translate(140,50)">
+                <rect x="0" y="0" width="20" height="20" fill="#4ecca3" opacity="0.3" stroke="#4ecca3" stroke-width="1"/>
+                <rect x="20" y="0" width="20" height="20" fill="#4ecca3" opacity="0.3" stroke="#4ecca3" stroke-width="1"/>
+                <rect x="40" y="0" width="20" height="20" fill="#4ecca3" opacity="0.3" stroke="#4ecca3" stroke-width="1"/>
+                <rect x="60" y="0" width="20" height="20" fill="#4ecca3" opacity="0.3" stroke="#4ecca3" stroke-width="1"/>
+                <rect x="0" y="20" width="20" height="20" fill="#4ecca3" opacity="0.3" stroke="#4ecca3" stroke-width="1"/>
+                <text x="40" y="60" text-anchor="middle" fill="#9a9a9a" font-size="10">4+1</text>
+            </g>
+            <!-- 3+2 -->
+            <g transform="translate(250,50)">
+                <rect x="0" y="0" width="20" height="20" fill="#5b8cd4" opacity="0.3" stroke="#5b8cd4" stroke-width="1"/>
+                <rect x="20" y="0" width="20" height="20" fill="#5b8cd4" opacity="0.3" stroke="#5b8cd4" stroke-width="1"/>
+                <rect x="40" y="0" width="20" height="20" fill="#5b8cd4" opacity="0.3" stroke="#5b8cd4" stroke-width="1"/>
+                <rect x="0" y="20" width="20" height="20" fill="#5b8cd4" opacity="0.3" stroke="#5b8cd4" stroke-width="1"/>
+                <rect x="20" y="20" width="20" height="20" fill="#5b8cd4" opacity="0.3" stroke="#5b8cd4" stroke-width="1"/>
+                <text x="30" y="60" text-anchor="middle" fill="#9a9a9a" font-size="10">3+2</text>
+            </g>
+            <!-- 3+1+1 -->
+            <g transform="translate(340,50)">
+                <rect x="0" y="0" width="20" height="20" fill="#9b72cf" opacity="0.3" stroke="#9b72cf" stroke-width="1"/>
+                <rect x="20" y="0" width="20" height="20" fill="#9b72cf" opacity="0.3" stroke="#9b72cf" stroke-width="1"/>
+                <rect x="40" y="0" width="20" height="20" fill="#9b72cf" opacity="0.3" stroke="#9b72cf" stroke-width="1"/>
+                <rect x="0" y="20" width="20" height="20" fill="#9b72cf" opacity="0.3" stroke="#9b72cf" stroke-width="1"/>
+                <rect x="0" y="40" width="20" height="20" fill="#9b72cf" opacity="0.3" stroke="#9b72cf" stroke-width="1"/>
+                <text x="30" y="80" text-anchor="middle" fill="#9a9a9a" font-size="10">3+1+1</text>
+            </g>
+
+            <!-- Growth chart on right -->
+            <text x="600" y="45" text-anchor="middle" fill="#c97b4b" font-size="13" font-weight="700">p(n) Growth</text>
+            <!-- Axes -->
+            <line x1="490" y1="130" x2="490" y2="290" stroke="#6a6a7a" stroke-width="1"/>
+            <line x1="490" y1="290" x2="750" y2="290" stroke="#6a6a7a" stroke-width="1"/>
+            <!-- Bars -->
+            <rect x="505" y="280" width="20" height="10" fill="#c97b4b" opacity="0.5"/>
+            <text x="515" y="300" text-anchor="middle" fill="#9a9a9a" font-size="8">1</text>
+            <rect x="535" y="278" width="20" height="12" fill="#c97b4b" opacity="0.5"/>
+            <text x="545" y="300" text-anchor="middle" fill="#9a9a9a" font-size="8">2</text>
+            <rect x="565" y="275" width="20" height="15" fill="#c97b4b" opacity="0.5"/>
+            <text x="575" y="300" text-anchor="middle" fill="#9a9a9a" font-size="8">5</text>
+            <rect x="595" y="268" width="20" height="22" fill="#c97b4b" opacity="0.5"/>
+            <text x="605" y="300" text-anchor="middle" fill="#9a9a9a" font-size="8">10</text>
+            <rect x="625" y="255" width="20" height="35" fill="#c97b4b" opacity="0.6"/>
+            <text x="635" y="300" text-anchor="middle" fill="#9a9a9a" font-size="8">50</text>
+            <rect x="655" y="225" width="20" height="65" fill="#c97b4b" opacity="0.7"/>
+            <text x="665" y="300" text-anchor="middle" fill="#9a9a9a" font-size="8">100</text>
+            <rect x="685" y="140" width="20" height="150" fill="#c97b4b" opacity="0.8"/>
+            <text x="695" y="300" text-anchor="middle" fill="#9a9a9a" font-size="8">200</text>
+            <!-- Values -->
+            <text x="515" y="275" text-anchor="middle" fill="#e8e6e3" font-size="7">1</text>
+            <text x="545" y="273" text-anchor="middle" fill="#e8e6e3" font-size="7">2</text>
+            <text x="575" y="270" text-anchor="middle" fill="#e8e6e3" font-size="7">7</text>
+            <text x="605" y="263" text-anchor="middle" fill="#e8e6e3" font-size="7">42</text>
+            <text x="635" y="250" text-anchor="middle" fill="#e8e6e3" font-size="7">204K</text>
+            <text x="665" y="220" text-anchor="middle" fill="#e8e6e3" font-size="7">190M</text>
+            <text x="695" y="135" text-anchor="middle" fill="#e8e6e3" font-size="7">4T</text>
+
+            <!-- Congruences -->
+            <text x="200" y="160" text-anchor="middle" fill="#c97b4b" font-size="13" font-weight="700">Ramanujan Congruences</text>
+            <text x="200" y="185" text-anchor="middle" fill="#4ecca3" font-size="12" font-family="'JetBrains Mono',monospace">p(5n+4) &equiv; 0 (mod 5)</text>
+            <text x="200" y="210" text-anchor="middle" fill="#5b8cd4" font-size="12" font-family="'JetBrains Mono',monospace">p(7n+5) &equiv; 0 (mod 7)</text>
+            <text x="200" y="235" text-anchor="middle" fill="#9b72cf" font-size="12" font-family="'JetBrains Mono',monospace">p(11n+6) &equiv; 0 (mod 11)</text>
+
+            <!-- Hardy-Ramanujan formula -->
+            <rect x="50" y="260" width="340" height="50" rx="6" fill="var(--bg-card)" stroke="#2a2a3a" stroke-width="1"/>
+            <text x="220" y="280" text-anchor="middle" fill="#c97b4b" font-size="10" font-weight="600">Hardy-Ramanujan Asymptotic Formula (1918)</text>
+            <text x="220" y="298" text-anchor="middle" fill="#e8e6e3" font-size="11" font-family="'JetBrains Mono',monospace">p(n) ~ (1/4n&radic;3) &middot; e^(&pi;&radic;(2n/3))</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 6: Partition Function Deeper Dive -->
+<section>
+    <span class="section-number">05 &mdash; DEEP DIVE</span>
+    <h2>Partitions &mdash; Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3 style="font-size:0.75em;">The Hardy-Ramanujan Formula</h3>
+            <p>The 1918 paper with Hardy on p(n) introduced the revolutionary <strong class="accent">"circle method"</strong>, one of the most powerful techniques in analytic number theory.</p>
+            <p>The idea was to express p(n) as a contour integral of the generating function and evaluate it by analysing singularities near roots of unity on the unit circle. The dominant contribution comes from points near e^(2&pi;i/q) for small q.</p>
+            <p>Rademacher later refined this into an <strong class="accent-green">exact convergent series</strong> for p(n), one of the most remarkable formulas in all of mathematics.</p>
+        </div>
+        <div>
+            <h3 style="font-size:0.75em;">The Congruences</h3>
+            <p>Ramanujan discovered that p(n) satisfies striking divisibility patterns for n in certain arithmetic progressions modulo 5, 7, and 11. These are not coincidental &mdash; they reflect deep connections to <strong class="accent-purple">modular forms</strong>.</p>
+            <p>Dyson's <strong class="accent-blue">rank</strong> (1944) explained the mod 5 and mod 7 congruences combinatorially. Andrews and Garvan's <strong class="accent-rose">crank</strong> (1988) finally explained all three, fulfilling a prediction Dyson made as a student.</p>
+            <div class="card" style="margin-top:0.3em;">
+                <h4 class="accent-amber">Modern Impact</h4>
+                <p>Ono (2000) proved that p(n) satisfies congruences modulo every prime, extending Ramanujan's observation far beyond his original three primes.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Infinite Series -->
+<section>
+    <span class="section-number">06 &mdash; CONTRIBUTION II</span>
+    <h2>Infinite Series &amp; Continued Fractions</h2>
+    <div class="separator"></div>
+    <p style="text-align:center;max-width:75%;margin:0 auto 0.3em;">Ramanujan produced formulas of breathtaking beauty, many of which were not proven until decades later.</p>
+    <div class="diagram-container">
+        <svg viewBox="0 0 800 320" style="width:100%;font-family:'DM Sans',sans-serif;">
+            <!-- Series for 1/pi -->
+            <rect x="20" y="15" width="370" height="80" rx="8" fill="var(--bg-card)" stroke="#c97b4b" stroke-width="1.5"/>
+            <text x="205" y="38" text-anchor="middle" fill="#c97b4b" font-size="12" font-weight="700">Ramanujan Series for 1/&pi;</text>
+            <text x="205" y="58" text-anchor="middle" fill="#e8e6e3" font-size="11" font-family="'JetBrains Mono',monospace">1/&pi; = (2&radic;2/9801) &Sigma; (4k)!(1103+26390k)</text>
+            <text x="205" y="78" text-anchor="middle" fill="#e8e6e3" font-size="11" font-family="'JetBrains Mono',monospace">           / ((k!)^4 &middot; 396^(4k))</text>
+
+            <!-- Continued fraction for e -->
+            <rect x="410" y="15" width="370" height="80" rx="8" fill="var(--bg-card)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="595" y="38" text-anchor="middle" fill="#4ecca3" font-size="12" font-weight="700">Continued Fraction for e</text>
+            <text x="595" y="60" text-anchor="middle" fill="#e8e6e3" font-size="11" font-family="'JetBrains Mono',monospace">e = 2 + 1/(1 + 1/(2 + 2/(3 + 3/(4 + ...))))</text>
+            <text x="595" y="80" text-anchor="middle" fill="#9a9a9a" font-size="9">A beautiful nested pattern</text>
+
+            <!-- Rogers-Ramanujan -->
+            <rect x="20" y="110" width="370" height="80" rx="8" fill="var(--bg-card)" stroke="#9b72cf" stroke-width="1.5"/>
+            <text x="205" y="133" text-anchor="middle" fill="#9b72cf" font-size="12" font-weight="700">Rogers-Ramanujan Identities</text>
+            <text x="205" y="155" text-anchor="middle" fill="#e8e6e3" font-size="10" font-family="'JetBrains Mono',monospace">&Sigma; q^(n^2) / (q;q)_n = &Pi; 1/((1-q^(5n+1))(1-q^(5n+4)))</text>
+            <text x="205" y="178" text-anchor="middle" fill="#9a9a9a" font-size="9">Connects partitions, Lie algebras, and statistical mechanics</text>
+
+            <!-- 1729 -->
+            <rect x="410" y="110" width="370" height="80" rx="8" fill="var(--bg-card)" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="595" y="130" text-anchor="middle" fill="#cf7272" font-size="12" font-weight="700">The Taxicab Number: 1729</text>
+            <text x="595" y="155" text-anchor="middle" fill="#e8e6e3" font-size="14" font-family="'JetBrains Mono',monospace">1729 = 1&sup3; + 12&sup3; = 9&sup3; + 10&sup3;</text>
+            <text x="595" y="178" text-anchor="middle" fill="#9a9a9a" font-size="9">Smallest number expressible as sum of two cubes in two ways</text>
+
+            <!-- Nested radicals -->
+            <rect x="20" y="205" width="370" height="70" rx="8" fill="var(--bg-card)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="205" y="228" text-anchor="middle" fill="#5b8cd4" font-size="12" font-weight="700">Nested Radicals</text>
+            <text x="205" y="252" text-anchor="middle" fill="#e8e6e3" font-size="11" font-family="'JetBrains Mono',monospace">&radic;(1 + 2&radic;(1 + 3&radic;(1 + ...))) = 3</text>
+
+            <!-- Mock theta -->
+            <rect x="410" y="205" width="370" height="70" rx="8" fill="var(--bg-card)" stroke="#d4a053" stroke-width="1.5"/>
+            <text x="595" y="228" text-anchor="middle" fill="#d4a053" font-size="12" font-weight="700">Mock Theta Functions</text>
+            <text x="595" y="248" text-anchor="middle" fill="#9a9a9a" font-size="10">Described in his last letter to Hardy (1920)</text>
+            <text x="595" y="263" text-anchor="middle" fill="#9a9a9a" font-size="9">Not fully understood until Zwegers' thesis (2002)</text>
+
+            <!-- Bottom note -->
+            <text x="400" y="310" text-anchor="middle" fill="#c97b4b" font-size="11" font-style="italic">"Every positive integer was one of Ramanujan's personal friends." &mdash; J.E. Littlewood</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 8: Infinite Series Deeper Dive -->
+<section>
+    <span class="section-number">07 &mdash; DEEP DIVE</span>
+    <h2>Series &amp; Fractions &mdash; Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3 style="font-size:0.75em;">Pi Formulas in Practice</h3>
+            <p>Ramanujan's 1914 series for 1/&pi; converges at a staggering rate: each term adds roughly <strong class="accent">8 decimal digits</strong>. The Chudnovsky brothers' modification (1989), adding ~14 digits per term, was used to compute billions of digits of &pi;.</p>
+            <p>These formulas connect to <strong class="accent-purple">modular equations</strong> and <strong class="accent-green">singular moduli</strong> &mdash; special values of elliptic functions at complex multiplication points. The number 9801 = 99&sup2; and 396 = 4 &times; 99 are not arbitrary; they arise from the j-invariant at a specific CM point.</p>
+        </div>
+        <div>
+            <h3 style="font-size:0.75em;">Mock Theta Functions</h3>
+            <p>In his final letter to Hardy (January 1920), written on his deathbed, Ramanujan described 17 mysterious functions he called <strong class="accent">"mock theta functions."</strong></p>
+            <p>For 80 years, nobody understood their true nature. In 2002, <strong class="accent-blue">Sander Zwegers</strong> showed they are holomorphic parts of <strong class="accent-purple">harmonic Maass forms</strong>, opening an entirely new chapter in modular form theory.</p>
+            <div class="card" style="margin-top:0.3em;">
+                <h4 class="accent-rose">Prophetic Mathematics</h4>
+                <p>Mock theta functions now appear in string theory (black hole entropy), combinatorics, and algebraic geometry &mdash; fields that didn't exist when Ramanujan wrote them down.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 — Modular Forms -->
+<section>
+    <span class="section-number">08 &mdash; CONTRIBUTION III</span>
+    <h2>Modular Forms &amp; the Tau Function</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Ramanujan studied the <strong class="accent">discriminant function</strong> &Delta;(q) = q &Pi;(1-q^n)^24 = &Sigma; &tau;(n) q^n, defining the <strong class="accent-green">Ramanujan tau function</strong> &tau;(n).</p>
+            <p>He conjectured three remarkable properties:</p>
+            <ul>
+                <li><strong class="accent">&tau; is multiplicative:</strong> &tau;(mn) = &tau;(m)&tau;(n) for gcd(m,n) = 1. Proved by Mordell (1917).</li>
+                <li><strong class="accent-green">&tau; satisfies a recurrence</strong> at prime powers. Also proved by Mordell.</li>
+                <li><strong class="accent-rose">|&tau;(p)| &le; 2p^(11/2)</strong> for primes p. This is the famous Ramanujan conjecture, proved by Deligne in 1974 as part of his proof of the Weil conjectures (Fields Medal).</li>
+            </ul>
+        </div>
+        <div>
+            <p>The tau function is the prototypical example of a <strong class="accent-purple">modular form</strong> of weight 12 for the full modular group. Ramanujan's conjectures about it anticipated the entire Langlands program.</p>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-blue">Why It Matters</h4>
+                <p>Modular forms encode arithmetic information: elliptic curves, L-functions, Galois representations. Ramanujan's intuition about &tau;(n) presaged the deepest connections in modern number theory, from Shimura-Taniyama to the proof of Fermat's Last Theorem.</p>
+            </div>
+            <div class="card" style="margin-top:0.3em;">
+                <h4 class="accent-amber">First Values of &tau;(n)</h4>
+                <p>&tau;(1)=1, &tau;(2)=&minus;24, &tau;(3)=252, &tau;(4)=&minus;1472, &tau;(5)=4830, &tau;(6)=&minus;6048, ...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>Ramanujan's Method</h2>
+    <div class="separator"></div>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Compute</h4>
+            <p>Calculate extensively by hand</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Pattern</h4>
+            <p>Perceive deep patterns in numbers</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Conjecture</h4>
+            <p>State bold, precise formulas</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-rose">Record</h4>
+            <p>Fill notebooks (often without proof)</p>
+        </div>
+    </div>
+    <div class="two-col" style="margin-top:0.8em;">
+        <div>
+            <h3 style="font-size:0.75em;">Intuition Beyond Proof</h3>
+            <p>Ramanujan rarely provided proofs in the conventional sense. Hardy estimated that about <strong class="accent">two-thirds</strong> of Ramanujan's results were rediscoveries; the remaining third were new, and of those, many were so deep that proofs came only decades later.</p>
+            <p>His working method involved extensive numerical computation on a slate (paper was expensive), erasing as he went &mdash; leaving only final results in his notebooks.</p>
+        </div>
+        <div>
+            <h3 style="font-size:0.75em;">Divine Inspiration?</h3>
+            <p>Ramanujan attributed his mathematical insights to the Hindu goddess <strong class="accent-amber">Namagiri</strong>, saying she would appear in his dreams and present formulas. Whether taken literally or as metaphor for subconscious processing, this reflects a profoundly different relationship to mathematical creativity than the Western tradition.</p>
+            <div class="quote-box" style="margin-top:0.3em;">
+                <p>"An equation for me has no meaning unless it expresses a thought of God."</p>
+                <span class="attribution">&mdash; Ramanujan</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 11: Connections & Collaborations -->
+<section>
+    <span class="section-number">10 &mdash; CONNECTIONS</span>
+    <h2>Connections &amp; Collaborations</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 750 300" style="width:100%;font-family:'DM Sans',sans-serif;">
+            <circle cx="375" cy="150" r="40" fill="#c97b4b" opacity="0.15" stroke="#c97b4b" stroke-width="2"/>
+            <text x="375" y="148" text-anchor="middle" fill="#c97b4b" font-size="12" font-weight="700">Ramanujan</text>
+            <text x="375" y="163" text-anchor="middle" fill="#9a9a9a" font-size="8">1887-1920</text>
+
+            <!-- Hardy -->
+            <line x1="335" y1="130" x2="140" y2="60" stroke="#4ecca3" stroke-width="2" opacity="0.7"/>
+            <circle cx="140" cy="60" r="32" fill="#4ecca3" opacity="0.1" stroke="#4ecca3" stroke-width="2"/>
+            <text x="140" y="56" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">Hardy</text>
+            <text x="140" y="70" text-anchor="middle" fill="#9a9a9a" font-size="8">Collaborator &amp; Champion</text>
+
+            <!-- Littlewood -->
+            <line x1="375" y1="110" x2="375" y2="30" stroke="#5b8cd4" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="375" cy="30" r="28" fill="#5b8cd4" opacity="0.1" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="375" y="27" text-anchor="middle" fill="#5b8cd4" font-size="10" font-weight="600">Littlewood</text>
+            <text x="375" y="40" text-anchor="middle" fill="#9a9a9a" font-size="8">Recognised genius</text>
+
+            <!-- Rogers -->
+            <line x1="415" y1="130" x2="610" y2="60" stroke="#9b72cf" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="610" cy="60" r="28" fill="#9b72cf" opacity="0.1" stroke="#9b72cf" stroke-width="1.5"/>
+            <text x="610" y="57" text-anchor="middle" fill="#9b72cf" font-size="10" font-weight="600">Rogers</text>
+            <text x="610" y="70" text-anchor="middle" fill="#9a9a9a" font-size="8">R-R Identities</text>
+
+            <!-- Carr -->
+            <line x1="335" y1="170" x2="140" y2="240" stroke="#d4a053" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="140" cy="240" r="28" fill="#d4a053" opacity="0.1" stroke="#d4a053" stroke-width="1.5"/>
+            <text x="140" y="237" text-anchor="middle" fill="#d4a053" font-size="10" font-weight="600">Carr</text>
+            <text x="140" y="250" text-anchor="middle" fill="#9a9a9a" font-size="8">Synopsis (inspiration)</text>
+
+            <!-- Influence forward -->
+            <line x1="415" y1="170" x2="620" y2="240" stroke="#cf7272" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="620" cy="240" r="28" fill="#cf7272" opacity="0.1" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="620" y="237" text-anchor="middle" fill="#cf7272" font-size="10" font-weight="600">Deligne</text>
+            <text x="620" y="250" text-anchor="middle" fill="#9a9a9a" font-size="8">Proved R. conjecture</text>
+
+            <!-- Zwegers -->
+            <line x1="375" y1="190" x2="375" y2="280" stroke="#c97b4b" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="375" cy="280" r="28" fill="#c97b4b" opacity="0.1" stroke="#c97b4b" stroke-width="1.5"/>
+            <text x="375" y="277" text-anchor="middle" fill="#c97b4b" font-size="10" font-weight="600">Zwegers</text>
+            <text x="375" y="290" text-anchor="middle" fill="#9a9a9a" font-size="8">Mock thetas (2002)</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 12: Struggles -->
+<section>
+    <span class="section-number">11 &mdash; STRUGGLE</span>
+    <h2>Struggle &amp; Tragedy</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3 style="font-size:0.75em;" class="accent-rose">Health &amp; Isolation</h3>
+            <p>Ramanujan's health deteriorated rapidly in England. He was hospitalised repeatedly from 1917 onwards. The cold, damp English climate, vegetarian diet limitations during wartime, and profound homesickness took a devastating toll.</p>
+            <p>He was likely suffering from <strong class="accent-rose">hepatic amoebiasis</strong> (an amoebic liver infection contracted in India), though for decades his illness was misdiagnosed as tuberculosis. He returned to India in 1919 but died just a year later, on 26 April 1920, at the age of 32.</p>
+        </div>
+        <div>
+            <h3 style="font-size:0.75em;" class="accent-purple">Barriers of Empire</h3>
+            <p>Ramanujan faced every possible barrier: poverty, lack of formal training, colonial hierarchies, racial prejudice, religious dietary restrictions, and geographic isolation from the mathematical community.</p>
+            <p>That he produced work of the highest quality despite these obstacles speaks to an almost incomprehensible natural talent. Hardy rated mathematical ability on a scale of 100, giving himself 25, Littlewood 30, Hilbert 80, and <strong class="accent">Ramanujan 100</strong>.</p>
+            <div class="card" style="margin-top:0.3em;">
+                <h4 class="accent-amber">The Lost Notebook</h4>
+                <p>After his death, a sheaf of papers with 600+ formulas was found &mdash; his work from the last year of life. Rediscovered by George Andrews in 1976 in the Trinity College library, it launched decades of new research.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Legacy -->
+<section>
+    <span class="section-number">12 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Number Theory</h4>
+            <p>The Ramanujan conjecture, Ramanujan sums, highly composite numbers, and the tau function remain central to analytic and algebraic number theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Modular Forms</h4>
+            <p>His work on modular equations, theta functions, and mock theta functions anticipated the Langlands program and modern automorphic forms theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Combinatorics</h4>
+            <p>The partition function, Rogers-Ramanujan identities, and q-series continue to inspire vast research programs in algebraic combinatorics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">String Theory</h4>
+            <p>Mock theta functions appear in black hole entropy calculations. Ramanujan's mathematics connects to theoretical physics in ways he could never have imagined.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Computation</h4>
+            <p>His pi formulas (and their Chudnovsky descendants) have been used to compute trillions of digits of pi, pushing the frontiers of computational mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Cultural Icon</h4>
+            <p>Ramanujan Day (Dec 22) is India's National Mathematics Day. His story has inspired books, films ("The Man Who Knew Infinity"), and generations of Indian mathematicians.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Applications -->
+<section>
+    <span class="section-number">13 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Cryptography</h4>
+            <p>Modular forms and elliptic curves, deeply connected to Ramanujan's work, underpin modern elliptic curve cryptography (ECC) used in internet security.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Signal Processing</h4>
+            <p>Ramanujan sums and Ramanujan subspaces are used in period estimation and harmonic analysis of signals, with applications in speech and music processing.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Statistical Mechanics</h4>
+            <p>The Rogers-Ramanujan identities appear naturally in the hard hexagon model in statistical mechanics, as discovered by Rodney Baxter (1981).</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Quantum Physics</h4>
+            <p>Mock modular forms appear in the computation of quantum black hole entropy (Dabholkar, Murthy, Zagier), connecting Ramanujan's deathbed mathematics to quantum gravity.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15: Timeline -->
+<section>
+    <span class="section-number">14 &mdash; TIMELINE</span>
+    <h2>Life &amp; Work Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 800 300" style="width:100%;font-family:'DM Sans',sans-serif;">
+            <line x1="50" y1="150" x2="750" y2="150" stroke="#2a2a3a" stroke-width="2"/>
+
+            <circle cx="80" cy="150" r="5" fill="#c97b4b"/>
+            <text x="80" y="135" text-anchor="middle" fill="#c97b4b" font-size="11" font-weight="600">1887</text>
+            <text x="80" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">Born in Erode</text>
+
+            <circle cx="170" cy="150" r="5" fill="#d4a053"/>
+            <text x="170" y="135" text-anchor="middle" fill="#d4a053" font-size="11" font-weight="600">1903</text>
+            <text x="170" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">Carr's Synopsis</text>
+
+            <circle cx="280" cy="150" r="5" fill="#4ecca3"/>
+            <text x="280" y="135" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="600">1911</text>
+            <text x="280" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">First paper</text>
+
+            <circle cx="360" cy="150" r="7" fill="#c97b4b"/>
+            <text x="360" y="130" text-anchor="middle" fill="#c97b4b" font-size="12" font-weight="700">1913</text>
+            <text x="360" y="175" text-anchor="middle" fill="#e8e6e3" font-size="9">Letter to Hardy!</text>
+
+            <circle cx="430" cy="150" r="6" fill="#5b8cd4"/>
+            <text x="430" y="135" text-anchor="middle" fill="#5b8cd4" font-size="11" font-weight="600">1914</text>
+            <text x="430" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">Cambridge</text>
+
+            <circle cx="530" cy="150" r="7" fill="#9b72cf"/>
+            <text x="530" y="135" text-anchor="middle" fill="#9b72cf" font-size="11" font-weight="600">1918</text>
+            <text x="530" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">FRS &amp; p(n)</text>
+
+            <circle cx="630" cy="150" r="5" fill="#cf7272"/>
+            <text x="630" y="135" text-anchor="middle" fill="#cf7272" font-size="11" font-weight="600">1919</text>
+            <text x="630" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">Returns to India</text>
+
+            <circle cx="720" cy="150" r="6" fill="#c97b4b"/>
+            <text x="720" y="135" text-anchor="middle" fill="#c97b4b" font-size="11" font-weight="600">1920</text>
+            <text x="720" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">Dies at 32</text>
+
+            <!-- Era -->
+            <rect x="80" y="220" width="270" height="24" rx="4" fill="#c97b4b" opacity="0.08" stroke="#c97b4b" stroke-width="0.5"/>
+            <text x="215" y="236" text-anchor="middle" fill="#c97b4b" font-size="9">Self-taught in India</text>
+
+            <rect x="430" y="250" width="190" height="24" rx="4" fill="#4ecca3" opacity="0.08" stroke="#4ecca3" stroke-width="0.5"/>
+            <text x="525" y="266" text-anchor="middle" fill="#4ecca3" font-size="9">The Cambridge Years</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">15 &mdash; READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Man Who Knew Infinity</h4>
+            <p><strong>Robert Kanigel</strong> (1991). The definitive biography, vividly telling Ramanujan's life story and the Hardy-Ramanujan collaboration.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Ramanujan: Twelve Lectures</h4>
+            <p><strong>G.H. Hardy</strong> (1940). Hardy's own account of Ramanujan's mathematics, written with deep admiration and mathematical precision.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Ramanujan's Notebooks (5 vols)</h4>
+            <p><strong>Bruce C. Berndt</strong> (1985-1998). Monumental effort to prove every result in Ramanujan's original notebooks. Essential mathematical reference.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Ramanujan's Lost Notebook (4 vols)</h4>
+            <p><strong>George Andrews &amp; Bruce Berndt</strong> (2005-2013). Analysis of the stunning "lost notebook" found in 1976.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Number Theory in the Spirit of Ramanujan</h4>
+            <p><strong>Bruce C. Berndt</strong> (2006). Accessible introduction to Ramanujan's mathematics for advanced undergraduates.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="margin-top:2em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="60" fill="none" stroke="#c97b4b" stroke-width="0.8" opacity="0.3"/>
+            <path d="M70,100 Q85,75 100,100 Q115,125 130,100 Q115,75 100,100 Q85,125 70,100Z" fill="none" stroke="#c97b4b" stroke-width="1" opacity="0.5"/>
+            <text x="100" y="107" text-anchor="middle" fill="#c97b4b" font-size="16" font-family="'JetBrains Mono',monospace" opacity="0.6">1729</text>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%;">
+        <p>"An equation for me has no meaning unless it expresses a thought of God."</p>
+        <span class="attribution">&mdash; Srinivasa Ramanujan</span>
+    </div>
+    <div class="separator" style="margin-top:1em;"></div>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.42em;margin-top:0.5em;">Srinivasa Ramanujan &bull; 1887&ndash;1920 &bull; A flame that burned too bright and too brief</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J&aacute;nos Bolyai — The Appendix That Changed Geometry</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #d4a053;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <!-- Hyperbolic triangle motif -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.4"/>
+            <path d="M60,155 Q100,50 140,155" fill="none" stroke="#d4a053" stroke-width="1.5" opacity="0.6"/>
+            <path d="M60,155 Q30,120 55,80" fill="none" stroke="#d4a053" stroke-width="1.5" opacity="0.6"/>
+            <path d="M140,155 Q170,120 145,80" fill="none" stroke="#d4a053" stroke-width="1.5" opacity="0.6"/>
+            <path d="M55,80 Q100,65 145,80" fill="none" stroke="#d4a053" stroke-width="1.5" opacity="0.6"/>
+            <!-- Angle markers showing < 180 -->
+            <text x="100" y="190" fill="#d4a053" font-size="10" text-anchor="middle" font-family="JetBrains Mono" opacity="0.5">&alpha;+&beta;+&gamma; &lt; &pi;</text>
+        </svg>
+    </div>
+    <h1>J&aacute;nos Bolyai</h1>
+    <p class="subtitle">1802 &ndash; 1860</p>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:620px; margin:0.5em auto;">Who created "a new, different world out of nothing" &mdash; independently co-discovering non-Euclidean geometry, only to be crushed by Gauss's devastating response</p>
+    <div style="margin-top:0.8em;">
+        <span class="tag amber">Non-Euclidean Geometry</span>
+        <span class="tag green">Absolute Geometry</span>
+        <span class="tag rose">The Appendix</span>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">01 &mdash; ORIGINS</span>
+    <h2>Early Life &amp; Education</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <ul>
+                <li>Born December 15, 1802, in <strong class="accent">Kolozv&aacute;r</strong> (Cluj), Transylvania (then part of the Habsburg Empire)</li>
+                <li>Son of <strong>Farkas (Wolfgang) Bolyai</strong>, a mathematician and close friend of Gauss from their student days at G&ouml;ttingen</li>
+                <li>Showed prodigious mathematical and musical talent from childhood; could play the violin concertina by age 5</li>
+                <li>Studied at the <strong>Imperial Royal Military Academy</strong> in Vienna (1818&ndash;22), training as a military engineer</li>
+                <li>His father explicitly warned him <em>not</em> to pursue the parallel postulate: "It will deprive you of rest, health, and happiness"</li>
+                <li>J&aacute;nos ignored the warning and plunged in</li>
+            </ul>
+        </div>
+        <div>
+            <div class="quote-box">
+                <p>"For God's sake, please give it up. Fear it no less than the sensual passions, because it too may take up all your time, and deprive you of your health, peace of mind, and happiness in life."</p>
+                <span class="attribution">&mdash; Farkas Bolyai to his son J&aacute;nos, warning against pursuing the parallel postulate</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">02 &mdash; CAREER</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Breakthrough (1823)</h4>
+            <p>On November 3, 1823, J&aacute;nos wrote to his father: "I have created a new, different world out of nothing." He had independently developed a complete non-Euclidean geometry.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Appendix (1832)</h4>
+            <p>Published as a 26-page appendix to his father's textbook <em>Tentamen</em>. Full title: "Appendix, scientiam spatii absolute veram exhibens" (The absolute science of space). One of the most important 26 pages in the history of mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Military Career (1822&ndash;33)</h4>
+            <p>Served as an officer in the Austrian military engineering corps. Gained a reputation as an expert swordsman (reputedly fought 13 duels, winning all) and violinist, but his mathematical ambitions were frustrated by military duties.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Gauss's Response (1832)</h4>
+            <p>Farkas sent the Appendix to Gauss, who replied: "I cannot praise this work... to praise it would be to praise myself." This crushing response meant Gauss had priority but chose not to publish. J&aacute;nos was devastated.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>The Parallel Postulate c. 1820</h3>
+            <ul>
+                <li>Farkas Bolyai had spent decades trying to prove the 5th postulate and failed, warning his son away</li>
+                <li>Gauss had privately concluded the postulate was independent but feared publishing</li>
+                <li>Lobachevsky in Kazan was independently developing the same ideas (unknown to Bolyai)</li>
+                <li>The mathematical establishment firmly believed the parallel postulate must be provable &mdash; challenging it was considered almost heretical</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Habsburg Military Life</h3>
+            <ul>
+                <li>Bolyai spent his productive years as a military engineer in remote garrisons in Transylvania and Hungary</li>
+                <li>Isolation from mathematical centres both protected his independent thinking and denied him feedback</li>
+                <li>Poor health (possibly malaria) forced his retirement from the army in 1833</li>
+                <li>He lived in relative poverty on a small military pension for the rest of his life</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Hyperbolic Triangle SVG -->
+<section>
+    <span class="section-number">04 &mdash; ABSOLUTE GEOMETRY</span>
+    <h2>Absolute Geometry &amp; the Appendix</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>Bolyai introduced <strong class="accent">absolute geometry</strong> &mdash; the geometry that holds whether or not the parallel postulate is true.</p>
+            <ul>
+                <li>Separated results that depend on the parallel postulate from those that don't</li>
+                <li>Showed the 5th postulate is <strong>independent</strong>: consistent geometries exist with and without it</li>
+                <li>Developed the trigonometry of hyperbolic space, computing areas, volumes, and distances</li>
+                <li>Proved that the angle sum of a triangle determines whether the geometry is Euclidean, hyperbolic, or spherical</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 380 300" style="width:100%;">
+                <text x="190" y="18" fill="#d4a053" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">Hyperbolic Triangle: Angle Sum &lt; 180&deg;</text>
+                <!-- Poincare disk -->
+                <circle cx="190" cy="165" r="130" fill="none" stroke="#d4a053" stroke-width="1.5" opacity="0.4"/>
+                <!-- Hyperbolic triangle (arcs) -->
+                <!-- Side AB (bottom arc) -->
+                <path d="M90,220 Q190,260 290,220" fill="none" stroke="#d4a053" stroke-width="2"/>
+                <!-- Side BC (right arc) -->
+                <path d="M290,220 Q310,140 230,70" fill="none" stroke="#d4a053" stroke-width="2"/>
+                <!-- Side CA (left arc) -->
+                <path d="M230,70 Q140,50 90,220" fill="none" stroke="#d4a053" stroke-width="2"/>
+                <!-- Vertices -->
+                <circle cx="90" cy="220" r="4" fill="#cf7272"/>
+                <text x="70" y="230" fill="#cf7272" font-size="10" font-family="DM Sans">A</text>
+                <circle cx="290" cy="220" r="4" fill="#4ecca3"/>
+                <text x="298" y="230" fill="#4ecca3" font-size="10" font-family="DM Sans">B</text>
+                <circle cx="230" cy="70" r="4" fill="#5b8cd4"/>
+                <text x="238" y="65" fill="#5b8cd4" font-size="10" font-family="DM Sans">C</text>
+                <!-- Angle arcs (small) showing < 60 each -->
+                <path d="M100,215 Q105,210 98,205" fill="none" stroke="#cf7272" stroke-width="1.5"/>
+                <text x="110" y="205" fill="#cf7272" font-size="9" font-family="JetBrains Mono">&alpha;</text>
+                <path d="M282,215 Q277,210 284,205" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
+                <text x="262" y="207" fill="#4ecca3" font-size="9" font-family="JetBrains Mono">&beta;</text>
+                <path d="M225,78 Q230,83 235,78" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
+                <text x="220" y="95" fill="#5b8cd4" font-size="9" font-family="JetBrains Mono">&gamma;</text>
+                <!-- Formula -->
+                <rect x="90" y="270" width="200" height="22" rx="4" fill="#161622" stroke="#d4a053" stroke-width="1"/>
+                <text x="190" y="285" fill="#e8e6e3" font-size="10" text-anchor="middle" font-family="JetBrains Mono">&alpha; + &beta; + &gamma; &lt; 180&deg;</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">05 &mdash; CONTENT</span>
+    <h2>What the Appendix Contains</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Absolute Geometry (System S)</h4>
+            <p>Theorems valid in both Euclidean and non-Euclidean geometry &mdash; the "common ground." This idea of studying what holds independent of the parallel postulate was original to Bolyai.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Hyperbolic Trigonometry (System &Sigma;)</h4>
+            <p>Complete trigonometric formulas for the case where the parallel postulate fails. Derived the relationship between the angle of parallelism and distance, and the formula for the area of triangles.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Constructions</h4>
+            <p>Showed how to construct figures in hyperbolic space using ruler and compass, including how to square the circle in non-Euclidean geometry (impossible in Euclidean geometry!).</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Squaring the Circle</h4>
+            <p>One of Bolyai's most remarkable results: in hyperbolic geometry, it is possible to construct a square with the same area as a given circle using straightedge and compass. This ancient impossibility of Euclidean geometry becomes possible in Bolyai's new world.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">06 &mdash; CONSTRUCTION</span>
+    <h2>Geometric Constructions in Hyperbolic Space</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Bolyai showed how standard compass-and-straightedge constructions work differently in hyperbolic geometry:</p>
+            <ul>
+                <li>Circles exist and behave normally, but their circumference grows <em>exponentially</em> with radius (not linearly)</li>
+                <li>The area of a circle of radius r is 4&pi; sinh&sup2;(r/2), which for large r grows like &pi;e<sup>r</sup></li>
+                <li>Perpendicular bisectors of a triangle's sides may not meet (if the triangle is too large)</li>
+                <li>There exist <strong>ideal triangles</strong> with all three vertices at infinity and zero angles &mdash; yet finite area (&pi;)</li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent-amber">F-Surfaces (Horospheres)</h4>
+                <p>Bolyai discovered that hyperbolic space contains surfaces &mdash; he called them F-surfaces &mdash; on which Euclidean geometry holds exactly. These are horospheres: spheres centred at a point at infinity. This remarkable embedding shows Euclidean geometry living naturally inside hyperbolic geometry.</p>
+            </div>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-green">L-Curves (Horocycles)</h4>
+                <p>On the hyperbolic plane, horocycles are the analogues of circles with centre at infinity. They have constant curvature and their arclength relates to Euclidean measurement on the horosphere.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">07 &mdash; IMPLICATIONS</span>
+    <h2>Philosophical Implications</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Nature of Space</h4>
+            <p>Bolyai showed that the geometry of physical space is not determined by logic alone &mdash; it is an empirical question. Multiple self-consistent geometries exist; only observation can determine which one describes our universe.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Mathematical Truth</h4>
+            <p>Before Bolyai, mathematical axioms were thought to be self-evident truths about reality. After him, axioms became <em>assumptions</em> &mdash; starting points that could be varied. This liberated mathematics from physical intuition.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">The Parallel with Relativity</h4>
+            <p>Just as Bolyai showed there is no absolute geometry, Einstein later showed there is no absolute time or simultaneity. In both cases, what seemed like an unquestionable axiom turned out to be a contingent physical fact.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Kant Refuted</h4>
+            <p>Immanuel Kant had argued that Euclidean geometry is a synthetic a priori truth &mdash; necessarily true and known without experience. Bolyai's work proved Kant wrong: alternative geometries are logically possible, and geometry is empirical.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">08 &mdash; METHOD</span>
+    <h2>Bolyai's Mathematical Approach</h2>
+    <div class="separator"></div>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Separate</h4>
+            <p>Distinguish axioms that need the 5th postulate from those that don't</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-amber">Construct</h4>
+            <p>Build a full geometry assuming the postulate fails</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Verify</h4>
+            <p>Check internal consistency of all derived results</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Unify</h4>
+            <p>Show both geometries as special cases of absolute geometry</p>
+        </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.5em;">
+        <div class="card">
+            <h4 class="accent-blue">Conciseness</h4>
+            <p>The entire Appendix is only 26 pages. Bolyai's style is extraordinarily compressed &mdash; every line carries a theorem. Gauss called it "inspired" and said "this young man is a genius of the first order."</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Axiomatic Clarity</h4>
+            <p>Bolyai's concept of "absolute geometry" &mdash; investigating what can be proved without the parallel postulate &mdash; anticipated the modern axiomatic method and Hilbert's foundation of geometry by 70 years.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">09 &mdash; COMPARISON</span>
+    <h2>Three Independent Discoverers</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent-amber">Gauss (c. 1816)</h4>
+            <p>Reached the same conclusions first but <strong>never published</strong>, fearing ridicule. Wrote privately: "I fear the cry of the Boeotians." His silence deprived both Bolyai and Lobachevsky of recognition.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Lobachevsky (1826&ndash;29)</h4>
+            <p>First to <strong>publicly announce</strong> non-Euclidean geometry. Developed a more analytic approach emphasising trigonometric formulas. Published in provincial Russian journals with limited circulation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent">Bolyai (1823&ndash;32)</h4>
+            <p>Independently conceived the geometry in 1823, published 1832. Emphasized the <strong>axiomatic structure</strong>: absolute geometry as common foundation, parallel postulate as independent additional axiom.</p>
+        </div>
+    </div>
+    <p style="text-align:center; max-width:80%; margin:0.5em auto;">All three arrived at the same revolutionary conclusion independently &mdash; a striking example of how mathematical ideas emerge when the time is right.</p>
+</section>
+
+<section>
+    <span class="section-number">10 &mdash; NETWORK</span>
+    <h2>Connections &amp; Influence</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 650 260" style="width:100%;">
+            <circle cx="325" cy="130" r="38" fill="none" stroke="#d4a053" stroke-width="2"/>
+            <text x="325" y="124" fill="#d4a053" font-size="10" font-family="Playfair Display" text-anchor="middle" font-weight="700">J. Bolyai</text>
+            <text x="325" y="140" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">1802-1860</text>
+            <circle cx="90" cy="80" r="30" fill="none" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="90" y="76" fill="#cf7272" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Gauss</text>
+            <text x="90" y="90" fill="#6a6a7a" font-size="7" text-anchor="middle">devastating response</text>
+            <line x1="120" y1="86" x2="289" y2="120" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <circle cx="90" cy="190" r="30" fill="none" stroke="#d4a053" stroke-width="1.5"/>
+            <text x="90" y="186" fill="#d4a053" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">F. Bolyai</text>
+            <text x="90" y="200" fill="#6a6a7a" font-size="7" text-anchor="middle">father</text>
+            <line x1="120" y1="185" x2="290" y2="140" stroke="#d4a053" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="60" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="56" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Lobachevsky</text>
+            <text x="560" y="70" fill="#6a6a7a" font-size="7" text-anchor="middle">independent co-discoverer</text>
+            <line x1="363" y1="118" x2="532" y2="62" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="140" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="138" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Riemann</text>
+            <line x1="363" y1="130" x2="532" y2="138" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="220" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="218" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Klein</text>
+            <text x="560" y="230" fill="#6a6a7a" font-size="7" text-anchor="middle">classification</text>
+            <line x1="360" y1="148" x2="532" y2="215" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+        </svg>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">09 &mdash; HEARTBREAK</span>
+    <h2>Gauss's Response &amp; Bolyai's Despair</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <div class="quote-box">
+                <p>"To praise it would be to praise myself. Indeed the whole contents of the work, the path taken by your son, the results to which he is led, coincide almost entirely with my meditations, which have occupied my mind partly for the last thirty or thirty-five years."</p>
+                <span class="attribution">&mdash; Gauss to Farkas Bolyai, 1832</span>
+            </div>
+            <ul>
+                <li>J&aacute;nos initially suspected his father had leaked his ideas to Gauss</li>
+                <li>He later learned of <strong>Lobachevsky's</strong> earlier publication (1829) and suspected plagiarism there too (there was none)</li>
+                <li>The double blow of losing priority &mdash; to Gauss's unpublished thoughts and to Lobachevsky's published work &mdash; shattered him</li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent-rose">Withdrawal from Mathematics</h4>
+                <p>After 1832, Bolyai largely withdrew from mathematical research. He became reclusive, living on his small estate in Domald, Transylvania. He filled notebooks with ideas &mdash; over 14,000 pages of manuscripts &mdash; but published nothing more.</p>
+            </div>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-amber">The Unpublished Notebooks</h4>
+                <p>Bolyai's unpublished manuscripts contain work on complex numbers (anticipating Hamilton's quaternion-like systems), the foundations of mathematics, and a utopian social theory. Scholars continue to study these manuscripts for insights.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">10 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Concept of Absolute Geometry</h4>
+            <p>Bolyai's distinction between absolute results and postulate-dependent results was a fundamentally new way of thinking about axiomatics. It directly influenced Hilbert's <em>Foundations of Geometry</em> (1899).</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Non-Euclidean Geometry</h4>
+            <p>Together with Lobachevsky, Bolyai proved that alternative geometries are logically possible. This was the most profound conceptual revolution in mathematics since antiquity.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Bolyai Prize</h4>
+            <p>The J&aacute;nos Bolyai Mathematical Prize, established by the Hungarian Academy of Sciences in 1902, is one of the most prestigious awards in mathematics. It was first awarded to Henri Poincar&eacute; and David Hilbert.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">General Relativity</h4>
+            <p>Einstein's spacetime geometry is non-Euclidean. The conceptual framework that Bolyai helped create &mdash; multiple possible geometries, determined by physics &mdash; is the foundation of modern cosmology.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">11 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card"><h4 class="accent">Cosmology</h4><p>The large-scale geometry of the universe may be hyperbolic, Euclidean, or spherical &mdash; exactly Bolyai's three cases.</p></div>
+        <div class="card"><h4 class="accent-amber">Relativity</h4><p>Spacetime curvature near massive objects follows non-Euclidean geometry as Bolyai first conceived.</p></div>
+        <div class="card"><h4 class="accent-green">Hyperbolic Networks</h4><p>Internet routing and social networks exhibit hyperbolic geometry; tree-like structures embed naturally in hyperbolic space.</p></div>
+        <div class="card"><h4 class="accent-purple">Crochet</h4><p>Daina Taimina's crocheted models of hyperbolic planes brought Bolyai's geometry to tactile life, revolutionizing math education.</p></div>
+        <div class="card"><h4 class="accent-blue">Cryptography</h4><p>Some post-quantum cryptographic protocols use the geometry of hyperbolic groups for security guarantees.</p></div>
+        <div class="card"><h4 class="accent-rose">Architecture</h4><p>Negative-curvature surfaces inspired by hyperbolic geometry appear in modern architectural design (e.g., Zaha Hadid's work).</p></div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">12 &mdash; TIMELINE</span>
+    <h2>Life Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container" style="max-width:90%;">
+        <svg viewBox="0 0 700 110" style="width:100%;">
+            <line x1="20" y1="55" x2="680" y2="55" stroke="#2a2a3a" stroke-width="2"/>
+            <circle cx="50" cy="55" r="4" fill="#d4a053"/>
+            <text x="50" y="40" fill="#d4a053" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1802</text>
+            <text x="50" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Born</text>
+            <circle cx="160" cy="55" r="5" fill="#d4a053"/>
+            <text x="160" y="40" fill="#d4a053" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1823</text>
+            <text x="160" y="72" fill="#d4a053" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">"New world</text>
+            <text x="160" y="82" fill="#d4a053" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">out of nothing"</text>
+            <circle cx="300" cy="55" r="5" fill="#d4a053"/>
+            <text x="300" y="40" fill="#d4a053" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1832</text>
+            <text x="300" y="72" fill="#d4a053" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">Appendix</text>
+            <text x="300" y="82" fill="#d4a053" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">published</text>
+            <circle cx="400" cy="55" r="4" fill="#cf7272"/>
+            <text x="400" y="40" fill="#cf7272" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1832</text>
+            <text x="400" y="72" fill="#cf7272" font-size="7" text-anchor="middle" font-family="DM Sans">Gauss's response</text>
+            <circle cx="500" cy="55" r="4" fill="#9b72cf"/>
+            <text x="500" y="40" fill="#9b72cf" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1833</text>
+            <text x="500" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Retires from army</text>
+            <circle cx="630" cy="55" r="4" fill="#d4a053"/>
+            <text x="630" y="40" fill="#d4a053" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1860</text>
+            <text x="630" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Death</text>
+        </svg>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">13 &mdash; FURTHER READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card"><h4 class="accent">Non-Euclidean Geometry</h4><p><em>Roberto Bonola</em> (1912). Contains English translations of both Bolyai's Appendix and Lobachevsky's foundational paper.</p></div>
+        <div class="card"><h4 class="accent-amber">J&aacute;nos Bolyai: Non-Euclidean Geometry and the Nature of Space</h4><p><em>Jeremy Gray</em> (2004). Modern scholarly study placing Bolyai in historical and mathematical context.</p></div>
+        <div class="card"><h4 class="accent-green">The Non-Euclidean Revolution</h4><p><em>Richard Trudeau</em> (1987). Accessible account of the philosophical and mathematical upheaval caused by Bolyai and Lobachevsky.</p></div>
+        <div class="card"><h4 class="accent-purple">Worlds Out of Nothing</h4><p><em>Jeremy Gray</em> (2007). A course on the history of geometry from Euclid to non-Euclidean geometry and beyond.</p></div>
+    </div>
+</section>
+
+<section>
+    <div style="margin-top:3em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.3"/>
+            <path d="M55,145 Q100,50 145,145" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.3"/>
+            <path d="M55,145 Q40,110 60,80" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.3"/>
+            <path d="M145,145 Q160,110 140,80" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.3"/>
+            <path d="M60,80 Q100,70 140,80" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.3"/>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%; margin:1em auto;">
+        <p>"Out of nothing I have created a strange new universe."</p>
+        <span class="attribution">&mdash; J&aacute;nos Bolyai, letter to his father, November 3, 1823</span>
+    </div>
+    <div class="separator"></div>
+    <p style="text-align:center; color:var(--text-muted); font-size:0.45em !important;">J&aacute;nos Bolyai &middot; 1802&ndash;1860 &middot; The Appendix That Changed Geometry</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

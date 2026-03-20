@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joseph Fourier — The Mathematics of Heat</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #e8b84b;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <!-- Sine wave superposition motif -->
+            <path d="M20,100 Q50,50 80,100 Q110,150 140,100 Q170,50 200,100" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.6"/>
+            <path d="M20,100 Q35,70 50,100 Q65,130 80,100 Q95,70 110,100 Q125,130 140,100 Q155,70 170,100 Q185,130 200,100" fill="none" stroke="#e8b84b" stroke-width="1" opacity="0.35"/>
+            <path d="M20,100 Q27,85 35,100 Q42,115 50,100 Q57,85 65,100 Q72,115 80,100 Q87,85 95,100 Q102,115 110,100 Q117,85 125,100 Q132,115 140,100 Q147,85 155,100 Q162,115 170,100 Q177,85 185,100 Q192,115 200,100" fill="none" stroke="#e8b84b" stroke-width="0.8" opacity="0.25"/>
+        </svg>
+    </div>
+    <h1>Joseph Fourier</h1>
+    <p class="subtitle">1768 &ndash; 1830</p>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:620px; margin:0.5em auto;">The mathematician who showed that any function can be decomposed into sine waves &mdash; transforming the study of heat, sound, light, and the foundations of analysis</p>
+    <div style="margin-top:0.8em;">
+        <span class="tag amber">Fourier Series</span>
+        <span class="tag green">Heat Equation</span>
+        <span class="tag rose">Harmonic Analysis</span>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">01 &mdash; ORIGINS</span>
+    <h2>Early Life &amp; Education</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <ul>
+                <li>Born March 21, 1768, in <strong class="accent">Auxerre</strong>, Burgundy, the ninth of twelve children of a tailor</li>
+                <li>Orphaned by age 9; educated at the local military school run by Benedictine monks</li>
+                <li>Became a teacher of mathematics at the &Eacute;cole Royale Militaire in Auxerre at age 16</li>
+                <li>The French Revolution interrupted his career &mdash; he was active in local revolutionary politics</li>
+                <li>Studied and later taught at the <strong>&Eacute;cole Normale Sup&eacute;rieure</strong> under Lagrange, Laplace, and Monge</li>
+                <li>Appointed to the &Eacute;cole Polytechnique as a lecturer in 1795</li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent">Nearly Guillotined</h4>
+                <p>During the Terror, Fourier was arrested and imprisoned for defending victims of the purges. He narrowly escaped execution &mdash; the fall of Robespierre in Thermidor (July 1794) saved his life. He later said he had been "within a few hours of the scaffold."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">02 &mdash; CAREER</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Prefect of Is&egrave;re (1802&ndash;15)</h4>
+            <p>Napoleon appointed Fourier as prefect of the Is&egrave;re department (capital: Grenoble). He oversaw road construction, marsh drainage, and the compilation of <em>Description de l'&Eacute;gypte</em>, while secretly developing his heat theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Th&eacute;orie Analytique de la Chaleur (1822)</h4>
+            <p>His masterwork, published after years of controversy. Derived the heat equation and showed that its solutions can be expressed as infinite sums of sines and cosines &mdash; <strong>Fourier series</strong>.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Egyptian Campaign (1798&ndash;1801)</h4>
+            <p>Accompanied Napoleon to Egypt as a scientific adviser. Appointed secretary of the Institut d'&Eacute;gypte. Later wrote the historical introduction to the <em>Description de l'&Eacute;gypte</em>.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Permanent Secretary, Acad&eacute;mie (1822)</h4>
+            <p>Elected permanent secretary of the Acad&eacute;mie des Sciences, one of the most prestigious positions in French science.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>The Problem of Heat</h3>
+            <ul>
+                <li>By 1800, mechanics (motion under forces) was well understood mathematically, but <strong>heat conduction</strong> had no theory</li>
+                <li>How does temperature distribute itself in a solid body over time?</li>
+                <li>Newton, Euler, and d'Alembert had studied related problems but lacked a comprehensive approach</li>
+                <li>The Industrial Revolution made understanding heat practically urgent &mdash; steam engines, metal casting, building insulation</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Opposition from Lagrange &amp; Laplace</h3>
+            <ul>
+                <li>When Fourier submitted his 1807 memoir, <strong>Lagrange objected</strong> that trigonometric series couldn't represent discontinuous functions</li>
+                <li>Laplace and Biot also criticized aspects of his work</li>
+                <li>The Acad&eacute;mie refused to publish it for 15 years</li>
+                <li>Fourier was right: the series works, though the convergence issues raised by Lagrange took another century to fully resolve (Dirichlet, Riemann, Carleson)</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Core #1 — Fourier Series & Square Wave Decomposition -->
+<section>
+    <span class="section-number">04 &mdash; FOURIER SERIES</span>
+    <h2>Fourier Series</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>Fourier's revolutionary claim: <strong class="accent">any</strong> periodic function f(x) can be expressed as a sum of sines and cosines:</p>
+            <div class="card" style="margin:0.3em 0;">
+                <p style="font-family:'JetBrains Mono'; font-size:0.46em !important; color:var(--accent);">f(x) = a<sub>0</sub>/2 + &Sigma; [a<sub>n</sub>cos(nx) + b<sub>n</sub>sin(nx)]</p>
+            </div>
+            <ul>
+                <li>The coefficients are computed by integration: a<sub>n</sub> = (1/&pi;)&int;f(x)cos(nx)dx</li>
+                <li>Works even for <strong>discontinuous</strong> functions (e.g., square waves)</li>
+                <li>Decomposes complex signals into pure frequency components</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 400 300" style="width:100%;">
+                <text x="200" y="18" fill="#e8b84b" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">Fourier Decomposition of a Square Wave</text>
+                <!-- Axes -->
+                <line x1="30" y1="80" x2="380" y2="80" stroke="#6a6a7a" stroke-width="0.5"/>
+                <!-- Square wave -->
+                <path d="M40,40 L40,40 L100,40 L100,120 L160,120 L160,40 L220,40 L220,120 L280,120 L280,40 L340,40 L340,120 L370,120" fill="none" stroke="#e8e6e3" stroke-width="2"/>
+                <text x="380" y="85" fill="#e8e6e3" font-size="8" font-family="DM Sans">square</text>
+                <!-- Fundamental sine -->
+                <line x1="30" y1="160" x2="380" y2="160" stroke="#6a6a7a" stroke-width="0.5"/>
+                <path d="M40,160 Q70,120 100,160 Q130,200 160,160 Q190,120 220,160 Q250,200 280,160 Q310,120 340,160 Q355,180 370,160" fill="none" stroke="#e8b84b" stroke-width="1.5"/>
+                <text x="380" y="165" fill="#e8b84b" font-size="8" font-family="DM Sans">sin(x)</text>
+                <!-- 3rd harmonic -->
+                <path d="M40,160 Q50,145 60,160 Q70,175 80,160 Q90,145 100,160 Q110,175 120,160 Q130,145 140,160 Q150,175 160,160 Q170,145 180,160 Q190,175 200,160 Q210,145 220,160 Q230,175 240,160 Q250,145 260,160 Q270,175 280,160 Q290,145 300,160 Q310,175 320,160 Q330,145 340,160 Q350,175 360,160" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.6"/>
+                <text x="380" y="155" fill="#4ecca3" font-size="7" font-family="DM Sans">sin(3x)/3</text>
+                <!-- Sum approximation (1+3+5 harmonics) -->
+                <line x1="30" y1="240" x2="380" y2="240" stroke="#6a6a7a" stroke-width="0.5"/>
+                <path d="M40,210 Q55,205 70,208 Q85,210 100,270 Q105,275 110,270 Q125,270 140,268 Q155,265 160,210 Q165,205 170,210 Q185,212 200,210 Q215,208 220,270 Q225,275 230,270 Q245,270 260,268 Q275,265 280,210 Q285,205 290,210 Q305,212 320,210 Q335,208 340,270 Q345,275 350,270 Q365,270 370,268" fill="none" stroke="#cf7272" stroke-width="2"/>
+                <text x="380" y="245" fill="#cf7272" font-size="8" font-family="DM Sans">sum of</text>
+                <text x="380" y="255" fill="#cf7272" font-size="8" font-family="DM Sans">harmonics</text>
+                <!-- Labels -->
+                <text x="20" y="85" fill="#6a6a7a" font-size="8" font-family="DM Sans">target:</text>
+                <text x="20" y="165" fill="#6a6a7a" font-size="8" font-family="DM Sans">parts:</text>
+                <text x="20" y="245" fill="#6a6a7a" font-size="8" font-family="DM Sans">approx:</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">05 &mdash; CONVERGENCE</span>
+    <h2>Convergence &amp; the Crisis of Functions</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Fourier's claim that "any" function could be represented by a trigonometric series triggered a foundational crisis:</p>
+            <ul>
+                <li><strong>Lagrange:</strong> "Impossible! A sum of smooth sines cannot equal a function with corners"</li>
+                <li><strong>Dirichlet (1829):</strong> Proved convergence for functions with finitely many discontinuities &mdash; the first rigorous convergence theorem</li>
+                <li><strong>Riemann (1854):</strong> Studied when Fourier series fail to converge, motivating the <em>Riemann integral</em></li>
+                <li><strong>Carleson (1966):</strong> Proved that the Fourier series of any square-integrable function converges almost everywhere &mdash; settling a 160-year question</li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent">The Gibbs Phenomenon</h4>
+                <p>At jump discontinuities, partial sums of the Fourier series overshoot by about 9%, no matter how many terms are included. This was first observed by Henry Wilbraham (1848) and later rediscovered by Josiah Willard Gibbs (1899).</p>
+            </div>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-green">What Is a Function?</h4>
+                <p>Fourier's work forced mathematicians to rigorously define "function," "convergence," and "integral." This led directly to the rigorous foundations of analysis by Cauchy, Weierstrass, and Lebesgue.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Heat Equation -->
+<section>
+    <span class="section-number">06 &mdash; HEAT EQUATION</span>
+    <h2>The Heat Equation</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>Fourier derived the <strong class="accent">heat equation</strong> from physical principles:</p>
+            <div class="card" style="margin:0.3em 0;">
+                <p style="font-family:'JetBrains Mono'; font-size:0.52em !important; color:var(--accent); text-align:center;">&part;u/&part;t = &alpha; &nabla;&sup2;u</p>
+                <p>Temperature u evolves at a rate proportional to its spatial curvature (Laplacian).</p>
+            </div>
+            <ul>
+                <li>Solutions are expressed as Fourier series whose coefficients decay exponentially in time</li>
+                <li>High-frequency (sharp) features dissipate faster than low-frequency (broad) ones</li>
+                <li>First PDE solved by the method of <strong>separation of variables</strong></li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 380 260" style="width:100%;">
+                <text x="190" y="18" fill="#e8b84b" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">Heat Diffusion in a Rod</text>
+                <!-- Rod -->
+                <rect x="50" y="50" width="280" height="20" rx="3" fill="#2a2a3a" stroke="#6a6a7a" stroke-width="1"/>
+                <text x="35" y="64" fill="#6a6a7a" font-size="9" font-family="DM Sans">rod</text>
+                <!-- Temperature profiles at different times -->
+                <line x1="50" y1="230" x2="330" y2="230" stroke="#6a6a7a" stroke-width="1"/>
+                <line x1="50" y1="230" x2="50" y2="90" stroke="#6a6a7a" stroke-width="1"/>
+                <text x="340" y="235" fill="#6a6a7a" font-size="9" font-family="DM Sans">x</text>
+                <text x="40" y="88" fill="#6a6a7a" font-size="9" font-family="DM Sans">T</text>
+                <!-- t=0: sharp peak -->
+                <path d="M60,225 L140,225 L170,100 L210,100 L240,225 L325,225" fill="none" stroke="#cf7272" stroke-width="2"/>
+                <text x="340" y="105" fill="#cf7272" font-size="9" font-family="DM Sans">t=0</text>
+                <!-- t=1: smoothing -->
+                <path d="M60,220 Q120,215 160,160 Q190,120 220,160 Q260,215 325,220" fill="none" stroke="#e8b84b" stroke-width="2"/>
+                <text x="340" y="160" fill="#e8b84b" font-size="9" font-family="DM Sans">t=1</text>
+                <!-- t=2: nearly flat -->
+                <path d="M60,210 Q120,205 160,185 Q190,175 220,185 Q260,205 325,210" fill="none" stroke="#4ecca3" stroke-width="2"/>
+                <text x="340" y="195" fill="#4ecca3" font-size="9" font-family="DM Sans">t=2</text>
+                <!-- t=inf: flat -->
+                <line x1="60" y1="205" x2="325" y2="205" stroke="#5b8cd4" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="340" y="208" fill="#5b8cd4" font-size="9" font-family="DM Sans">t&rarr;&infin;</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">07 &mdash; TRANSFORM</span>
+    <h2>The Fourier Transform</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>For non-periodic functions, the Fourier series generalizes to the <strong class="accent">Fourier transform</strong>:</p>
+            <div class="card" style="margin:0.3em 0;">
+                <p style="font-family:'JetBrains Mono'; font-size:0.46em !important; color:var(--accent);">F(&omega;) = &int; f(t) e<sup>&minus;i&omega;t</sup> dt</p>
+                <p>Decomposes a signal f(t) into its frequency components F(&omega;).</p>
+            </div>
+            <ul>
+                <li>The inverse transform recovers f from F: f(t) = (1/2&pi;)&int;F(&omega;)e<sup>i&omega;t</sup>d&omega;</li>
+                <li>Convolution in time domain = multiplication in frequency domain</li>
+                <li>The <strong>FFT algorithm</strong> (Cooley-Tukey, 1965) computes it in O(N log N) time, making it one of the most important algorithms in computing</li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent-amber">Dimensional Analysis</h4>
+                <p>Fourier also pioneered <strong>dimensional analysis</strong> &mdash; the requirement that physical equations be dimensionally consistent. He introduced the concept that physical quantities carry units, and that terms in an equation must have matching dimensions. This seemingly simple idea prevents countless errors in physics and engineering.</p>
+            </div>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-green">The Greenhouse Effect</h4>
+                <p>Fourier was the first to recognize (c. 1824) that the Earth's atmosphere traps heat, making the surface warmer than it would otherwise be. He is considered a founding figure in climate science.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">08 &mdash; SEPARATION</span>
+    <h2>Separation of Variables</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Method</h4>
+            <p>Assume the solution to a PDE can be written as a product: u(x,t) = X(x)T(t). Substituting into the heat equation yields two separate ODEs, each solvable independently. The general solution is a superposition (Fourier series) of these product solutions.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Why It Works</h4>
+            <p>The heat equation is linear &mdash; any sum of solutions is also a solution. Separation of variables exploits this linearity and the orthogonality of sine functions to decompose the problem into independent modes.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Universal Applicability</h4>
+            <p>The same method solves the wave equation (vibrating strings, sound), Schr&ouml;dinger's equation (quantum mechanics), and Maxwell's equations (electromagnetism). Fourier's technique unified the approach to all linear PDEs.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Eigenfunction Expansion</h4>
+            <p>In modern language, separation of variables expands the solution in eigenfunctions of the spatial operator. Fourier series are the eigenfunction expansion for the Laplacian on an interval &mdash; a concept that generalizes to spectral theory.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>Fourier's Mathematical Method</h2>
+    <div class="separator"></div>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Model</h4>
+            <p>Derive the PDE from physical conservation laws</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-amber">Separate</h4>
+            <p>Assume product solutions to split the PDE into ODEs</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Decompose</h4>
+            <p>Expand initial conditions as a Fourier series</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Superpose</h4>
+            <p>Sum the modes to get the full solution</p>
+        </div>
+    </div>
+    <div class="quote-box" style="max-width:80%; margin-top:0.5em;">
+        <p>"Mathematics compares the most diverse phenomena and discovers the secret analogies that unite them."</p>
+        <span class="attribution">&mdash; Joseph Fourier, Th&eacute;orie analytique de la chaleur</span>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">10 &mdash; NETWORK</span>
+    <h2>Connections &amp; Influence</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 650 260" style="width:100%;">
+            <circle cx="325" cy="130" r="38" fill="none" stroke="#e8b84b" stroke-width="2"/>
+            <text x="325" y="126" fill="#e8b84b" font-size="11" font-family="Playfair Display" text-anchor="middle" font-weight="700">Fourier</text>
+            <text x="325" y="142" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">1768-1830</text>
+            <circle cx="90" cy="80" r="28" fill="none" stroke="#9b72cf" stroke-width="1.2"/>
+            <text x="90" y="78" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Monge</text>
+            <text x="90" y="90" fill="#6a6a7a" font-size="7" text-anchor="middle">teacher</text>
+            <line x1="118" y1="85" x2="289" y2="120" stroke="#9b72cf" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="90" cy="190" r="28" fill="none" stroke="#9b72cf" stroke-width="1.2"/>
+            <text x="90" y="188" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Lagrange</text>
+            <text x="90" y="200" fill="#6a6a7a" font-size="7" text-anchor="middle">critic</text>
+            <line x1="118" y1="185" x2="290" y2="140" stroke="#9b72cf" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="50" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="48" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Dirichlet</text>
+            <line x1="362" y1="118" x2="532" y2="55" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="130" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="128" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Riemann</text>
+            <line x1="363" y1="130" x2="532" y2="130" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="210" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="208" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Lebesgue</text>
+            <line x1="358" y1="148" x2="532" y2="205" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+        </svg>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">11 &mdash; CONTROVERSY</span>
+    <h2>The 15-Year Delay</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Fourier's heat theory was completed by 1807 but not published until 1822 &mdash; one of the longest publication delays for a major scientific work.</p>
+            <ul>
+                <li><strong>1807:</strong> Submits memoir to the Institut. Review committee: Lagrange, Laplace, Legendre, Monge</li>
+                <li><strong>Lagrange's objection:</strong> trigonometric series cannot represent functions with discontinuities. (Wrong, but took decades to prove)</li>
+                <li><strong>1812:</strong> Wins the Grand Prize of the Acad&eacute;mie, but the committee adds a note criticizing the rigour</li>
+                <li><strong>1822:</strong> Finally published as <em>Th&eacute;orie analytique de la chaleur</em></li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent-amber">Fourier's Obsession with Heat</h4>
+                <p>Fourier believed heat was the fundamental force governing the universe. His Egyptian experience left him perpetually cold; he kept his rooms overheated and wrapped himself in layers of clothing. Some have speculated this contributed to his death from heart disease in 1830.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">12 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Harmonic Analysis</h4>
+            <p>The entire field of harmonic analysis &mdash; decomposing functions into frequency components &mdash; descends from Fourier. It extends to groups, manifolds, and abstract spaces.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Signal Processing</h4>
+            <p>The Fourier transform is the foundation of all digital signal processing: audio, images, video, telecommunications. The FFT is perhaps the most used algorithm in computing.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Foundations of Analysis</h4>
+            <p>The convergence questions raised by Fourier series drove the rigorous development of real analysis: Cauchy's limits, Riemann's integral, Lebesgue's measure theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Quantum Mechanics</h4>
+            <p>The position-momentum duality in quantum mechanics is a Fourier transform: the wave function in position space and momentum space are Fourier pairs.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">13 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">MP3/JPEG</h4>
+            <p>Audio and image compression use variants of the Fourier transform (DCT) to discard inaudible/invisible frequencies.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">MRI Imaging</h4>
+            <p>MRI scanners measure Fourier components of tissue density; images are reconstructed by inverse Fourier transform.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Telecommunications</h4>
+            <p>OFDM (used in WiFi, 4G/5G) encodes data across multiple frequency channels using the FFT.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Crystallography</h4>
+            <p>X-ray diffraction patterns are Fourier transforms of crystal structures. Protein structure determination relies on this.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Climate Science</h4>
+            <p>Fourier himself first described the greenhouse effect. Spectral analysis of climate data uses Fourier methods.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Music Synthesis</h4>
+            <p>Synthesizers build complex timbres by summing sine waves (additive synthesis) &mdash; Fourier's principle in action.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">14 &mdash; TIMELINE</span>
+    <h2>Life Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container" style="max-width:90%;">
+        <svg viewBox="0 0 700 110" style="width:100%;">
+            <line x1="20" y1="55" x2="680" y2="55" stroke="#2a2a3a" stroke-width="2"/>
+            <circle cx="50" cy="55" r="4" fill="#e8b84b"/>
+            <text x="50" y="40" fill="#e8b84b" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1768</text>
+            <text x="50" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Born</text>
+            <circle cx="140" cy="55" r="4" fill="#cf7272"/>
+            <text x="140" y="40" fill="#cf7272" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1794</text>
+            <text x="140" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Nearly guillotined</text>
+            <circle cx="240" cy="55" r="4" fill="#d4a053"/>
+            <text x="240" y="40" fill="#d4a053" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1798</text>
+            <text x="240" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Egypt</text>
+            <circle cx="340" cy="55" r="5" fill="#e8b84b"/>
+            <text x="340" y="40" fill="#e8b84b" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1807</text>
+            <text x="340" y="72" fill="#e8b84b" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">Heat memoir</text>
+            <circle cx="450" cy="55" r="5" fill="#e8b84b"/>
+            <text x="450" y="40" fill="#e8b84b" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1822</text>
+            <text x="450" y="72" fill="#e8b84b" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">TAC published</text>
+            <circle cx="560" cy="55" r="4" fill="#4ecca3"/>
+            <text x="560" y="40" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1824</text>
+            <text x="560" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Greenhouse</text>
+            <text x="560" y="82" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">effect paper</text>
+            <circle cx="640" cy="55" r="4" fill="#e8b84b"/>
+            <text x="640" y="40" fill="#e8b84b" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1830</text>
+            <text x="640" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Death</text>
+        </svg>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">15 &mdash; FURTHER READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Analytical Theory of Heat</h4>
+            <p><em>Joseph Fourier</em>, trans. Alexander Freeman (1878). The masterwork itself, available in English.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Fourier Analysis</h4>
+            <p><em>Elias Stein &amp; Rami Shakarchi</em> (2003). Modern mathematical treatment in the Princeton Lectures in Analysis series.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Joseph Fourier: The Man and the Physicist</h4>
+            <p><em>John Herivel</em> (1975). The standard biography covering Fourier's scientific and political life.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Who Is Fourier? A Mathematical Adventure</h4>
+            <p><em>Transnational College of LEX</em> (1995). An unusually accessible and visual introduction to Fourier analysis.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div style="margin-top:3em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <path d="M20,100 Q50,50 80,100 Q110,150 140,100 Q170,50 200,100" fill="none" stroke="#e8b84b" stroke-width="1" opacity="0.3"/>
+            <path d="M20,100 Q35,70 50,100 Q65,130 80,100 Q95,70 110,100 Q125,130 140,100 Q155,70 170,100 Q185,130 200,100" fill="none" stroke="#e8b84b" stroke-width="0.8" opacity="0.2"/>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%; margin:1em auto;">
+        <p>"Mathematics compares the most diverse phenomena and discovers the secret analogies that unite them."</p>
+        <span class="attribution">&mdash; Joseph Fourier, Th&eacute;orie analytique de la chaleur (1822)</span>
+    </div>
+    <div class="separator"></div>
+    <p style="text-align:center; color:var(--text-muted); font-size:0.45em !important;">Joseph Fourier &middot; 1768&ndash;1830 &middot; The Mathematics of Heat</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

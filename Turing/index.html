@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alan Turing — Father of Computer Science</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #4ecca3;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 140 140">
+            <!-- Tape symbol -->
+            <rect x="15" y="60" width="20" height="20" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.3"/>
+            <rect x="35" y="60" width="20" height="20" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.3"/>
+            <rect x="55" y="60" width="20" height="20" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.4"/>
+            <rect x="75" y="60" width="20" height="20" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.3"/>
+            <rect x="95" y="60" width="20" height="20" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.3"/>
+            <text x="65" y="74" fill="#4ecca3" font-size="10" text-anchor="middle" font-family="JetBrains Mono">1</text>
+            <text x="85" y="74" fill="#4ecca3" font-size="10" text-anchor="middle" font-family="JetBrains Mono">0</text>
+            <!-- Head -->
+            <path d="M60,55 L70,45 L80,55" fill="none" stroke="#4ecca3" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="70" cy="70" r="3" fill="#4ecca3" opacity="0.6"/>
+        </svg>
+    </div>
+    <h1>Alan Turing</h1>
+    <p class="subtitle">1912 &ndash; 1954 &bull; Father of Computer Science</p>
+    <div class="separator"></div>
+    <p style="max-width:600px;margin:0.5em auto;text-align:center;">The mathematician who defined computation, broke the Enigma code, and asked whether machines can think &mdash; whose life was cut short by the society he helped save.</p>
+</section>
+
+<section>
+    <span class="section-number">01</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Alan Mathison Turing was born on <span class="accent">June 23, 1912</span> in Maida Vale, London. His father Julius was in the Indian Civil Service; Alan and his brother were raised mainly by foster families in England while their parents were abroad.</p>
+            <p>A shy, solitary boy, Turing showed early fascination with science and numbers. At Sherborne School he was considered eccentric. A pivotal friendship with Christopher Morcom, who died suddenly in 1930, deeply affected him and may have spurred his interest in the nature of mind.</p>
+        </div>
+        <div>
+            <p>He entered King's College, Cambridge in 1931, where he distinguished himself in mathematics. His fellowship dissertation (1935) independently re-proved the central limit theorem.</p>
+            <p>In 1936, at age 23, he wrote "On Computable Numbers," the paper that would define the concept of a <span class="accent">universal computing machine</span> and resolve Hilbert's Entscheidungsproblem. He then went to Princeton to study under <span class="accent">Alonzo Church</span>.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">02</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">1936 &mdash; On Computable Numbers</h4>
+            <p>Defined the Turing machine, proved the halting problem undecidable, and introduced the concept of a universal machine that can simulate any other. This paper is the foundation of theoretical computer science.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">1939&ndash;1945 &mdash; Bletchley Park</h4>
+            <p>Led the team that broke the German Enigma code, designing the electromechanical Bombe that searched for rotor settings. His work shortened WWII by an estimated two years and saved millions of lives.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">1950 &mdash; Computing Machinery and Intelligence</h4>
+            <p>Published the paper proposing the "Turing Test" for machine intelligence. The question "Can machines think?" launched the field of artificial intelligence and philosophy of mind.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">1952 &mdash; Morphogenesis</h4>
+            <p>Published "The Chemical Basis of Morphogenesis," proposing reaction-diffusion equations to explain biological pattern formation (spots, stripes). Confirmed experimentally decades later.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">03</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>The Decision Problem</h3>
+            <p>Hilbert's Entscheidungsproblem (1928) asked: is there an algorithm that can decide the truth of any mathematical statement? This was the last pillar of his program, after Godel had toppled completeness and consistency.</p>
+            <p>Turing and Church independently answered <span class="accent">no</span> in 1936. But to prove it, Turing first had to define what an "algorithm" is &mdash; and his definition, the Turing machine, became the foundation of all computing.</p>
+        </div>
+        <div>
+            <h3>World War II</h3>
+            <p>The German Enigma machine produced codes with ~10^23 possible settings. Breaking it required combining mathematical insight with engineering at industrial scale. Bletchley Park employed 10,000 people at its peak.</p>
+            <p>Turing's contributions were kept secret until the 1970s. For decades, the world did not know that one of its greatest wartime heroes was a mathematician.</p>
+            <p><span class="tag green">Computability</span> <span class="tag rose">Codebreaking</span> <span class="tag blue">Artificial Intelligence</span></p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Turing Machine + SVG -->
+<section>
+    <span class="section-number">04</span>
+    <h2>The Turing Machine</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>A <span class="accent">Turing machine</span> consists of an infinite tape divided into cells (each holding a symbol), a read/write head, and a finite state table specifying transitions: given current state and symbol, write a new symbol, move left or right, enter a new state.</p>
+            <p>Despite its simplicity, a Turing machine can compute anything computable. The <span class="accent">Church-Turing thesis</span> asserts that the informal notion of "algorithm" is exactly captured by what a Turing machine can do.</p>
+            <p>A <span class="accent">universal Turing machine</span> can simulate any other Turing machine, given its description as input &mdash; the theoretical blueprint for the general-purpose computer.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 340 280" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Tape -->
+                    <rect x="20" y="100" width="40" height="40" fill="rgba(78,204,163,0.05)" stroke="#2a2a3a" stroke-width="1"/>
+                    <rect x="60" y="100" width="40" height="40" fill="rgba(78,204,163,0.05)" stroke="#2a2a3a" stroke-width="1"/>
+                    <rect x="100" y="100" width="40" height="40" fill="rgba(78,204,163,0.05)" stroke="#2a2a3a" stroke-width="1"/>
+                    <rect x="140" y="100" width="40" height="40" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="2"/>
+                    <rect x="180" y="100" width="40" height="40" fill="rgba(78,204,163,0.05)" stroke="#2a2a3a" stroke-width="1"/>
+                    <rect x="220" y="100" width="40" height="40" fill="rgba(78,204,163,0.05)" stroke="#2a2a3a" stroke-width="1"/>
+                    <rect x="260" y="100" width="40" height="40" fill="rgba(78,204,163,0.05)" stroke="#2a2a3a" stroke-width="1"/>
+                    <!-- Symbols on tape -->
+                    <text x="40" y="126" fill="#6a6a7a" font-size="13" text-anchor="middle" font-family="JetBrains Mono">0</text>
+                    <text x="80" y="126" fill="#9a9a9a" font-size="13" text-anchor="middle" font-family="JetBrains Mono">1</text>
+                    <text x="120" y="126" fill="#9a9a9a" font-size="13" text-anchor="middle" font-family="JetBrains Mono">1</text>
+                    <text x="160" y="126" fill="#4ecca3" font-size="14" text-anchor="middle" font-family="JetBrains Mono" font-weight="700">0</text>
+                    <text x="200" y="126" fill="#9a9a9a" font-size="13" text-anchor="middle" font-family="JetBrains Mono">1</text>
+                    <text x="240" y="126" fill="#6a6a7a" font-size="13" text-anchor="middle" font-family="JetBrains Mono">B</text>
+                    <text x="280" y="126" fill="#6a6a7a" font-size="13" text-anchor="middle" font-family="JetBrains Mono">B</text>
+                    <!-- ... indicators -->
+                    <text x="10" y="126" fill="#6a6a7a" font-size="11" text-anchor="middle">...</text>
+                    <text x="310" y="126" fill="#6a6a7a" font-size="11" text-anchor="middle">...</text>
+                    <!-- Head -->
+                    <path d="M150,95 L160,75 L170,95" fill="none" stroke="#4ecca3" stroke-width="2"/>
+                    <!-- State machine -->
+                    <circle cx="160" cy="50" r="20" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+                    <text x="160" y="47" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="JetBrains Mono">q3</text>
+                    <text x="160" y="57" fill="#6a6a7a" font-size="7" text-anchor="middle" font-family="DM Sans">state</text>
+                    <!-- State transitions -->
+                    <circle cx="80" cy="30" r="15" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1"/>
+                    <text x="80" y="33" fill="#9b72cf" font-size="8" text-anchor="middle" font-family="JetBrains Mono">q1</text>
+                    <circle cx="240" cy="30" r="15" fill="rgba(232,184,75,0.1)" stroke="#e8b84b" stroke-width="1"/>
+                    <text x="240" y="33" fill="#e8b84b" font-size="8" text-anchor="middle" font-family="JetBrains Mono">q5</text>
+                    <path d="M95,30 L140,45" stroke="#9b72cf" stroke-width="0.8" opacity="0.5" marker-end="url(#tArr)"/>
+                    <path d="M180,45 L225,30" stroke="#e8b84b" stroke-width="0.8" opacity="0.5" marker-end="url(#tArr2)"/>
+                    <defs>
+                        <marker id="tArr" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5" fill="#9b72cf"/></marker>
+                        <marker id="tArr2" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5" fill="#e8b84b"/></marker>
+                    </defs>
+                    <!-- Transition label -->
+                    <text x="160" y="170" fill="#6a6a7a" font-size="8" text-anchor="middle" font-family="DM Sans">Transition: (state, symbol) -> (new state, write, move)</text>
+                    <!-- Arrows showing move -->
+                    <path d="M145,155 L125,155" stroke="#cf7272" stroke-width="1" marker-end="url(#tArr3)"/>
+                    <path d="M175,155 L195,155" stroke="#5b8cd4" stroke-width="1" marker-end="url(#tArr4)"/>
+                    <defs>
+                        <marker id="tArr3" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5" fill="#cf7272"/></marker>
+                        <marker id="tArr4" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5" fill="#5b8cd4"/></marker>
+                    </defs>
+                    <text x="115" y="165" fill="#cf7272" font-size="7" font-family="DM Sans">L</text>
+                    <text x="200" y="165" fill="#5b8cd4" font-size="7" font-family="DM Sans">R</text>
+                    <text x="160" y="200" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Turing Machine State Diagram</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">05</span>
+    <h2>Turing Machine: Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Halting Problem</h4>
+            <p>Turing proved no algorithm can decide, for an arbitrary program and input, whether the program will halt or run forever. The proof uses a diagonal argument (like Cantor's): assuming a halting decider leads to a contradiction via self-reference.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Universal Machine</h4>
+            <p>A universal Turing machine U takes as input a description of any Turing machine M and its input, then simulates M. This is the theoretical foundation of the stored-program computer: one machine that can run any program.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Church-Turing Thesis</h4>
+            <p>The thesis asserts that Turing machines capture the intuitive notion of "effectively computable." This is not a theorem but a definition-proposal that has withstood every challenge, including quantum computing (which is faster but not more capable in terms of computability).</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Oracle Machines</h4>
+            <p>Turing introduced "oracle machines" in his PhD thesis (1938): Turing machines augmented with a black box that answers unsolvable questions. This gave rise to the study of relative computability and the arithmetical hierarchy.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">06</span>
+    <h2>Breaking Enigma</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The German Enigma machine used rotating electromechanical rotors to produce polyalphabetic substitution ciphers with approximately <span class="accent">1.6 x 10^20</span> possible settings. Each day, operators changed settings.</p>
+            <p>Turing designed the <span class="accent">Bombe</span>, an electromechanical device that exploited known-plaintext attacks (cribs) to eliminate impossible rotor settings. By war's end, Bletchley Park was reading Enigma messages routinely.</p>
+            <p>He also developed the <span class="accent">Banburismus</span> procedure for naval Enigma and contributed to breaking the even more complex Lorenz cipher used for high-level communications.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Enigma simplified -->
+                    <text x="160" y="20" fill="#4ecca3" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">Enigma Encryption Path</text>
+                    <!-- Keyboard -->
+                    <rect x="20" y="40" width="70" height="35" rx="4" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1.2"/>
+                    <text x="55" y="62" fill="#cf7272" font-size="9" text-anchor="middle" font-family="DM Sans">Keyboard</text>
+                    <!-- Plugboard -->
+                    <rect x="110" y="40" width="70" height="35" rx="4" fill="rgba(232,184,75,0.1)" stroke="#e8b84b" stroke-width="1.2"/>
+                    <text x="145" y="62" fill="#e8b84b" font-size="9" text-anchor="middle" font-family="DM Sans">Plugboard</text>
+                    <!-- Rotors -->
+                    <rect x="200" y="40" width="100" height="35" rx="4" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.2"/>
+                    <text x="250" y="55" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans">3 Rotors</text>
+                    <text x="250" y="67" fill="#6a6a7a" font-size="7" text-anchor="middle" font-family="DM Sans">(step each keypress)</text>
+                    <!-- Reflector -->
+                    <rect x="200" y="95" width="100" height="30" rx="4" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1.2"/>
+                    <text x="250" y="114" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="DM Sans">Reflector</text>
+                    <!-- Arrows -->
+                    <line x1="90" y1="57" x2="110" y2="57" stroke="#9a9a9a" stroke-width="1" marker-end="url(#eA)"/>
+                    <line x1="180" y1="57" x2="200" y2="57" stroke="#9a9a9a" stroke-width="1" marker-end="url(#eA)"/>
+                    <line x1="250" y1="75" x2="250" y2="95" stroke="#9a9a9a" stroke-width="1" marker-end="url(#eA)"/>
+                    <defs><marker id="eA" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5" fill="#9a9a9a"/></marker></defs>
+                    <!-- Return path -->
+                    <path d="M200,110 L145,110 L145,85 L90,85 L55,85 L55,75" stroke="#5b8cd4" stroke-width="1" stroke-dasharray="3,2" fill="none"/>
+                    <text x="125" y="105" fill="#5b8cd4" font-size="7" font-family="DM Sans">return path</text>
+                    <!-- Bombe -->
+                    <rect x="50" y="155" width="220" height="45" rx="6" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="1.5"/>
+                    <text x="160" y="175" fill="#4ecca3" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">The Bombe</text>
+                    <text x="160" y="190" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Tests rotor settings against known plaintext; eliminates contradictions</text>
+                    <text x="160" y="225" fill="#6a6a7a" font-size="8" text-anchor="middle" font-family="DM Sans">~158 trillion possible settings tested via logical elimination</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">07</span>
+    <h2>Enigma: Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Polish Foundations</h4>
+            <p>Polish mathematicians Rejewski, Zygalski, and Rozycki broke early Enigma versions in the 1930s. They shared their work with Britain in 1939. Turing built on their methods, adapting them for the more complex wartime machines with additional rotors and plugboard settings.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Statistical Approach</h4>
+            <p>Turing developed Bayesian statistical methods (Banburismus) to identify likely rotor settings, dramatically reducing the search space before the Bombe was applied. His use of "weight of evidence" (in decibans) anticipated information-theoretic cryptanalysis.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Colossus</h4>
+            <p>The Colossus machines (1943-44), built to break the Lorenz cipher, were among the world's first electronic digital computers. While Tommy Flowers designed the hardware, the mathematical basis came from the Bletchley Park team including Turing and Tutte.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Impact on WWII</h4>
+            <p>Historians estimate Turing's work shortened the war by at least two years and saved millions of lives. The Battle of the Atlantic, in particular, was won in part by decrypting U-boat communications. Churchill called Bletchley "the goose that laid the golden egg."</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">08</span>
+    <h2>Morphogenesis &amp; the Turing Test</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Morphogenesis (1952)</h3>
+            <p>In his final major paper, Turing proposed that biological patterns (stripes on a zebra, spots on a leopard) arise from <span class="accent">reaction-diffusion systems</span>: two chemicals diffusing at different rates can create stable spatial patterns from initially uniform conditions.</p>
+            <p>This was remarkably prescient. Turing patterns have been confirmed experimentally in chemical systems (CIMA reaction) and implicated in biological patterning from fish pigmentation to digit formation.</p>
+        </div>
+        <div>
+            <h3>The Turing Test (1950)</h3>
+            <p>In "Computing Machinery and Intelligence," Turing replaced the question "Can machines think?" with an operational test: a machine is intelligent if a human interrogator cannot distinguish it from a human through text conversation.</p>
+            <p>This "imitation game" launched the field of AI and remains the most famous benchmark in philosophy of mind, though modern AI has complicated the picture.</p>
+            <p><span class="tag green">Reaction-Diffusion</span> <span class="tag amber">Artificial Intelligence</span> <span class="tag blue">Philosophy of Mind</span></p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">09</span>
+    <h2>The Method</h2>
+    <div class="separator"></div>
+    <p style="max-width:85%;margin:0 auto 0.5em auto;">Turing combined mathematical abstraction with practical engineering and a willingness to cross disciplinary boundaries. He thought by imagining concrete processes and then abstracting.</p>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Question</h4>
+            <p>What can be computed? What is intelligence?</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Model</h4>
+            <p>Imagine a human following rules; abstract to a machine</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Prove</h4>
+            <p>Derive fundamental results (halting problem, universality)</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-blue">Build</h4>
+            <p>Design actual machines (Bombe, ACE computer)</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">10</span>
+    <h2>Connections &amp; Collaborations</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="300" cy="140" r="30" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="2"/>
+            <text x="300" y="137" fill="#4ecca3" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">Alan</text>
+            <text x="300" y="149" fill="#4ecca3" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">Turing</text>
+            <circle cx="120" cy="70" r="24" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1.5"/>
+            <text x="120" y="67" fill="#9b72cf" font-size="8" text-anchor="middle" font-family="DM Sans">Alonzo</text>
+            <text x="120" y="78" fill="#9b72cf" font-size="8" text-anchor="middle" font-family="DM Sans">Church</text>
+            <line x1="145" y1="82" x2="272" y2="128" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+            <text x="180" y="88" fill="#6a6a7a" font-size="7" font-family="DM Sans">PhD advisor</text>
+            <circle cx="480" cy="70" r="24" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="480" y="67" fill="#5b8cd4" font-size="8" text-anchor="middle" font-family="DM Sans">John von</text>
+            <text x="480" y="78" fill="#5b8cd4" font-size="8" text-anchor="middle" font-family="DM Sans">Neumann</text>
+            <line x1="456" y1="82" x2="328" y2="128" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+            <text x="405" y="88" fill="#6a6a7a" font-size="7" font-family="DM Sans">Mutual influence</text>
+            <circle cx="120" cy="210" r="24" fill="rgba(232,184,75,0.1)" stroke="#e8b84b" stroke-width="1.5"/>
+            <text x="120" y="207" fill="#e8b84b" font-size="8" text-anchor="middle" font-family="DM Sans">Max</text>
+            <text x="120" y="218" fill="#e8b84b" font-size="8" text-anchor="middle" font-family="DM Sans">Newman</text>
+            <line x1="145" y1="200" x2="272" y2="152" stroke="#e8b84b" stroke-width="1" opacity="0.5"/>
+            <text x="180" y="195" fill="#6a6a7a" font-size="7" font-family="DM Sans">Cambridge mentor</text>
+            <circle cx="480" cy="210" r="24" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="480" y="207" fill="#cf7272" font-size="8" text-anchor="middle" font-family="DM Sans">Claude</text>
+            <text x="480" y="218" fill="#cf7272" font-size="8" text-anchor="middle" font-family="DM Sans">Shannon</text>
+            <line x1="456" y1="200" x2="328" y2="152" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+            <text x="405" y="195" fill="#6a6a7a" font-size="7" font-family="DM Sans">Met at Bell Labs</text>
+        </svg>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">11</span>
+    <h2>Persecution &amp; Tragedy</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent-rose">Criminal Prosecution</h4>
+            <p>In 1952, Turing reported a burglary and, during the investigation, acknowledged a sexual relationship with a man. He was charged with "gross indecency" under the same law that had convicted Oscar Wilde. He chose chemical castration over prison.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Loss of Security Clearance</h4>
+            <p>His conviction stripped him of his security clearance, ending his ability to work for GCHQ on cryptography. The man who had been essential to winning the war was now considered a security risk by the state he had helped save.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Death (1954)</h4>
+            <p>On June 7, 1954, Turing was found dead from cyanide poisoning. A half-eaten apple lay beside him. The inquest ruled suicide, though some have questioned this conclusion. He was 41 years old.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Posthumous Pardon</h4>
+            <p>In 2009, Prime Minister Gordon Brown issued a public apology. In 2013, Queen Elizabeth II granted a Royal Pardon. In 2017, the "Turing Law" posthumously pardoned all men convicted of historical homosexuality offences.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">12</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <ul>
+                <li>The <span class="accent">Turing machine</span> is the foundational model of computation, defining what "computable" means</li>
+                <li>The <span class="accent">halting problem</span> is the prototype for all undecidability results in computer science</li>
+                <li><span class="accent">Computability theory</span> (recursion theory) is a major branch of mathematical logic</li>
+                <li>The <span class="accent">Turing test</span> launched artificial intelligence as a field</li>
+            </ul>
+        </div>
+        <div>
+            <ul>
+                <li><span class="accent">Turing patterns</span> in morphogenesis are confirmed in biology and chemistry</li>
+                <li>The <span class="accent">ACE computer</span> design influenced early British computing</li>
+                <li>The <span class="accent">Turing Award</span> (ACM) is the highest honor in computer science</li>
+                <li>His face appears on the Bank of England 50-pound note (2021)</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">13</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">All of Computing</h4>
+            <p>Every computer, phone, and smart device implements Turing's universal machine concept. The entire digital world rests on his theoretical foundation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Cryptography</h4>
+            <p>Modern cryptography descends from Bletchley Park. Turing's statistical methods for codebreaking anticipate Bayesian approaches now used in signal intelligence worldwide.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Developmental Biology</h4>
+            <p>Turing patterns explain pigmentation in fish, digit formation in limb buds, and hair follicle spacing. His reaction-diffusion model is now a standard tool in mathematical biology.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">AI &amp; Machine Learning</h4>
+            <p>The Turing test remains a cultural touchstone for AI. His 1950 paper anticipated neural networks, genetic algorithms, and machine learning decades before their development.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Software Verification</h4>
+            <p>The halting problem's undecidability sets fundamental limits on what automated tools can verify about programs, shaping the design of programming languages and verification tools.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Materials Science</h4>
+            <p>Turing instabilities in reaction-diffusion systems are used to design self-organizing nanostructures and pattern functional materials at the microscale.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">14</span>
+    <h2>Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50" y1="160" x2="650" y2="160" stroke="#2a2a3a" stroke-width="2"/>
+            <circle cx="80" cy="160" r="5" fill="#4ecca3"/>
+            <text x="80" y="145" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1912</text>
+            <text x="80" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Born in London</text>
+
+            <circle cx="185" cy="160" r="5" fill="#e8b84b"/>
+            <text x="185" y="145" fill="#e8b84b" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1936</text>
+            <text x="185" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">On Computable</text>
+            <text x="185" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Numbers</text>
+
+            <circle cx="290" cy="160" r="5" fill="#cf7272"/>
+            <text x="290" y="145" fill="#cf7272" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1940</text>
+            <text x="290" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Bombe breaks</text>
+            <text x="290" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Enigma</text>
+
+            <circle cx="395" cy="160" r="5" fill="#5b8cd4"/>
+            <text x="395" y="145" fill="#5b8cd4" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1950</text>
+            <text x="395" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Turing test</text>
+
+            <circle cx="500" cy="160" r="5" fill="#9b72cf"/>
+            <text x="500" y="145" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1952</text>
+            <text x="500" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Morphogenesis</text>
+            <text x="500" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">& prosecution</text>
+
+            <circle cx="600" cy="160" r="5" fill="#6a6a7a"/>
+            <text x="600" y="145" fill="#6a6a7a" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1954</text>
+            <text x="600" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Dies (age 41)</text>
+        </svg>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">15</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Alan Turing: The Enigma</h4>
+            <p>Andrew Hodges (1983). The definitive biography, combining mathematical depth with personal narrative. The basis for the film "The Imitation Game."</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Turing's Cathedral</h4>
+            <p>George Dyson (2012). The story of how Turing's ideas were implemented in the first computers at the IAS, weaving together the histories of computing and the bomb.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">On Computable Numbers (1936)</h4>
+            <p>Turing's original paper. Remarkably readable for a foundational work. Available freely online. Every computer scientist should read it at least once.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">The Annotated Turing</h4>
+            <p>Charles Petzold (2008). A line-by-line walkthrough of "On Computable Numbers" with extensive commentary, making the original paper accessible to modern readers.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;">
+        <div class="mandala-container">
+            <svg viewBox="0 0 140 140">
+                <rect x="40" y="60" width="20" height="20" fill="none" stroke="#4ecca3" stroke-width="0.5" opacity="0.3"/>
+                <rect x="60" y="60" width="20" height="20" fill="none" stroke="#4ecca3" stroke-width="0.5" opacity="0.3"/>
+                <rect x="80" y="60" width="20" height="20" fill="none" stroke="#4ecca3" stroke-width="0.5" opacity="0.4"/>
+                <circle cx="70" cy="70" r="4" fill="#4ecca3" opacity="0.5"/>
+            </svg>
+        </div>
+        <div class="quote-box" style="max-width:70%;">
+            <p>"We can only see a short distance ahead, but we can see plenty there that needs to be done."</p>
+            <span class="attribution">&mdash; Alan Turing, "Computing Machinery and Intelligence," 1950</span>
+        </div>
+        <div class="separator" style="margin-top:1em;"></div>
+        <p style="color:var(--text-muted);font-size:0.38em;margin-top:0.5em;">1912 &ndash; 1954</p>
+    </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

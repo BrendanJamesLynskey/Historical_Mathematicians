@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Euclid — The Elements & the Axiomatic Method</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #161622;
+    --accent: #5b8cd4;
+    --accent-amber: #d4a053;
+    --accent-green: #4ecca3;
+    --accent-purple: #9b72cf;
+    --accent-rose: #cf7272;
+    --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3;
+    --text-secondary: #9a9a9a;
+    --text-muted: #6a6a7a;
+    --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Geometric construction motif -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#5b8cd4" stroke-width="1" opacity="0.3"/>
+            <line x1="20" y1="100" x2="180" y2="100" stroke="#5b8cd4" stroke-width="0.8" opacity="0.3"/>
+            <line x1="100" y1="20" x2="100" y2="180" stroke="#5b8cd4" stroke-width="0.8" opacity="0.3"/>
+            <!-- Equilateral triangle inscribed -->
+            <polygon points="100,24 166,148 34,148" fill="none" stroke="#5b8cd4" stroke-width="1.2" opacity="0.6"/>
+            <!-- Square inscribed -->
+            <rect x="43" y="43" width="114" height="114" fill="none" stroke="#5b8cd4" stroke-width="0.8" opacity="0.4" transform="rotate(45,100,100)"/>
+        </svg>
+    </div>
+    <h1>Euclid</h1>
+    <p class="subtitle">c. 325 -- 265 BC &nbsp;|&nbsp; The Elements & the Axiomatic Method</p>
+    <div class="separator"></div>
+    <p style="max-width:60%;margin:0.4em auto;text-align:center;font-size:0.48em;color:var(--text-muted);">The mathematician who organized all of Greek geometry into a single <span class="accent">deductive system</span> that defined mathematical rigor for over two millennia</p>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; BIOGRAPHY</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Almost nothing is known about Euclid's personal life. He was active in <strong class="accent">Alexandria</strong> during the reign of <strong>Ptolemy I Soter</strong> (323--283 BC), who founded the great Library and Museum of Alexandria.</p>
+            <p>The most commonly accepted account, from Proclus (5th century AD), places him as younger than Plato's students but older than Archimedes. He likely studied at <strong class="accent-purple">Plato's Academy</strong> in Athens before moving to Alexandria.</p>
+            <p>His name suggests Greek origin, but his birthplace is unknown. He has sometimes been confused with <strong>Euclid of Megara</strong>, an earlier philosopher -- an error perpetuated for centuries.</p>
+            <p>What we know of Euclid comes entirely through his works and a handful of anecdotes. His mathematics speaks where biography is silent.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Alexandria</h4>
+                <p>Founded by Alexander the Great in 331 BC, Alexandria became the intellectual capital of the Hellenistic world. Its Library held perhaps 400,000 scrolls -- the greatest repository of knowledge in antiquity.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">The Famous Anecdote</h4>
+                <p>When Ptolemy asked if there was a shorter path to geometry than the Elements, Euclid replied: "There is no royal road to geometry." The story may be apocryphal but captures the work's uncompromising rigor.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-green">Other Works</h4>
+                <p>Beyond the Elements, Euclid wrote on optics, conic sections, loci, divisions of figures, and musical harmony. Only a few of these survive.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 &mdash; BIOGRAPHY</span>
+    <h2>Career & the Elements</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Euclid's masterwork, the <strong class="accent">Elements</strong> (<em>Stoicheia</em>), is a compilation and systematization of the mathematical knowledge of his time, organized into <strong>13 books</strong> containing <strong>465 propositions</strong>.</p>
+            <p>It is not primarily original research. Rather, Euclid's genius was in <strong class="accent-amber">organization and logical structure</strong>: starting from a minimal set of definitions, postulates, and common notions, every proposition is derived through rigorous deduction.</p>
+            <p>The Elements was the most widely published book after the Bible until the 20th century, with over <strong>1,000 editions</strong> since the invention of printing. It was the standard mathematics textbook in Europe for over 2,000 years.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">The 13 Books</h4>
+                <p>I-IV: Plane geometry. V-VI: Proportion (Eudoxus). VII-IX: Number theory. X: Incommensurables. XI-XIII: Solid geometry, culminating in the five Platonic solids.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">Euclid the Teacher</h4>
+                <p>Another anecdote: when a student asked what profit he would gain from geometry, Euclid ordered a slave to give the student a coin, "since he must make a profit from what he learns." Mathematics is pursued for its own sake.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Transmission</h4>
+                <p>The Elements survived through Arabic translations (especially by al-Hajjaj and Ishaq-Thabit), then reached medieval Europe via Adelard of Bath (c. 1120) and Campanus (c. 1260).</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <p style="max-width:80%;margin:0 auto 0.5em;text-align:center;">Euclid worked at the dawn of the <strong class="accent">Hellenistic Age</strong>, when Greek culture spread across the Mediterranean and Near East.</p>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Pre-Euclidean Elements</h4>
+            <p>Hippocrates of Chios (c. 440 BC) wrote the first known "Elements," followed by Theudius of Magnesia. Euclid's version superseded all predecessors, which are now lost.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Alexandrian Context</h4>
+            <p>Ptolemy I's patronage created an unprecedented institution: a state-funded research center with the Library. Euclid was likely its first great mathematician, setting the intellectual standard.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Accumulated Knowledge</h4>
+            <p>By 300 BC, Greek mathematics included: Pythagorean number theory, Eudoxus' proportions and exhaustion, Theaetetus' work on irrationals and regular solids, and extensive results in plane geometry.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Philosophical Background</h4>
+            <p>Aristotle's Posterior Analytics (c. 350 BC) described how a deductive science should be organized: from definitions and axioms, derive theorems. Euclid implemented this vision for mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">The Need for Rigor</h4>
+            <p>The crises of irrationals and Zeno's paradoxes demanded a secure logical foundation. The Elements provided exactly this: every step justified, every assumption explicit (mostly).</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Successors in Alexandria</h4>
+            <p>After Euclid came Archimedes, Apollonius, Eratosthenes, and later Ptolemy (the astronomer) and Diophantus. Euclid established the mathematical culture that nourished them all.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 5: The Five Postulates with SVG -->
+<section>
+    <span class="section-number">04 &mdash; CORE CONTRIBUTION</span>
+    <h2>The Five Postulates</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The Elements begins with <strong>23 definitions</strong>, <strong>5 postulates</strong>, and <strong>5 common notions</strong>. The postulates are the foundational assumptions:</p>
+            <ul>
+                <li><strong class="accent">P1:</strong> A straight line can be drawn between any two points</li>
+                <li><strong class="accent-amber">P2:</strong> A finite line can be extended indefinitely</li>
+                <li><strong class="accent-green">P3:</strong> A circle can be drawn with any center and radius</li>
+                <li><strong class="accent-purple">P4:</strong> All right angles are equal</li>
+                <li><strong class="accent-rose">P5:</strong> If a line crossing two lines makes interior angles on one side summing to less than two right angles, the lines meet on that side</li>
+            </ul>
+            <p>The <strong class="accent-rose">Fifth Postulate</strong> (the Parallel Postulate) is famously more complex than the others. Attempts to prove it from the first four led, 2000 years later, to the discovery of <strong>non-Euclidean geometry</strong>.</p>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 360 420" xmlns="http://www.w3.org/2000/svg">
+                <!-- P1: Line between two points -->
+                <text x="15" y="20" fill="#5b8cd4" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">P1</text>
+                <circle cx="60" cy="35" r="4" fill="#5b8cd4"/>
+                <circle cx="200" cy="35" r="4" fill="#5b8cd4"/>
+                <line x1="60" y1="35" x2="200" y2="35" stroke="#5b8cd4" stroke-width="1.5"/>
+                <!-- P2: Line extended -->
+                <text x="15" y="75" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">P2</text>
+                <line x1="60" y1="90" x2="170" y2="90" stroke="#d4a053" stroke-width="1.5"/>
+                <line x1="170" y1="90" x2="320" y2="90" stroke="#d4a053" stroke-width="1.5" stroke-dasharray="5,3"/>
+                <polygon points="318,86 326,90 318,94" fill="#d4a053"/>
+                <!-- P3: Circle -->
+                <text x="15" y="130" fill="#4ecca3" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">P3</text>
+                <circle cx="130" cy="155" r="35" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
+                <circle cx="130" cy="155" r="3" fill="#4ecca3"/>
+                <line x1="130" y1="155" x2="165" y2="155" stroke="#4ecca3" stroke-width="1" stroke-dasharray="3,2"/>
+                <text x="145" y="150" fill="#4ecca3" font-family="'Playfair Display',serif" font-size="10" font-style="italic">r</text>
+                <!-- P4: Right angles -->
+                <text x="15" y="210" fill="#9b72cf" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">P4</text>
+                <line x1="60" y1="245" x2="160" y2="245" stroke="#9b72cf" stroke-width="1.5"/>
+                <line x1="110" y1="245" x2="110" y2="210" stroke="#9b72cf" stroke-width="1.5"/>
+                <rect x="110" y="230" width="12" height="12" fill="none" stroke="#9b72cf" stroke-width="1" transform="translate(0,3)"/>
+                <text x="180" y="235" fill="#9b72cf" font-family="'DM Sans',sans-serif" font-size="10">=</text>
+                <line x1="210" y1="245" x2="310" y2="245" stroke="#9b72cf" stroke-width="1.5"/>
+                <line x1="260" y1="245" x2="260" y2="210" stroke="#9b72cf" stroke-width="1.5"/>
+                <rect x="260" y="230" width="12" height="12" fill="none" stroke="#9b72cf" stroke-width="1" transform="translate(0,3)"/>
+                <!-- P5: Parallel postulate -->
+                <text x="15" y="280" fill="#cf7272" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">P5</text>
+                <line x1="40" y1="310" x2="320" y2="310" stroke="#6a6a7a" stroke-width="1.5"/>
+                <line x1="80" y1="340" x2="200" y2="275" stroke="#cf7272" stroke-width="1.5"/>
+                <line x1="160" y1="340" x2="290" y2="275" stroke="#cf7272" stroke-width="1.5"/>
+                <!-- Angle arcs -->
+                <path d="M 130,310 A 20,20 0 0,1 125,295" fill="none" stroke="#d4a053" stroke-width="1"/>
+                <text x="115" y="303" fill="#d4a053" font-family="'Playfair Display',serif" font-size="9" font-style="italic">&alpha;</text>
+                <path d="M 210,310 A 20,20 0 0,1 208,295" fill="none" stroke="#d4a053" stroke-width="1"/>
+                <text x="198" y="303" fill="#d4a053" font-family="'Playfair Display',serif" font-size="9" font-style="italic">&beta;</text>
+                <!-- Intersection point (dotted extension) -->
+                <line x1="200" y1="275" x2="260" y2="250" stroke="#cf7272" stroke-width="1" stroke-dasharray="3,2"/>
+                <line x1="290" y1="275" x2="260" y2="250" stroke="#cf7272" stroke-width="1" stroke-dasharray="3,2"/>
+                <circle cx="260" cy="250" r="3" fill="#cf7272"/>
+                <text x="40" y="370" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="10" font-style="italic">If &alpha; + &beta; &lt; 180&deg;, the lines meet on that side</text>
+                <!-- Caption -->
+                <text x="40" y="400" fill="#cf7272" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Denying P5 &rarr; non-Euclidean geometry (Lobachevsky, Riemann)</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 6: Postulates Deeper Dive -->
+<section>
+    <span class="section-number">05 &mdash; DEEPER DIVE</span>
+    <h2>The Parallel Postulate & Its Consequences</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent-rose">2000 Years of Attempts</h4>
+            <p>Ptolemy, Proclus, Omar Khayyam, Saccheri, Legendre, and many others tried to prove P5 from P1-P4. All failed -- because it is genuinely independent. Its negation leads to consistent alternative geometries.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Hyperbolic Geometry</h4>
+            <p>Lobachevsky (1829) and Bolyai (1832) independently showed: if through a point not on a line there are MULTIPLE parallels, you get a consistent geometry with angle sums less than 180&deg; and no similar triangles.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Elliptic Geometry</h4>
+            <p>Riemann (1854) showed: if there are NO parallel lines (all lines meet), you get the geometry of a sphere, where angle sums exceed 180&deg; and the shortest paths are great circles.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Einstein's Revolution</h4>
+            <p>General relativity (1915) revealed that physical space is non-Euclidean: mass curves spacetime. The geometry near a black hole is dramatically non-Euclidean. Euclid's P5 is a physical assumption, not a logical necessity.</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"I have made such wonderful discoveries that I am myself lost in astonishment; out of nothing I have created a strange new world."</p>
+        <span class="attribution">-- J&aacute;nos Bolyai, on discovering non-Euclidean geometry (1823)</span>
+    </div>
+</section>
+
+<!-- SLIDE 7: The Euclidean Algorithm with SVG -->
+<section>
+    <span class="section-number">06 &mdash; CORE CONTRIBUTION</span>
+    <h2>The Euclidean Algorithm</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Proposition VII.2 of the Elements presents an algorithm for finding the <strong class="accent">greatest common divisor</strong> (GCD) of two numbers. It is the oldest known non-trivial algorithm still in daily use.</p>
+            <p>The method: repeatedly replace the larger number with the remainder when dividing by the smaller. When the remainder is zero, the last non-zero remainder is the GCD.</p>
+            <p><strong class="accent-amber">Example:</strong> GCD(252, 105)</p>
+            <ul>
+                <li>252 = 2 &times; 105 + <strong class="accent-green">42</strong></li>
+                <li>105 = 2 &times; 42 + <strong class="accent-green">21</strong></li>
+                <li>42 = 2 &times; 21 + <strong class="accent-rose">0</strong></li>
+            </ul>
+            <p>Therefore GCD(252, 105) = <strong class="accent">21</strong></p>
+            <p>The algorithm terminates because the remainders form a strictly decreasing sequence of non-negative integers -- the first explicit use of the <strong>well-ordering principle</strong>.</p>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 360 380" xmlns="http://www.w3.org/2000/svg">
+                <text x="180" y="20" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans',sans-serif" font-size="13" font-weight="700">GCD(252, 105)</text>
+                <!-- Step 1 -->
+                <rect x="30" y="40" width="300" height="45" fill="var(--bg-card)" stroke="#2a2a3a" stroke-width="1" rx="6"/>
+                <text x="50" y="60" fill="#5b8cd4" font-family="'JetBrains Mono',monospace" font-size="12">252 = 2 &times; 105 + 42</text>
+                <text x="50" y="78" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="10">remainder = 42</text>
+                <rect x="280" y="50" width="40" height="24" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1" rx="4"/>
+                <text x="300" y="67" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono',monospace" font-size="11">42</text>
+
+                <!-- Arrow -->
+                <line x1="180" y1="85" x2="180" y2="100" stroke="#6a6a7a" stroke-width="1"/>
+                <polygon points="176,98 180,106 184,98" fill="#6a6a7a"/>
+
+                <!-- Step 2 -->
+                <rect x="30" y="110" width="300" height="45" fill="var(--bg-card)" stroke="#2a2a3a" stroke-width="1" rx="6"/>
+                <text x="50" y="130" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="12">105 = 2 &times; 42 + 21</text>
+                <text x="50" y="148" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="10">remainder = 21</text>
+                <rect x="280" y="120" width="40" height="24" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1" rx="4"/>
+                <text x="300" y="137" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono',monospace" font-size="11">21</text>
+
+                <!-- Arrow -->
+                <line x1="180" y1="155" x2="180" y2="170" stroke="#6a6a7a" stroke-width="1"/>
+                <polygon points="176,168 180,176 184,168" fill="#6a6a7a"/>
+
+                <!-- Step 3 -->
+                <rect x="30" y="180" width="300" height="45" fill="var(--bg-card)" stroke="#2a2a3a" stroke-width="1" rx="6"/>
+                <text x="50" y="200" fill="#4ecca3" font-family="'JetBrains Mono',monospace" font-size="12">42 = 2 &times; 21 + 0</text>
+                <text x="50" y="218" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="10">remainder = 0 &rarr; DONE</text>
+                <rect x="280" y="190" width="40" height="24" fill="rgba(207,114,114,0.15)" stroke="#cf7272" stroke-width="1" rx="4"/>
+                <text x="300" y="207" text-anchor="middle" fill="#cf7272" font-family="'JetBrains Mono',monospace" font-size="11">0</text>
+
+                <!-- Result -->
+                <rect x="80" y="250" width="200" height="40" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="2" rx="8"/>
+                <text x="180" y="275" text-anchor="middle" fill="#5b8cd4" font-family="'Playfair Display',serif" font-size="16" font-weight="700">GCD = 21</text>
+
+                <!-- Visual: bar representation -->
+                <text x="30" y="320" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="10">252 as multiples of 21:</text>
+                <rect x="30" y="330" width="252" height="12" fill="rgba(91,140,212,0.15)" stroke="#5b8cd4" stroke-width="0.5" rx="2"/>
+                <!-- 12 segments of 21 -->
+                <line x1="51" y1="330" x2="51" y2="342" stroke="#5b8cd4" stroke-width="0.5" opacity="0.4"/>
+                <line x1="72" y1="330" x2="72" y2="342" stroke="#5b8cd4" stroke-width="0.5" opacity="0.4"/>
+                <line x1="93" y1="330" x2="93" y2="342" stroke="#5b8cd4" stroke-width="0.5" opacity="0.4"/>
+                <line x1="114" y1="330" x2="114" y2="342" stroke="#5b8cd4" stroke-width="0.5" opacity="0.4"/>
+                <line x1="135" y1="330" x2="135" y2="342" stroke="#5b8cd4" stroke-width="0.5" opacity="0.4"/>
+                <line x1="156" y1="330" x2="156" y2="342" stroke="#5b8cd4" stroke-width="0.5" opacity="0.4"/>
+                <line x1="177" y1="330" x2="177" y2="342" stroke="#5b8cd4" stroke-width="0.5" opacity="0.4"/>
+                <line x1="198" y1="330" x2="198" y2="342" stroke="#5b8cd4" stroke-width="0.5" opacity="0.4"/>
+                <line x1="219" y1="330" x2="219" y2="342" stroke="#5b8cd4" stroke-width="0.5" opacity="0.4"/>
+                <line x1="240" y1="330" x2="240" y2="342" stroke="#5b8cd4" stroke-width="0.5" opacity="0.4"/>
+                <line x1="261" y1="330" x2="261" y2="342" stroke="#5b8cd4" stroke-width="0.5" opacity="0.4"/>
+                <text x="296" y="341" fill="#5b8cd4" font-family="'JetBrains Mono',monospace" font-size="9">12&times;21</text>
+                <text x="30" y="365" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="10">105 as multiples of 21:</text>
+                <rect x="30" y="370" width="105" height="12" fill="rgba(212,160,83,0.15)" stroke="#d4a053" stroke-width="0.5" rx="2"/>
+                <text x="150" y="381" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="9">5&times;21</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 8: Algorithm Deeper Dive -->
+<section>
+    <span class="section-number">07 &mdash; DEEPER DIVE</span>
+    <h2>The Algorithm's Legacy</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Computational Complexity</h4>
+            <p>The Euclidean algorithm runs in O(log(min(a,b))) steps -- remarkably efficient. Lam&eacute; proved in 1844 that the worst case occurs when inputs are consecutive Fibonacci numbers. It is the first algorithm whose complexity was analyzed.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Extended Euclidean Algorithm</h4>
+            <p>The extended version also finds integers x, y such that ax + by = GCD(a,b). This is fundamental to modular arithmetic, solving linear Diophantine equations, and computing modular inverses.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">RSA Cryptography</h4>
+            <p>The RSA encryption system uses the extended Euclidean algorithm to compute private keys. Every secure internet connection (HTTPS) relies on this 2300-year-old algorithm.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Continued Fractions</h4>
+            <p>The Euclidean algorithm generates continued fraction expansions. The convergents give the best rational approximations to irrational numbers -- connecting number theory to approximation theory.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 9: Infinitude of Primes -->
+<section>
+    <span class="section-number">08 &mdash; CORE CONTRIBUTION</span>
+    <h2>Infinitely Many Primes</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Proposition IX.20 of the Elements contains one of the most beautiful proofs in all of mathematics: <strong class="accent">there are infinitely many prime numbers</strong>.</p>
+            <p><strong>The proof:</strong> Suppose there are only finitely many primes: <em>p</em><sub>1</sub>, <em>p</em><sub>2</sub>, ..., <em>p</em><sub>n</sub>. Form the number:</p>
+            <p style="text-align:center;font-size:0.7em;color:var(--accent);font-family:'Playfair Display',serif;"><em>N</em> = <em>p</em><sub>1</sub> &times; <em>p</em><sub>2</sub> &times; ... &times; <em>p</em><sub>n</sub> + 1</p>
+            <p><em>N</em> is not divisible by any <em>p<sub>i</sub></em> (it leaves remainder 1). So either <em>N</em> is itself prime, or it has a prime factor not in our list. Either way -- <strong class="accent-rose">contradiction</strong>.</p>
+            <p>This proof is a paradigm of mathematical elegance: a profound result established by elementary means. It has inspired countless variations and generalizations.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">Euler's Extension</h4>
+                <p>Euler proved the sum of reciprocals of primes diverges: 1/2 + 1/3 + 1/5 + 1/7 + ... = &infin;. This gives a "quantitative" infinity of primes and led to analytic number theory.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">Dirichlet's Theorem</h4>
+                <p>There are infinitely many primes in any arithmetic progression a, a+d, a+2d, ... where GCD(a,d)=1. This deep result (1837) generalizes Euclid's theorem using L-functions.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Unsolved Problems</h4>
+                <p>Are there infinitely many twin primes (p, p+2)? Infinitely many Mersenne primes (2^p-1)? These remain open, showing that Euclid's simple question still drives research.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 10: The Method -->
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>The Axiomatic Method</h2>
+    <div class="separator"></div>
+    <p style="max-width:80%;margin:0 auto 0.5em;text-align:center;">Euclid's greatest contribution is not any single theorem but the <strong class="accent">method itself</strong>: organize a discipline as a deductive system from explicit foundations.</p>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Define</h4>
+            <p>State primitive terms: point, line, circle</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-amber">Postulate</h4>
+            <p>State unprovable assumptions</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-green">Construct</h4>
+            <p>Build figures using only postulates</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-purple">Prove</h4>
+            <p>Derive each theorem from prior results</p>
+        </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.5em;">
+        <div class="card">
+            <h4 class="accent">Strengths</h4>
+            <p>The axiomatic method makes all assumptions visible, enables checking of each logical step, and reveals which axioms a theorem depends on. It is the gold standard for mathematical rigor and has been extended to physics, economics, and computer science.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Gaps in the Elements</h4>
+            <p>Modern analysis reveals unstated assumptions: Euclid relies on visual intuition (e.g., that circles that "look like" they intersect actually do). Hilbert's 1899 axioms for geometry filled these gaps, requiring 20 axioms to make Euclid fully rigorous.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 11: Connections & Influence -->
+<section>
+    <span class="section-number">10 &mdash; CONNECTIONS</span>
+    <h2>Connections & Influence</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 800 370" xmlns="http://www.w3.org/2000/svg">
+            <!-- Central node -->
+            <circle cx="400" cy="185" r="45" fill="rgba(91,140,212,0.15)" stroke="#5b8cd4" stroke-width="2"/>
+            <text x="400" y="180" text-anchor="middle" fill="#5b8cd4" font-family="'Playfair Display',serif" font-size="14" font-weight="700">Euclid</text>
+            <text x="400" y="197" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="9">c. 325-265 BC</text>
+            <!-- Predecessors -->
+            <line x1="280" y1="80" x2="365" y2="155" stroke="#d4a053" stroke-width="1.2" opacity="0.5"/>
+            <circle cx="240" cy="55" r="32" fill="rgba(212,160,83,0.1)" stroke="#d4a053" stroke-width="1.5"/>
+            <text x="240" y="52" text-anchor="middle" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Eudoxus</text>
+            <text x="240" y="67" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Books V, XII</text>
+
+            <line x1="155" y1="135" x2="358" y2="175" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+            <circle cx="115" cy="125" r="32" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1.5"/>
+            <text x="115" y="122" text-anchor="middle" fill="#9b72cf" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Theaetetus</text>
+            <text x="115" y="137" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Book X, XIII</text>
+
+            <line x1="170" y1="245" x2="360" y2="200" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+            <circle cx="135" cy="260" r="32" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="135" y="257" text-anchor="middle" fill="#cf7272" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Aristotle</text>
+            <text x="135" y="272" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Logic framework</text>
+
+            <!-- Successors -->
+            <line x1="445" y1="165" x2="570" y2="70" stroke="#4ecca3" stroke-width="1.2" opacity="0.5"/>
+            <circle cx="610" cy="50" r="35" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="610" y="47" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Archimedes</text>
+            <text x="610" y="62" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Extended methods</text>
+
+            <line x1="445" y1="190" x2="580" y2="175" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+            <circle cx="620" cy="170" r="32" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="620" y="167" text-anchor="middle" fill="#cf7272" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Apollonius</text>
+            <text x="620" y="182" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Conics</text>
+
+            <!-- Later influence -->
+            <line x1="430" y1="225" x2="540" y2="310" stroke="#5b8cd4" stroke-width="1" opacity="0.3" stroke-dasharray="4,3"/>
+            <circle cx="570" cy="330" r="32" fill="rgba(91,140,212,0.08)" stroke="#5b8cd4" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="570" y="325" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Hilbert</text>
+            <text x="570" y="340" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">1899 axioms</text>
+
+            <line x1="370" y1="225" x2="300" y2="340" stroke="#d4a053" stroke-width="1" opacity="0.3" stroke-dasharray="4,3"/>
+            <circle cx="275" cy="355" r="30" fill="rgba(212,160,83,0.08)" stroke="#d4a053" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="275" y="352" text-anchor="middle" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Newton</text>
+            <text x="275" y="367" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Principia style</text>
+        </svg>
+    </div>
+</section>
+
+<!-- SLIDE 12: Rivalry & Controversy -->
+<section>
+    <span class="section-number">11 &mdash; CONTROVERSY</span>
+    <h2>Gaps, Debates & the Parallel Postulate</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The Elements was revered for two millennia, but modern scrutiny has revealed significant <strong class="accent-rose">logical gaps</strong>:</p>
+            <ul>
+                <li><strong>Proposition I.1</strong> (constructing an equilateral triangle) assumes two circles intersect, but no postulate guarantees this</li>
+                <li>Euclid uses "<strong>superposition</strong>" (placing one figure atop another) without axiomatizing it</li>
+                <li>Many proofs rely on <strong>visual intuition</strong> about "betweenness" and ordering of points on a line</li>
+            </ul>
+            <p>These gaps do not diminish the achievement -- they show how deep the foundations of geometry really are. It took Hilbert, Birkhoff, and Tarski to axiomatize geometry completely.</p>
+            <p>The greatest controversy remains the <strong class="accent">Fifth Postulate</strong>. Its apparent complexity compared to the other four led to the longest and most productive failed research program in mathematical history.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Hilbert's Axioms (1899)</h4>
+                <p>Hilbert identified 20 axioms organized into five groups (incidence, order, congruence, continuity, parallelism) needed to make Euclidean geometry fully rigorous. He showed each is independent.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">The Compiler vs. Creator Debate</h4>
+                <p>Was Euclid a great original mathematician or "merely" a brilliant organizer? The answer is likely both, but his organizational genius was itself a profound mathematical contribution.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-green">Islamic Contributions</h4>
+                <p>Arabic mathematicians like al-Nayrizi, Omar Khayyam, and Nasir al-Din al-Tusi made major contributions to understanding the Elements, filling gaps and attempting the parallel postulate -- work that directly influenced Saccheri and the discovery of non-Euclidean geometry.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 13: Legacy in Modern Mathematics -->
+<section>
+    <span class="section-number">12 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Axiomatic Method</h4>
+            <p>Every branch of modern mathematics is built axiomatically: groups, rings, fields, topological spaces, probability spaces. Euclid's approach -- start from axioms, derive everything -- is the universal method.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Formal Verification</h4>
+            <p>Computer proof assistants (Lean, Coq, Isabelle) mechanize Euclid's vision: every step must be justified from axioms. Entire branches of mathematics have been formally verified this way.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Number Theory</h4>
+            <p>The Euclidean algorithm, prime factorization, and the infinitude of primes remain cornerstones. The algorithm is essential in cryptography, and prime theory connects to the Riemann Hypothesis.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Non-Euclidean Geometry</h4>
+            <p>The study of the parallel postulate birthed hyperbolic and elliptic geometry, differential geometry, and ultimately general relativity. Euclid's postulate showed what role axioms play.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Mathematical Education</h4>
+            <p>For over 2000 years, learning mathematics meant studying the Elements. Even today, high school geometry courses follow Euclid's logical progression, and proof-writing courses teach his method.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Computer Science</h4>
+            <p>The Euclidean algorithm is taught in every algorithms course. Euclid's constructive approach (compass and straightedge) prefigures computational constructivism and algorithmic thinking.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 14: Applications -->
+<section>
+    <span class="section-number">13 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science & Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Cryptography</h4>
+            <p>RSA, Diffie-Hellman, and elliptic curve cryptography all rely on the Euclidean algorithm for computing GCDs and modular inverses. Every secure internet transaction uses Euclid's method.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Computer Graphics</h4>
+            <p>Euclidean geometry underpins all 2D and 3D rendering: transformations, projections, clipping algorithms, and ray tracing all use propositions that trace back to the Elements.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Architecture & Engineering</h4>
+            <p>The regular polygons and solids of the Elements appear throughout architectural design. The golden ratio, Euclidean constructions, and proportion theory inform structural design to this day.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Robotics & Motion Planning</h4>
+            <p>Robot path planning uses Euclidean geometry to navigate spaces, compute distances, detect collisions, and optimize trajectories. Voronoi diagrams and Delaunay triangulations are Euclidean constructs.</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"At the age of eleven, I began Euclid, with my brother as my tutor. This was one of the great events of my life, as dazzling as first love."</p>
+        <span class="attribution">-- Bertrand Russell, Autobiography</span>
+    </div>
+</section>
+
+<!-- SLIDE 15: Timeline -->
+<section>
+    <span class="section-number">14 &mdash; TIMELINE</span>
+    <h2>Key Events</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50" y1="110" x2="850" y2="110" stroke="#2a2a3a" stroke-width="2"/>
+            <circle cx="100" cy="110" r="6" fill="#5b8cd4"/>
+            <text x="100" y="95" text-anchor="middle" fill="#5b8cd4" font-family="'JetBrains Mono',monospace" font-size="11">~325 BC</text>
+            <text x="100" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Born</text>
+            <text x="100" y="150" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">(unknown location)</text>
+
+            <circle cx="250" cy="110" r="7" fill="#5b8cd4"/>
+            <text x="250" y="95" text-anchor="middle" fill="#5b8cd4" font-family="'JetBrains Mono',monospace" font-size="11">~300 BC</text>
+            <text x="250" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Elements written</text>
+            <text x="250" y="150" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">at Alexandria</text>
+
+            <circle cx="400" cy="110" r="5" fill="#d4a053"/>
+            <text x="400" y="95" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="11">~800 AD</text>
+            <text x="400" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Arabic translations</text>
+            <text x="400" y="150" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">al-Hajjaj</text>
+
+            <circle cx="530" cy="110" r="5" fill="#9b72cf"/>
+            <text x="530" y="95" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono',monospace" font-size="11">1120</text>
+            <text x="530" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Latin translation</text>
+            <text x="530" y="150" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">Adelard of Bath</text>
+
+            <circle cx="660" cy="110" r="5" fill="#4ecca3"/>
+            <text x="660" y="95" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono',monospace" font-size="11">1482</text>
+            <text x="660" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">First printed</text>
+            <text x="660" y="150" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">edition</text>
+
+            <circle cx="800" cy="110" r="5" fill="#cf7272"/>
+            <text x="800" y="95" text-anchor="middle" fill="#cf7272" font-family="'JetBrains Mono',monospace" font-size="11">1899</text>
+            <text x="800" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Hilbert's axioms</text>
+            <text x="800" y="150" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">complete rigor</text>
+        </svg>
+    </div>
+    <div style="max-width:80%;margin:0.3em auto;">
+        <div class="timeline-item">
+            <span class="year">1829</span>
+            <div class="event"><strong>Non-Euclidean geometry discovered</strong>Lobachevsky publishes the first non-Euclidean geometry, showing the Fifth Postulate is truly independent.</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1915</span>
+            <div class="event"><strong>General Relativity</strong>Einstein shows physical space is non-Euclidean, vindicating the study of alternative geometries born from questioning Euclid's Fifth Postulate.</div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 16: Recommended Reading -->
+<section>
+    <span class="section-number">15 &mdash; READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Thirteen Books of Euclid's Elements</h4>
+            <p><strong>Thomas Heath</strong>, translator and commentator (1908/1956). The definitive English edition with extensive historical and mathematical commentary. Essential reference.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Euclid's Window</h4>
+            <p><strong>Leonard Mlodinow</strong> (2001). Traces the story of geometry from Euclid through Gauss, Riemann, and Einstein. Accessible and engaging for general readers.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Euclid -- The Creation of Mathematics</h4>
+            <p><strong>Benno Artmann</strong> (1999). A modern mathematical reading of the Elements, showing how Euclid's methods connect to contemporary mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Foundations of Geometry</h4>
+            <p><strong>David Hilbert</strong> (1899/1971). The work that completed Euclid's program, providing rigorous axioms for geometry and proving their consistency and independence.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">The Non-Euclidean Revolution</h4>
+            <p><strong>Richard Trudeau</strong> (1987). Clear exposition of how the quest to prove the parallel postulate led to hyperbolic geometry and transformed our understanding of mathematical truth.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">A History of Mathematics</h4>
+            <p><strong>Victor Katz</strong> (3rd ed., 2008). Comprehensive history placing the Elements in its mathematical, cultural, and philosophical context across civilizations.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 17: Closing Quote -->
+<section>
+    <div style="margin-top:2em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#5b8cd4" stroke-width="0.8" opacity="0.3"/>
+            <polygon points="100,24 166,148 34,148" fill="none" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+            <rect x="43" y="43" width="114" height="114" fill="none" stroke="#5b8cd4" stroke-width="0.8" opacity="0.3" transform="rotate(45,100,100)"/>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%;">
+        <p>"There is no royal road to geometry."</p>
+        <span class="attribution">-- Euclid, to King Ptolemy I (as reported by Proclus)</span>
+    </div>
+    <div class="separator" style="margin:1em auto;"></div>
+    <p style="text-align:center;font-size:0.48em;color:var(--text-muted);margin-top:0.5em;">From five postulates, a universe of truth.</p>
+    <p style="text-align:center;font-size:0.38em;color:var(--text-muted);margin-top:1em;">Euclid &middot; c. 325--265 BC &middot; Alexandria &middot; The Elements &middot; 465 Propositions</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });
+</script>
+<script>
+(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();
+</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

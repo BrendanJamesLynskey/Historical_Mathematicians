@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sophus Lie — Continuous Symmetry &amp; the Groups That Bear His Name</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #e8b84b;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport{background:var(--bg-primary)}.reveal{font-family:'DM Sans',sans-serif;color:var(--text-primary)}.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'Playfair Display',serif;color:var(--text-primary);text-transform:none;letter-spacing:-.01em;line-height:1.15}.reveal h1{font-size:2.2em;font-weight:900;color:var(--accent)}.reveal h2{font-size:1.6em;font-weight:700;color:var(--accent)}.reveal h3{font-size:1.15em;font-weight:700}.reveal p,.reveal li{font-size:.62em;line-height:1.65;color:var(--text-secondary)}.reveal code{font-family:'JetBrains Mono',monospace;font-size:.65em;color:var(--accent-green)}.reveal .slide-number{color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:.48em}.reveal .controls{color:var(--accent)}.reveal .progress span{background:var(--accent)}.accent{color:var(--accent)}.accent-amber{color:var(--accent-amber)}.accent-green{color:var(--accent-green)}.accent-purple{color:var(--accent-purple)}.accent-rose{color:var(--accent-rose)}.accent-blue{color:var(--accent-blue)}.subtitle{font-family:'DM Sans',sans-serif;font-size:.42em!important;font-weight:400;color:var(--text-muted);letter-spacing:.15em;text-transform:uppercase;margin-top:.4em}.quote-box{border-left:3px solid var(--accent);padding:.45em 1em;margin:.8em auto;max-width:80%;text-align:left;background:rgba(255,255,255,.02);border-radius:0 6px 6px 0}.quote-box p{font-family:'Playfair Display',serif;font-style:italic;font-size:.44em!important;color:var(--text-primary);margin:0;line-height:1.6}.quote-box .attribution{font-family:'DM Sans',sans-serif;font-style:normal;font-size:.42em!important;color:var(--text-muted);margin-top:.4em;display:block}.card-grid{display:grid;gap:.45em;margin:.6em auto;max-width:90%}.card-grid.cols-2{grid-template-columns:1fr 1fr}.card-grid.cols-3{grid-template-columns:1fr 1fr 1fr}.card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;padding:.55em .7em;text-align:left}.card:hover{border-color:var(--accent)}.card h4{font-family:'DM Sans',sans-serif;font-size:.60em;font-weight:700;margin:0 0 .3em 0}.card p{font-size:.44em!important;color:var(--text-secondary);margin:0;line-height:1.55}.diagram-container{margin:.6em auto;max-width:85%}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5em;align-items:start;text-align:left;max-width:90%;margin:.6em auto}.section-number{font-family:'JetBrains Mono',monospace;font-size:.35em;color:var(--text-muted);letter-spacing:.2em;display:block;margin-bottom:.3em}.separator{width:40px;height:2px;background:var(--accent);margin:.5em auto;border-radius:1px}.mandala-container{position:relative;width:140px;height:140px;margin:0 auto .6em auto}.mandala-container svg{width:100%;height:100%;animation:mandala-rotate 60s linear infinite}@keyframes mandala-rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.process-flow{display:flex;align-items:center;justify-content:center;gap:.4em;margin:.6em auto;flex-wrap:wrap}.process-step{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;padding:.5em .7em;text-align:center;min-width:100px}.process-step h4{font-family:'DM Sans',sans-serif;font-size:.50em;margin:0 0 .15em 0}.process-step p{font-size:.40em!important;margin:0}.process-arrow{color:var(--accent);font-size:1.0em}.reveal ul{list-style:none;padding-left:0}.reveal ul li{padding-left:.5em;position:relative;margin-bottom:.3em}.reveal ul li::before{content:'\203A';color:var(--accent);font-weight:bold;position:absolute;left:-.3em}.reveal .slides>section{overflow-y:auto!important;align-items:flex-start!important;justify-content:flex-start!important}.fullscreen-btn{position:fixed;top:14px;right:14px;z-index:100;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:6px;padding:6px 8px;cursor:pointer;color:var(--text-muted);transition:border-color .3s,color .3s;display:flex;align-items:center;justify-content:center}.fullscreen-btn:hover{border-color:var(--accent);color:var(--text-primary)}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="60" fill="none" stroke="#e8b84b" stroke-width="1" opacity="0.3"/>
+  <path d="M100,40 L100,160" stroke="#e8b84b" stroke-width="0.8" opacity="0.3"/>
+  <path d="M40,100 L160,100" stroke="#e8b84b" stroke-width="0.8" opacity="0.3"/>
+  <!-- Rotation flow arrows -->
+  <path d="M145,65 A55,55 0 0,1 155,100" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.6" marker-end="url(#lieArr)"/>
+  <path d="M135,145 A55,55 0 0,1 100,155" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.6" marker-end="url(#lieArr)"/>
+  <path d="M55,135 A55,55 0 0,1 45,100" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.6" marker-end="url(#lieArr)"/>
+  <defs><marker id="lieArr" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#e8b84b" opacity="0.6"/></marker></defs>
+  <circle cx="100" cy="100" r="4" fill="#e8b84b" opacity="0.8"/>
+</svg>
+</div>
+<h1>Sophus Lie</h1>
+<p class="subtitle">1842 &ndash; 1899 &bull; Continuous Symmetry &amp; the Groups That Bear His Name</p>
+<div class="separator"></div>
+<p style="max-width:60%;margin:0.5em auto;text-align:center;">The Norwegian who discovered that continuous symmetries form groups with infinitesimal structure &mdash; unifying geometry, differential equations, and physics.</p>
+</section>
+
+<section>
+<span class="section-number">01 &mdash; ORIGINS</span>
+<h2>From Nordfjordeid to the World</h2>
+<div class="two-col">
+<div>
+<p>Born on <strong class="accent">December 17, 1842</strong> in Nordfjordeid, Norway, Marius Sophus Lie was the youngest of six children of a Lutheran pastor. He studied at the University of Christiania (now Oslo) but initially showed no special mathematical talent.</p>
+<p>His mathematical awakening came late, around age 26, when he read the geometric works of <strong class="accent-blue">Plucker</strong> and <strong class="accent-green">Poncelet</strong>. He became fascinated with the idea that geometry could be unified through the study of <strong>transformations</strong>.</p>
+<p>In 1869-70, Lie traveled to Berlin and Paris, where he met and befriended <strong class="accent-purple">Felix Klein</strong>. Their collaboration in Paris was interrupted by the Franco-Prussian War; Lie was arrested as a suspected German spy while hiking through France with mathematical papers that officials mistook for coded messages.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Late Bloomer</h4>
+<p>Lie did not discover his mathematical vocation until age 26 &mdash; unusually late for a future great mathematician. His early strength was in athletics, not academics. But once ignited, his mathematical passion was all-consuming.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">The Paris Arrest</h4>
+<p>During the Franco-Prussian War (1870), French authorities arrested Lie as a spy. His notebooks full of mathematical formulas looked like military codes. He spent a month in prison before being released through the intervention of Gaston Darboux.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">02 &mdash; CAREER</span>
+<h2>Christiania, Leipzig &amp; the Theory of Transformation Groups</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4 class="accent">Christiania (1872&ndash;1886)</h4><p>Appointed professor at Christiania, Lie worked in relative isolation developing his theory of continuous transformation groups. Norway had no strong mathematical tradition, and Lie lacked students and collaborators who could follow his ideas.</p></div>
+<div class="card"><h4 class="accent-blue">Friedrich Engel</h4><p>In 1884, Felix Klein arranged for Friedrich Engel to work with Lie in Christiania. Over 9 years, Lie and Engel produced the monumental three-volume "Theorie der Transformationsgruppen" (1888-1893), systematizing Lie's discoveries.</p></div>
+<div class="card"><h4 class="accent-green">Leipzig (1886&ndash;1898)</h4><p>Lie succeeded Klein at the University of Leipzig, gaining access to better students and facilities. But he found German academic politics exhausting, and his health deteriorated. His relationship with Klein soured over priority disputes.</p></div>
+<div class="card"><h4 class="accent-rose">Return &amp; Death (1898&ndash;1899)</h4><p>Lie returned to Christiania in 1898, but he was already seriously ill with pernicious anemia. He died on February 18, 1899, at age 56, with much of his program still incomplete.</p></div>
+</div>
+</section>
+
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>Symmetry as a Unifying Principle</h2>
+<div class="two-col">
+<div>
+<p>The 1870s saw a revolution in how mathematicians understood geometry. Klein's Erlangen programme (1872, directly influenced by Lie) proposed that each geometry is defined by a group of transformations preserving its properties.</p>
+<p>Lie asked the deeper question: <em>What are the continuous groups of transformations?</em> Just as Galois had classified discrete symmetries, Lie sought to classify <strong class="accent">continuous symmetries</strong> &mdash; transformations depending smoothly on parameters.</p>
+<p>His motivation came from <strong>differential equations</strong>: if a DE has a continuous symmetry, that symmetry can be used to reduce the order of the equation. Lie wanted to do for DEs what Galois had done for polynomial equations.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-purple">The Lie-Klein Partnership</h4><p>Lie and Klein were inseparable in Paris (1870). They shared ideas freely, with Lie focusing on the infinitesimal (Lie algebras) and Klein on the global (group actions on spaces). Their combined vision reshaped mathematics.</p></div>
+<div class="card"><h4 class="accent-amber">Physical Motivation</h4><p>Continuous symmetries appear throughout physics: rotational symmetry, translational symmetry, gauge symmetry. Lie's theory provided the mathematical language for Noether's theorem (1918), which connects symmetries to conservation laws.</p></div>
+</div>
+</div>
+</section>
+
+<!-- Slide 5: Lie Groups + SVG -->
+<section>
+<span class="section-number">04 &mdash; LIE GROUPS</span>
+<h2>Lie Groups: Continuous Symmetry</h2>
+<div class="two-col">
+<div>
+<p>A <strong class="accent">Lie group</strong> is a group that is also a smooth manifold, where the group operations (multiplication and inversion) are smooth maps. The simplest examples:</p>
+<ul>
+<li><strong>SO(2)</strong>: rotations of the plane (circle group)</li>
+<li><strong>SO(3)</strong>: rotations of 3D space</li>
+<li><strong>SL(2,R)</strong>: 2x2 real matrices with determinant 1</li>
+<li><strong>SU(2)</strong>: 2x2 unitary matrices with determinant 1</li>
+</ul>
+<p>Lie's insight: any Lie group can be studied through its <strong class="accent-green">Lie algebra</strong> &mdash; the tangent space at the identity, equipped with a bracket operation. This reduces global, nonlinear questions to local, linear algebra.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <text x="150" y="18" fill="#e8b84b" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Lie Group Acting on the Plane</text>
+  <!-- Original grid -->
+  <g opacity="0.3">
+    <line x1="60" y1="60" x2="60" y2="240" stroke="#2a2a3a" stroke-width="0.5"/>
+    <line x1="110" y1="60" x2="110" y2="240" stroke="#2a2a3a" stroke-width="0.5"/>
+    <line x1="160" y1="60" x2="160" y2="240" stroke="#2a2a3a" stroke-width="0.5"/>
+    <line x1="210" y1="60" x2="210" y2="240" stroke="#2a2a3a" stroke-width="0.5"/>
+    <line x1="60" y1="100" x2="240" y2="100" stroke="#2a2a3a" stroke-width="0.5"/>
+    <line x1="60" y1="150" x2="240" y2="150" stroke="#2a2a3a" stroke-width="0.5"/>
+    <line x1="60" y1="200" x2="240" y2="200" stroke="#2a2a3a" stroke-width="0.5"/>
+  </g>
+  <!-- Rotated grid (SO(2) action) -->
+  <g transform="rotate(25,150,150)" opacity="0.5">
+    <line x1="60" y1="60" x2="60" y2="240" stroke="#e8b84b" stroke-width="0.8"/>
+    <line x1="110" y1="60" x2="110" y2="240" stroke="#e8b84b" stroke-width="0.8"/>
+    <line x1="160" y1="60" x2="160" y2="240" stroke="#e8b84b" stroke-width="0.8"/>
+    <line x1="210" y1="60" x2="210" y2="240" stroke="#e8b84b" stroke-width="0.8"/>
+    <line x1="60" y1="100" x2="240" y2="100" stroke="#e8b84b" stroke-width="0.8"/>
+    <line x1="60" y1="150" x2="240" y2="150" stroke="#e8b84b" stroke-width="0.8"/>
+    <line x1="60" y1="200" x2="240" y2="200" stroke="#e8b84b" stroke-width="0.8"/>
+  </g>
+  <!-- Center point -->
+  <circle cx="150" cy="150" r="4" fill="#e8b84b"/>
+  <!-- Rotation arc -->
+  <path d="M200,150 A50,50 0 0,0 195,127" fill="none" stroke="#e8b84b" stroke-width="2" marker-end="url(#rotArr)"/>
+  <defs><marker id="rotArr" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#e8b84b"/></marker></defs>
+  <text x="212" y="135" fill="#e8b84b" font-size="10" font-family="JetBrains Mono">&theta;</text>
+  <!-- Flow lines (infinitesimal generators) -->
+  <path d="M80,190 Q90,180 100,185" fill="none" stroke="#cf7272" stroke-width="1" opacity="0.5" marker-end="url(#flowArr)"/>
+  <path d="M200,110 Q210,100 220,105" fill="none" stroke="#cf7272" stroke-width="1" opacity="0.5" marker-end="url(#flowArr)"/>
+  <defs><marker id="flowArr" markerWidth="5" markerHeight="4" refX="5" refY="2" orient="auto"><polygon points="0 0, 5 2, 0 4" fill="#cf7272" opacity="0.5"/></marker></defs>
+  <!-- Labels -->
+  <text x="150" y="268" fill="#e8b84b" font-size="10" font-family="DM Sans" text-anchor="middle">SO(2) rotation by angle &theta;</text>
+  <text x="150" y="283" fill="#cf7272" font-size="9" font-family="DM Sans" text-anchor="middle">Red: infinitesimal generator (Lie algebra)</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">04 &mdash; DEEPER DIVE</span>
+<h2>From Lie Group to Lie Algebra</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4 class="accent">The Exponential Map</h4><p>The map exp: Lie algebra &rarr; Lie group sends infinitesimal generators to finite transformations. For matrix groups, exp(X) = I + X + X^2/2! + ... . This connects the linear Lie algebra to the nonlinear Lie group, making classification tractable.</p></div>
+<div class="card"><h4 class="accent-green">The Lie Bracket</h4><p>[X,Y] = XY - YX measures the non-commutativity of infinitesimal transformations. The Lie bracket satisfies antisymmetry and the Jacobi identity, giving the Lie algebra its structure. The bracket encodes the local geometry of the group.</p></div>
+<div class="card"><h4 class="accent-purple">Classification (Killing &amp; Cartan)</h4><p>Lie's student Killing and Cartan classified all simple Lie algebras: four infinite families (A_n, B_n, C_n, D_n) and five exceptional cases (G2, F4, E6, E7, E8). This classification is one of the great achievements of mathematics.</p></div>
+<div class="card"><h4 class="accent-rose">Representation Theory</h4><p>Representations of Lie groups and algebras &mdash; ways to realize them as matrices acting on vector spaces &mdash; are central to quantum mechanics (particle states), gauge theory (force-carrying particles), and machine learning (equivariant networks).</p></div>
+</div>
+</section>
+
+<section>
+<span class="section-number">05 &mdash; DIFFERENTIAL EQUATIONS</span>
+<h2>Symmetry Methods for Differential Equations</h2>
+<div class="two-col">
+<div>
+<p>Lie's original motivation was solving differential equations via their symmetries. If a DE admits a one-parameter Lie group of symmetries, its order can be reduced by one. An ODE with an n-dimensional symmetry group can be reduced by n orders.</p>
+<div class="card"><p style="font-family:'JetBrains Mono';font-size:0.45em !important;color:#e8b84b;">Symmetry: x' = f(x) invariant under<br/>transformation g_t<br/>&rArr; Reduce order of ODE by 1<br/>&rArr; n symmetries reduce n-th order to quadrature</p></div>
+<p>This is the continuous analogue of Galois theory: just as discrete symmetries determine the solvability of algebraic equations, continuous symmetries determine the integrability of differential equations.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-green">Contact Transformations</h4><p>Lie studied contact transformations &mdash; transformations that preserve tangency relations between curves. These are more general than point transformations and are fundamental in geometric optics and classical mechanics.</p></div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-purple">Integration by Symmetry</h4><p>Every known method for solving ODEs (separation of variables, integrating factors, similarity solutions) can be understood as exploiting a Lie group symmetry. Lie unified all these ad hoc methods into a single theory.</p></div>
+<div class="card"><h4 class="accent-amber">Modern Software</h4><p>Computer algebra systems (Maple, Mathematica) include Lie symmetry algorithms that automatically find symmetries of DEs and use them to compute solutions &mdash; implementing Lie's program computationally.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">05 &mdash; DEEPER DIVE</span>
+<h2>The Galois Theory of Differential Equations</h2>
+<div class="process-flow">
+<div class="process-step"><h4 class="accent-rose">Galois</h4><p>Finite groups</p><p>Polynomial eqs</p></div>
+<span class="process-arrow">&harr;</span>
+<div class="process-step"><h4 class="accent">Lie</h4><p>Continuous groups</p><p>Differential eqs</p></div>
+<span class="process-arrow">&harr;</span>
+<div class="process-step"><h4 class="accent-green">Modern</h4><p>Differential Galois</p><p>theory (Picard-Vessiot)</p></div>
+</div>
+<div class="card-grid cols-2">
+<div class="card"><h4 class="accent">The Analogy</h4><p>Galois: polynomial is solvable by radicals iff its Galois group is solvable. Lie: linear ODE is solvable by quadratures iff its differential Galois group is solvable. The parallel is precise and deep, realized fully in the Picard-Vessiot theory.</p></div>
+<div class="card"><h4 class="accent-purple">Conservation Laws</h4><p>Noether's theorem (1918): every continuous symmetry of a physical system corresponds to a conservation law. Time translation &rarr; energy conservation; spatial translation &rarr; momentum conservation; rotational symmetry &rarr; angular momentum. All expressed through Lie groups.</p></div>
+</div>
+</section>
+
+<section>
+<span class="section-number">06 &mdash; FURTHER WORK</span>
+<h2>Geometry, Sphere Mappings &amp; Line Complexes</h2>
+<div class="two-col">
+<div>
+<p>Before developing transformation groups, Lie made significant contributions to <strong class="accent">line geometry</strong> &mdash; the study of lines in space as geometric objects. His line-sphere correspondence maps lines in R^3 to points on a quadric in R^5, connecting seemingly different geometric objects.</p>
+<p>Lie also studied <strong class="accent-green">sphere geometry</strong>, developing what are now called Lie sphere transformations. These transformations preserve tangency between spheres and are more general than conformal transformations.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-purple">Lie's Third Theorem</h4><p>Every finite-dimensional Lie algebra is the Lie algebra of some Lie group. This fundamental existence theorem completes the correspondence between groups and algebras.</p></div>
+<div class="card"><h4 class="accent-amber">Infinite-Dimensional Extensions</h4><p>Lie also studied infinite-dimensional transformation groups (pseudo-groups). These appear in the study of PDEs and have been developed into the modern theory of jet bundles and geometric mechanics.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">07 &mdash; METHOD</span>
+<h2>Lie's Mathematical Method</h2>
+<div class="quote-box"><p>"Among all the mathematical disciplines, the theory of differential equations is the most important. All the great results of modern mathematical thinking are connected with it."</p><span class="attribution">&mdash; Sophus Lie</span></div>
+<div class="card-grid cols-2">
+<div class="card"><h4 class="accent">Infinitesimal Thinking</h4><p>Lie's key insight was to study continuous groups through their infinitesimal generators. This linearization &mdash; replacing a nonlinear group by its tangent space &mdash; is one of the most powerful techniques in mathematics and physics.</p></div>
+<div class="card"><h4 class="accent-green">Geometric Vision</h4><p>Like Riemann, Lie thought geometrically. He visualized transformations acting on spaces, curves flowing under symmetries, and the interplay between local and global structure. His geometric intuition often outran his ability to formalize.</p></div>
+<div class="card"><h4 class="accent-purple">Unification</h4><p>Lie sought to unify all of differential equation theory under the symmetry banner, just as Galois unified polynomial solvability. This program was only partly completed in his lifetime but remains the guiding vision of modern geometric analysis.</p></div>
+<div class="card"><h4 class="accent-rose">Computational Stamina</h4><p>Lie's work required enormous calculations with transformation groups, often filling hundreds of pages. His collaboration with Engel was essential for organizing and publishing this vast computational material.</p></div>
+</div>
+</section>
+
+<section>
+<span class="section-number">08 &mdash; CONNECTIONS</span>
+<h2>Connections &amp; Collaborations</h2>
+<div class="diagram-container">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="350" cy="140" r="35" fill="#e8b84b" fill-opacity="0.15" stroke="#e8b84b" stroke-width="2"/>
+  <text x="350" y="145" fill="#e8b84b" font-size="14" font-family="Playfair Display" font-weight="700" text-anchor="middle">Lie</text>
+  <circle cx="120" cy="70" r="28" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="120" y="74" fill="#4ecca3" font-size="11" font-family="DM Sans" text-anchor="middle">Klein</text>
+  <line x1="148" y1="80" x2="315" y2="130" stroke="#4ecca3" stroke-width="1.5" opacity="0.6"/>
+  <circle cx="120" cy="210" r="28" fill="#161622" stroke="#5b8cd4" stroke-width="1.5"/>
+  <text x="120" y="214" fill="#5b8cd4" font-size="11" font-family="DM Sans" text-anchor="middle">Engel</text>
+  <line x1="148" y1="200" x2="315" y2="150" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="55" r="28" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
+  <text x="580" y="59" fill="#cf7272" font-size="11" font-family="DM Sans" text-anchor="middle">Killing</text>
+  <line x1="552" y1="68" x2="385" y2="130" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="140" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="580" y="144" fill="#d4a053" font-size="11" font-family="DM Sans" text-anchor="middle">Cartan</text>
+  <line x1="552" y1="140" x2="385" y2="140" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="225" r="28" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
+  <text x="580" y="229" fill="#9b72cf" font-size="11" font-family="DM Sans" text-anchor="middle">Noether</text>
+  <line x1="552" y1="215" x2="385" y2="150" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+  <circle cx="350" cy="260" r="28" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="350" y="264" fill="#4ecca3" font-size="11" font-family="DM Sans" text-anchor="middle">Darboux</text>
+  <line x1="350" y1="232" x2="350" y2="175" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+</svg>
+</div>
+<p style="text-align:center;">Lie's partnership with Klein was transformative but ended in acrimony. His collaboration with Engel produced the definitive treatise. Cartan, his greatest intellectual heir, took Lie theory to its full development.</p>
+</section>
+
+<section>
+<span class="section-number">09 &mdash; CONTROVERSY</span>
+<h2>The Break with Klein &amp; Mental Decline</h2>
+<div class="two-col">
+<div>
+<p>Lie and Klein's friendship deteriorated in the 1890s. Lie felt that Klein had taken too much credit for the Erlangen programme, which Lie believed was based primarily on his ideas about transformation groups. In 1893, Lie publicly attacked Klein in print, stating: "I am not a student of Klein, nor is the opposite the case."</p>
+<p>This rupture was partly driven by Lie's declining mental health. He suffered from what appears to have been severe depression or a neurological condition (possibly related to his anemia), leading to paranoid suspicions and erratic behavior.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-rose">Norwegian Isolation</h4><p>In Christiania, Lie had few students capable of understanding his work. He complained bitterly about intellectual isolation. When Engel was sent to help, it was a lifeline, but Lie still felt underappreciated in his home country.</p></div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-purple">Klein's Response</h4><p>Klein was deeply hurt by Lie's public attacks but responded with restraint. After Lie's death, Klein was generous in acknowledging Lie's priority and contributions, helping to secure his posthumous reputation.</p></div>
+<div class="card"><h4 class="accent-green">Tragic End</h4><p>Pernicious anemia, untreatable in his era, robbed Lie of his health in his final years. He returned to Norway knowing he was dying, leaving vast parts of his program unfinished.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">10 &mdash; LEGACY</span>
+<h2>Legacy in Modern Mathematics</h2>
+<div class="card-grid cols-3">
+<div class="card"><h4 class="accent">Particle Physics</h4><p>The Standard Model is built on Lie groups SU(3)&times;SU(2)&times;U(1). Every elementary particle is classified by representations of these Lie groups. Lie theory is the language of fundamental physics.</p></div>
+<div class="card"><h4 class="accent-green">Differential Geometry</h4><p>Lie groups act as symmetry groups of geometric structures. Homogeneous spaces, fiber bundles, and connections &mdash; the language of modern geometry &mdash; are all formulated using Lie theory.</p></div>
+<div class="card"><h4 class="accent-purple">Quantum Mechanics</h4><p>Angular momentum operators generate the Lie algebra so(3). Spin is described by representations of SU(2). The entire structure of atomic spectra is organized by Lie group representation theory.</p></div>
+<div class="card"><h4 class="accent-blue">Control Theory</h4><p>The reachability of nonlinear systems is characterized by the Lie algebra generated by the system's vector fields. The Lie bracket determines which directions a system can access.</p></div>
+<div class="card"><h4 class="accent-amber">Integrable Systems</h4><p>Completely integrable systems (KdV equation, Toda lattice) are characterized by infinite-dimensional Lie algebra symmetries. Lie's vision of using symmetry to solve DEs remains the central paradigm.</p></div>
+<div class="card"><h4 class="accent-rose">Machine Learning</h4><p>Equivariant neural networks incorporate Lie group symmetries into their architecture, dramatically improving data efficiency for problems with geometric structure (molecular dynamics, physical simulations).</p></div>
+</div>
+</section>
+
+<section>
+<span class="section-number">11 &mdash; APPLICATIONS</span>
+<h2>Applications in Science &amp; Engineering</h2>
+<div class="two-col">
+<div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent">Robotics</h4><p>Robot kinematics uses the Lie group SE(3) of rigid body motions. The exponential map converts joint velocities (Lie algebra) to end-effector poses (Lie group), enabling efficient motion planning.</p></div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-green">Computer Vision</h4><p>Camera pose estimation, image registration, and 3D reconstruction use Lie groups (SO(3), SE(3)) and their Lie algebras for smooth parameterization of transformations.</p></div>
+<div class="card"><h4 class="accent-purple">Numerical Integration</h4><p>Lie group integrators (Runge-Kutta-Munthe-Kaas methods) preserve geometric structure when numerically solving DEs on manifolds, giving better long-term behavior than standard methods.</p></div>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-amber">Gauge Theory</h4><p>The forces of nature (electromagnetism, weak, strong) are described by gauge fields taking values in Lie algebras u(1), su(2), su(3). The Higgs mechanism operates within this Lie-theoretic framework.</p></div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-rose">Fluid Dynamics</h4><p>The diffeomorphism group (infinite-dimensional Lie group) acts on fluid configurations. Arnold showed that Euler's equations for ideal fluid flow are geodesic equations on this group.</p></div>
+<div class="card"><h4 class="accent-blue">Quantum Computing</h4><p>Quantum gates are elements of Lie groups (SU(2^n)). Quantum control theory uses Lie algebra techniques to determine which unitaries are reachable from a given set of generators.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">12 &mdash; TIMELINE</span>
+<h2>Life &amp; Works</h2>
+<div class="diagram-container">
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg">
+  <line x1="50" y1="170" x2="750" y2="170" stroke="#2a2a3a" stroke-width="2"/>
+  <circle cx="70" cy="170" r="5" fill="#e8b84b"/><text x="70" y="200" fill="#e8b84b" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1842</text><text x="70" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Born in</text><text x="70" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Norway</text>
+  <circle cx="200" cy="170" r="5" fill="#4ecca3"/><text x="200" y="200" fill="#4ecca3" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1869</text><text x="200" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Meets Klein</text><text x="200" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">in Berlin</text>
+  <circle cx="300" cy="170" r="5" fill="#cf7272"/><text x="300" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1870</text><text x="300" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Paris;</text><text x="300" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">arrested</text>
+  <circle cx="380" cy="170" r="5" fill="#9b72cf"/><text x="380" y="200" fill="#9b72cf" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1872</text><text x="380" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Christiania</text><text x="380" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">professor</text>
+  <circle cx="500" cy="170" r="7" fill="#e8b84b"/><text x="500" y="200" fill="#e8b84b" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1888</text><text x="500" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Transform-</text><text x="500" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">ationsgruppen</text>
+  <circle cx="600" cy="170" r="5" fill="#5b8cd4"/><text x="600" y="200" fill="#5b8cd4" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1886</text><text x="600" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Leipzig</text>
+  <circle cx="720" cy="170" r="5" fill="#cf7272"/><text x="720" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1899</text><text x="720" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Dies at 56</text>
+</svg>
+</div>
+</section>
+
+<section>
+<span class="section-number">13 &mdash; READING</span>
+<h2>Recommended Reading</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4 class="accent">Symmetry Methods for Differential Equations</h4><p><strong>Peter Hydon (2000)</strong> &mdash; A modern introduction to Lie's symmetry methods for ODEs and PDEs, accessible to advanced undergraduates.</p></div>
+<div class="card"><h4 class="accent-green">Naive Lie Theory</h4><p><strong>John Stillwell (2008)</strong> &mdash; An unusually accessible introduction to Lie groups and algebras, using minimal prerequisites.</p></div>
+<div class="card"><h4 class="accent-purple">The Mathematician Sophus Lie</h4><p><strong>Arild Stubhaug (2002)</strong> &mdash; The definitive biography of Lie, covering his mathematics, personality, and the dramatic arc of his career.</p></div>
+<div class="card"><h4 class="accent-amber">Lie Groups, Lie Algebras, and Representations</h4><p><strong>Brian C. Hall (2015)</strong> &mdash; A modern textbook balancing mathematical rigor with physical motivation, showing how Lie theory connects to quantum mechanics.</p></div>
+</div>
+</section>
+
+<section>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;">
+<div class="mandala-container">
+<svg viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="55" fill="none" stroke="#e8b84b" stroke-width="1" opacity="0.3"/>
+  <path d="M140,65 A50,50 0 0,1 155,100" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.5"/>
+  <path d="M135,140 A50,50 0 0,1 100,155" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.5"/>
+  <path d="M60,135 A50,50 0 0,1 45,100" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.5"/>
+  <path d="M65,60 A50,50 0 0,1 100,45" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="100" cy="100" r="4" fill="#e8b84b"/>
+</svg>
+</div>
+<div class="quote-box" style="max-width:70%;"><p>"Among all the mathematical disciplines, the theory of differential equations is the most important. It furnishes the explanation of all those elementary manifestations of nature which involve time."</p><span class="attribution">&mdash; Sophus Lie</span></div>
+<div class="separator"></div>
+<p style="text-align:center;color:var(--text-muted);font-size:0.42em;">Symmetry is the key to integration</p>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

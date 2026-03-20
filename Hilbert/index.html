@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>David Hilbert — The Architect of Modern Mathematics</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #d4a053;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <polygon points="100,10 120,80 190,80 135,120 155,190 100,150 45,190 65,120 10,80 80,80" fill="none" stroke="#d4a053" stroke-width="1.5" opacity="0.6"/>
+            <polygon points="100,30 115,80 170,80 125,110 140,170 100,140 60,170 75,110 30,80 85,80" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.4"/>
+            <circle cx="100" cy="100" r="60" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="100" cy="100" r="85" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.2"/>
+            <text x="100" y="105" text-anchor="middle" fill="#d4a053" font-size="22" font-family="serif" font-weight="bold">H</text>
+        </svg>
+    </div>
+    <h1>David Hilbert</h1>
+    <p class="subtitle">1862 &ndash; 1943 &bull; The Architect of Modern Mathematics</p>
+    <div class="separator"></div>
+    <p style="max-width:600px;margin:0.5em auto;text-align:center;">From the 23 Problems to Hilbert Spaces, he set the agenda for twentieth-century mathematics and championed the dream of a complete, consistent foundation for all of mathematics.</p>
+    <div style="margin-top:0.6em;">
+        <span class="tag amber">Formalism</span>
+        <span class="tag green">Hilbert Spaces</span>
+        <span class="tag">Axiomatisation</span>
+        <span class="tag rose">23 Problems</span>
+    </div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; ORIGINS</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>David Hilbert was born on <strong class="accent">23 January 1862</strong> in Wehlau (now Znamensk), near Konigsberg, East Prussia. His father Otto was a city judge, and his mother Maria was fascinated by philosophy and astronomy.</p>
+            <p>Young Hilbert was not considered a prodigy. He was a steady, diligent student rather than a brilliant one, finding his stride only at the Gymnasium. At the University of Konigsberg, he fell under the influence of <strong class="accent">Heinrich Weber</strong> and <strong class="accent">Ferdinand von Lindemann</strong>.</p>
+            <p>He formed a lifelong intellectual friendship with <strong class="accent">Hermann Minkowski</strong> and <strong class="accent">Adolf Hurwitz</strong>, with whom he would take daily walks discussing mathematics &mdash; a habit that shaped his broad vision of the subject.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Konigsberg</h4>
+                <p>The city of seven bridges &mdash; Euler's birthplace for graph theory &mdash; was also the intellectual cradle for Hilbert's mathematical ambition.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-green">University Years</h4>
+                <p>Hilbert earned his doctorate in 1885 with a dissertation on invariant theory, supervised by Lindemann. His Habilitationsschrift followed in 1886.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 &mdash; CAREER</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="timeline-item">
+        <div class="year">1895</div>
+        <div class="event"><strong>Appointed to Gottingen</strong>At Felix Klein's invitation, Hilbert joined the University of Gottingen, which he would help make the world capital of mathematics.</div>
+    </div>
+    <div class="timeline-item">
+        <div class="year">1897</div>
+        <div class="event"><strong>Zahlbericht</strong>Published his monumental report on algebraic number theory, unifying and extending the work of Kummer, Dedekind, and Kronecker.</div>
+    </div>
+    <div class="timeline-item">
+        <div class="year">1899</div>
+        <div class="event"><strong>Grundlagen der Geometrie</strong>His axiomatisation of Euclidean geometry replaced Euclid's flawed axioms with 20 rigorous ones, revolutionising the axiomatic method.</div>
+    </div>
+    <div class="timeline-item">
+        <div class="year">1900</div>
+        <div class="event"><strong>The 23 Problems</strong>At the International Congress of Mathematicians in Paris, he presented 23 problems that would guide mathematical research for the century.</div>
+    </div>
+    <div class="timeline-item">
+        <div class="year">1930</div>
+        <div class="event"><strong>"Wir mussen wissen"</strong>His retirement speech in Konigsberg: "We must know, we shall know" &mdash; a battle cry for mathematics just before Godel's blow.</div>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Hilbert worked during a time of <strong class="accent">foundational crisis</strong> in mathematics. The discovery of paradoxes in set theory (Russell, Burali-Forti) threatened the logical foundations that mathematicians had taken for granted.</p>
+            <p>Three competing philosophies emerged: <strong class="accent-purple">Logicism</strong> (Frege, Russell), <strong class="accent-green">Intuitionism</strong> (Brouwer), and Hilbert's own <strong class="accent">Formalism</strong>. The "Grundlagenkrise" was not merely academic; it questioned whether mathematical proof itself could be trusted.</p>
+            <p>Meanwhile, Gottingen under Hilbert and Klein became a magnet for talent: Minkowski, Noether, Weyl, Courant, Born, and many others passed through its halls. The rise of Nazism in 1933 destroyed this mathematical paradise when Jewish scholars were expelled.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-rose">The Nazi Purge</h4>
+                <p>When asked by the Nazi education minister whether Gottingen mathematics had suffered from the removal of Jews, Hilbert replied: "Suffered? It hasn't suffered, Herr Minister. It simply no longer exists."</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-blue">Three Schools</h4>
+                <p>Formalism vs. Intuitionism vs. Logicism &mdash; the great debate over foundations shaped 20th-century philosophy of mathematics.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — The 23 Problems -->
+<section>
+    <span class="section-number">04 &mdash; CONTRIBUTION I</span>
+    <h2>The 23 Problems</h2>
+    <div class="separator"></div>
+    <p style="text-align:center;max-width:80%;margin:0 auto 0.4em;">At the 1900 ICM in Paris, Hilbert posed 23 problems spanning all of mathematics. Their status as of today:</p>
+    <div class="diagram-container">
+        <svg viewBox="0 0 800 380" style="width:100%;font-family:'DM Sans',sans-serif;">
+            <!-- Legend -->
+            <rect x="20" y="10" width="14" height="14" rx="2" fill="#4ecca3"/>
+            <text x="40" y="22" fill="#9a9a9a" font-size="12">Resolved</text>
+            <rect x="120" y="10" width="14" height="14" rx="2" fill="#d4a053"/>
+            <text x="140" y="22" fill="#9a9a9a" font-size="12">Partially Resolved</text>
+            <rect x="290" y="10" width="14" height="14" rx="2" fill="#cf7272"/>
+            <text x="310" y="22" fill="#9a9a9a" font-size="12">Unresolved / Too Vague</text>
+            <rect x="490" y="10" width="14" height="14" rx="2" fill="#5b8cd4"/>
+            <text x="510" y="22" fill="#9a9a9a" font-size="12">Proven Impossible</text>
+            <!-- Problems grid: 5 cols x 5 rows -->
+            <!-- Row 1 -->
+            <rect x="30" y="45" width="140" height="55" rx="6" fill="#5b8cd4" opacity="0.25" stroke="#5b8cd4" stroke-width="1"/>
+            <text x="100" y="67" text-anchor="middle" fill="#5b8cd4" font-size="11" font-weight="700">1. Continuum</text>
+            <text x="100" y="83" text-anchor="middle" fill="#9a9a9a" font-size="9">Independent (Godel/Cohen)</text>
+
+            <rect x="180" y="45" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
+            <text x="250" y="67" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">2. Consistency</text>
+            <text x="250" y="83" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Gentzen 1936)</text>
+
+            <rect x="330" y="45" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
+            <text x="400" y="67" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">3. Scissors Congruence</text>
+            <text x="400" y="83" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Dehn 1900)</text>
+
+            <rect x="480" y="45" width="140" height="55" rx="6" fill="#d4a053" opacity="0.25" stroke="#d4a053" stroke-width="1"/>
+            <text x="550" y="67" text-anchor="middle" fill="#d4a053" font-size="11" font-weight="700">4. Metrics</text>
+            <text x="550" y="83" text-anchor="middle" fill="#9a9a9a" font-size="9">Too vague / Partial</text>
+
+            <rect x="630" y="45" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
+            <text x="700" y="67" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">5. Lie Groups</text>
+            <text x="700" y="83" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Gleason 1952)</text>
+
+            <!-- Row 2 -->
+            <rect x="30" y="110" width="140" height="55" rx="6" fill="#d4a053" opacity="0.25" stroke="#d4a053" stroke-width="1"/>
+            <text x="100" y="132" text-anchor="middle" fill="#d4a053" font-size="11" font-weight="700">6. Axiomatise Physics</text>
+            <text x="100" y="148" text-anchor="middle" fill="#9a9a9a" font-size="9">Partially (ongoing)</text>
+
+            <rect x="180" y="110" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
+            <text x="250" y="132" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">7. Transcendence</text>
+            <text x="250" y="148" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Gelfond 1934)</text>
+
+            <rect x="330" y="110" width="140" height="55" rx="6" fill="#cf7272" opacity="0.25" stroke="#cf7272" stroke-width="1"/>
+            <text x="400" y="132" text-anchor="middle" fill="#cf7272" font-size="11" font-weight="700">8. Riemann Hyp.</text>
+            <text x="400" y="148" text-anchor="middle" fill="#9a9a9a" font-size="9">Unresolved</text>
+
+            <rect x="480" y="110" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
+            <text x="550" y="132" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">9. Reciprocity</text>
+            <text x="550" y="148" text-anchor="middle" fill="#9a9a9a" font-size="9">Partially (class field)</text>
+
+            <rect x="630" y="110" width="140" height="55" rx="6" fill="#5b8cd4" opacity="0.25" stroke="#5b8cd4" stroke-width="1"/>
+            <text x="700" y="132" text-anchor="middle" fill="#5b8cd4" font-size="11" font-weight="700">10. Diophantine</text>
+            <text x="700" y="148" text-anchor="middle" fill="#9a9a9a" font-size="9">Impossible (MRDP 1970)</text>
+
+            <!-- Row 3 -->
+            <rect x="30" y="175" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
+            <text x="100" y="197" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">11. Quadratic Forms</text>
+            <text x="100" y="213" text-anchor="middle" fill="#9a9a9a" font-size="9">Partially resolved</text>
+
+            <rect x="180" y="175" width="140" height="55" rx="6" fill="#cf7272" opacity="0.25" stroke="#cf7272" stroke-width="1"/>
+            <text x="250" y="197" text-anchor="middle" fill="#cf7272" font-size="11" font-weight="700">12. Kronecker-Weber</text>
+            <text x="250" y="213" text-anchor="middle" fill="#9a9a9a" font-size="9">Unresolved (general)</text>
+
+            <rect x="330" y="175" width="140" height="55" rx="6" fill="#5b8cd4" opacity="0.25" stroke="#5b8cd4" stroke-width="1"/>
+            <text x="400" y="197" text-anchor="middle" fill="#5b8cd4" font-size="11" font-weight="700">13. 7th-deg eqn</text>
+            <text x="400" y="213" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Arnold/Kolm.)</text>
+
+            <rect x="480" y="175" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
+            <text x="550" y="197" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">14. Finiteness</text>
+            <text x="550" y="213" text-anchor="middle" fill="#9a9a9a" font-size="9">Counterexample (Nagata)</text>
+
+            <rect x="630" y="175" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
+            <text x="700" y="197" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">15. Schubert Calc.</text>
+            <text x="700" y="213" text-anchor="middle" fill="#9a9a9a" font-size="9">Partially resolved</text>
+
+            <!-- Row 4 -->
+            <rect x="30" y="240" width="140" height="55" rx="6" fill="#cf7272" opacity="0.25" stroke="#cf7272" stroke-width="1"/>
+            <text x="100" y="262" text-anchor="middle" fill="#cf7272" font-size="11" font-weight="700">16. Topology</text>
+            <text x="100" y="278" text-anchor="middle" fill="#9a9a9a" font-size="9">Unresolved</text>
+
+            <rect x="180" y="240" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
+            <text x="250" y="262" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">17. Sum of Squares</text>
+            <text x="250" y="278" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Artin 1927)</text>
+
+            <rect x="330" y="240" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
+            <text x="400" y="262" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">18. Space Groups</text>
+            <text x="400" y="278" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Bieberbach)</text>
+
+            <rect x="480" y="240" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
+            <text x="550" y="262" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">19. Regularity</text>
+            <text x="550" y="278" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Bernstein)</text>
+
+            <rect x="630" y="240" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
+            <text x="700" y="262" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">20. Variational</text>
+            <text x="700" y="278" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (various)</text>
+
+            <!-- Row 5 -->
+            <rect x="30" y="305" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
+            <text x="100" y="327" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">21. Monodromy</text>
+            <text x="100" y="343" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (depends)</text>
+
+            <rect x="180" y="305" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
+            <text x="250" y="327" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">22. Uniformisation</text>
+            <text x="250" y="343" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Koebe/Poincare)</text>
+
+            <rect x="330" y="305" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
+            <text x="400" y="327" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">23. Calculus of Var.</text>
+            <text x="400" y="343" text-anchor="middle" fill="#9a9a9a" font-size="9">Largely resolved</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 6: 23 Problems Deeper Dive -->
+<section>
+    <span class="section-number">05 &mdash; DEEP DIVE</span>
+    <h2>The 23 Problems &mdash; Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Hilbert did not merely list unsolved problems. He articulated a <strong class="accent">vision for mathematics</strong> itself. Each problem was chosen to represent a frontier where progress would open entirely new fields.</p>
+            <p>Problem 1 (Continuum Hypothesis) and Problem 2 (Consistency of arithmetic) directly addressed foundations. Problem 8 (Riemann Hypothesis) remains the most famous open problem in all of mathematics, with a $1 million Millennium Prize.</p>
+            <p>Problem 10, asking for an algorithm to determine solvability of Diophantine equations, was proven impossible by Matiyasevich in 1970, building on work by Davis, Putnam, and Robinson &mdash; connecting Hilbert's program directly to computability theory.</p>
+        </div>
+        <div>
+            <h3 class="accent" style="font-size:0.7em;">Scorecard (approximate)</h3>
+            <ul>
+                <li><span class="accent-green">13 problems</span> substantially resolved</li>
+                <li><span class="accent-amber">4 problems</span> partially resolved</li>
+                <li><span class="accent-rose">3 problems</span> still open</li>
+                <li><span class="accent-blue">2 problems</span> shown independent/impossible</li>
+                <li><span style="color:var(--text-muted);">1 problem</span> too vague to classify</li>
+            </ul>
+            <div class="quote-box" style="margin-top:0.6em;">
+                <p>"The problems that are raised must be difficult, yet not completely inaccessible, lest they mock at our efforts."</p>
+                <span class="attribution">&mdash; Hilbert, ICM Address, 1900</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Hilbert Spaces -->
+<section>
+    <span class="section-number">06 &mdash; CONTRIBUTION II</span>
+    <h2>Hilbert Spaces</h2>
+    <div class="separator"></div>
+    <p style="text-align:center;max-width:75%;margin:0 auto 0.3em;">Hilbert generalised Euclidean geometry to infinite dimensions, creating the framework that would underpin quantum mechanics.</p>
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 300" style="width:100%;font-family:'DM Sans',sans-serif;">
+            <!-- Left: Finite dimensional -->
+            <text x="150" y="30" text-anchor="middle" fill="#d4a053" font-size="14" font-weight="700">Finite (R^n)</text>
+            <!-- 3D coordinate system -->
+            <line x1="80" y1="220" x2="80" y2="80" stroke="#4ecca3" stroke-width="1.5"/>
+            <line x1="80" y1="220" x2="220" y2="220" stroke="#5b8cd4" stroke-width="1.5"/>
+            <line x1="80" y1="220" x2="30" y2="260" stroke="#cf7272" stroke-width="1.5"/>
+            <polygon points="80,75 77,85 83,85" fill="#4ecca3"/>
+            <polygon points="225,220 215,217 215,223" fill="#5b8cd4"/>
+            <polygon points="26,263 34,258 30,252" fill="#cf7272"/>
+            <!-- Vector -->
+            <line x1="80" y1="220" x2="170" y2="120" stroke="#d4a053" stroke-width="2.5"/>
+            <polygon points="170,120 162,128 168,132" fill="#d4a053"/>
+            <text x="140" y="155" fill="#d4a053" font-size="11">v</text>
+            <!-- Dashed projections -->
+            <line x1="170" y1="120" x2="170" y2="220" stroke="#9a9a9a" stroke-width="0.8" stroke-dasharray="4,3"/>
+            <line x1="170" y1="220" x2="80" y2="220" stroke="#9a9a9a" stroke-width="0.8" stroke-dasharray="4,3"/>
+
+            <!-- Arrow -->
+            <text x="310" y="155" fill="#d4a053" font-size="28">&rarr;</text>
+            <text x="310" y="180" text-anchor="middle" fill="#9a9a9a" font-size="10">generalise</text>
+
+            <!-- Right: Infinite dimensional -->
+            <text x="520" y="30" text-anchor="middle" fill="#d4a053" font-size="14" font-weight="700">Infinite (L2 / Hilbert Space)</text>
+            <!-- Wavy function representation -->
+            <rect x="380" y="50" width="280" height="200" rx="8" fill="none" stroke="#2a2a3a" stroke-width="1"/>
+            <!-- Basis functions -->
+            <path d="M400,150 Q430,90 460,150 Q490,210 520,150 Q550,90 580,150 Q610,210 640,150" fill="none" stroke="#4ecca3" stroke-width="1.5" opacity="0.6"/>
+            <path d="M400,150 Q420,100 440,150 Q460,200 480,150 Q500,100 520,150 Q540,200 560,150 Q580,100 600,150 Q620,200 640,150" fill="none" stroke="#5b8cd4" stroke-width="1.5" opacity="0.6"/>
+            <path d="M400,150 Q440,70 480,150 Q520,230 560,150 Q600,70 640,150" fill="none" stroke="#cf7272" stroke-width="1.5" opacity="0.6"/>
+            <!-- Sum -->
+            <path d="M400,150 Q415,95 440,130 Q465,185 490,140 Q515,100 540,145 Q565,190 590,135 Q615,95 640,150" fill="none" stroke="#d4a053" stroke-width="2.5"/>
+            <text x="520" y="275" text-anchor="middle" fill="#9a9a9a" font-size="11">f = &Sigma; c_n e_n (orthonormal basis expansion)</text>
+            <!-- Inner product notation -->
+            <text x="520" y="295" text-anchor="middle" fill="#d4a053" font-size="11">&langle;f, g&rangle; = &int; f(x)g(x) dx</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 8: Hilbert Spaces Deeper Dive -->
+<section>
+    <span class="section-number">07 &mdash; DEEP DIVE</span>
+    <h2>Hilbert Spaces &mdash; Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3 style="font-size:0.75em;">Key Properties</h3>
+            <ul>
+                <li>A <strong class="accent">complete inner product space</strong>: every Cauchy sequence converges</li>
+                <li>The <strong class="accent-green">inner product</strong> generalises the dot product: &langle;f, g&rangle; = &int; f(x)&overline;g(x)} dx</li>
+                <li>Possesses an <strong class="accent-blue">orthonormal basis</strong> (may be uncountable)</li>
+                <li>The <strong class="accent-purple">projection theorem</strong>: every closed subspace has an orthogonal complement</li>
+                <li>The <strong class="accent-rose">Riesz representation theorem</strong> links functionals to inner products</li>
+            </ul>
+        </div>
+        <div>
+            <h3 style="font-size:0.75em;">Why It Matters</h3>
+            <p>In <strong class="accent">quantum mechanics</strong>, states are vectors in Hilbert space and observables are self-adjoint operators. Schrodinger's equation, Heisenberg's matrix mechanics, and Dirac's bra-ket notation all live in Hilbert space.</p>
+            <p>The <strong class="accent-green">spectral theorem</strong> for self-adjoint operators on Hilbert space generalises diagonalisation of symmetric matrices, providing the mathematical backbone for quantum measurement theory.</p>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-amber">From Hilbert to von Neumann</h4>
+                <p>John von Neumann rigorously formalised quantum mechanics in Hilbert space in his 1932 "Mathematische Grundlagen der Quantenmechanik".</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 — Axiomatisation -->
+<section>
+    <span class="section-number">08 &mdash; CONTRIBUTION III</span>
+    <h2>Axiomatisation of Geometry</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Hilbert's 1899 <em>Grundlagen der Geometrie</em> replaced Euclid's axioms with a rigorous system of <strong class="accent">20 axioms</strong> organised into five groups:</p>
+            <div class="card-grid cols-1" style="max-width:100%;">
+                <div class="card"><h4 class="accent">I. Incidence (8 axioms)</h4><p>Two points determine a line; three non-collinear points determine a plane.</p></div>
+                <div class="card"><h4 class="accent-green">II. Order (4 axioms)</h4><p>Betweenness relations on lines and the Pasch axiom for triangles.</p></div>
+                <div class="card"><h4 class="accent-purple">III. Congruence (5 axioms)</h4><p>Segment and angle congruence, including SAS.</p></div>
+                <div class="card"><h4 class="accent-blue">IV. Parallels (1 axiom)</h4><p>Playfair's axiom: exactly one parallel through a point.</p></div>
+                <div class="card"><h4 class="accent-rose">V. Continuity (2 axioms)</h4><p>Archimedean and completeness axioms.</p></div>
+            </div>
+        </div>
+        <div>
+            <p>The revolutionary insight was that the <strong class="accent">undefined terms</strong> (point, line, plane) derive meaning solely from the axioms. Hilbert famously said one should be able to replace "points, lines, and planes" with "tables, chairs, and beer mugs" and the theorems would still hold.</p>
+            <p>He proved the <strong class="accent-green">independence</strong> of his axioms by constructing models where each axiom fails while the rest hold, and proved the system's <strong class="accent-purple">consistency</strong> relative to the real number system.</p>
+            <p>This work inaugurated the modern <strong class="accent-amber">axiomatic method</strong>: start with undefined terms, state axioms, and derive everything by pure logic.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>The Hilbert Method</h2>
+    <div class="separator"></div>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Identify</h4>
+            <p>Choose a deep, representative problem</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Abstract</h4>
+            <p>Strip to essential axioms</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Formalise</h4>
+            <p>Build rigorous logical framework</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-rose">Verify</h4>
+            <p>Prove consistency &amp; independence</p>
+        </div>
+    </div>
+    <div class="two-col" style="margin-top:0.8em;">
+        <div>
+            <h3 style="font-size:0.75em;">The Existence Proof</h3>
+            <p>Hilbert championed <strong class="accent">non-constructive existence proofs</strong>. His 1888 proof of the finite basis theorem for invariants showed the existence of a basis without constructing one &mdash; Gordan famously called it "theology, not mathematics." Yet Hilbert showed that such proofs were valid and enormously powerful.</p>
+        </div>
+        <div>
+            <h3 style="font-size:0.75em;">Universalist Vision</h3>
+            <p>Unlike specialists, Hilbert moved across <strong class="accent-green">every branch of mathematics</strong>: invariant theory, algebraic number theory, geometry, analysis, integral equations, physics, logic, and foundations. His motto was that mathematics is a unified whole, not a collection of separate disciplines.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 11: Connections & Collaborations -->
+<section>
+    <span class="section-number">10 &mdash; CONNECTIONS</span>
+    <h2>Connections &amp; Collaborations</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 750 340" style="width:100%;font-family:'DM Sans',sans-serif;">
+            <!-- Central node -->
+            <circle cx="375" cy="170" r="40" fill="#d4a053" opacity="0.15" stroke="#d4a053" stroke-width="2"/>
+            <text x="375" y="175" text-anchor="middle" fill="#d4a053" font-size="14" font-weight="700">Hilbert</text>
+            <!-- Connections -->
+            <!-- Minkowski -->
+            <line x1="335" y1="170" x2="130" y2="80" stroke="#4ecca3" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="130" cy="80" r="30" fill="#4ecca3" opacity="0.1" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="130" y="76" text-anchor="middle" fill="#4ecca3" font-size="10" font-weight="600">Minkowski</text>
+            <text x="130" y="90" text-anchor="middle" fill="#9a9a9a" font-size="8">Geometry of Numbers</text>
+            <!-- Klein -->
+            <line x1="375" y1="130" x2="375" y2="40" stroke="#5b8cd4" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="375" cy="40" r="30" fill="#5b8cd4" opacity="0.1" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="375" y="36" text-anchor="middle" fill="#5b8cd4" font-size="10" font-weight="600">Klein</text>
+            <text x="375" y="50" text-anchor="middle" fill="#9a9a9a" font-size="8">Gottingen Leader</text>
+            <!-- Noether -->
+            <line x1="415" y1="170" x2="620" y2="80" stroke="#9b72cf" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="620" cy="80" r="30" fill="#9b72cf" opacity="0.1" stroke="#9b72cf" stroke-width="1.5"/>
+            <text x="620" y="76" text-anchor="middle" fill="#9b72cf" font-size="10" font-weight="600">Noether</text>
+            <text x="620" y="90" text-anchor="middle" fill="#9a9a9a" font-size="8">Abstract Algebra</text>
+            <!-- Weyl -->
+            <line x1="415" y1="190" x2="620" y2="260" stroke="#cf7272" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="620" cy="260" r="30" fill="#cf7272" opacity="0.1" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="620" y="256" text-anchor="middle" fill="#cf7272" font-size="10" font-weight="600">Weyl</text>
+            <text x="620" y="270" text-anchor="middle" fill="#9a9a9a" font-size="8">Successor</text>
+            <!-- Courant -->
+            <line x1="375" y1="210" x2="375" y2="310" stroke="#d4a053" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="375" cy="310" r="30" fill="#d4a053" opacity="0.1" stroke="#d4a053" stroke-width="1.5"/>
+            <text x="375" y="306" text-anchor="middle" fill="#d4a053" font-size="10" font-weight="600">Courant</text>
+            <text x="375" y="320" text-anchor="middle" fill="#9a9a9a" font-size="8">Applied Math</text>
+            <!-- Brouwer -->
+            <line x1="335" y1="190" x2="130" y2="260" stroke="#cf7272" stroke-width="1.5" opacity="0.6" stroke-dasharray="5,3"/>
+            <circle cx="130" cy="260" r="30" fill="#cf7272" opacity="0.1" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="130" y="256" text-anchor="middle" fill="#cf7272" font-size="10" font-weight="600">Brouwer</text>
+            <text x="130" y="270" text-anchor="middle" fill="#9a9a9a" font-size="8">Rival (Intuitionism)</text>
+        </svg>
+    </div>
+    <p style="text-align:center;max-width:75%;margin:0 auto;">Hilbert fought to hire Emmy Noether at Gottingen, declaring: "I do not see that the sex of the candidate is an argument against her admission. We are a university, not a bath house."</p>
+</section>
+
+<!-- Slide 12: Rivalry & Controversy -->
+<section>
+    <span class="section-number">11 &mdash; CONFLICT</span>
+    <h2>The Grundlagenstreit</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3 style="font-size:0.75em;" class="accent-rose">Hilbert vs. Brouwer</h3>
+            <p>The most bitter mathematical controversy of the 20th century pitted Hilbert's <strong class="accent">formalism</strong> against Brouwer's <strong class="accent-green">intuitionism</strong>. Brouwer rejected the law of excluded middle, non-constructive proofs, and completed infinities.</p>
+            <p>For Hilbert, this was an attack on mathematics itself: "Taking the principle of excluded middle from the mathematician would be the same as prohibiting the telescope to the astronomer or the boxer the use of his fists."</p>
+            <p>The conflict turned personal. Hilbert manoeuvred to remove Brouwer from the editorial board of <em>Mathematische Annalen</em> in 1928, causing a crisis that split the mathematical community.</p>
+        </div>
+        <div>
+            <h3 style="font-size:0.75em;" class="accent-purple">Hilbert vs. Godel</h3>
+            <p>Hilbert's Program sought to prove the consistency and completeness of mathematics using finitistic methods. In 1931, <strong class="accent-rose">Kurt Godel</strong> proved this was impossible:</p>
+            <div class="card" style="margin-top:0.3em;margin-bottom:0.3em;">
+                <h4 class="accent-rose">First Incompleteness Theorem</h4>
+                <p>Any consistent system rich enough to express arithmetic contains true statements it cannot prove.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-rose">Second Incompleteness Theorem</h4>
+                <p>Such a system cannot prove its own consistency.</p>
+            </div>
+            <p style="margin-top:0.3em;">Hilbert was reportedly furious, then dismayed. His dream of a complete, consistent foundation was shattered, though the tools he developed remained invaluable.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Legacy in Modern Math -->
+<section>
+    <span class="section-number">12 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Functional Analysis</h4>
+            <p>Hilbert spaces, operators, and spectral theory form the core language of modern analysis and quantum theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Axiomatic Method</h4>
+            <p>Bourbaki, category theory, and essentially all modern mathematics follows Hilbert's axiomatic paradigm.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Number Theory</h4>
+            <p>The Zahlbericht and Hilbert class field theory remain foundational. His 12th problem (Kronecker's Jugendtraum) still inspires research.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Proof Theory</h4>
+            <p>Though Godel refuted the full Hilbert Program, proof theory (Gentzen, ordinal analysis) thrives as a direct descendant.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Mathematical Physics</h4>
+            <p>Hilbert's work on integral equations and his 1915 derivation of the Einstein field equations (independently of Einstein) advanced general relativity.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Problem Culture</h4>
+            <p>The tradition of posing major problem lists (Clay Millennium Problems, Smale's problems) directly follows Hilbert's 1900 model.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Applications -->
+<section>
+    <span class="section-number">13 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Quantum Mechanics</h4>
+            <p>Quantum states live in Hilbert space. The entire formalism &mdash; wave functions, operators, measurement &mdash; is built on Hilbert's framework. Every physics student learns this.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Signal Processing</h4>
+            <p>Fourier analysis in L2 spaces (a Hilbert space) underpins digital signal processing, audio compression (MP3), image compression (JPEG), and telecommunications.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Machine Learning</h4>
+            <p>Reproducing kernel Hilbert spaces (RKHS) are the mathematical foundation of support vector machines and kernel methods in machine learning.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Control Theory</h4>
+            <p>Hilbert space methods underpin optimal control, Kalman filtering, and robust control design used in aerospace, robotics, and autonomous systems.</p>
+        </div>
+    </div>
+    <div class="quote-box" style="margin-top:0.6em;">
+        <p>"Physics is much too hard for physicists."</p>
+        <span class="attribution">&mdash; David Hilbert</span>
+    </div>
+</section>
+
+<!-- Slide 15: Timeline -->
+<section>
+    <span class="section-number">14 &mdash; TIMELINE</span>
+    <h2>Life &amp; Work Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 800 350" style="width:100%;font-family:'DM Sans',sans-serif;">
+            <!-- Central line -->
+            <line x1="50" y1="175" x2="750" y2="175" stroke="#2a2a3a" stroke-width="2"/>
+            <!-- Tick marks and events -->
+            <circle cx="80" cy="175" r="5" fill="#d4a053"/>
+            <text x="80" y="160" text-anchor="middle" fill="#d4a053" font-size="11" font-weight="600">1862</text>
+            <text x="80" y="200" text-anchor="middle" fill="#9a9a9a" font-size="9">Born in</text>
+            <text x="80" y="212" text-anchor="middle" fill="#9a9a9a" font-size="9">Konigsberg</text>
+
+            <circle cx="165" cy="175" r="5" fill="#4ecca3"/>
+            <text x="165" y="145" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="600">1885</text>
+            <text x="165" y="130" text-anchor="middle" fill="#9a9a9a" font-size="9">Doctorate</text>
+
+            <circle cx="225" cy="175" r="5" fill="#5b8cd4"/>
+            <text x="225" y="200" text-anchor="middle" fill="#5b8cd4" font-size="11" font-weight="600">1888</text>
+            <text x="225" y="212" text-anchor="middle" fill="#9a9a9a" font-size="9">Basis Theorem</text>
+
+            <circle cx="290" cy="175" r="5" fill="#9b72cf"/>
+            <text x="290" y="145" text-anchor="middle" fill="#9b72cf" font-size="11" font-weight="600">1895</text>
+            <text x="290" y="130" text-anchor="middle" fill="#9a9a9a" font-size="9">Gottingen Chair</text>
+
+            <circle cx="340" cy="175" r="7" fill="#d4a053"/>
+            <text x="340" y="200" text-anchor="middle" fill="#d4a053" font-size="11" font-weight="600">1899</text>
+            <text x="340" y="212" text-anchor="middle" fill="#9a9a9a" font-size="9">Grundlagen</text>
+
+            <circle cx="380" cy="175" r="8" fill="#d4a053"/>
+            <text x="380" y="145" text-anchor="middle" fill="#d4a053" font-size="12" font-weight="700">1900</text>
+            <text x="380" y="130" text-anchor="middle" fill="#e8e6e3" font-size="9">23 Problems!</text>
+
+            <circle cx="440" cy="175" r="5" fill="#4ecca3"/>
+            <text x="440" y="200" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="600">1904</text>
+            <text x="440" y="212" text-anchor="middle" fill="#9a9a9a" font-size="9">Integral Eqns</text>
+
+            <circle cx="500" cy="175" r="6" fill="#cf7272"/>
+            <text x="500" y="145" text-anchor="middle" fill="#cf7272" font-size="11" font-weight="600">1915</text>
+            <text x="500" y="130" text-anchor="middle" fill="#9a9a9a" font-size="9">GR Field Eqns</text>
+
+            <circle cx="560" cy="175" r="5" fill="#9b72cf"/>
+            <text x="560" y="200" text-anchor="middle" fill="#9b72cf" font-size="11" font-weight="600">1920</text>
+            <text x="560" y="212" text-anchor="middle" fill="#9a9a9a" font-size="9">Hilbert Program</text>
+
+            <circle cx="630" cy="175" r="5" fill="#cf7272"/>
+            <text x="630" y="145" text-anchor="middle" fill="#cf7272" font-size="11" font-weight="600">1930</text>
+            <text x="630" y="130" text-anchor="middle" fill="#9a9a9a" font-size="9">"Wir mussen</text>
+            <text x="630" y="142" text-anchor="middle" fill="#9a9a9a" font-size="9">wissen"</text>
+
+            <circle cx="720" cy="175" r="5" fill="#d4a053"/>
+            <text x="720" y="200" text-anchor="middle" fill="#d4a053" font-size="11" font-weight="600">1943</text>
+            <text x="720" y="212" text-anchor="middle" fill="#9a9a9a" font-size="9">Dies in</text>
+            <text x="720" y="224" text-anchor="middle" fill="#9a9a9a" font-size="9">Gottingen</text>
+
+            <!-- Era brackets -->
+            <rect x="80" y="260" width="200" height="24" rx="4" fill="#d4a053" opacity="0.08" stroke="#d4a053" stroke-width="0.5"/>
+            <text x="180" y="276" text-anchor="middle" fill="#d4a053" font-size="9">Invariant Theory & Number Theory</text>
+
+            <rect x="290" y="290" width="200" height="24" rx="4" fill="#4ecca3" opacity="0.08" stroke="#4ecca3" stroke-width="0.5"/>
+            <text x="390" y="306" text-anchor="middle" fill="#4ecca3" font-size="9">Geometry & Analysis</text>
+
+            <rect x="500" y="260" width="200" height="24" rx="4" fill="#9b72cf" opacity="0.08" stroke="#9b72cf" stroke-width="0.5"/>
+            <text x="600" y="276" text-anchor="middle" fill="#9b72cf" font-size="9">Physics & Foundations</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">15 &mdash; READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Hilbert</h4>
+            <p><strong>Constance Reid</strong> (1970). The definitive biography, meticulously researched and beautifully written. Essential reading for understanding the man and his era.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Grundlagen der Geometrie</h4>
+            <p><strong>David Hilbert</strong> (1899). The original masterwork on axiomatic geometry. Still remarkably readable and available in English translation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Hilbert's Tenth Problem</h4>
+            <p><strong>Yuri Matiyasevich</strong> (1993). The story of how a 21-year-old solved the last piece of Problem 10, with the mathematics explained accessibly.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">The Honors Class</h4>
+            <p><strong>Ben Yandell</strong> (2002). Engaging account of Hilbert's 23 problems and the mathematicians who tackled them through the 20th century.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Hilbert-Courant</h4>
+            <p><strong>Constance Reid</strong> (1986). Combined biography of Hilbert and his student Richard Courant, tracing the Gottingen tradition to its American continuation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Mathematics and Its History</h4>
+            <p><strong>John Stillwell</strong> (3rd ed., 2010). Excellent contextualisation of Hilbert's contributions within the broader sweep of mathematical history.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="margin-top:2em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.3"/>
+            <circle cx="100" cy="100" r="50" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.2"/>
+            <text x="100" y="108" text-anchor="middle" fill="#d4a053" font-size="36" font-family="serif" opacity="0.4">&infin;</text>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%;">
+        <p>"Wir mussen wissen &mdash; wir werden wissen."</p>
+        <p style="margin-top:0.3em;">"We must know &mdash; we shall know."</p>
+        <span class="attribution">&mdash; David Hilbert, retirement address, Konigsberg, 1930</span>
+    </div>
+    <div class="separator" style="margin-top:1em;"></div>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.42em;margin-top:0.5em;">David Hilbert &bull; 1862&ndash;1943 &bull; The last universalist of mathematics</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

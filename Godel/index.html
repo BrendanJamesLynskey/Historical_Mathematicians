@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kurt Godel — The Limits of Reason</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #cf7272;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1 -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 140 140">
+            <!-- Self-referential loop -->
+            <circle cx="70" cy="70" r="55" fill="none" stroke="#cf7272" stroke-width="1" opacity="0.3"/>
+            <path d="M70,15 A55,55 0 0,1 125,70" fill="none" stroke="#cf7272" stroke-width="1.5" opacity="0.5" marker-end="url(#gArrow)"/>
+            <defs><marker id="gArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#cf7272"/></marker></defs>
+            <text x="70" y="68" fill="#cf7272" font-size="10" text-anchor="middle" font-family="JetBrains Mono" opacity="0.7">G</text>
+            <text x="70" y="80" fill="#cf7272" font-size="7" text-anchor="middle" font-family="DM Sans" opacity="0.5">proves G?</text>
+        </svg>
+    </div>
+    <h1>Kurt Godel</h1>
+    <p class="subtitle">1906 &ndash; 1978 &bull; The Limits of Reason</p>
+    <div class="separator"></div>
+    <p style="max-width:600px;margin:0.5em auto;text-align:center;">The logician who proved that mathematics cannot prove its own consistency, shattering Hilbert's program and revealing the inherent limits of formal systems.</p>
+</section>
+
+<!-- Slide 2 -->
+<section>
+    <span class="section-number">01</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Kurt Friedrich Godel was born on <span class="accent">April 28, 1906</span> in Brunn (Brno), then part of Austria-Hungary. His father Rudolf managed a textile factory; his mother Marianne was well-educated and attentive to her son's intellectual development.</p>
+            <p>As a child, Kurt was known as "der Herr Warum" (Mr. Why) for his incessant questioning. He excelled at the Realgymnasium, mastering university-level mathematics and philosophy before graduating.</p>
+        </div>
+        <div>
+            <p>He entered the University of Vienna in 1924, initially studying physics before switching to mathematics. He was drawn into the <span class="accent">Vienna Circle</span>, the famous group of logical positivists including Schlick, Carnap, and Hahn.</p>
+            <p>Though he attended their meetings, Godel was philosophically a Platonist &mdash; he believed mathematical objects exist independently of human thought, a view deeply at odds with the Circle's positivism.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3 -->
+<section>
+    <span class="section-number">02</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">1929 &mdash; Completeness Theorem</h4>
+            <p>His doctoral thesis proved that first-order predicate logic is complete: every logically valid formula is provable. This was the positive result that made his subsequent negative result so shocking.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">1931 &mdash; Incompleteness Theorems</h4>
+            <p>Published "On Formally Undecidable Propositions," proving that any consistent formal system capable of expressing arithmetic contains true statements that cannot be proved within the system. The most important result in mathematical logic.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">1940 &mdash; Consistency of CH</h4>
+            <p>Showed that the continuum hypothesis and the axiom of choice are consistent with the axioms of set theory (ZF), by constructing the "constructible universe" L. This was half the independence proof (Cohen completed it in 1963).</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">1949 &mdash; Rotating Universe</h4>
+            <p>Found exact solutions to Einstein's field equations (Godel metric) featuring closed timelike curves, i.e., time travel. Einstein was disturbed by this implication of his own theory.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4 -->
+<section>
+    <span class="section-number">03</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Hilbert's Program</h3>
+            <p>In the 1920s, David Hilbert proposed that all of mathematics could be formalized in a complete, consistent, and decidable system. The key goals: (1) prove every mathematical truth, (2) prove that the system is free of contradictions, (3) find an algorithm for deciding truth.</p>
+            <p>This was the dominant vision for the foundations of mathematics. Godel's 1931 paper demolished goals (1) and (2); Turing's 1936 paper demolished goal (3).</p>
+        </div>
+        <div>
+            <h3>Vienna Between the Wars</h3>
+            <p>Vienna in the 1920s was an extraordinary intellectual center: the Vienna Circle in philosophy, Freud in psychology, Schrodinger in physics, the Austrian school in economics. Godel absorbed this atmosphere but charted his own philosophical course.</p>
+            <p>The Anschluss (1938) and the murder of Schlick (1936) shattered this world. Godel, though not Jewish, fled to America in 1940 via the Trans-Siberian Railway and Japan.</p>
+            <p><span class="tag rose">Hilbert's Program</span> <span class="tag amber">Vienna Circle</span> <span class="tag blue">Foundations Crisis</span></p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Incompleteness + SVG -->
+<section>
+    <span class="section-number">04</span>
+    <h2>The Incompleteness Theorems</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p><strong>First Incompleteness Theorem:</strong> Any consistent formal system F capable of expressing basic arithmetic contains a sentence G that is <span class="accent">true but unprovable in F</span>.</p>
+            <p><strong>Second Incompleteness Theorem:</strong> Such a system F <span class="accent">cannot prove its own consistency</span> (unless it is inconsistent).</p>
+            <p>The proof works by constructing a sentence G that effectively says <em>"I am not provable in F."</em> If F proves G, then G is false, making F inconsistent. If F is consistent, G is true but unprovable. The self-reference is achieved through <span class="accent">Godel numbering</span>.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 340 300" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Formal system boundary -->
+                    <rect x="30" y="30" width="280" height="200" rx="10" fill="rgba(207,114,114,0.05)" stroke="#cf7272" stroke-width="1.5"/>
+                    <text x="170" y="22" fill="#cf7272" font-size="11" text-anchor="middle" font-family="DM Sans" font-weight="700">Formal System F</text>
+                    <!-- Provable truths -->
+                    <ellipse cx="150" cy="130" rx="90" ry="70" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="1.2"/>
+                    <text x="150" y="100" fill="#4ecca3" font-size="10" text-anchor="middle" font-family="DM Sans">Provable in F</text>
+                    <!-- Godel sentence G outside provable but inside true -->
+                    <circle cx="260" cy="120" r="20" fill="rgba(232,184,75,0.15)" stroke="#e8b84b" stroke-width="1.5"/>
+                    <text x="260" y="117" fill="#e8b84b" font-size="10" text-anchor="middle" font-family="JetBrains Mono" font-weight="700">G</text>
+                    <text x="260" y="129" fill="#e8b84b" font-size="7" text-anchor="middle" font-family="DM Sans">true but</text>
+                    <text x="260" y="137" fill="#e8b84b" font-size="7" text-anchor="middle" font-family="DM Sans">unprovable</text>
+                    <!-- Self-reference arrow -->
+                    <path d="M260,100 C260,60 290,50 290,80 C290,95 275,100 260,100" fill="none" stroke="#9b72cf" stroke-width="1" stroke-dasharray="3,2"/>
+                    <text x="295" y="65" fill="#9b72cf" font-size="7" font-family="DM Sans">"I am not</text>
+                    <text x="295" y="74" fill="#9b72cf" font-size="7" font-family="DM Sans">provable"</text>
+                    <!-- Con(F) -->
+                    <circle cx="250" cy="190" r="15" fill="rgba(91,140,212,0.15)" stroke="#5b8cd4" stroke-width="1"/>
+                    <text x="250" y="188" fill="#5b8cd4" font-size="7" text-anchor="middle" font-family="JetBrains Mono">Con(F)</text>
+                    <text x="250" y="198" fill="#5b8cd4" font-size="6" text-anchor="middle" font-family="DM Sans">also unprovable</text>
+                    <!-- Labels -->
+                    <text x="170" y="265" fill="#6a6a7a" font-size="9" text-anchor="middle" font-family="DM Sans">If F is consistent, true arithmetic exceeds</text>
+                    <text x="170" y="278" fill="#6a6a7a" font-size="9" text-anchor="middle" font-family="DM Sans">what F can prove &mdash; including F's own consistency</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6 -->
+<section>
+    <span class="section-number">05</span>
+    <h2>Incompleteness: Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Godel Numbering</h4>
+            <p>Godel assigned a unique natural number to every symbol, formula, and proof in the system. This allowed metamathematical statements ("this formula is provable") to be encoded as arithmetic statements within the system itself &mdash; a brilliant bootstrapping trick.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">The Diagonal Lemma</h4>
+            <p>A technical core: for any property P expressible in the system, there exists a sentence S such that S is equivalent to P(S's Godel number). This self-reference, reminiscent of Cantor's diagonal argument, enables the construction of the undecidable sentence.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Rosser's Improvement (1936)</h4>
+            <p>Rosser strengthened the first theorem: not just consistent but even omega-consistent systems are incomplete. This removed a technical assumption Godel needed and made the result even more devastating for Hilbert's program.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Philosophical Implications</h4>
+            <p>Godel himself interpreted the theorems as showing that mathematical truth transcends formal provability, supporting his Platonist view. Others (Lucas, Penrose) controversially argued they show human minds exceed machines. The debate continues.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Completeness Theorem + SVG -->
+<section>
+    <span class="section-number">06</span>
+    <h2>The Completeness Theorem</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Godel's doctoral thesis (1929) proved a <span class="accent">positive</span> result: first-order predicate logic is <span class="accent">complete</span>. Every logically valid sentence (true in all models) is provable from the axioms of first-order logic.</p>
+            <p>Equivalently: if a sentence cannot be refuted (its negation is not provable), then it has a model. This is the <span class="accent">model existence theorem</span>.</p>
+            <p>The contrast with the incompleteness theorems is illuminating: first-order <em>logic</em> is complete, but first-order <em>arithmetic</em> is not. The difference is that arithmetic has a fixed intended interpretation, while logic is about all possible structures.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+                    <text x="160" y="20" fill="#cf7272" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">Completeness vs. Incompleteness</text>
+                    <!-- First-order logic: complete -->
+                    <rect x="20" y="45" width="130" height="90" rx="6" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="1.5"/>
+                    <text x="85" y="65" fill="#4ecca3" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">First-Order Logic</text>
+                    <text x="85" y="85" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Valid = Provable</text>
+                    <text x="85" y="100" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="JetBrains Mono">COMPLETE</text>
+                    <text x="85" y="125" fill="#6a6a7a" font-size="7" text-anchor="middle" font-family="DM Sans">(Godel, 1929)</text>
+                    <!-- Arithmetic: incomplete -->
+                    <rect x="170" y="45" width="130" height="90" rx="6" fill="rgba(207,114,114,0.08)" stroke="#cf7272" stroke-width="1.5"/>
+                    <text x="235" y="65" fill="#cf7272" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">Arithmetic (PA)</text>
+                    <text x="235" y="85" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">True &ne; Provable</text>
+                    <text x="235" y="100" fill="#cf7272" font-size="9" text-anchor="middle" font-family="JetBrains Mono">INCOMPLETE</text>
+                    <text x="235" y="125" fill="#6a6a7a" font-size="7" text-anchor="middle" font-family="DM Sans">(Godel, 1931)</text>
+                    <!-- Separator -->
+                    <line x1="160" y1="50" x2="160" y2="130" stroke="#2a2a3a" stroke-width="1" stroke-dasharray="3,3"/>
+                    <!-- Key insight -->
+                    <rect x="40" y="160" width="240" height="60" rx="6" fill="rgba(155,114,207,0.08)" stroke="#9b72cf" stroke-width="1"/>
+                    <text x="160" y="182" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="DM Sans">Logic about all structures: complete</text>
+                    <text x="160" y="198" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="DM Sans">Theory of one structure (N): incomplete</text>
+                    <text x="160" y="245" fill="#6a6a7a" font-size="8" text-anchor="middle" font-family="DM Sans">The power of arithmetic (self-reference) is what creates incompleteness</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8 -->
+<section>
+    <span class="section-number">07</span>
+    <h2>Completeness: Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Compactness Theorem</h4>
+            <p>A corollary of completeness: if every finite subset of a set of sentences has a model, then the whole set has a model. This "compactness" property is one of the most powerful tools in model theory and has applications throughout algebra and combinatorics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Lowenheim-Skolem</h4>
+            <p>Combined with compactness, Godel's completeness theorem implies the Lowenheim-Skolem theorem: any consistent first-order theory with an infinite model has models of every infinite cardinality. This produces "Skolem's paradox" for set theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Constructible Universe (L)</h4>
+            <p>Godel's L (1938-1940) is the minimal inner model of set theory. By showing ZF + AC + CH holds in L, he proved these axioms are consistent (if ZF is). The constructible universe remains a central object in set theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Independence Results</h4>
+            <p>Cohen (1963) proved CH is also consistent with the negation, completing the independence proof. This spawned the field of forcing and the study of large cardinal axioms, which continues to probe the boundaries Godel discovered.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9 -->
+<section>
+    <span class="section-number">08</span>
+    <h2>Godel's Contributions to Physics &amp; Philosophy</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>The Godel Metric (1949)</h3>
+            <p>Godel found exact solutions to Einstein's field equations describing a rotating universe with <span class="accent">closed timelike curves</span>. In Godel's universe, it is theoretically possible to travel into one's own past.</p>
+            <p>Einstein was deeply troubled. Godel used this result to argue philosophically that time, as we intuitively understand it, does not exist in relativity &mdash; a view consistent with his Parmenidean philosophy.</p>
+        </div>
+        <div>
+            <h3>Philosophical Platonism</h3>
+            <p>Godel was one of the 20th century's most important <span class="accent">mathematical Platonists</span>. He believed mathematical objects exist independently of human minds and formal systems.</p>
+            <p>His incompleteness theorems, on this view, show not that mathematics is deficient, but that any single formal system is too narrow to capture all mathematical truth. Human mathematical intuition can access truths beyond any fixed axiom system.</p>
+            <p><span class="tag rose">Time Travel</span> <span class="tag amber">Platonism</span> <span class="tag">Ontological Argument</span></p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10 -->
+<section>
+    <span class="section-number">09</span>
+    <h2>The Method</h2>
+    <div class="separator"></div>
+    <p style="max-width:85%;margin:0 auto 0.5em auto;">Godel's work combined meticulous formal precision with bold philosophical vision. He saw deeper than anyone into the relationship between syntax and semantics.</p>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Encode</h4>
+            <p>Represent metamathematics within mathematics (Godel numbering)</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Self-Refer</h4>
+            <p>Construct sentences that talk about themselves</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Diagonalize</h4>
+            <p>Apply Cantor's method to proofs themselves</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-blue">Conclude</h4>
+            <p>Derive fundamental limitations of formal systems</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>His work was the culmination of the self-referential tradition from Cantor through Russell, applied with unprecedented precision to the very foundations of mathematics.</p>
+    </div>
+</section>
+
+<!-- Slide 11 -->
+<section>
+    <span class="section-number">10</span>
+    <h2>Connections &amp; Collaborations</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="300" cy="140" r="30" fill="rgba(207,114,114,0.15)" stroke="#cf7272" stroke-width="2"/>
+            <text x="300" y="137" fill="#cf7272" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">Kurt</text>
+            <text x="300" y="149" fill="#cf7272" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">Godel</text>
+
+            <circle cx="120" cy="70" r="24" fill="rgba(232,184,75,0.1)" stroke="#e8b84b" stroke-width="1.5"/>
+            <text x="120" y="67" fill="#e8b84b" font-size="8" text-anchor="middle" font-family="DM Sans">Albert</text>
+            <text x="120" y="78" fill="#e8b84b" font-size="8" text-anchor="middle" font-family="DM Sans">Einstein</text>
+            <line x1="145" y1="82" x2="272" y2="128" stroke="#e8b84b" stroke-width="1" opacity="0.5"/>
+            <text x="180" y="88" fill="#6a6a7a" font-size="7" font-family="DM Sans">Close friend at IAS</text>
+
+            <circle cx="480" cy="70" r="24" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="480" y="67" fill="#5b8cd4" font-size="8" text-anchor="middle" font-family="DM Sans">John von</text>
+            <text x="480" y="78" fill="#5b8cd4" font-size="8" text-anchor="middle" font-family="DM Sans">Neumann</text>
+            <line x1="456" y1="82" x2="328" y2="128" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+            <text x="405" y="88" fill="#6a6a7a" font-size="7" font-family="DM Sans">IAS colleague</text>
+
+            <circle cx="120" cy="210" r="24" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="120" y="207" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="DM Sans">David</text>
+            <text x="120" y="218" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="DM Sans">Hilbert</text>
+            <line x1="145" y1="200" x2="272" y2="152" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+            <text x="180" y="195" fill="#6a6a7a" font-size="7" font-family="DM Sans">Refuted his program</text>
+
+            <circle cx="480" cy="210" r="24" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1.5"/>
+            <text x="480" y="207" fill="#9b72cf" font-size="8" text-anchor="middle" font-family="DM Sans">Paul</text>
+            <text x="480" y="218" fill="#9b72cf" font-size="8" text-anchor="middle" font-family="DM Sans">Cohen</text>
+            <line x1="456" y1="200" x2="328" y2="152" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+            <text x="400" y="195" fill="#6a6a7a" font-size="7" font-family="DM Sans">Completed CH independence</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 12 -->
+<section>
+    <span class="section-number">11</span>
+    <h2>Paranoia &amp; Decline</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent-rose">Mental Health</h4>
+            <p>Godel suffered from paranoia and depression throughout his life. He had a nervous breakdown in 1934 and was hospitalized. His fears intensified over the decades: he became convinced people were trying to poison him.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Citizenship Hearing</h4>
+            <p>When applying for US citizenship (1947), Godel told Einstein he had discovered a logical inconsistency in the US Constitution that could allow a dictator to seize power. Einstein and Morgenstern had to steer the conversation away before the judge heard too much.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Adele's Death</h4>
+            <p>Godel would only eat food prepared by his wife Adele. When she was hospitalized in 1977 and unable to cook for him, he refused to eat, fearing poisoning. He starved himself, weighing only 65 pounds at death.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Posthumous Recognition</h4>
+            <p>Godel died on January 14, 1978. His unpublished notebooks, the "Arbeitsheft," revealed he had gone much further in his philosophical thinking than his published works suggested. His reputation has only grown since.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13 -->
+<section>
+    <span class="section-number">12</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <ul>
+                <li>The <span class="accent">incompleteness theorems</span> are among the most important results in all of mathematics, reshaping the philosophy of mathematics and logic</li>
+                <li>The <span class="accent">completeness theorem</span> founded model theory, now a major branch of mathematical logic with applications to algebra and number theory</li>
+                <li>The <span class="accent">constructible universe</span> L is central to modern set theory and the study of large cardinals</li>
+                <li>His work on the <span class="accent">continuum hypothesis</span> (with Cohen) opened the field of set-theoretic independence</li>
+            </ul>
+        </div>
+        <div>
+            <ul>
+                <li><span class="accent">Godel numbering</span> is the prototype for all encodings in computability theory</li>
+                <li>His <span class="accent">Dialectica interpretation</span> (1958) influenced proof theory and constructive mathematics</li>
+                <li>The <span class="accent">Godel metric</span> raised fundamental questions about time in general relativity</li>
+                <li>His philosophical writings on mathematics, mind, and the foundations of physics continue to influence both fields</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14 -->
+<section>
+    <span class="section-number">13</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Computer Science</h4>
+            <p>Incompleteness directly implies the undecidability of the halting problem (Turing, 1936). This limits what any computer program can verify or decide, with practical implications for software verification and AI.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Formal Verification</h4>
+            <p>Godel's theorems set limits on automated theorem proving: no algorithm can decide all mathematical truth. This motivates interactive proof assistants (Coq, Lean) where human insight supplements machine verification.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Cryptography</h4>
+            <p>The connection between computational complexity and logical unprovability (e.g., natural proofs barrier) means Godel's ideas touch on the theoretical limits of cryptographic security.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">AI &amp; Machine Learning</h4>
+            <p>The debate about whether AI can replicate human mathematical reasoning involves Godel's theorems. Lucas-Penrose arguments claim minds exceed formal systems; others disagree. The question remains central to AI theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Physics</h4>
+            <p>The Godel metric and closed timelike curves are studied in theoretical physics. His arguments about the nature of time influence the philosophy of physics and the search for a quantum theory of gravity.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Programming Languages</h4>
+            <p>Type systems in programming languages (Curry-Howard correspondence) connect programs to proofs. Godel's theorems constrain what type systems can express, influencing language design.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15 -->
+<section>
+    <span class="section-number">14</span>
+    <h2>Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50" y1="160" x2="650" y2="160" stroke="#2a2a3a" stroke-width="2"/>
+            <circle cx="80" cy="160" r="5" fill="#cf7272"/>
+            <text x="80" y="145" fill="#cf7272" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1906</text>
+            <text x="80" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Born in Brno</text>
+
+            <circle cx="175" cy="160" r="5" fill="#4ecca3"/>
+            <text x="175" y="145" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1929</text>
+            <text x="175" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Completeness</text>
+            <text x="175" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">theorem</text>
+
+            <circle cx="270" cy="160" r="5" fill="#e8b84b"/>
+            <text x="270" y="145" fill="#e8b84b" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1931</text>
+            <text x="270" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Incompleteness</text>
+            <text x="270" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">theorems</text>
+
+            <circle cx="370" cy="160" r="5" fill="#5b8cd4"/>
+            <text x="370" y="145" fill="#5b8cd4" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1940</text>
+            <text x="370" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Consistency of</text>
+            <text x="370" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">CH; flees to US</text>
+
+            <circle cx="470" cy="160" r="5" fill="#9b72cf"/>
+            <text x="470" y="145" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1949</text>
+            <text x="470" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Rotating</text>
+            <text x="470" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">universe</text>
+
+            <circle cx="570" cy="160" r="5" fill="#6a6a7a"/>
+            <text x="570" y="145" fill="#6a6a7a" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1978</text>
+            <text x="570" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Dies in</text>
+            <text x="570" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Princeton</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 16 -->
+<section>
+    <span class="section-number">15</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Incompleteness: The Proof and Paradox of Kurt Godel</h4>
+            <p>Rebecca Goldstein (2005). A beautifully written account combining Godel's biography with an accessible explanation of his theorems and their philosophical context.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Godel, Escher, Bach</h4>
+            <p>Douglas Hofstadter (1979). The Pulitzer Prize-winning exploration of self-reference, formal systems, and consciousness, inspired by Godel's work. A classic of science writing.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Logical Dilemmas: The Life and Work of Kurt Godel</h4>
+            <p>John Dawson (1997). The definitive scholarly biography, based on access to Godel's Nachlass. Covers both the mathematics and the personal tragedy.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Godel's Proof</h4>
+            <p>Ernest Nagel & James Newman (1958, revised 2001). A concise, elegant exposition of the incompleteness theorems for non-specialists. Remains the best short introduction.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17 -->
+<section>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;">
+        <div class="mandala-container">
+            <svg viewBox="0 0 140 140">
+                <circle cx="70" cy="70" r="55" fill="none" stroke="#cf7272" stroke-width="0.5" opacity="0.3"/>
+                <circle cx="70" cy="70" r="35" fill="none" stroke="#cf7272" stroke-width="0.5" opacity="0.3"/>
+                <circle cx="70" cy="70" r="4" fill="#cf7272" opacity="0.5"/>
+            </svg>
+        </div>
+        <div class="quote-box" style="max-width:70%;">
+            <p>"Either mathematics is too big for the human mind, or the human mind is more than a machine."</p>
+            <span class="attribution">&mdash; Kurt Godel (attributed, from his conversations with Hao Wang)</span>
+        </div>
+        <div class="separator" style="margin-top:1em;"></div>
+        <p style="color:var(--text-muted);font-size:0.38em;margin-top:0.5em;">1906 &ndash; 1978</p>
+    </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

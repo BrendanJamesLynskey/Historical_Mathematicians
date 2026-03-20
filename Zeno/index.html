@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeno of Elea — Paradoxes of Motion & the Infinite</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #161622;
+    --accent: #9b72cf;
+    --accent-amber: #d4a053;
+    --accent-green: #4ecca3;
+    --accent-purple: #9b72cf;
+    --accent-rose: #cf7272;
+    --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3;
+    --text-secondary: #9a9a9a;
+    --text-muted: #6a6a7a;
+    --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Infinity/paradox motif - nested arrows that never reach the center -->
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.3"/>
+            <circle cx="100" cy="100" r="60" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.4"/>
+            <circle cx="100" cy="100" r="40" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.5"/>
+            <circle cx="100" cy="100" r="26" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.6"/>
+            <circle cx="100" cy="100" r="16" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.7"/>
+            <circle cx="100" cy="100" r="9" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.8"/>
+            <circle cx="100" cy="100" r="4" fill="#9b72cf" opacity="0.9"/>
+            <!-- Arrow pointing inward -->
+            <line x1="190" y1="100" x2="110" y2="100" stroke="#9b72cf" stroke-width="1.5" opacity="0.6"/>
+            <polygon points="112,95 104,100 112,105" fill="#9b72cf" opacity="0.6"/>
+        </svg>
+    </div>
+    <h1>Zeno of Elea</h1>
+    <p class="subtitle">c. 490 -- 430 BC &nbsp;|&nbsp; Paradoxes of Motion & the Infinite</p>
+    <div class="separator"></div>
+    <p style="max-width:60%;margin:0.4em auto;text-align:center;font-size:0.48em;color:var(--text-muted);">The philosopher who stopped the world with <span class="accent">arguments that motion is impossible</span> -- and thereby launched the study of infinity</p>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; BIOGRAPHY</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Zeno was born around <strong class="accent">490 BC</strong> in <strong>Elea</strong> (modern Velia in southern Italy), a Greek colony on the coast of Lucania. Elea was a small but intellectually vibrant city, home to the Eleatic school of philosophy.</p>
+            <p>He was a student and close companion of <strong class="accent-amber">Parmenides</strong>, the great metaphysician who argued that reality is <em>one, unchanging, and indivisible</em> -- that all change and plurality are illusions.</p>
+            <p>According to Plato's dialogue <em>Parmenides</em>, Zeno accompanied his teacher to Athens around <strong>450 BC</strong>, where they met the young Socrates. Plato describes Zeno as "tall and handsome" and about 40 years old at the time.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Elea</h4>
+                <p>A Phocaean colony founded c. 535 BC. Despite its small size, it produced Parmenides, Zeno, and Melissus -- the three great Eleatic philosophers.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">Parmenides' Influence</h4>
+                <p>Parmenides' poem "On Nature" argued that Being is one, complete, and motionless. Zeno's paradoxes were designed to defend this radical thesis.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-green">The Adoption Story</h4>
+                <p>Some ancient sources say Parmenides adopted Zeno as his son. Their relationship was certainly that of master and devoted disciple.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 &mdash; BIOGRAPHY</span>
+    <h2>Career & Key Moments</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Zeno composed a single book (now lost) that contained <strong class="accent">forty arguments</strong> against plurality and motion. We know these primarily through Aristotle's <em>Physics</em>, which quotes and critiques them, and through later commentators like Simplicius.</p>
+            <p>His method was revolutionary: rather than directly arguing for Parmenides' monism, he showed that the <strong>opposing view</strong> (that things are many and in motion) leads to <strong class="accent-rose">absurd contradictions</strong>. This technique -- <em>reductio ad absurdum</em> -- became one of the most powerful tools in mathematics.</p>
+            <p>Aristotle called Zeno the <strong class="accent-green">"inventor of dialectic"</strong> -- the art of refuting an opponent by drawing out the consequences of their own assumptions.</p>
+            <p>According to several ancient sources, Zeno was involved in a conspiracy against the tyrant of Elea (variously named Nearchus or Demylus) and was <strong class="accent-rose">tortured and killed</strong> for refusing to reveal his co-conspirators.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-rose">A Defiant Death</h4>
+                <p>Legend holds that when tortured, Zeno bit off his own tongue and spat it at the tyrant rather than betray his friends. His courage became legendary in antiquity.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-blue">The Lost Book</h4>
+                <p>Zeno's original text was reportedly stolen and published before he intended. Only fragments survive through Aristotle, Plato, Simplicius, and Philoponus. The precise number and formulation of his paradoxes remain debated.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <p style="max-width:80%;margin:0 auto 0.5em;text-align:center;">Zeno worked at the intersection of the great <strong class="accent">Pre-Socratic debates</strong> about the nature of reality, change, and multiplicity.</p>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Eleatic Monism</h4>
+            <p>Parmenides argued that "what is" must be one, eternal, and unchanging. Change requires something coming from nothing, which is impossible. Zeno's paradoxes defend this position.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Pythagorean Pluralism</h4>
+            <p>The Pythagoreans held that reality consists of discrete units (monads) separated by void. Zeno's arguments against plurality directly target this view.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Heraclitean Flux</h4>
+            <p>Heraclitus of Ephesus argued everything is in constant flux ("you cannot step in the same river twice"). Zeno attacks from the opposite direction: motion itself is incoherent.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">The Atomist Response</h4>
+            <p>Democritus and Leucippus later proposed atoms and void as a response to Eleatic arguments. Their atomism can be read as an attempt to resolve Zeno's paradoxes.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Mathematical Implications</h4>
+            <p>Greek mathematicians were forced to grapple with the infinite, the infinitesimal, and continuity -- questions that would not be resolved until the 19th century.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Aristotle's Response</h4>
+            <p>Aristotle distinguished "potential" from "actual" infinity: a line is potentially infinitely divisible but never actually divided into infinitely many parts. This dominated for 2000 years.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 5: The Dichotomy Paradox with SVG -->
+<section>
+    <span class="section-number">04 &mdash; CORE CONTRIBUTION</span>
+    <h2>The Dichotomy Paradox</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>To travel from A to B, you must <strong class="accent">first reach the halfway point</strong>. But to reach halfway, you must first reach the quarter-way point. And before that, the eighth-way point. And so on, <em>ad infinitum</em>.</p>
+            <p>The argument: to move any distance, you must complete an <strong class="accent-rose">infinite number of tasks</strong>. Since you cannot complete infinitely many tasks in finite time, <strong>motion cannot even begin</strong>.</p>
+            <p>Formally: the distances form the series <code>1/2 + 1/4 + 1/8 + 1/16 + ...</code></p>
+            <p>The modern resolution uses <strong class="accent-green">convergent series</strong>: this infinite sum equals exactly 1. But Zeno's deeper question -- whether completing infinitely many steps is coherent -- challenged mathematicians to rigorously define limits, continuity, and the real number line.</p>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 380 320" xmlns="http://www.w3.org/2000/svg">
+                <!-- Main line -->
+                <line x1="30" y1="80" x2="350" y2="80" stroke="#2a2a3a" stroke-width="2"/>
+                <!-- Start and end markers -->
+                <circle cx="30" cy="80" r="6" fill="#9b72cf"/>
+                <text x="30" y="65" text-anchor="middle" fill="#9b72cf" font-family="'DM Sans',sans-serif" font-size="12" font-weight="700">A</text>
+                <circle cx="350" cy="80" r="6" fill="#4ecca3"/>
+                <text x="350" y="65" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans',sans-serif" font-size="12" font-weight="700">B</text>
+                <!-- Halfway marks with decreasing opacity -->
+                <line x1="190" y1="70" x2="190" y2="90" stroke="#d4a053" stroke-width="2"/>
+                <text x="190" y="108" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="11">1/2</text>
+                <line x1="110" y1="72" x2="110" y2="88" stroke="#d4a053" stroke-width="1.5" opacity="0.8"/>
+                <text x="110" y="108" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="10" opacity="0.8">1/4</text>
+                <line x1="70" y1="74" x2="70" y2="86" stroke="#d4a053" stroke-width="1.2" opacity="0.6"/>
+                <text x="70" y="108" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="9" opacity="0.6">1/8</text>
+                <line x1="50" y1="75" x2="50" y2="85" stroke="#d4a053" stroke-width="1" opacity="0.4"/>
+                <text x="50" y="108" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="8" opacity="0.4">1/16</text>
+                <line x1="40" y1="76" x2="40" y2="84" stroke="#d4a053" stroke-width="0.8" opacity="0.3"/>
+                <!-- Dots indicating infinite continuation -->
+                <text x="35" y="108" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="10" opacity="0.3">...</text>
+                <!-- Bracket showing sum -->
+                <text x="190" y="145" text-anchor="middle" fill="#e8e6e3" font-family="'Playfair Display',serif" font-size="14" font-style="italic">
+                    1/2 + 1/4 + 1/8 + 1/16 + ... = 1
+                </text>
+                <!-- Lower diagram: visual accumulation -->
+                <text x="30" y="185" fill="#9b72cf" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Visual accumulation:</text>
+                <rect x="30" y="200" width="160" height="20" fill="rgba(155,114,207,0.2)" stroke="#9b72cf" stroke-width="1" rx="3"/>
+                <text x="110" y="214" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono',monospace" font-size="9">1/2</text>
+                <rect x="190" y="200" width="80" height="20" fill="rgba(212,160,83,0.2)" stroke="#d4a053" stroke-width="1" rx="3"/>
+                <text x="230" y="214" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="9">1/4</text>
+                <rect x="270" y="200" width="40" height="20" fill="rgba(78,204,163,0.2)" stroke="#4ecca3" stroke-width="1" rx="3"/>
+                <text x="290" y="214" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono',monospace" font-size="8">1/8</text>
+                <rect x="310" y="200" width="20" height="20" fill="rgba(207,114,114,0.2)" stroke="#cf7272" stroke-width="1" rx="3"/>
+                <text x="320" y="214" text-anchor="middle" fill="#cf7272" font-family="'JetBrains Mono',monospace" font-size="7">...</text>
+                <line x1="350" y1="200" x2="350" y2="220" stroke="#e8e6e3" stroke-width="1.5" stroke-dasharray="3,2"/>
+                <text x="350" y="240" text-anchor="middle" fill="#e8e6e3" font-family="'JetBrains Mono',monospace" font-size="10">= 1</text>
+                <!-- Caption -->
+                <text x="190" y="280" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="11" font-style="italic">Infinitely many steps sum to a finite distance.</text>
+                <text x="190" y="298" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="11" font-style="italic">But can you complete infinitely many steps?</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 6: Dichotomy Deeper Dive -->
+<section>
+    <span class="section-number">05 &mdash; DEEPER DIVE</span>
+    <h2>Resolving the Dichotomy</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Aristotle's Solution (4th c. BC)</h4>
+            <p>Distinguish potential from actual infinity. The line is potentially infinitely divisible, but you never actually perform infinitely many divisions. Time is similarly divisible, so the "infinitely many steps" take correspondingly small times.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Cauchy & Weierstrass (19th c.)</h4>
+            <p>The rigorous epsilon-delta definition of limits shows that the geometric series 1/2 + 1/4 + ... converges to 1. The sum is not an approximation -- it IS exactly 1. This resolves the mathematical aspect but not the philosophical one.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Supertask Debate</h4>
+            <p>Can infinitely many tasks be completed in finite time? Thomson's lamp (1954) and Benacerraf's response show this remains philosophically contentious. Some argue Zeno's paradox reveals a genuine conceptual problem about infinity and physical space.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Quantum Mechanics</h4>
+            <p>Modern physics suggests space may be quantized at the Planck scale (~10^-35 m), meaning infinite divisibility may not hold physically. If so, Zeno's paradox dissolves -- but this vindicates his method of probing assumptions.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 7: Achilles & the Tortoise with SVG -->
+<section>
+    <span class="section-number">06 &mdash; CORE CONTRIBUTION</span>
+    <h2>Achilles & the Tortoise</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Swift Achilles gives a tortoise a <strong class="accent">head start</strong>. By the time Achilles reaches the tortoise's starting point, the tortoise has moved ahead. By the time Achilles reaches that new point, the tortoise has moved again. And so on forever.</p>
+            <p><strong class="accent-rose">Zeno's conclusion:</strong> Achilles can never overtake the tortoise, despite being faster.</p>
+            <p>Let Achilles run at speed <em>v</em> and the tortoise at speed <em>v/10</em> with head start <em>d</em>. The catch-up times form a geometric series:</p>
+            <p style="text-align:center;"><code>d/v + d/10v + d/100v + ... = (d/v) &middot; 1/(1-1/10) = 10d/9v</code></p>
+            <p>Achilles catches the tortoise at time <strong class="accent-green">10d/9v</strong> -- a perfectly finite moment. But Zeno forces us to ask: how does traversing infinitely many intervals produce a finite result?</p>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 380 340" xmlns="http://www.w3.org/2000/svg">
+                <!-- Track lines -->
+                <text x="20" y="25" fill="#9b72cf" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Achilles (fast)</text>
+                <line x1="30" y1="45" x2="350" y2="45" stroke="#2a2a3a" stroke-width="1.5"/>
+                <text x="20" y="80" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Tortoise (slow)</text>
+                <line x1="30" y1="100" x2="350" y2="100" stroke="#2a2a3a" stroke-width="1.5"/>
+                <!-- Step 0: Start positions -->
+                <circle cx="50" cy="45" r="5" fill="#9b72cf"/>
+                <circle cx="170" cy="100" r="5" fill="#d4a053"/>
+                <line x1="50" y1="55" x2="50" y2="115" stroke="#6a6a7a" stroke-width="0.5" stroke-dasharray="2,2"/>
+                <line x1="170" y1="55" x2="170" y2="115" stroke="#6a6a7a" stroke-width="0.5" stroke-dasharray="2,2"/>
+                <text x="50" y="130" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono',monospace" font-size="8">t=0</text>
+                <!-- Step 1: Achilles reaches tortoise's start -->
+                <circle cx="170" cy="45" r="4" fill="#9b72cf" opacity="0.7"/>
+                <circle cx="182" cy="100" r="4" fill="#d4a053" opacity="0.7"/>
+                <text x="176" y="130" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono',monospace" font-size="8">t=1</text>
+                <!-- Step 2 -->
+                <circle cx="182" cy="45" r="3.5" fill="#9b72cf" opacity="0.5"/>
+                <circle cx="183.2" cy="100" r="3.5" fill="#d4a053" opacity="0.5"/>
+                <!-- Step 3 -->
+                <circle cx="183.2" cy="45" r="3" fill="#9b72cf" opacity="0.35"/>
+                <circle cx="183.3" cy="100" r="3" fill="#d4a053" opacity="0.35"/>
+                <!-- Convergence point -->
+                <line x1="184" y1="35" x2="184" y2="115" stroke="#4ecca3" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="184" y="130" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono',monospace" font-size="8">catch!</text>
+                <!-- Arrow showing convergence -->
+                <path d="M 60,155 Q 120,175 180,155" fill="none" stroke="#9b72cf" stroke-width="1.5"/>
+                <polygon points="178,158 184,154 178,150" fill="#9b72cf"/>
+                <text x="120" y="195" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="11">Positions converge to a single point</text>
+                <!-- Geometric series visualization -->
+                <text x="20" y="230" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">The shrinking intervals:</text>
+                <rect x="30" y="245" width="120" height="16" fill="rgba(155,114,207,0.2)" stroke="#9b72cf" stroke-width="1" rx="2"/>
+                <text x="90" y="257" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono',monospace" font-size="9">d</text>
+                <rect x="150" y="245" width="12" height="16" fill="rgba(212,160,83,0.2)" stroke="#d4a053" stroke-width="1" rx="2"/>
+                <text x="156" y="257" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="7">d/10</text>
+                <rect x="162" y="245" width="2" height="16" fill="rgba(78,204,163,0.2)" stroke="#4ecca3" stroke-width="1" rx="1"/>
+                <text x="170" y="257" fill="#4ecca3" font-family="'JetBrains Mono',monospace" font-size="6">...</text>
+                <text x="120" y="290" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="10" font-style="italic">Each interval is 1/10 of the previous</text>
+                <text x="120" y="310" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono',monospace" font-size="11">Sum = d &middot; 10/9 (finite!)</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 8: Achilles Deeper Dive -->
+<section>
+    <span class="section-number">07 &mdash; DEEPER DIVE</span>
+    <h2>Why Achilles Still Matters</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Convergence vs. Completion</h4>
+            <p>The mathematical solution (geometric series) shows WHEN Achilles catches up. But Zeno asks: HOW can the process complete? The difference between convergence (a limit concept) and completion (a process concept) is philosophically deep.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Measure Problem</h4>
+            <p>If each of infinitely many intervals has a positive duration, how can the total be finite? This question anticipates measure theory: countably many points have measure zero, yet uncountably many form a line of positive length.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Computational Perspective</h4>
+            <p>A computer simulating Zeno's scenario would require infinite iterations to reach the catch-up point. This connects to the halting problem and computability -- some well-defined mathematical values cannot be computed in finite steps.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Relativity Connection</h4>
+            <p>In relativity, a Zeno-like paradox arises when objects approach the speed of light: from the photon's "frame," no time passes, yet it traverses finite distances. The structure of spacetime itself resolves the paradox.</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"In a race, the quickest runner can never overtake the slowest, since the pursuer must first reach the point whence the pursued started, so that the slower must always hold a lead."</p>
+        <span class="attribution">-- Aristotle, Physics VI:9, 239b15, reporting Zeno's argument</span>
+    </div>
+</section>
+
+<!-- SLIDE 9: The Arrow Paradox -->
+<section>
+    <span class="section-number">08 &mdash; CORE CONTRIBUTION</span>
+    <h2>The Arrow & the Stadium</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3 class="accent" style="font-size:0.9em;">The Arrow Paradox</h3>
+            <p>At any single <strong>instant</strong> of time, a flying arrow occupies a space equal to its own length -- it is <em>at rest</em> in that instant. But time is composed of instants. If the arrow is at rest at every instant, <strong class="accent-rose">when does it move?</strong></p>
+            <p>This paradox attacks the <strong>composition of time from durationless instants</strong>. Modern calculus resolves it by defining velocity as a limit (the derivative), not as a ratio of distances in a single instant.</p>
+            <h3 class="accent-amber" style="font-size:0.9em;margin-top:0.5em;">The Stadium (Moving Rows)</h3>
+            <p>Three rows of soldiers: one stationary, two moving in opposite directions. A soldier in one moving row passes two soldiers in the other during the time it takes to pass one in the stationary row. Zeno argues this implies <strong>half a time equals a whole time</strong> -- exposing confusion about relative vs. absolute motion.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">Four Paradoxes, Two Targets</h4>
+                <p><strong>Against continuous space/time:</strong> The Dichotomy and Achilles assume infinite divisibility and derive absurdity. <strong>Against discrete space/time:</strong> The Arrow and Stadium assume atomic instants/positions and derive absurdity. Either way, motion is impossible.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-purple">The Genius of the Structure</h4>
+                <p>Zeno attacks both horns of a dilemma. If space is continuous, the Dichotomy blocks motion. If space is discrete, the Arrow blocks motion. This "fork" strategy was unprecedented in intellectual history.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-blue">The Arrow & Calculus</h4>
+                <p>Newton's calculus defines instantaneous velocity as dx/dt = lim(Δx/Δt). Velocity exists at an instant without requiring motion "during" that instant -- a concept Zeno could not have anticipated.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 10: The Method -->
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>Reductio ad Absurdum</h2>
+    <div class="separator"></div>
+    <p style="max-width:80%;margin:0 auto 0.5em;text-align:center;">Zeno pioneered the method of <strong class="accent">indirect proof</strong>, which became one of the most powerful techniques in all of mathematics.</p>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Assume</h4>
+            <p>Accept opponent's premise as true</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-amber">Deduce</h4>
+            <p>Follow logical consequences rigorously</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-rose">Contradict</h4>
+            <p>Arrive at an absurdity or impossibility</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-green">Conclude</h4>
+            <p>The original premise must be false</p>
+        </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.5em;">
+        <div class="card">
+            <h4 class="accent">Example: Proving &radic;2 Irrational</h4>
+            <p>Assume &radic;2 = p/q in lowest terms. Deduce both p and q must be even -- contradiction. Therefore &radic;2 is irrational. This classic proof (possibly Pythagorean) uses exactly Zeno's method.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Cantor's Diagonal Argument</h4>
+            <p>Assume you can list all real numbers. Construct a number not on the list -- contradiction. Therefore the reals are uncountable. 2400 years after Zeno, the method remains central to mathematics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 11: Connections & Influence SVG -->
+<section>
+    <span class="section-number">10 &mdash; CONNECTIONS</span>
+    <h2>Connections & Influence</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 800 370" xmlns="http://www.w3.org/2000/svg">
+            <!-- Central node -->
+            <circle cx="400" cy="185" r="42" fill="rgba(155,114,207,0.15)" stroke="#9b72cf" stroke-width="2"/>
+            <text x="400" y="180" text-anchor="middle" fill="#9b72cf" font-family="'Playfair Display',serif" font-size="13" font-weight="700">Zeno</text>
+            <text x="400" y="197" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="9">c. 490-430 BC</text>
+            <!-- Parmenides (teacher) -->
+            <line x1="280" y1="80" x2="365" y2="155" stroke="#d4a053" stroke-width="1.2" opacity="0.5"/>
+            <circle cx="245" cy="60" r="35" fill="rgba(212,160,83,0.1)" stroke="#d4a053" stroke-width="1.5"/>
+            <text x="245" y="57" text-anchor="middle" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Parmenides</text>
+            <text x="245" y="72" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Teacher &middot; Monism</text>
+            <!-- Aristotle -->
+            <line x1="445" y1="165" x2="570" y2="80" stroke="#4ecca3" stroke-width="1.2" opacity="0.5"/>
+            <circle cx="610" cy="60" r="35" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="610" y="57" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Aristotle</text>
+            <text x="610" y="72" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Critic &middot; Physics</text>
+            <!-- Democritus -->
+            <line x1="445" y1="195" x2="600" y2="185" stroke="#5b8cd4" stroke-width="1" opacity="0.4"/>
+            <circle cx="640" cy="185" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="640" y="182" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Democritus</text>
+            <text x="640" y="197" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Atomist response</text>
+            <!-- Plato -->
+            <line x1="360" y1="210" x2="220" y2="280" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+            <circle cx="185" cy="300" r="32" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="185" y="297" text-anchor="middle" fill="#cf7272" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Plato</text>
+            <text x="185" y="312" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Parmenides dialogue</text>
+            <!-- Newton/Leibniz -->
+            <line x1="420" y1="225" x2="500" y2="310" stroke="#d4a053" stroke-width="1" opacity="0.3" stroke-dasharray="4,3"/>
+            <circle cx="530" cy="330" r="35" fill="rgba(212,160,83,0.08)" stroke="#d4a053" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="530" y="322" text-anchor="middle" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Newton &</text>
+            <text x="530" y="337" text-anchor="middle" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Leibniz</text>
+            <text x="530" y="352" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Calculus (2100 yrs)</text>
+            <!-- Cantor -->
+            <line x1="130" y1="180" x2="358" y2="185" stroke="#9b72cf" stroke-width="1" opacity="0.3" stroke-dasharray="4,3"/>
+            <circle cx="95" cy="180" r="30" fill="rgba(155,114,207,0.08)" stroke="#9b72cf" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="95" y="177" text-anchor="middle" fill="#9b72cf" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Cantor</text>
+            <text x="95" y="192" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Set theory</text>
+        </svg>
+    </div>
+</section>
+
+<!-- SLIDE 12: Rivalry & Controversy -->
+<section>
+    <span class="section-number">11 &mdash; CONTROVERSY</span>
+    <h2>Ridicule, Dismissal & Vindication</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Throughout history, Zeno's paradoxes have provoked <strong class="accent-rose">frustration and dismissal</strong> in equal measure to admiration.</p>
+            <p><strong class="accent-amber">Diogenes the Cynic</strong> reportedly "refuted" Zeno by silently standing up and walking across the room. This response -- that motion obviously exists -- entirely misses Zeno's point: the paradoxes don't deny the <em>experience</em> of motion but challenge our <em>understanding</em> of it.</p>
+            <p>Many mathematicians through the centuries have claimed to "solve" the paradoxes, only for philosophers to show their solutions beg the question. The philosopher <strong class="accent">Henri Bergson</strong> argued in 1896 that Zeno reveals a fundamental flaw in mathematical descriptions of continuous change.</p>
+            <p>Even today, physicists and philosophers debate whether the paradoxes are truly resolved or merely papered over by mathematical formalism.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-rose">Hegel's Praise</h4>
+                <p>"Zeno's dialectic of matter has not been refuted to this day." Hegel saw the paradoxes as revealing genuine contradictions in the concept of motion -- contradictions that drive philosophical progress.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">Russell's Assessment</h4>
+                <p>Bertrand Russell (1903): "Zeno's arguments, in some form, have afforded grounds for almost all theories of space and time and infinity which have been constructed from his time to our own."</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-blue">The Political Controversy</h4>
+                <p>Zeno's involvement in politics and his dramatic death complicate his legacy. Was he primarily a philosopher or a political activist? Ancient sources give conflicting accounts of his motivations.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 13: Legacy in Modern Mathematics -->
+<section>
+    <span class="section-number">12 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Calculus & Limits</h4>
+            <p>The rigorous epsilon-delta definition of limits (Cauchy, Weierstrass) directly addresses Zeno: infinite processes CAN have finite results, defined precisely through convergence rather than completion.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Set Theory & Cardinality</h4>
+            <p>Cantor's theory of infinite sets distinguishes countable from uncountable infinities. The real line is "more infinite" than the natural numbers -- a distinction Zeno's paradoxes presaged but could not articulate.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Topology & Continuity</h4>
+            <p>The modern definition of continuity, connectedness, and compactness all address issues first raised by Zeno: what does it mean for space to be continuous? How do points compose a line?</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Proof Theory</h4>
+            <p>Reductio ad absurdum is foundational. Intuitionistic mathematics (Brouwer) actually REJECTS it -- arguing that proving "not-not-P" is different from proving P. Zeno's method remains debated at the foundations.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Computability Theory</h4>
+            <p>"Zeno machines" in theoretical computer science perform infinitely many computation steps in finite time. Their study illuminates the boundary between the computable and hypercomputable.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Non-standard Analysis</h4>
+            <p>Robinson's (1966) rigorous infinitesimals offer an alternative resolution: motion in an infinitesimal instant traverses an infinitesimal distance at a finite speed. This vindicates Zeno's intuition about instants.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 14: Applications in Science & Engineering -->
+<section>
+    <span class="section-number">13 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science & Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Control Theory: Zeno Behavior</h4>
+            <p>In hybrid dynamical systems, "Zeno behavior" occurs when a system undergoes infinitely many discrete transitions in finite time (e.g., a bouncing ball). Engineers must detect and handle this to prevent simulation failures.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Numerical Analysis</h4>
+            <p>Iterative algorithms (Newton's method, gradient descent) produce sequences converging to a solution. The convergence rate and termination criteria directly echo Zeno: when is "close enough" actually there?</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Quantum Zeno Effect</h4>
+            <p>In quantum mechanics, continuously observing an unstable particle prevents it from decaying -- the "watched pot" effect. Formally proven and experimentally confirmed, it is a direct physical analogue of Zeno's Arrow.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Fractal Geometry</h4>
+            <p>Fractals like the Koch snowflake have infinite perimeter enclosing finite area -- a geometric Zeno paradox. Mandelbrot's fractal geometry shows nature is full of such infinitely complex structures.</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"The problems that Zeno raised about the nature of the continuum are still with us, and in some form or other pervade nearly all of mathematical analysis."</p>
+        <span class="attribution">-- Morris Kline, Mathematical Thought from Ancient to Modern Times</span>
+    </div>
+</section>
+
+<!-- SLIDE 15: Timeline -->
+<section>
+    <span class="section-number">14 &mdash; TIMELINE</span>
+    <h2>Key Events</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50" y1="120" x2="850" y2="120" stroke="#2a2a3a" stroke-width="2"/>
+            <circle cx="100" cy="120" r="6" fill="#9b72cf"/>
+            <text x="100" y="105" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono',monospace" font-size="11">~490 BC</text>
+            <text x="100" y="145" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Born in Elea</text>
+
+            <circle cx="250" cy="120" r="6" fill="#d4a053"/>
+            <text x="250" y="105" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="11">~465 BC</text>
+            <text x="250" y="145" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Writes his book</text>
+            <text x="250" y="160" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">40 arguments</text>
+
+            <circle cx="400" cy="120" r="7" fill="#9b72cf"/>
+            <text x="400" y="105" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono',monospace" font-size="11">~450 BC</text>
+            <text x="400" y="145" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Visits Athens</text>
+            <text x="400" y="160" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">meets Socrates</text>
+
+            <circle cx="550" cy="120" r="6" fill="#cf7272"/>
+            <text x="550" y="105" text-anchor="middle" fill="#cf7272" font-family="'JetBrains Mono',monospace" font-size="11">~430 BC</text>
+            <text x="550" y="145" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Death</text>
+            <text x="550" y="160" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">political martyr</text>
+
+            <circle cx="700" cy="120" r="5" fill="#4ecca3"/>
+            <text x="700" y="105" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono',monospace" font-size="11">~350 BC</text>
+            <text x="700" y="145" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Aristotle's</text>
+            <text x="700" y="160" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">Physics preserves</text>
+
+            <circle cx="830" cy="120" r="5" fill="#5b8cd4"/>
+            <text x="830" y="105" text-anchor="middle" fill="#5b8cd4" font-family="'JetBrains Mono',monospace" font-size="11">6th c. AD</text>
+            <text x="830" y="145" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Simplicius</text>
+            <text x="830" y="160" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">adds commentary</text>
+        </svg>
+    </div>
+    <div style="max-width:80%;margin:0.3em auto;">
+        <div class="timeline-item">
+            <span class="year">1687</span>
+            <div class="event"><strong>Newton's Principia</strong>Calculus provides mathematical tools to handle infinite series and instantaneous rates of change -- addressing Zeno's concerns.</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1821</span>
+            <div class="event"><strong>Cauchy's Cours d'analyse</strong>Rigorous definition of limits finally grounds the convergence arguments that "resolve" the Dichotomy.</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1977</span>
+            <div class="event"><strong>Quantum Zeno Effect proposed</strong>Misra &amp; Sudarshan show continuous measurement freezes quantum evolution -- a physical Zeno paradox.</div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 16: Recommended Reading -->
+<section>
+    <span class="section-number">15 &mdash; READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Zeno's Paradoxes</h4>
+            <p><strong>Wesley Salmon</strong>, ed. (1970/2001). The classic anthology with key essays by Grünbaum, Vlastos, Thomson, and Benacerraf. Essential starting point for serious study.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Paradoxes from A to Z</h4>
+            <p><strong>Michael Clark</strong> (3rd ed., 2012). Accessible survey placing Zeno alongside modern paradoxes. Good for understanding the broader context of paradox in philosophy and logic.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">The Physics (Books V-VI)</h4>
+            <p><strong>Aristotle</strong> (trans. R.P. Hardie). The primary source for Zeno's paradoxes. Aristotle's critique is itself a landmark in the philosophy of the infinite.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Everything and More: A Compact History of Infinity</h4>
+            <p><strong>David Foster Wallace</strong> (2003). A literary tour of infinity from Zeno to Cantor, written with verve and philosophical sensitivity.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">The Principles of Mathematics</h4>
+            <p><strong>Bertrand Russell</strong> (1903), Chapter XLII. Russell's detailed analysis of Zeno using the new tools of mathematical logic. A turning point in the interpretation of the paradoxes.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Space, Time, and Motion</h4>
+            <p><strong>Wesley Salmon</strong> (1975). Philosophical analysis connecting Zeno's paradoxes to modern physics, covering relativity, quantum theory, and the structure of spacetime.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 17: Closing Quote -->
+<section>
+    <div style="margin-top:2em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="85" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.3"/>
+            <circle cx="100" cy="100" r="55" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.4"/>
+            <circle cx="100" cy="100" r="35" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.5"/>
+            <circle cx="100" cy="100" r="20" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.6"/>
+            <circle cx="100" cy="100" r="10" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.7"/>
+            <circle cx="100" cy="100" r="4" fill="#9b72cf" opacity="0.9"/>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%;">
+        <p>"What is in motion moves neither in the place it is nor in one in which it is not."</p>
+        <span class="attribution">-- Zeno of Elea (fragment, via Diogenes Laertius)</span>
+    </div>
+    <div class="separator" style="margin:1em auto;"></div>
+    <p style="text-align:center;font-size:0.48em;color:var(--text-muted);margin-top:0.5em;">The journey of a thousand miles begins with a paradox about the first step.</p>
+    <p style="text-align:center;font-size:0.38em;color:var(--text-muted);margin-top:1em;">Zeno of Elea &middot; c. 490--430 BC &middot; Paradoxes &middot; Infinity &middot; Proof</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });
+</script>
+<script>
+(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();
+</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

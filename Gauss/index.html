@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gauss — Princeps Mathematicorum</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #4ecca3;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(78,204,163,0.12); color: var(--accent-green); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.tag.purple { background: rgba(155,114,207,0.12); color: var(--accent-purple); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <!-- 17-gon hint -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.3"/>
+            <polygon points="100,20 128,23 153,34 172,52 184,75 187,100 184,125 172,148 153,166 128,177 100,180 72,177 47,166 28,148 16,125 13,100 16,75" fill="none" stroke="#4ecca3" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="100" cy="100" r="3" fill="#4ecca3" opacity="0.8"/>
+        </svg>
+    </div>
+    <h1>Carl Friedrich Gauss</h1>
+    <p class="subtitle">1777 &ndash; 1855 &bull; Princeps Mathematicorum</p>
+    <div class="separator"></div>
+    <p style="max-width:70%;margin:0.5em auto;text-align:center;">The "Prince of Mathematicians" whose work touched every branch of the discipline, from number theory and algebra to geometry, analysis, statistics, and physics.</p>
+    <div style="margin-top:0.6em;">
+        <span class="tag">Number Theory</span>
+        <span class="tag amber">Statistics</span>
+        <span class="tag purple">Differential Geometry</span>
+        <span class="tag rose">Constructibility</span>
+    </div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; ORIGINS</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Born on <strong class="accent">April 30, 1777</strong> in Braunschweig (Brunswick), Germany, to a working-class family. His father was a gardener and bricklayer; his mother was illiterate but fiercely supportive of her son's education.</p>
+            <p>Gauss was a child prodigy of extraordinary caliber. The famous story holds that at age seven, he instantly summed the integers from 1 to 100 by recognizing they form 50 pairs each summing to 101, yielding <strong class="accent">5050</strong>.</p>
+            <p>The Duke of Brunswick, recognizing Gauss's talent, funded his education at the Collegium Carolinum (1792-1795) and then the University of Gottingen (1795-1798). This patronage was decisive &mdash; without it, Gauss might have remained a laborer.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">The 17-gon (1796)</h4>
+                <p>At age 19, Gauss proved that the regular 17-gon is constructible with compass and straightedge &mdash; the first advance in polygon construction since the ancient Greeks. This discovery convinced him to pursue mathematics.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-amber">Mathematical Diary</h4>
+                <p>From 1796 to 1814, Gauss kept a private diary recording 146 results, many unpublished for decades. It reveals he had anticipated many discoveries later credited to others.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 &mdash; CAREER</span>
+    <h2>A Life of Quiet Intensity</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Gauss's career was centered at the <strong class="accent">University of Gottingen</strong>, where he served as professor of astronomy and director of the observatory from 1807 until his death. He rarely traveled and published sparingly, preferring perfection to priority.</p>
+            <p>His motto was <em class="accent-amber">"Pauca sed matura"</em> (Few, but ripe). He withheld many results for years or decades, polishing them until they met his exacting standards. This habit meant others often received credit for discoveries Gauss had made earlier.</p>
+            <p>Beyond pure mathematics, Gauss made fundamental contributions to <strong>astronomy</strong> (predicting the orbit of Ceres), <strong>geodesy</strong> (surveying the Kingdom of Hanover), <strong>electromagnetism</strong> (with Weber), and <strong>optics</strong>.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-rose">Personal Tragedy</h4>
+                <p>His first wife Johanna died in 1809, followed by their son Louis. Gauss was deeply affected. He remarried but was reportedly never as happy again. His relations with his sons were strained.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">Ceres (1801)</h4>
+                <p>When the asteroid Ceres was lost behind the Sun, Gauss predicted its position using his method of least squares. Its rediscovery at the predicted location made him internationally famous.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-blue">Reluctance to Publish</h4>
+                <p>Gauss knew of non-Euclidean geometry decades before Bolyai and Lobachevsky but never published, fearing controversy. He privately praised Bolyai's work while noting he had found it first.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <p style="max-width:80%;margin:0.3em auto;text-align:center;">Gauss lived through the transformation of mathematics from a collection of techniques into a rigorous, unified discipline.</p>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Enlightenment Legacy</h4>
+            <p>Euler and Lagrange had built an enormous body of results. Gauss's generation began the task of putting these on rigorous foundations and extending them systematically.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">German Universities</h4>
+            <p>The early 19th century saw the rise of the research university model in Germany. Gottingen, under Gauss and later Riemann and Klein, became the world center of mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Napoleonic Wars</h4>
+            <p>The wars disrupted German intellectual life but also stimulated reform. The Duke of Brunswick's death in 1806 left Gauss without his longtime patron.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Industrial Revolution</h4>
+            <p>Growing demand for precision in surveying, navigation, and engineering gave practical urgency to Gauss's work in geodesy, statistics, and electromagnetism.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Rigor Movement</h4>
+            <p>Cauchy, Abel, and Weierstrass were bringing new standards of proof to analysis. Gauss anticipated this movement in his own work, insisting on complete proofs in number theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Non-Euclidean Geometry</h4>
+            <p>The parallel postulate question, brewing for centuries, reached its resolution during Gauss's lifetime. He was a secret pioneer of this revolution but let others publish first.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Disquisitiones Arithmeticae + SVG -->
+<section>
+    <span class="section-number">04 &mdash; NUMBER THEORY</span>
+    <h2>Disquisitiones Arithmeticae</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Published in 1801 when Gauss was just 24, the <em class="accent">Disquisitiones Arithmeticae</em> is one of the most influential mathematics books ever written. It systematized number theory and introduced concepts still fundamental today.</p>
+            <p>Key contributions include: <strong>modular arithmetic</strong> notation and theory, the first complete proof of <strong>quadratic reciprocity</strong> (which he called the "golden theorem"), the theory of <strong>quadratic forms</strong>, and the proof that the regular <strong>n-gon</strong> is constructible if and only if n is a product of distinct Fermat primes and a power of 2.</p>
+            <p>The book's style set a new standard: every result fully proved, every definition precise. It inspired an entire generation including Dirichlet, Eisenstein, and Dedekind.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 340 300" xmlns="http://www.w3.org/2000/svg">
+                    <text x="170" y="20" fill="#6a6a7a" font-family="JetBrains Mono" font-size="10" text-anchor="middle">CONSTRUCTIBLE REGULAR 17-GON</text>
+                    <!-- 17-gon inscribed in circle -->
+                    <circle cx="170" cy="165" r="110" fill="none" stroke="#2a2a3a" stroke-width="1"/>
+                    <!-- 17 vertices -->
+                    <g fill="#4ecca3">
+                        <circle cx="170" cy="55" r="3"/>
+                        <circle cx="209" cy="57" r="3"/>
+                        <circle cx="243" cy="70" r="3"/>
+                        <circle cx="267" cy="93" r="3"/>
+                        <circle cx="278" cy="123" r="3"/>
+                        <circle cx="278" cy="155" r="3"/>
+                        <circle cx="267" cy="185" r="3"/>
+                        <circle cx="243" cy="210" r="3"/>
+                        <circle cx="209" cy="225" r="3"/>
+                        <circle cx="170" cy="275" r="3"/>
+                        <circle cx="131" cy="225" r="3"/>
+                        <circle cx="97" cy="210" r="3"/>
+                        <circle cx="73" cy="185" r="3"/>
+                        <circle cx="62" cy="155" r="3"/>
+                        <circle cx="62" cy="123" r="3"/>
+                        <circle cx="73" cy="93" r="3"/>
+                        <circle cx="97" cy="70" r="3"/>
+                    </g>
+                    <!-- 17-gon edges -->
+                    <polygon points="170,55 209,57 243,70 267,93 278,123 278,155 267,185 243,210 209,225 170,275 131,225 97,210 73,185 62,155 62,123 73,93 97,70" fill="none" stroke="#4ecca3" stroke-width="1.5" opacity="0.8"/>
+                    <!-- Center -->
+                    <circle cx="170" cy="165" r="2" fill="#d4a053"/>
+                    <!-- Compass and straightedge hint -->
+                    <text x="170" y="295" fill="#9a9a9a" font-family="DM Sans" font-size="9" text-anchor="middle">17 = 2^(2^2) + 1 (Fermat prime)</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: Core Contribution #1 Deeper Dive -->
+<section>
+    <span class="section-number">04b &mdash; DEEPER DIVE</span>
+    <h2>Quadratic Reciprocity & Modular Arithmetic</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Quadratic Reciprocity</h3>
+            <p>Gauss's "golden theorem": for odd primes p and q, the solvability of x^2 = p (mod q) is intimately related to x^2 = q (mod p). The precise relationship involves the Legendre symbol:</p>
+            <p style="text-align:center;color:var(--accent);font-size:0.7em;">(p/q)(q/p) = (-1)^((p-1)/2 * (q-1)/2)</p>
+            <p>Gauss gave six different proofs over his lifetime, each illuminating different aspects. Reciprocity laws became a central theme in algebraic number theory, culminating in Artin's general reciprocity law and the Langlands program.</p>
+            <h3>Modular Arithmetic</h3>
+            <p>Gauss introduced the systematic notation <code>a ≡ b (mod m)</code> and developed congruence theory as a self-contained algebraic system. This framework is now fundamental to computer science, cryptography, and abstract algebra.</p>
+        </div>
+        <div>
+            <h3>The Constructibility Criterion</h3>
+            <p>A regular n-gon is constructible with compass and straightedge if and only if:</p>
+            <p style="text-align:center;color:var(--accent);font-size:0.65em;">n = 2^k * p_1 * p_2 * ... * p_m</p>
+            <p>where the p_i are <strong>distinct Fermat primes</strong> (primes of the form 2^(2^j) + 1). The known Fermat primes are:</p>
+            <div class="card" style="margin-top:0.3em;">
+                <h4 class="accent-amber">Fermat Primes</h4>
+                <p><strong>F_0 = 3, F_1 = 5, F_2 = 17, F_3 = 257, F_4 = 65537</strong><br/>
+                No other Fermat primes are known. F_5 = 4294967297 = 641 * 6700417 is composite (shown by Euler).</p>
+            </div>
+            <div class="card" style="margin-top:0.3em;">
+                <h4 class="accent-green">Why It Matters</h4>
+                <p>This result connects number theory (Fermat primes, cyclotomic polynomials) with geometry (compass-straightedge construction) in a deep and surprising way. It exemplifies Gauss's ability to find unity across mathematical domains.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Gaussian Distribution + SVG -->
+<section>
+    <span class="section-number">05 &mdash; STATISTICS</span>
+    <h2>The Gaussian Distribution</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Gauss developed the <strong class="accent">normal distribution</strong> (the "bell curve") in connection with his work on astronomical observations and the method of least squares.</p>
+            <p>The probability density function is:</p>
+            <p style="text-align:center;color:var(--accent);font-size:0.65em;">f(x) = (1/sigma*sqrt(2*pi)) * e^(-(x-mu)^2 / (2*sigma^2))</p>
+            <p>Gauss showed that the normal distribution arises naturally when errors are independently and identically distributed, and the <strong>method of least squares</strong> gives the best estimate when errors follow this distribution.</p>
+            <p>His work on Ceres in 1801 was the first major application: by combining many imprecise observations using least squares, he predicted Ceres' position with remarkable accuracy.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 350 260" xmlns="http://www.w3.org/2000/svg">
+                    <text x="175" y="18" fill="#6a6a7a" font-family="JetBrains Mono" font-size="10" text-anchor="middle">GAUSSIAN (NORMAL) DISTRIBUTION</text>
+                    <!-- Axes -->
+                    <line x1="40" y1="210" x2="310" y2="210" stroke="#2a2a3a" stroke-width="1.5"/>
+                    <line x1="40" y1="210" x2="40" y2="35" stroke="#2a2a3a" stroke-width="1.5"/>
+                    <!-- Bell curve -->
+                    <path d="M 40,210 Q 60,208 80,205 Q 100,195 120,170 Q 140,120 160,60 Q 170,40 175,35 Q 180,40 190,60 Q 210,120 230,170 Q 250,195 270,205 Q 290,208 310,210" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="2.5"/>
+                    <!-- Mean line -->
+                    <line x1="175" y1="35" x2="175" y2="210" stroke="#d4a053" stroke-width="1" stroke-dasharray="4,3"/>
+                    <text x="175" y="225" fill="#d4a053" font-family="JetBrains Mono" font-size="9" text-anchor="middle">mu</text>
+                    <!-- Standard deviation markers -->
+                    <line x1="120" y1="170" x2="120" y2="210" stroke="#9b72cf" stroke-width="0.7" stroke-dasharray="3,3"/>
+                    <text x="120" y="225" fill="#9b72cf" font-family="JetBrains Mono" font-size="8" text-anchor="middle">-sigma</text>
+                    <line x1="230" y1="170" x2="230" y2="210" stroke="#9b72cf" stroke-width="0.7" stroke-dasharray="3,3"/>
+                    <text x="230" y="225" fill="#9b72cf" font-family="JetBrains Mono" font-size="8" text-anchor="middle">+sigma</text>
+                    <!-- 68% region -->
+                    <path d="M 120,170 Q 140,120 160,60 Q 170,40 175,35 Q 180,40 190,60 Q 210,120 230,170" fill="rgba(155,114,207,0.1)" stroke="none"/>
+                    <text x="175" y="145" fill="#9b72cf" font-family="DM Sans" font-size="9" text-anchor="middle">68.27%</text>
+                    <!-- Labels -->
+                    <text x="25" y="38" fill="#6a6a7a" font-family="DM Sans" font-size="9">f(x)</text>
+                    <text x="310" y="225" fill="#6a6a7a" font-family="DM Sans" font-size="9">x</text>
+                    <text x="175" y="250" fill="#9a9a9a" font-family="DM Sans" font-size="9" text-anchor="middle">The bell curve: ubiquitous in science and statistics</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: Core Contribution #2 Deeper Dive -->
+<section>
+    <span class="section-number">05b &mdash; DEEPER DIVE</span>
+    <h2>Method of Least Squares</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>The Problem</h3>
+            <p>Given n observations with measurement errors, how do we find the "best" estimate of the true value? Gauss's answer: minimize the sum of squared errors.</p>
+            <p>For fitting a model y = f(x; params) to data points (x_i, y_i), choose parameters to minimize:</p>
+            <p style="text-align:center;color:var(--accent);font-size:0.65em;">S = sum of (y_i - f(x_i))^2</p>
+            <h3>Gauss-Markov Theorem</h3>
+            <p>Under certain conditions, the least squares estimator is the <strong class="accent-amber">Best Linear Unbiased Estimator (BLUE)</strong>: among all unbiased linear estimators, it has the smallest variance. This foundational result underpins all of modern regression analysis.</p>
+        </div>
+        <div>
+            <h3>Priority Dispute</h3>
+            <p>Legendre published the method of least squares first in 1805, but Gauss claimed he had used it since 1795. Their dispute over priority was one of the era's most contentious. Modern historians generally credit both, with Gauss having the deeper theoretical understanding.</p>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-green">Impact</h4>
+                <p>The method of least squares is arguably the most widely used mathematical technique in applied science. It underlies regression, curve fitting, signal processing, and machine learning. Every GPS position, every weather forecast, every economic model uses it.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 — Differential Geometry -->
+<section>
+    <span class="section-number">06 &mdash; GEOMETRY</span>
+    <h2>Differential Geometry</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Gauss's <em class="accent">Disquisitiones generales circa superficies curvas</em> (1827) founded the intrinsic study of curved surfaces. His key insight: <strong>curvature is an intrinsic property</strong> that can be measured by beings living on the surface, without reference to the ambient space.</p>
+            <h3>Theorema Egregium</h3>
+            <p>The "Remarkable Theorem": <strong class="accent">Gaussian curvature is invariant under isometric deformations</strong>. You can bend a surface without stretching (like rolling a flat sheet into a cylinder), and the Gaussian curvature is preserved. This is why a flat map of the Earth always distorts distances &mdash; the sphere has positive Gaussian curvature, while the plane has zero.</p>
+            <p>This theorem opened the door to Riemann's generalization of geometry to higher dimensions, ultimately leading to Einstein's general relativity.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Gaussian Curvature</h4>
+                <p>For a surface, K = kappa_1 * kappa_2, where kappa_1 and kappa_2 are the principal curvatures. Positive K means bowl-shaped, negative K means saddle-shaped, zero K means flat (or cylindrical).</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">First Fundamental Form</h4>
+                <p>ds^2 = E du^2 + 2F du dv + G dv^2 encodes the metric of the surface. The Theorema Egregium says K can be computed from E, F, G and their derivatives alone.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Road to Riemann</h4>
+                <p>Gauss's student Riemann extended intrinsic geometry to arbitrary dimensions in his 1854 Habilitationsschrift, creating the Riemannian geometry that Einstein would use for general relativity.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">07 &mdash; METHOD</span>
+    <h2>Gauss's Method</h2>
+    <div class="separator"></div>
+    <p style="max-width:80%;margin:0.3em auto;text-align:center;">Gauss's approach combined deep theoretical insight with meticulous computation and a perfectionist's refusal to publish until every detail was polished.</p>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Compute</h4>
+            <p>Vast numerical experiments to find patterns</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-amber">Conjecture</h4>
+            <p>Formulate precise statements from data</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-green">Prove</h4>
+            <p>Rigorous demonstration, often multiple proofs</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-rose">Polish</h4>
+            <p>Erase scaffolding; present only perfection</p>
+        </div>
+    </div>
+    <div class="two-col" style="margin-top:0.5em;">
+        <div>
+            <h3>Pauca sed Matura</h3>
+            <p>"Few, but ripe." Gauss's published works read as if they sprang fully formed, with no hint of the extensive experimentation behind them. Abel complained: <em>"He is like the fox who covers his tracks in the sand with his tail."</em></p>
+            <p>This perfectionism meant that many of Gauss's discoveries remained hidden in his notebooks and were only attributed to him posthumously.</p>
+        </div>
+        <div>
+            <h3>Massive Computation</h3>
+            <p>Gauss was one of history's great <strong class="accent">mental calculators</strong>. He computed tables of primes, class numbers, and astronomical orbits by hand with extraordinary accuracy. His computational work often guided his theoretical insights.</p>
+            <p>He famously computed the sum 1 + 2 + 4 + 8 + ... up to 2^63 for a mathematical table, and his astronomical calculations for Ceres involved enormous systems of equations solved by hand.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 11: Connections & Collaborations + SVG -->
+<section>
+    <span class="section-number">08 &mdash; CONNECTIONS</span>
+    <h2>Connections & Influence</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 350 340" xmlns="http://www.w3.org/2000/svg">
+                    <text x="175" y="18" fill="#6a6a7a" font-family="JetBrains Mono" font-size="10" text-anchor="middle">GAUSS'S INFLUENCE NETWORK</text>
+                    <!-- Gauss center -->
+                    <circle cx="175" cy="170" r="32" fill="none" stroke="#4ecca3" stroke-width="2"/>
+                    <text x="175" y="173" fill="#4ecca3" font-family="Playfair Display" font-size="12" text-anchor="middle" font-weight="700">Gauss</text>
+                    <!-- Students/influenced -->
+                    <circle cx="75" cy="70" r="22" fill="none" stroke="#d4a053" stroke-width="1.5"/>
+                    <text x="75" y="73" fill="#d4a053" font-family="DM Sans" font-size="9" text-anchor="middle">Riemann</text>
+                    <line x1="93" y1="87" x2="153" y2="148" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+
+                    <circle cx="275" cy="70" r="22" fill="none" stroke="#9b72cf" stroke-width="1.5"/>
+                    <text x="275" y="73" fill="#9b72cf" font-family="DM Sans" font-size="9" text-anchor="middle">Dirichlet</text>
+                    <line x1="257" y1="87" x2="197" y2="148" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+
+                    <circle cx="310" cy="190" r="22" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <text x="310" y="193" fill="#5b8cd4" font-family="DM Sans" font-size="9" text-anchor="middle">Dedekind</text>
+                    <line x1="290" y1="185" x2="207" y2="173" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+
+                    <circle cx="50" cy="190" r="22" fill="none" stroke="#cf7272" stroke-width="1.5"/>
+                    <text x="50" y="193" fill="#cf7272" font-family="DM Sans" font-size="9" text-anchor="middle">Weber</text>
+                    <line x1="70" y1="185" x2="143" y2="173" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+
+                    <circle cx="90" cy="290" r="22" fill="none" stroke="#d4a053" stroke-width="1.5"/>
+                    <text x="90" y="293" fill="#d4a053" font-family="DM Sans" font-size="9" text-anchor="middle">Eisenstein</text>
+                    <line x1="105" y1="273" x2="165" y2="200" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+
+                    <circle cx="260" cy="290" r="22" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
+                    <text x="260" y="293" fill="#4ecca3" font-family="DM Sans" font-size="9" text-anchor="middle">Mobius</text>
+                    <line x1="245" y1="273" x2="185" y2="200" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+
+                    <!-- Contemporaries -->
+                    <circle cx="175" cy="60" r="22" fill="none" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="4,3"/>
+                    <text x="175" y="63" fill="#cf7272" font-family="DM Sans" font-size="9" text-anchor="middle">Legendre</text>
+                    <line x1="175" y1="82" x2="175" y2="138" stroke="#cf7272" stroke-width="1" opacity="0.4" stroke-dasharray="4,3"/>
+
+                    <text x="175" y="335" fill="#6a6a7a" font-family="DM Sans" font-size="8" text-anchor="middle">solid = influenced | dashed = contemporary/rival</text>
+                </svg>
+            </div>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.35em;">
+                <h4 class="accent-amber">Bernhard Riemann (student)</h4>
+                <p>Gauss's greatest student. His Habilitationsschrift on the foundations of geometry, delivered before Gauss in 1854, extended Gauss's surface theory to n dimensions.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.35em;">
+                <h4 class="accent-purple">Peter Dirichlet (student)</h4>
+                <p>Carried Gauss's number theory into analysis, creating analytic number theory. His wife was the sister of composer Felix Mendelssohn.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.35em;">
+                <h4 class="accent-rose">Wilhelm Weber (collaborator)</h4>
+                <p>Physicist with whom Gauss developed the electromagnetic telegraph (1833) and formulated Gauss's law for electric and magnetic fields.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-rose">Adrien-Marie Legendre (rival)</h4>
+                <p>The least squares priority dispute embittered Legendre, who had published first. Gauss's dismissive attitude deepened the rift.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 12: Rivalry/Controversy -->
+<section>
+    <span class="section-number">09 &mdash; CONTROVERSY</span>
+    <h2>The Reluctant Revolutionary</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Non-Euclidean Geometry</h3>
+            <p>Gauss's greatest controversy is what he <em>did not</em> publish. His notebooks and private correspondence reveal that he had developed <strong class="accent-rose">non-Euclidean geometry</strong> as early as the 1810s, decades before Bolyai (1832) and Lobachevsky (1829).</p>
+            <p>When Janos Bolyai's father sent Gauss his son's revolutionary work on hyperbolic geometry, Gauss responded: <em>"To praise it would amount to praising myself, for the entire content of the work... coincides almost exactly with my own meditations."</em></p>
+            <p>This response devastated the young Bolyai, who suspected plagiarism. Modern scholars believe Gauss was truthful but tactless &mdash; his fear of controversy (he called it the "clamor of the Boeotians") prevented him from publishing.</p>
+        </div>
+        <div>
+            <h3>The Legendre Affair</h3>
+            <p>Legendre published the method of least squares in 1805. Gauss claimed priority in 1809, asserting he had used it since 1795 but without publishing. Legendre was furious, and the dispute poisoned their relationship permanently.</p>
+            <h3>Personality</h3>
+            <p>Gauss was notoriously <strong class="accent-amber">difficult</strong> in personal relationships. He was cold toward his sons, dismissive of many contemporaries, and reluctant to mentor students (with notable exceptions like Riemann and Dedekind).</p>
+            <div class="quote-box" style="margin-top:0.4em;">
+                <p>"I have had my results for a long time: but I do not yet know how I am to arrive at them."</p>
+                <span class="attribution">&mdash; Gauss, on his method of presentation</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Legacy in Modern Math -->
+<section>
+    <span class="section-number">10 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Algebraic Number Theory</h4>
+            <p>The Disquisitiones launched modern number theory. Gaussian integers Z[i], ideal theory (Dedekind extending Gauss's work on quadratic forms), and the Langlands program all trace back to Gauss.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Riemannian Geometry</h4>
+            <p>Gauss's intrinsic surface geometry directly inspired Riemann's generalization, which became the language of general relativity and modern differential geometry.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Statistics & Data Science</h4>
+            <p>The Gaussian distribution and method of least squares are cornerstones of statistics, machine learning, and data analysis. The entire field of regression rests on Gauss's foundations.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Signal Processing</h4>
+            <p>The Fast Fourier Transform (FFT), discovered by Cooley-Tukey in 1965, was actually anticipated by Gauss in 1805 for interpolating asteroid orbits. Gaussian filters are standard in image processing.</p>
+        </div>
+    </div>
+    <p style="text-align:center;margin-top:0.5em;">Gauss's name appears in more mathematical concepts than perhaps any other: Gaussian elimination, Gaussian curvature, Gaussian integers, Gauss's law, Gauss-Bonnet theorem, Gauss map, and dozens more.</p>
+</section>
+
+<!-- Slide 14: Applications -->
+<section>
+    <span class="section-number">11 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science & Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">GPS Navigation</h4>
+            <p>GPS receivers use least squares estimation to determine position from satellite signals, directly applying Gauss's method. Gaussian error models quantify positioning accuracy.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">General Relativity</h4>
+            <p>Einstein's field equations are written in Riemannian geometry, the direct descendant of Gauss's surface theory. Gaussian curvature generalizes to the Riemann curvature tensor.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Cryptography</h4>
+            <p>Modular arithmetic from the Disquisitiones is the foundation of RSA, Diffie-Hellman, and elliptic curve cryptography. Quadratic reciprocity informs primality testing.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Machine Learning</h4>
+            <p>Gaussian processes, Gaussian mixture models, and Bayesian methods with Gaussian priors are fundamental tools. The central limit theorem makes the Gaussian distribution universal.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Electrical Engineering</h4>
+            <p>Gauss's law (flux through closed surfaces) is one of Maxwell's equations. The Gaussian beam model describes laser optics. Gaussian noise models dominate communications theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Geodesy & Mapping</h4>
+            <p>Gauss's geodetic survey of Hanover pioneered modern mapping. His conformal mapping methods (Gauss-Kruger projection) are still used in coordinate systems worldwide.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15: Timeline + SVG -->
+<section>
+    <span class="section-number">12 &mdash; TIMELINE</span>
+    <h2>Life & Works Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 900 120" xmlns="http://www.w3.org/2000/svg">
+            <line x1="30" y1="60" x2="870" y2="60" stroke="#2a2a3a" stroke-width="2"/>
+            <line x1="60" y1="50" x2="60" y2="70" stroke="#4ecca3" stroke-width="2"/>
+            <text x="60" y="90" fill="#4ecca3" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1777</text>
+            <text x="60" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Born</text>
+
+            <line x1="180" y1="50" x2="180" y2="70" stroke="#d4a053" stroke-width="2"/>
+            <text x="180" y="90" fill="#d4a053" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1796</text>
+            <text x="180" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">17-gon</text>
+
+            <line x1="290" y1="50" x2="290" y2="70" stroke="#9b72cf" stroke-width="2"/>
+            <text x="290" y="90" fill="#9b72cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1801</text>
+            <text x="290" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Disquisitiones</text>
+
+            <line x1="400" y1="50" x2="400" y2="70" stroke="#cf7272" stroke-width="2"/>
+            <text x="400" y="90" fill="#cf7272" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1807</text>
+            <text x="400" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Gottingen</text>
+
+            <line x1="530" y1="50" x2="530" y2="70" stroke="#5b8cd4" stroke-width="2"/>
+            <text x="530" y="90" fill="#5b8cd4" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1827</text>
+            <text x="530" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Surfaces</text>
+
+            <line x1="640" y1="50" x2="640" y2="70" stroke="#d4a053" stroke-width="2"/>
+            <text x="640" y="90" fill="#d4a053" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1833</text>
+            <text x="640" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Telegraph</text>
+
+            <line x1="840" y1="50" x2="840" y2="70" stroke="#6a6a7a" stroke-width="2"/>
+            <text x="840" y="90" fill="#6a6a7a" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1855</text>
+            <text x="840" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Died</text>
+        </svg>
+    </div>
+    <div style="max-width:85%;margin:0 auto;">
+        <div class="timeline-item">
+            <span class="year">1777</span>
+            <div class="event"><strong>Born in Braunschweig, Germany</strong>Son of working-class parents; prodigious mathematical talent from childhood</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1796</span>
+            <div class="event"><strong>Constructs the regular 17-gon</strong>First new polygon construction since antiquity; decides to become a mathematician</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1801</span>
+            <div class="event"><strong>Disquisitiones Arithmeticae published</strong>Foundational treatise on number theory; also predicts orbit of Ceres</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1807</span>
+            <div class="event"><strong>Appointed at Gottingen</strong>Professor of astronomy and observatory director for life</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1827</span>
+            <div class="event"><strong>Disquisitiones generales circa superficies curvas</strong>Founds intrinsic differential geometry; proves Theorema Egregium</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1855</span>
+            <div class="event"><strong>Dies in Gottingen</strong>Leaving a legacy spanning virtually all of mathematics and physics</div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">13 &mdash; READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Disquisitiones Arithmeticae</h4>
+            <p><strong>Carl Friedrich Gauss (1801)</strong> &mdash; The work that founded modern number theory. Available in English translation. Dense but beautifully structured.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Gauss: A Biographical Study</h4>
+            <p><strong>W.K. Buhler (1981)</strong> &mdash; A careful scholarly biography balancing the mathematical achievements with the personal life. Excellent on the intellectual context.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">The Prince of Mathematics</h4>
+            <p><strong>M.B.W. Tent (2006)</strong> &mdash; An accessible biographical novel bringing Gauss's early years to life, from childhood prodigy to the Disquisitiones.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Carl Friedrich Gauss: Titan of Science</h4>
+            <p><strong>G. Waldo Dunnington (1955/2004)</strong> &mdash; The definitive biography, comprehensive and detailed. Updated edition includes extensive supplementary material.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">The Shaping of Arithmetic</h4>
+            <p><strong>Catherine Goldstein et al. (2007)</strong> &mdash; Scholarly essays on the reception and influence of the Disquisitiones across two centuries of mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Gauss and Jacobi Sums</h4>
+            <p><strong>Bruce C. Berndt et al. (1998)</strong> &mdash; A detailed treatment of Gauss sums, connecting 19th-century number theory to modern algebraic and analytic methods.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="margin-top:2em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.3"/>
+            <polygon points="100,20 128,23 153,34 172,52 184,75 187,100 184,125 172,148 153,166 128,177 100,180 72,177 47,166 28,148 16,125 13,100 16,75" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+            <circle cx="100" cy="100" r="3" fill="#4ecca3" opacity="0.6"/>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%;margin:1em auto;">
+        <p>"Mathematics is the queen of the sciences, and number theory is the queen of mathematics."</p>
+        <span class="attribution">&mdash; Carl Friedrich Gauss</span>
+    </div>
+    <div class="separator"></div>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.5em;">Carl Friedrich Gauss (1777&ndash;1855)</p>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.42em;">Princeps Mathematicorum &mdash; The Prince of Mathematicians</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

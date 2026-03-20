@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brahmagupta — The Man Who Defined Zero</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #161622;
+    --accent: #c97b4b;
+    --accent-amber: #d4a053;
+    --accent-green: #4ecca3;
+    --accent-purple: #9b72cf;
+    --accent-rose: #cf7272;
+    --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3;
+    --text-secondary: #9a9a9a;
+    --text-muted: #6a6a7a;
+    --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#c97b4b" stroke-width="1" opacity="0.3"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#c97b4b" stroke-width="0.8" opacity="0.25"/>
+            <circle cx="100" cy="100" r="50" fill="none" stroke="#c97b4b" stroke-width="0.6" opacity="0.2"/>
+            <text x="100" y="108" text-anchor="middle" font-family="'Playfair Display', serif" font-size="52" fill="#c97b4b" font-weight="900">0</text>
+            <g opacity="0.4">
+                <line x1="100" y1="10" x2="100" y2="30" stroke="#c97b4b" stroke-width="0.8"/>
+                <line x1="100" y1="170" x2="100" y2="190" stroke="#c97b4b" stroke-width="0.8"/>
+                <line x1="10" y1="100" x2="30" y2="100" stroke="#c97b4b" stroke-width="0.8"/>
+                <line x1="170" y1="100" x2="190" y2="100" stroke="#c97b4b" stroke-width="0.8"/>
+                <line x1="36" y1="36" x2="50" y2="50" stroke="#c97b4b" stroke-width="0.8"/>
+                <line x1="150" y1="150" x2="164" y2="164" stroke="#c97b4b" stroke-width="0.8"/>
+                <line x1="164" y1="36" x2="150" y2="50" stroke="#c97b4b" stroke-width="0.8"/>
+                <line x1="50" y1="150" x2="36" y2="164" stroke="#c97b4b" stroke-width="0.8"/>
+            </g>
+        </svg>
+    </div>
+    <h1>Brahmagupta</h1>
+    <p class="subtitle">598 &ndash; 668 CE &nbsp;|&nbsp; The Man Who Defined Zero</p>
+    <div class="separator"></div>
+    <p style="text-align:center; color: var(--text-muted); font-size: 0.44em;">Mathematician &bull; Astronomer &bull; Bhillamala, Gurjaradesa (Rajasthan)</p>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; BIOGRAPHY</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Brahmagupta was born in <strong class="accent">598 CE</strong> in Bhillamala (modern Bhinmal), the capital of the Gurjara-Pratihara dynasty in what is now Rajasthan, India. His father was Jisnugupta, and the family belonged to the <strong>Shaivite</strong> tradition.</p>
+            <p>Bhillamala was a thriving centre of learning and astronomy. As a young man, Brahmagupta studied the existing <em>Siddhantas</em> (astronomical treatises), including the works of Aryabhata and Varahamihira. He trained in the tradition of the <span class="accent">Ujjain school of mathematics</span>, the foremost astronomical centre of ancient India.</p>
+            <p>By the age of 30, he had already produced his magnum opus, signalling an extraordinary precocity that placed him among the most gifted mathematical minds of any era.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Bhillamala</h4>
+                <p>A major commercial and intellectual hub on the trade routes connecting Gujarat to Central Asia. Its cosmopolitan culture nourished scientific inquiry.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-amber">Ujjain School</h4>
+                <p>The Ujjain observatory tradition, dating back centuries, was the epicentre of Indian mathematical astronomy. Brahmagupta became its head astronomer.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 &mdash; BIOGRAPHY</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>In <strong class="accent">628 CE</strong>, at the age of 30, Brahmagupta completed the <em>Brahmasphutasiddhanta</em> ("The Correctly Established Doctrine of Brahma"), a monumental work of 25 chapters covering astronomy, arithmetic, algebra, and geometry.</p>
+            <p>He served as the director of the astronomical observatory at <strong>Ujjain</strong>, the most prominent mathematical centre of 7th-century India. Under the patronage of King Vyaghramukha of the Chavda dynasty, he had the resources and freedom to pursue deep theoretical work.</p>
+            <p>In <strong class="accent">665 CE</strong>, near the end of his life, he produced a second major work, the <em>Khandakhadyaka</em>, a practical astronomical handbook that refined the earlier Ardharatrika system of Aryabhata.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">Brahmasphutasiddhanta (628)</h4>
+                <p>25 chapters; chapters 12 and 18 contain the revolutionary mathematical content on zero, negatives, and cyclic quadrilaterals.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-blue">Khandakhadyaka (665)</h4>
+                <p>A practical handbook for computing planetary positions, eclipses, and conjunctions.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Legacy of Translation</h4>
+                <p>His works were translated into Arabic c. 770 under Caliph al-Mansur, profoundly influencing Islamic mathematics.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:80%; margin:0 auto 0.5em;">Brahmagupta lived during the <strong class="accent">Indian Golden Age</strong>, a period of remarkable cultural and scientific achievement.</p>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Gupta Legacy</h4>
+            <p>Though the Gupta Empire had fallen by the mid-6th century, its intellectual legacy continued. Indian mathematics was the most advanced in the world, with the decimal place-value system already well established.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Harsha's Empire</h4>
+            <p>Emperor Harsha (r. 606&ndash;647) united much of North India. The Chinese pilgrim Xuanzang visited during this era and documented the thriving culture of learning.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Rival Schools</h4>
+            <p>Brahmagupta vigorously critiqued Aryabhata's view that the Earth rotates, and disputed the Jain mathematical tradition. Scientific debate was lively and sharp.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Astronomy Drives Math</h4>
+            <p>Most mathematical advances arose from astronomical needs: computing eclipses, planetary positions, and calendar calculations demanded ever more powerful algebraic and geometric tools.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Decimal System</h4>
+            <p>The Indian decimal place-value system with zero was already in use, but lacked formal rules. Brahmagupta would supply the missing axioms.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Trade &amp; Transmission</h4>
+            <p>Indian Ocean trade routes and the later Abbasid translation movement would carry Indian mathematical ideas westward, transforming world science.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Zero & Negative Numbers -->
+<section>
+    <span class="section-number">04 &mdash; CONTRIBUTION</span>
+    <h2>Zero as a Number</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Brahmagupta was the <strong class="accent">first mathematician in recorded history</strong> to give systematic rules for arithmetic involving zero and negative numbers. In chapter 18 of the <em>Brahmasphutasiddhanta</em>, he laid out:</p>
+            <ul>
+                <li>The sum of zero and a negative is negative</li>
+                <li>The sum of zero and a positive is positive</li>
+                <li>The sum of zero and zero is zero</li>
+                <li>A negative minus zero is negative</li>
+                <li>A positive minus zero is positive</li>
+                <li>Zero minus zero is zero</li>
+                <li>The product of any number and zero is zero</li>
+            </ul>
+            <p>He called positive numbers <em>dhana</em> (fortune), negative numbers <em>rina</em> (debt), and zero <em>shunya</em> (void). His one error: he stated that <code>0 / 0 = 0</code>.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Number line with negative, zero, positive -->
+                    <line x1="30" y1="100" x2="330" y2="100" stroke="#c97b4b" stroke-width="2"/>
+                    <!-- Tick marks -->
+                    <line x1="60" y1="90" x2="60" y2="110" stroke="#9a9a9a" stroke-width="1.5"/>
+                    <line x1="120" y1="90" x2="120" y2="110" stroke="#9a9a9a" stroke-width="1.5"/>
+                    <line x1="180" y1="90" x2="180" y2="110" stroke="#c97b4b" stroke-width="2.5"/>
+                    <line x1="240" y1="90" x2="240" y2="110" stroke="#9a9a9a" stroke-width="1.5"/>
+                    <line x1="300" y1="90" x2="300" y2="110" stroke="#9a9a9a" stroke-width="1.5"/>
+                    <!-- Labels -->
+                    <text x="60" y="130" text-anchor="middle" fill="#cf7272" font-family="'JetBrains Mono'" font-size="14">-2</text>
+                    <text x="120" y="130" text-anchor="middle" fill="#cf7272" font-family="'JetBrains Mono'" font-size="14">-1</text>
+                    <text x="180" y="130" text-anchor="middle" fill="#c97b4b" font-family="'JetBrains Mono'" font-size="16" font-weight="bold">0</text>
+                    <text x="240" y="130" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono'" font-size="14">+1</text>
+                    <text x="300" y="130" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono'" font-size="14">+2</text>
+                    <!-- Category labels -->
+                    <text x="90" y="68" text-anchor="middle" fill="#cf7272" font-family="'DM Sans'" font-size="12" font-weight="600">rina (debt)</text>
+                    <text x="180" y="68" text-anchor="middle" fill="#c97b4b" font-family="'DM Sans'" font-size="12" font-weight="600">shunya</text>
+                    <text x="270" y="68" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="12" font-weight="600">dhana (fortune)</text>
+                    <!-- Arrows -->
+                    <polygon points="330,100 322,95 322,105" fill="#c97b4b"/>
+                    <polygon points="30,100 38,95 38,105" fill="#c97b4b"/>
+                    <!-- Zero circle highlight -->
+                    <circle cx="180" cy="100" r="16" fill="none" stroke="#c97b4b" stroke-width="2" stroke-dasharray="3,3"/>
+                    <!-- Rules below -->
+                    <text x="180" y="175" text-anchor="middle" fill="#e8e6e3" font-family="'JetBrains Mono'" font-size="12">a + 0 = a</text>
+                    <text x="180" y="200" text-anchor="middle" fill="#e8e6e3" font-family="'JetBrains Mono'" font-size="12">a - a = 0</text>
+                    <text x="180" y="225" text-anchor="middle" fill="#e8e6e3" font-family="'JetBrains Mono'" font-size="12">a x 0 = 0</text>
+                    <text x="180" y="250" text-anchor="middle" fill="#9a9a9a" font-family="'JetBrains Mono'" font-size="11">(-a) + (-b) = -(a+b)</text>
+                    <text x="180" y="275" text-anchor="middle" fill="#9a9a9a" font-family="'JetBrains Mono'" font-size="11">(-a) x (-b) = +(ab)</text>
+                    <text x="180" y="300" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="10">Brahmasphutasiddhanta, Ch. 18</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: Zero & Negatives — Deeper Dive -->
+<section>
+    <span class="section-number">05 &mdash; DEEPER DIVE</span>
+    <h2>Rules for Negatives &amp; Zero</h2>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:80%; margin:0 auto 0.4em;">Brahmagupta's rules for negative numbers anticipated modern ring axioms by over a millennium.</p>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Multiplication Rules</h4>
+            <p>"The product of a negative and a positive is negative. The product of two negatives is positive. The product of two positives is positive." These sign rules are identical to modern algebra.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Division Rules</h4>
+            <p>"A positive divided by a positive, or a negative by a negative, is positive. A positive divided by a negative is negative." Again, perfectly modern.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">The 0/0 Problem</h4>
+            <p>Brahmagupta stated 0/0 = 0. This was his one error. Later Indian mathematicians like Bhaskara II revisited this, and the concept of indeterminate forms would not be resolved until the era of limits and calculus.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Quadratic Equations</h4>
+            <p>By treating negatives as legitimate solutions, Brahmagupta could solve quadratic equations that European mathematicians would reject as "impossible" for another 900 years. He accepted negative roots as valid answers.</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"A debt minus zero is a debt. A fortune minus zero is a fortune. Zero minus zero is a zero."</p>
+        <span class="attribution">&mdash; Brahmagupta, Brahmasphutasiddhanta, Chapter 18 (628 CE)</span>
+    </div>
+</section>
+
+<!-- Slide 7: Cyclic Quadrilaterals -->
+<section>
+    <span class="section-number">06 &mdash; CONTRIBUTION</span>
+    <h2>Brahmagupta's Formula</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Brahmagupta discovered an elegant formula for the <strong class="accent">area of a cyclic quadrilateral</strong> (a quadrilateral inscribed in a circle):</p>
+            <p style="text-align:center; font-size:0.7em; color:var(--text-primary); margin:0.5em 0;">
+                <code>K = sqrt((s-a)(s-b)(s-c)(s-d))</code>
+            </p>
+            <p>where <code>s = (a+b+c+d)/2</code> is the semi-perimeter and <em>a, b, c, d</em> are the four side lengths.</p>
+            <p>This is a direct generalization of <strong>Heron's formula</strong> for triangles. When <code>d = 0</code>, the quadrilateral degenerates to a triangle and the formula reduces to Heron's formula exactly.</p>
+            <p>He also provided formulas for the <span class="accent-green">diagonals</span> of cyclic quadrilaterals:</p>
+            <p style="font-size:0.52em; color:var(--text-secondary);">
+                <code>p = sqrt(((ab+cd)(ac+bd))/(ad+bc))</code>
+            </p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Circumscribed circle -->
+                    <circle cx="190" cy="190" r="145" fill="none" stroke="#c97b4b" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+                    <!-- Cyclic quadrilateral ABCD -->
+                    <polygon points="95,72 310,120 290,310 65,260" fill="rgba(201,123,75,0.08)" stroke="#c97b4b" stroke-width="2.5"/>
+                    <!-- Diagonals -->
+                    <line x1="95" y1="72" x2="290" y2="310" stroke="#4ecca3" stroke-width="1" stroke-dasharray="5,4" opacity="0.6"/>
+                    <line x1="310" y1="120" x2="65" y2="260" stroke="#4ecca3" stroke-width="1" stroke-dasharray="5,4" opacity="0.6"/>
+                    <!-- Vertices -->
+                    <circle cx="95" cy="72" r="5" fill="#c97b4b"/>
+                    <circle cx="310" cy="120" r="5" fill="#c97b4b"/>
+                    <circle cx="290" cy="310" r="5" fill="#c97b4b"/>
+                    <circle cx="65" cy="260" r="5" fill="#c97b4b"/>
+                    <!-- Labels -->
+                    <text x="80" y="60" fill="#e8e6e3" font-family="'Playfair Display'" font-size="16" font-weight="700">A</text>
+                    <text x="320" y="115" fill="#e8e6e3" font-family="'Playfair Display'" font-size="16" font-weight="700">B</text>
+                    <text x="298" y="325" fill="#e8e6e3" font-family="'Playfair Display'" font-size="16" font-weight="700">C</text>
+                    <text x="42" y="268" fill="#e8e6e3" font-family="'Playfair Display'" font-size="16" font-weight="700">D</text>
+                    <!-- Side labels -->
+                    <text x="200" y="80" fill="#d4a053" font-family="'JetBrains Mono'" font-size="13">a</text>
+                    <text x="312" y="220" fill="#d4a053" font-family="'JetBrains Mono'" font-size="13">b</text>
+                    <text x="175" y="328" fill="#d4a053" font-family="'JetBrains Mono'" font-size="13">c</text>
+                    <text x="60" y="168" fill="#d4a053" font-family="'JetBrains Mono'" font-size="13">d</text>
+                    <!-- Centre point -->
+                    <circle cx="190" cy="190" r="3" fill="#6a6a7a"/>
+                    <!-- Formula at bottom -->
+                    <text x="190" y="370" text-anchor="middle" fill="#c97b4b" font-family="'JetBrains Mono'" font-size="12">K = sqrt((s-a)(s-b)(s-c)(s-d))</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: Cyclic Quadrilaterals — Deeper Dive -->
+<section>
+    <span class="section-number">07 &mdash; DEEPER DIVE</span>
+    <h2>Geometry of Cyclic Quadrilaterals</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Brahmagupta's Theorem</h4>
+            <p>In a cyclic quadrilateral with perpendicular diagonals, the perpendicular from the intersection point to any side bisects the opposite side. This elegant theorem connects the diagonal structure to the sides.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Ptolemy Connection</h4>
+            <p>For a cyclic quadrilateral, Ptolemy's theorem states AC x BD = AB x CD + BC x AD. Brahmagupta's diagonal formulas are algebraically equivalent, though derived independently.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Rational Quadrilaterals</h4>
+            <p>Brahmagupta studied cyclic quadrilaterals with rational sides, diagonals, and area. He gave methods for generating infinitely many such quadrilaterals, anticipating parametric solutions in number theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Generalization to Heron</h4>
+            <p>Setting d = 0 gives K = sqrt(s(s-a)(s-b)(s-c)), which is exactly Heron's formula. Brahmagupta thus unified triangle and quadrilateral area computation in a single framework.</p>
+        </div>
+    </div>
+    <p style="text-align:center; margin-top:0.4em; font-size:0.48em; color:var(--text-muted);">The formula was proven rigorously only in the modern era using trigonometric identities and the law of cosines applied to the two triangles formed by a diagonal.</p>
+</section>
+
+<!-- Slide 9: Pell's Equation -->
+<section>
+    <span class="section-number">08 &mdash; CONTRIBUTION</span>
+    <h2>Pell's Equation &amp; the Bhavana</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-left">
+        <div>
+            <p>Brahmagupta studied the equation <code>Nx&sup2; + 1 = y&sup2;</code> (later misattributed to Pell by Euler). He discovered the extraordinary <strong class="accent">Bhavana</strong> (composition method):</p>
+            <p style="font-size:0.52em;">If <code>(x1, y1)</code> satisfies <code>Nx&sup2; + k1 = y&sup2;</code> and <code>(x2, y2)</code> satisfies <code>Nx&sup2; + k2 = y&sup2;</code>, then:</p>
+            <p style="text-align:center;"><code>(x1*y2 + x2*y1, y1*y2 + N*x1*x2)</code></p>
+            <p style="font-size:0.52em;">satisfies <code>Nx&sup2; + k1*k2 = y&sup2;</code>.</p>
+            <p>This composition law is an instance of what we now recognize as the <span class="accent-purple">group law on the Pell conic</span>. It allows one to generate infinitely many solutions from a single known solution.</p>
+            <p>Brahmagupta found that <code>N = 92</code> yields the solution <code>x = 120, y = 1151</code> using this method &mdash; a result that would not be matched in Europe until Euler in the 18th century.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Samasa (Composition)</h4>
+                <p>The Bhavana is essentially the norm-multiplicativity of Z[sqrt(N)]. It foreshadows algebraic number theory by over 1000 years.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">Example: N = 92</h4>
+                <p>92 x 120&sup2; + 1 = 1324801 = 1151&sup2;. Verified! This was the most complex Pell solution computed for a millennium.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-rose">Chakravala Extension</h4>
+                <p>Bhaskara II (12th c.) extended the Bhavana into the Chakravala (cyclic) method, a complete algorithm for solving Pell's equation.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>The Method</h2>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:80%; margin:0 auto 0.5em;">Brahmagupta's mathematical approach combined <strong class="accent">empirical computation</strong> with <strong class="accent-green">algebraic generalization</strong>.</p>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Observe</h4>
+            <p>Study specific numerical examples and astronomical data</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-amber">Generalize</h4>
+            <p>Extract general rules expressed in verse form (sutras)</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Compose</h4>
+            <p>Combine solutions using composition laws (Bhavana)</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Verify</h4>
+            <p>Check results against astronomical observation</p>
+        </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.5em;">
+        <div class="card">
+            <h4 class="accent-blue">Verse Form</h4>
+            <p>Like all Indian mathematicians of the era, Brahmagupta wrote in Sanskrit verse. Mathematical rules were encoded as <em>sutras</em> &mdash; compressed, memorisable couplets. Proofs were oral, transmitted teacher-to-student, and rarely written down.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Polemical Style</h4>
+            <p>Brahmagupta was famously combative. He harshly criticized Aryabhata's rotation theory and the Jain value of pi = sqrt(10). His critiques, though sometimes wrong, sharpened the discourse and pushed rivals to improve their arguments.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 11: Connections & Collaborations -->
+<section>
+    <span class="section-number">10 &mdash; CONNECTIONS</span>
+    <h2>Connections &amp; Influence</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
+            <!-- Central node: Brahmagupta -->
+            <circle cx="350" cy="170" r="42" fill="rgba(201,123,75,0.15)" stroke="#c97b4b" stroke-width="2"/>
+            <text x="350" y="166" text-anchor="middle" fill="#c97b4b" font-family="'Playfair Display'" font-size="13" font-weight="700">Brahma-</text>
+            <text x="350" y="182" text-anchor="middle" fill="#c97b4b" font-family="'Playfair Display'" font-size="13" font-weight="700">gupta</text>
+            <!-- Predecessors (left) -->
+            <circle cx="100" cy="80" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="100" y="76" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="11" font-weight="600">Aryabhata</text>
+            <text x="100" y="90" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="9">476&ndash;550</text>
+            <line x1="132" y1="94" x2="310" y2="158" stroke="#5b8cd4" stroke-width="1" opacity="0.4"/>
+            <circle cx="100" cy="190" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="100" y="184" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="10" font-weight="600">Varaha-</text>
+            <text x="100" y="196" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="10" font-weight="600">mihira</text>
+            <line x1="132" y1="190" x2="308" y2="175" stroke="#5b8cd4" stroke-width="1" opacity="0.4"/>
+            <circle cx="100" cy="290" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="100" y="288" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="11" font-weight="600">Euclid</text>
+            <text x="100" y="302" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="9">c. 300 BCE</text>
+            <line x1="132" y1="278" x2="315" y2="195" stroke="#5b8cd4" stroke-width="1" opacity="0.3"/>
+            <!-- Successors (right) -->
+            <circle cx="600" cy="70" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="600" y="64" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Al-</text>
+            <text x="600" y="76" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Khwarizmi</text>
+            <line x1="390" y1="152" x2="568" y2="82" stroke="#4ecca3" stroke-width="1" opacity="0.4"/>
+            <circle cx="600" cy="170" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="600" y="164" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Bhaskara II</text>
+            <text x="600" y="178" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="9">1114&ndash;1185</text>
+            <line x1="392" y1="170" x2="568" y2="170" stroke="#4ecca3" stroke-width="1" opacity="0.4"/>
+            <circle cx="600" cy="270" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="600" y="268" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="11" font-weight="600">Fibonacci</text>
+            <text x="600" y="282" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="9">c. 1170&ndash;1250</text>
+            <line x1="388" y1="192" x2="570" y2="258" stroke="#4ecca3" stroke-width="1" opacity="0.3"/>
+            <!-- Legend -->
+            <text x="100" y="30" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="11" font-weight="600">Predecessors</text>
+            <text x="600" y="30" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="11" font-weight="600">Successors</text>
+        </svg>
+    </div>
+    <p style="text-align:center; font-size:0.48em; color:var(--text-muted);">Brahmagupta's works reached Baghdad c. 770 CE via the embassy of the Sindh astronomers to the court of Caliph al-Mansur, catalysing the Islamic golden age of mathematics.</p>
+</section>
+
+<!-- Slide 12: Rivalry & Controversy -->
+<section>
+    <span class="section-number">11 &mdash; CONTROVERSY</span>
+    <h2>Rivalries &amp; Critiques</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3 style="font-size:0.85em;">Against Aryabhata</h3>
+            <p>Brahmagupta fiercely attacked Aryabhata's revolutionary claim that the <strong>Earth rotates on its axis</strong>. Brahmagupta argued, wrongly, that a rotating Earth would fling objects off its surface. Ironically, Aryabhata was correct.</p>
+            <h3 style="font-size:0.85em; margin-top:0.5em;">Against the Jains</h3>
+            <p>He criticized the Jain approximation <code>pi = sqrt(10) ~ 3.162</code>, though he did not provide a significantly better value himself. His preferred value was <code>pi ~ 3</code> for "practical" purposes and <code>sqrt(10)</code> for "exact" work.</p>
+            <h3 style="font-size:0.85em; margin-top:0.5em;">The Zero Division Question</h3>
+            <p>His assertion that <code>0/0 = 0</code> was debated by later Indian mathematicians. Mahavira (9th c.) stated that a number divided by zero remains unchanged, while Bhaskara II connected it to infinity.</p>
+        </div>
+        <div>
+            <div class="quote-box" style="margin-top:0;">
+                <p>"The [Aryabhatiya's] methods are imperfect, and its astronomical constants are in error."</p>
+                <span class="attribution">&mdash; Brahmagupta, Brahmasphutasiddhanta, Ch. 11</span>
+            </div>
+            <div class="card" style="margin-top:0.5em;">
+                <h4 class="accent-rose">A Pattern in Science</h4>
+                <p>Brahmagupta's case illustrates a common pattern: a mathematician can be revolutionary in one domain (algebra, number theory) while being deeply conservative in another (cosmology, physics). His mathematical innovations were timeless; his cosmological critiques were not.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Modern Mathematics Legacy -->
+<section>
+    <span class="section-number">12 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Ring Theory</h4>
+            <p>Brahmagupta's rules for zero and negatives are essentially the axioms of a commutative ring. Modern abstract algebra formalizes exactly what he intuitively grasped.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Algebraic Number Theory</h4>
+            <p>The Bhavana composition corresponds to norm-multiplicativity in quadratic integer rings Z[sqrt(N)]. This is foundational to modern algebraic number theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Pell Equations</h4>
+            <p>The study of Nx&sup2; + 1 = y&sup2; remains central to number theory. Continued fractions, class field theory, and the Birch&ndash;Swinnerton-Dyer conjecture all connect to these ideas.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Cyclic Geometry</h4>
+            <p>Brahmagupta's formula generalizes to Bretschneider's formula for arbitrary quadrilaterals and connects to modern computational geometry algorithms.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Interpolation</h4>
+            <p>His second-order interpolation formula (for computing sine tables) is equivalent to the Newton-Stirling formula, predating Newton by a millennium.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Foundations</h4>
+            <p>The very concept that zero is a number (not merely a placeholder) is arguably the single most important idea in the history of mathematics, enabling all of modern computation.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Applications in Science & Engineering -->
+<section>
+    <span class="section-number">13 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Computer Science</h4>
+            <p>Every digital computer operates on binary arithmetic that depends on zero as a number. Brahmagupta's rules for zero are literally hardwired into every CPU's arithmetic logic unit. Boolean algebra, null values, and zero-initialization all trace back conceptually to his formalization.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Cryptography</h4>
+            <p>Modern public-key cryptography (RSA, elliptic curves) relies on number theory rooted in Pell-type equations and composition laws. The Bhavana's structure reappears in the group law on elliptic curves.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Astronomy &amp; Navigation</h4>
+            <p>His interpolation methods for sine tables enabled more accurate astronomical calculations. Modern ephemeris computation still uses interpolation techniques that are direct descendants of Brahmagupta's second-order formula.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Surveying &amp; CAD</h4>
+            <p>Brahmagupta's formula for cyclic quadrilateral area is used in computational geometry for triangulated mesh calculations, land surveying, and computer-aided design systems.</p>
+        </div>
+    </div>
+    <p style="text-align:center; margin-top:0.4em;">
+        <span class="tag">zero</span>
+        <span class="tag amber">interpolation</span>
+        <span class="tag green">number theory</span>
+        <span class="tag rose">computational geometry</span>
+        <span class="tag blue">cryptography</span>
+    </p>
+</section>
+
+<!-- Slide 15: Timeline -->
+<section>
+    <span class="section-number">14 &mdash; TIMELINE</span>
+    <h2>Key Events</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 750 330" xmlns="http://www.w3.org/2000/svg">
+            <!-- Main timeline line -->
+            <line x1="60" y1="165" x2="700" y2="165" stroke="#c97b4b" stroke-width="2" opacity="0.5"/>
+            <!-- Event nodes and labels -->
+            <!-- 598: Birth -->
+            <circle cx="90" cy="165" r="6" fill="#c97b4b"/>
+            <text x="90" y="145" text-anchor="middle" fill="#c97b4b" font-family="'JetBrains Mono'" font-size="12" font-weight="500">598</text>
+            <text x="90" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Born in</text>
+            <text x="90" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Bhillamala</text>
+            <!-- 628: Brahmasphutasiddhanta -->
+            <circle cx="230" cy="165" r="8" fill="#c97b4b" stroke="#c97b4b" stroke-width="2"/>
+            <text x="230" y="145" text-anchor="middle" fill="#c97b4b" font-family="'JetBrains Mono'" font-size="12" font-weight="500">628</text>
+            <text x="230" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Brahmasphuta-</text>
+            <text x="230" y="208" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">siddhanta</text>
+            <text x="230" y="222" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Age 30, magnum opus</text>
+            <!-- 630s: Head of Ujjain -->
+            <circle cx="370" cy="165" r="6" fill="#d4a053"/>
+            <text x="370" y="145" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono'" font-size="12" font-weight="500">c.630</text>
+            <text x="370" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Head of Ujjain</text>
+            <text x="370" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Observatory</text>
+            <!-- 665: Khandakhadyaka -->
+            <circle cx="510" cy="165" r="6" fill="#4ecca3"/>
+            <text x="510" y="145" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono'" font-size="12" font-weight="500">665</text>
+            <text x="510" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Khandakhadyaka</text>
+            <text x="510" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Practical handbook</text>
+            <!-- 668: Death -->
+            <circle cx="600" cy="165" r="6" fill="#cf7272"/>
+            <text x="600" y="145" text-anchor="middle" fill="#cf7272" font-family="'JetBrains Mono'" font-size="12" font-weight="500">668</text>
+            <text x="600" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Death</text>
+            <text x="600" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Age ~70</text>
+            <!-- 770: Arabic translation -->
+            <circle cx="680" cy="165" r="6" fill="#9b72cf"/>
+            <text x="680" y="145" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono'" font-size="12" font-weight="500">c.770</text>
+            <text x="680" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Arabic</text>
+            <text x="680" y="208" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Translation</text>
+            <text x="680" y="222" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Baghdad</text>
+            <!-- Era bar -->
+            <rect x="60" y="270" width="640" height="24" rx="4" fill="rgba(201,123,75,0.08)" stroke="#2a2a3a" stroke-width="1"/>
+            <text x="380" y="286" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans'" font-size="10">Indian Golden Age &bull; Harsha's Empire &bull; Early Medieval Period</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">15 &mdash; READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Crest of the Peacock</h4>
+            <p><strong>George Gheverghese Joseph</strong> (2011). A comprehensive history of non-European mathematics, with excellent chapters on Brahmagupta and the Indian tradition.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Mathematics in India</h4>
+            <p><strong>Kim Plofker</strong> (2009). The definitive scholarly survey of the Indian mathematical tradition from the Vedic period through the Kerala school.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Brahmasphutasiddhanta (Translation)</h4>
+            <p><strong>Henry Thomas Colebrooke</strong> (1817). The first English translation of the algebraic chapters. Now available in modern reprints and digital archives.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">The Nothing That Is</h4>
+            <p><strong>Robert Kaplan</strong> (1999). A beautifully written history of zero, from its origins in India through its transmission to Europe.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">A History of Mathematics</h4>
+            <p><strong>Victor Katz</strong> (3rd ed., 2008). A standard textbook that contextualizes Indian contributions alongside Greek, Islamic, and European developments.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Zero: The Biography of a Dangerous Idea</h4>
+            <p><strong>Charles Seife</strong> (2000). An accessible account of how the concept of zero transformed mathematics, science, and philosophy.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:60vh;">
+        <div class="mandala-container" style="width:100px; height:100px;">
+            <svg viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="80" fill="none" stroke="#c97b4b" stroke-width="1" opacity="0.2"/>
+                <circle cx="100" cy="100" r="60" fill="none" stroke="#c97b4b" stroke-width="0.8" opacity="0.15"/>
+                <text x="100" y="112" text-anchor="middle" font-family="'Playfair Display', serif" font-size="48" fill="#c97b4b" opacity="0.6">0</text>
+            </svg>
+        </div>
+        <div class="quote-box" style="max-width:70%;">
+            <p>"The sum of a positive and a negative is their difference; or, if they are equal, zero. The sum of two negatives is negative, of two positives positive, of a positive and a negative the difference."</p>
+            <span class="attribution">&mdash; Brahmagupta, Brahmasphutasiddhanta, Chapter 18 (628 CE)</span>
+        </div>
+        <div class="separator" style="margin-top:1em;"></div>
+        <p style="text-align:center; color:var(--text-muted); font-size:0.40em; margin-top:0.5em;">Brahmagupta &bull; 598&ndash;668 CE &bull; The Man Who Defined Zero</p>
+    </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });
+</script>
+<script>
+(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();
+</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

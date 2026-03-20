@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alhazen — The First Scientist</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #161622;
+    --accent: #c97b4b;
+    --accent-amber: #d4a053;
+    --accent-green: #4ecca3;
+    --accent-purple: #9b72cf;
+    --accent-rose: #cf7272;
+    --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3;
+    --text-secondary: #9a9a9a;
+    --text-muted: #6a6a7a;
+    --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <!-- Light rays converging through a lens motif -->
+            <circle cx="100" cy="100" r="40" fill="none" stroke="#c97b4b" stroke-width="1.5" opacity="0.4"/>
+            <circle cx="100" cy="100" r="6" fill="#c97b4b" opacity="0.5"/>
+            <!-- Incoming rays -->
+            <line x1="15" y1="40" x2="100" y2="100" stroke="#c97b4b" stroke-width="0.7" opacity="0.35"/>
+            <line x1="15" y1="100" x2="100" y2="100" stroke="#c97b4b" stroke-width="0.7" opacity="0.35"/>
+            <line x1="15" y1="160" x2="100" y2="100" stroke="#c97b4b" stroke-width="0.7" opacity="0.35"/>
+            <line x1="40" y1="15" x2="100" y2="100" stroke="#c97b4b" stroke-width="0.7" opacity="0.25"/>
+            <line x1="40" y1="185" x2="100" y2="100" stroke="#c97b4b" stroke-width="0.7" opacity="0.25"/>
+            <!-- Outgoing rays -->
+            <line x1="100" y1="100" x2="185" y2="40" stroke="#d4a053" stroke-width="0.7" opacity="0.3"/>
+            <line x1="100" y1="100" x2="185" y2="100" stroke="#d4a053" stroke-width="0.7" opacity="0.3"/>
+            <line x1="100" y1="100" x2="185" y2="160" stroke="#d4a053" stroke-width="0.7" opacity="0.3"/>
+            <!-- Outer ring -->
+            <circle cx="100" cy="100" r="85" fill="none" stroke="#c97b4b" stroke-width="0.5" opacity="0.15"/>
+        </svg>
+    </div>
+    <h1>Alhazen</h1>
+    <p class="subtitle">c. 965 &ndash; c. 1040 CE &nbsp;|&nbsp; The First Scientist</p>
+    <div class="separator"></div>
+    <p style="text-align:center; color: var(--text-muted); font-size: 0.44em;">Ibn al-Haytham &bull; Mathematician &bull; Physicist &bull; Astronomer &bull; Basra &amp; Cairo</p>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; BIOGRAPHY</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p><strong class="accent">Abu Ali al-Hasan ibn al-Hasan ibn al-Haytham</strong>, known in the West as Alhazen, was born around 965 CE in <strong>Basra</strong> (modern Iraq), then part of the Buyid emirate under nominal Abbasid caliphal authority.</p>
+            <p>Basra was a major intellectual centre with a tradition of rationalist philosophy, particularly the Mu'tazili school. The young Ibn al-Haytham received a thorough education in Islamic theology, philosophy, and the sciences. He studied the works of Aristotle, Euclid, Ptolemy, and Galen in Arabic translation.</p>
+            <p>He held a governmental position in Basra early in his career, but grew dissatisfied and devoted himself entirely to scholarship. He reportedly said that if he were given the opportunity, he could <span class="accent">regulate the flooding of the Nile</span> &mdash; a boast that would change his life dramatically.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Basra, c. 970</h4>
+                <p>A cosmopolitan port city on the Shatt al-Arab waterway, with a vibrant intellectual culture. The Brethren of Purity (Ikhwan al-Safa) had recently produced their encyclopedic Epistles here.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-amber">Buyid Dynasty</h4>
+                <p>The Shia Buyid emirs controlled Iraq and western Persia while maintaining the figurehead Abbasid caliph. Their patronage of learning continued the earlier Abbasid tradition.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 &mdash; BIOGRAPHY</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Alhazen's boast about controlling the Nile reached the Fatimid Caliph <strong class="accent">al-Hakim bi-Amr Allah</strong> in Cairo, who summoned him to Egypt. Upon surveying the Nile at Aswan, Alhazen realized his plan was impractical (the Aswan Dam would not be built until 1902). Facing the notoriously unstable caliph's wrath, he <strong class="accent-rose">feigned madness</strong> and was placed under house arrest.</p>
+            <p>This period of forced seclusion (c. 1011&ndash;1021), near the Al-Azhar mosque, proved extraordinarily productive. Free from administrative duties, Alhazen produced his masterwork: the <em>Kitab al-Manazir</em> (<strong class="accent-green">Book of Optics</strong>), composed over approximately a decade.</p>
+            <p>After al-Hakim's mysterious disappearance in 1021, Alhazen was released and spent his remaining years in Cairo, writing prolifically until his death around <strong>1040 CE</strong>. He produced over 200 works on mathematics, physics, and astronomy.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">Kitab al-Manazir (c. 1011&ndash;1021)</h4>
+                <p>Seven books on optics. The most important work on light and vision between antiquity and Newton. Translated to Latin as De Aspectibus c. 1200.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-purple">Doubts on Ptolemy (c. 1028)</h4>
+                <p>A systematic critique of Ptolemy's astronomical models, demanding physical consistency &mdash; a pioneering act of scientific criticism.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-blue">200+ Works</h4>
+                <p>On number theory, geometry, astronomy, optics, meteorology. At least 96 survive, covering an astounding range of topics.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-rose">The Nile Fiasco</h4>
+                <p>A failure that became a gift: house arrest gave Alhazen the uninterrupted time to produce his greatest work.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:80%; margin:0 auto 0.5em;">Alhazen worked at the intersection of two Islamic dynasties and a rich intellectual tradition spanning <strong class="accent">150 years</strong> of Arabic science.</p>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Fatimid Egypt</h4>
+            <p>The Fatimid Caliphate (909&ndash;1171) ruled North Africa and Egypt from Cairo. Despite Caliph al-Hakim's erratic behavior, Cairo was a major centre of learning with the Al-Azhar mosque (founded 970) as its intellectual heart.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Greek Heritage</h4>
+            <p>By Alhazen's time, nearly all significant Greek scientific works were available in Arabic. He could study Euclid, Apollonius, Ptolemy, Aristotle, and Galen in excellent translations.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Optics Tradition</h4>
+            <p>Euclid, Ptolemy, and al-Kindi had written on optics. The Greeks debated whether vision worked by "extramission" (rays from eyes) or "intromission" (light entering eyes). Alhazen would settle this definitively.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Islamic Mathematics</h4>
+            <p>Al-Khwarizmi, Thabit ibn Qurra, and Abu Kamil had built a powerful algebraic tradition. Alhazen added to this with original contributions to number theory and geometry.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Camera Obscura</h4>
+            <p>The camera obscura (dark room) phenomenon was known since antiquity, but poorly understood. Alhazen's analysis of it became the foundation for understanding image formation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Experimental Method</h4>
+            <p>While observation was valued in the Greek tradition, systematic controlled experimentation was not standard. Alhazen made it the cornerstone of his scientific method.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Optics & the Scientific Method -->
+<section>
+    <span class="section-number">04 &mdash; CONTRIBUTION</span>
+    <h2>Optics &amp; the Scientific Method</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The <em>Kitab al-Manazir</em> (Book of Optics) revolutionized the understanding of light and vision. Alhazen <strong class="accent">definitively proved the intromission theory</strong>: we see because light enters our eyes from external objects, not because our eyes emit visual rays.</p>
+            <p>His evidence was both experimental and logical:</p>
+            <ul>
+                <li>Afterimages from looking at the sun prove light affects the eye</li>
+                <li>The camera obscura demonstrates that light travels in straight lines from objects</li>
+                <li>Pain from bright light shows the eye receives, not emits</li>
+            </ul>
+            <p>He analyzed <strong class="accent-green">reflection</strong> and <strong class="accent-purple">refraction</strong>, studied the anatomy of the eye, and explained the <strong>camera obscura</strong> using his ray theory. His insistence on <em>controlled experiments</em> to test hypotheses is considered the earliest clear formulation of the <span class="accent">scientific method</span>.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 360 380" xmlns="http://www.w3.org/2000/svg">
+                    <text x="180" y="20" text-anchor="middle" fill="#c97b4b" font-family="'DM Sans'" font-size="13" font-weight="600">Camera Obscura &mdash; Alhazen's Analysis</text>
+                    <!-- Wall with pinhole -->
+                    <rect x="170" y="50" width="10" height="280" fill="#2a2a3a"/>
+                    <rect x="170" y="165" width="10" height="20" fill="#0a0a0f"/>
+                    <!-- Object (candle) on left -->
+                    <line x1="60" y1="120" x2="60" y2="230" stroke="#d4a053" stroke-width="3"/>
+                    <circle cx="60" cy="115" r="8" fill="#d4a053" opacity="0.6"/>
+                    <text x="60" y="252" text-anchor="middle" fill="#d4a053" font-family="'DM Sans'" font-size="11">Object</text>
+                    <!-- Light rays through pinhole -->
+                    <!-- Top of object to bottom of image -->
+                    <line x1="60" y1="120" x2="175" y2="175" stroke="#c97b4b" stroke-width="1.2" opacity="0.6"/>
+                    <line x1="175" y1="175" x2="310" y2="240" stroke="#c97b4b" stroke-width="1.2" opacity="0.6"/>
+                    <!-- Bottom of object to top of image -->
+                    <line x1="60" y1="230" x2="175" y2="175" stroke="#c97b4b" stroke-width="1.2" opacity="0.6"/>
+                    <line x1="175" y1="175" x2="310" y2="110" stroke="#c97b4b" stroke-width="1.2" opacity="0.6"/>
+                    <!-- Middle ray -->
+                    <line x1="60" y1="175" x2="175" y2="175" stroke="#c97b4b" stroke-width="0.8" opacity="0.4" stroke-dasharray="3,3"/>
+                    <line x1="175" y1="175" x2="310" y2="175" stroke="#c97b4b" stroke-width="0.8" opacity="0.4" stroke-dasharray="3,3"/>
+                    <!-- Inverted image on right -->
+                    <line x1="310" y1="110" x2="310" y2="240" stroke="#4ecca3" stroke-width="3"/>
+                    <circle cx="310" cy="245" r="8" fill="#4ecca3" opacity="0.6"/>
+                    <text x="310" y="268" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="11">Inverted</text>
+                    <text x="310" y="282" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="11">Image</text>
+                    <!-- Pinhole label -->
+                    <text x="175" y="310" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="10">Pinhole</text>
+                    <!-- Key insight -->
+                    <text x="180" y="345" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Light travels in straight lines from object</text>
+                    <text x="180" y="362" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="10">Image inverted because rays cross at pinhole</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: Optics — Deeper Dive -->
+<section>
+    <span class="section-number">05 &mdash; DEEPER DIVE</span>
+    <h2>The Book of Optics in Detail</h2>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:80%; margin:0 auto 0.4em;">The seven books of the <em>Kitab al-Manazir</em> covered vision, reflection, refraction, and perception with unprecedented rigor.</p>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Books I&ndash;III: Vision</h4>
+            <p>Disproved extramission, established that light enters the eye. Analyzed the anatomy of the eye (cornea, lens, humours). Described how each point on an object sends light in all directions, and the eye receives a cone of rays from the visual field.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Books IV&ndash;V: Reflection</h4>
+            <p>Systematic study of reflection from flat, spherical, cylindrical, and conical mirrors. Discovered that the angle of incidence equals the angle of reflection for all surface types. Formulated what became known as Alhazen's problem.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Book VI: Errors of Vision</h4>
+            <p>Analyzed optical illusions and errors in visual perception. Described how the brain processes raw optical data, recognizing that vision involves both physical light reception and psychological interpretation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Book VII: Refraction</h4>
+            <p>Studied the bending of light as it passes between media of different densities. Though he did not discover Snell's law exactly, he showed that refraction depends on the density of the medium and the angle of incidence.</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"The duty of the man who investigates the writings of scientists, if learning the truth is his goal, is to make himself an enemy of all that he reads, and... attack it from every side."</p>
+        <span class="attribution">&mdash; Ibn al-Haytham, Doubts Concerning Ptolemy (c. 1028)</span>
+    </div>
+</section>
+
+<!-- Slide 7: Alhazen's Problem -->
+<section>
+    <span class="section-number">06 &mdash; CONTRIBUTION</span>
+    <h2>Alhazen's Billiard Problem</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p><strong class="accent">Alhazen's problem</strong>: Given a circular mirror and two points (a light source and an observer), find the point on the mirror where light reflects from the source to the observer.</p>
+            <p>By the law of reflection, the angles of incidence and reflection must be equal. This means finding a point P on the circle such that the tangent at P bisects the angle between the lines from P to the source and observer.</p>
+            <p>Alhazen solved this using the <strong class="accent-green">intersection of a circle and a hyperbola</strong>, reducing the problem to a quartic (degree 4) equation. The problem is equivalent to finding where a billiard ball on a circular table, shot from one point, will strike the cushion to reach another point.</p>
+            <p>The problem resisted purely algebraic solution until 1997, when Peter Neumann proved it has <strong>no general solution by ruler and compass</strong>.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 360 380" xmlns="http://www.w3.org/2000/svg">
+                    <text x="180" y="20" text-anchor="middle" fill="#c97b4b" font-family="'DM Sans'" font-size="13" font-weight="600">Alhazen's Billiard Problem</text>
+                    <!-- Circular mirror -->
+                    <circle cx="180" cy="200" r="130" fill="none" stroke="#c97b4b" stroke-width="2"/>
+                    <!-- Source point A (inside circle) -->
+                    <circle cx="120" cy="230" r="5" fill="#d4a053"/>
+                    <text x="105" y="245" fill="#d4a053" font-family="'Playfair Display'" font-size="14" font-weight="700">A</text>
+                    <!-- Observer point B (inside circle) -->
+                    <circle cx="230" cy="180" r="5" fill="#4ecca3"/>
+                    <text x="240" y="175" fill="#4ecca3" font-family="'Playfair Display'" font-size="14" font-weight="700">B</text>
+                    <!-- Reflection point P on circle -->
+                    <circle cx="219" cy="76" r="6" fill="#c97b4b"/>
+                    <text x="230" y="68" fill="#c97b4b" font-family="'Playfair Display'" font-size="14" font-weight="700">P</text>
+                    <!-- Incident ray A to P -->
+                    <line x1="120" y1="230" x2="219" y2="76" stroke="#d4a053" stroke-width="1.5"/>
+                    <!-- Reflected ray P to B -->
+                    <line x1="219" y1="76" x2="230" y2="180" stroke="#4ecca3" stroke-width="1.5"/>
+                    <!-- Normal at P -->
+                    <line x1="180" y1="200" x2="219" y2="76" stroke="#6a6a7a" stroke-width="0.8" stroke-dasharray="4,3"/>
+                    <text x="190" y="130" fill="#6a6a7a" font-family="'DM Sans'" font-size="9">normal</text>
+                    <!-- Tangent at P (perpendicular to normal) -->
+                    <line x1="180" y1="50" x2="260" y2="100" stroke="#9b72cf" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.5"/>
+                    <!-- Angle marks (simplified) -->
+                    <path d="M 200,97 A 15,15 0 0,1 212,85" fill="none" stroke="#d4a053" stroke-width="1"/>
+                    <text x="195" y="92" fill="#d4a053" font-family="'JetBrains Mono'" font-size="9">i</text>
+                    <path d="M 222,87 A 15,15 0 0,1 226,101" fill="none" stroke="#4ecca3" stroke-width="1"/>
+                    <text x="230" y="96" fill="#4ecca3" font-family="'JetBrains Mono'" font-size="9">r</text>
+                    <!-- Centre -->
+                    <circle cx="180" cy="200" r="2" fill="#6a6a7a"/>
+                    <text x="165" y="212" fill="#6a6a7a" font-family="'DM Sans'" font-size="9">centre</text>
+                    <!-- Constraint -->
+                    <text x="180" y="360" text-anchor="middle" fill="#e8e6e3" font-family="'JetBrains Mono'" font-size="11">angle i = angle r</text>
+                    <text x="180" y="378" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="10">Find P on circle: leads to degree-4 equation</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: Alhazen's Problem — Deeper Dive -->
+<section>
+    <span class="section-number">07 &mdash; DEEPER DIVE</span>
+    <h2>Mathematics of Reflection</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Conic Section Solution</h4>
+            <p>Alhazen reduced the reflection problem to the intersection of a circle (the mirror) and a hyperbola constructed from the positions of source and observer. The intersection points give the reflection points. This was his most difficult geometric construction.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Multiple Solutions</h4>
+            <p>A circle and hyperbola can intersect in 0, 2, or 4 points. Alhazen recognized that the problem can have up to 4 solutions (reflection points), and he analyzed the conditions for each case.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Impossibility Result (1997)</h4>
+            <p>Peter Neumann proved that Alhazen's problem cannot be solved in general by ruler and compass &mdash; it requires conic sections intrinsically. This vindicates Alhazen's approach: he used the simplest tools that suffice.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Billiard Connection</h4>
+            <p>The problem is equivalent to finding trajectories on a circular billiard table. Modern dynamical systems theory studies billiard trajectories on general surfaces, making Alhazen's problem a precursor to ergodic theory.</p>
+        </div>
+    </div>
+    <p style="text-align:center; margin-top:0.4em; font-size:0.48em; color:var(--text-muted);">The problem remained one of the outstanding challenges in classical geometry for a millennium and is still studied in modern computational geometry.</p>
+</section>
+
+<!-- Slide 9: Number Theory & Sums of Powers -->
+<section>
+    <span class="section-number">08 &mdash; CONTRIBUTION</span>
+    <h2>Sums of Powers &amp; Early Integration</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-left">
+        <div>
+            <p>Alhazen made crucial contributions to <strong class="accent">number theory and proto-calculus</strong>. He derived formulas for the sums of fourth powers:</p>
+            <p style="text-align:center;"><code>1&sup4; + 2&sup4; + ... + n&sup4; = n(n+1)(2n+1)(3n&sup2;+3n-1)/30</code></p>
+            <p>He used this result to compute the <strong class="accent-green">volume of a paraboloid of revolution</strong> by a method equivalent to integration. He divided the solid into thin slices, summed their volumes, and took the limit &mdash; essentially performing what we now call a <strong>Riemann sum</strong>.</p>
+            <p>This was the first known computation of the integral of a fourth-power function, and it anticipated the methods of integral calculus by over 600 years.</p>
+            <p>He also worked on <strong class="accent-purple">Wilson's theorem</strong> (if p is prime, then (p-1)! + 1 is divisible by p), making him one of the earliest contributors to modular arithmetic.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Sum Formulas</h4>
+                <p>He derived closed-form expressions for sums of integers, squares, cubes, and fourth powers &mdash; the building blocks for numerical integration.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">Proto-Calculus</h4>
+                <p>His method of computing volumes by summing infinitely thin slices is functionally identical to the integral. He achieved what Archimedes did for quadratics, but for quartics.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Wilson's Theorem</h4>
+                <p>Attributed in Europe to John Wilson (1770), evidence suggests Alhazen knew this result 700 years earlier, though his proof is lost.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>The Method</h2>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:80%; margin:0 auto 0.5em;">Alhazen is often called "the first scientist" because he articulated and practiced the <strong class="accent">experimental scientific method</strong> with unprecedented clarity.</p>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Observe</h4>
+            <p>Carefully record the phenomenon</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-amber">Hypothesize</h4>
+            <p>Propose a causal explanation</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Experiment</h4>
+            <p>Design controlled tests to verify or refute</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Conclude</h4>
+            <p>Accept only what experiment confirms</p>
+        </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.5em;">
+        <div class="card">
+            <h4 class="accent-blue">Systematic Doubt</h4>
+            <p>Alhazen insisted that all claims &mdash; even those of revered authorities like Ptolemy &mdash; must be tested against evidence. "The seeker after truth is not one who studies the writings of the ancients and, following his natural disposition, puts his trust in them, but rather the one who suspects his faith in them and questions what he gathers from them."</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Quantitative Experiment</h4>
+            <p>His optical experiments were carefully controlled: he used dark rooms, screens with pinholes, candles at measured distances, and mirrors of precise curvature. He recorded measurements, varied conditions systematically, and drew conclusions only from repeatable results.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 11: Connections & Influence -->
+<section>
+    <span class="section-number">10 &mdash; CONNECTIONS</span>
+    <h2>Connections &amp; Influence</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
+            <!-- Central node -->
+            <circle cx="350" cy="170" r="42" fill="rgba(201,123,75,0.15)" stroke="#c97b4b" stroke-width="2"/>
+            <text x="350" y="166" text-anchor="middle" fill="#c97b4b" font-family="'Playfair Display'" font-size="13" font-weight="700">Alhazen</text>
+            <text x="350" y="182" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="9">Ibn al-Haytham</text>
+            <!-- Predecessors -->
+            <circle cx="90" cy="70" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="90" y="68" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="11" font-weight="600">Euclid</text>
+            <line x1="122" y1="82" x2="310" y2="155" stroke="#5b8cd4" stroke-width="1" opacity="0.4"/>
+
+            <circle cx="90" cy="170" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="90" y="168" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="11" font-weight="600">Ptolemy</text>
+            <line x1="122" y1="170" x2="308" y2="170" stroke="#5b8cd4" stroke-width="1" opacity="0.4"/>
+
+            <circle cx="90" cy="270" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="90" y="264" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="10" font-weight="600">Archi-</text>
+            <text x="90" y="276" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="10" font-weight="600">medes</text>
+            <line x1="122" y1="258" x2="315" y2="192" stroke="#5b8cd4" stroke-width="1" opacity="0.4"/>
+
+            <!-- Successors -->
+            <circle cx="610" cy="55" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="610" y="49" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Roger</text>
+            <text x="610" y="61" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Bacon</text>
+            <text x="610" y="73" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="8">c. 1220&ndash;1292</text>
+            <line x1="390" y1="150" x2="578" y2="62" stroke="#4ecca3" stroke-width="1" opacity="0.4"/>
+
+            <circle cx="610" cy="140" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="610" y="136" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Kepler</text>
+            <text x="610" y="148" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="8">1571&ndash;1630</text>
+            <line x1="392" y1="160" x2="578" y2="142" stroke="#4ecca3" stroke-width="1" opacity="0.4"/>
+
+            <circle cx="610" cy="220" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="610" y="218" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Descartes</text>
+            <text x="610" y="230" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="8">1596&ndash;1650</text>
+            <line x1="390" y1="185" x2="578" y2="218" stroke="#4ecca3" stroke-width="1" opacity="0.4"/>
+
+            <circle cx="610" cy="300" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="610" y="298" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Newton</text>
+            <text x="610" y="310" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="8">1643&ndash;1727</text>
+            <line x1="385" y1="198" x2="578" y2="292" stroke="#4ecca3" stroke-width="1" opacity="0.3"/>
+
+            <text x="90" y="25" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="11" font-weight="600">Sources</text>
+            <text x="610" y="25" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="11" font-weight="600">Successors</text>
+        </svg>
+    </div>
+    <p style="text-align:center; font-size:0.48em; color:var(--text-muted);">The Latin translation <em>De Aspectibus</em> (c. 1200) influenced every major European optician from Bacon to Kepler. Newton owned and annotated a copy.</p>
+</section>
+
+<!-- Slide 12: Controversy & Struggle -->
+<section>
+    <span class="section-number">11 &mdash; CONTROVERSY</span>
+    <h2>Struggle &amp; Controversy</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3 style="font-size:0.85em;">The Nile Fiasco</h3>
+            <p>Alhazen's claim that he could control the Nile's flooding brought him to Cairo, but upon surveying the terrain at Aswan, he realized the project was impossible with available technology. Facing a notoriously volatile caliph who had scholars executed for lesser failures, Alhazen <strong class="accent-rose">feigned madness</strong> for approximately 10 years. This desperate strategy saved his life and, paradoxically, produced his greatest work.</p>
+            <h3 style="font-size:0.85em; margin-top:0.5em;">Challenging Ptolemy</h3>
+            <p>His <em>Doubts Concerning Ptolemy</em> was an act of extraordinary intellectual courage. He systematically catalogued errors, inconsistencies, and physically impossible constructions in the <em>Almagest</em> &mdash; the most authoritative astronomical text of the ancient world. This critical spirit was centuries ahead of its time.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-purple">Against Authority</h4>
+                <p>Alhazen explicitly argued that truth comes from evidence, not authority. He applied this principle to Ptolemy, Aristotle, and Galen alike &mdash; a radical position in an era that revered ancient texts.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">Attribution Problems</h4>
+                <p>Many of Alhazen's ideas were transmitted to Europe without attribution. Roger Bacon, Witelo, and others drew heavily on De Aspectibus. Only modern scholarship has fully restored his priority.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-blue">The Caliph al-Hakim</h4>
+                <p>Al-Hakim bi-Amr Allah was one of history's most eccentric rulers: he banned certain foods, destroyed churches and synagogues, then rebuilt them, and eventually vanished mysteriously. Working under such a patron required both genius and survival instincts.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Modern Mathematics Legacy -->
+<section>
+    <span class="section-number">12 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Integral Calculus</h4>
+            <p>His computation of volumes using sums of powers is a direct precursor to the Riemann integral. The chain from Alhazen to Cavalieri to Newton/Leibniz is a continuous thread in the development of calculus.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Computational Geometry</h4>
+            <p>Alhazen's problem is studied in modern computational geometry and robotics: finding reflection paths on curved surfaces is essential for ray-tracing, acoustic modeling, and robotic navigation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Number Theory</h4>
+            <p>His work on Wilson's theorem and sums of powers contributed to the development of modular arithmetic and analytic number theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Scientific Method</h4>
+            <p>His articulation of hypothesis-experiment-conclusion as the basis for knowledge is the foundation of all modern science. It influenced Francis Bacon, Galileo, and the entire empiricist tradition.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Optics &amp; Physics</h4>
+            <p>The ray model of light, which he established, remained the basis of optics until quantum mechanics. Snell, Fermat, and Newton all built on his framework.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Visual Perception</h4>
+            <p>His insight that vision involves both physical light reception and cognitive processing anticipates modern neuroscience of perception. He was the first to recognize vision as a computational process.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Science & Engineering -->
+<section>
+    <span class="section-number">13 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Camera &amp; Photography</h4>
+            <p>Alhazen's camera obscura analysis is the direct ancestor of the photographic camera. Every smartphone camera, every film projector, every security camera implements the optical principles he described.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Computer Graphics</h4>
+            <p>Ray tracing &mdash; the rendering technique behind photorealistic computer graphics and film CGI &mdash; computes the paths of light rays exactly as Alhazen described: following light from objects through reflections and refractions to the viewer.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Telescope &amp; Microscope Design</h4>
+            <p>His analysis of lenses and curved mirrors laid the groundwork for all optical instrument design. Kepler's telescope design explicitly built on Alhazen's refraction theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Medical Imaging</h4>
+            <p>His understanding of how light interacts with curved surfaces extends to modern medical optics: endoscopes, ophthalmoscopes, and corrective lenses all apply the reflection and refraction principles he systematized.</p>
+        </div>
+    </div>
+    <p style="text-align:center; margin-top:0.4em;">
+        <span class="tag">optics</span>
+        <span class="tag amber">ray tracing</span>
+        <span class="tag green">scientific method</span>
+        <span class="tag rose">camera</span>
+        <span class="tag blue">integration</span>
+    </p>
+</section>
+
+<!-- Slide 15: Timeline -->
+<section>
+    <span class="section-number">14 &mdash; TIMELINE</span>
+    <h2>Key Events</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 750 330" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50" y1="165" x2="710" y2="165" stroke="#c97b4b" stroke-width="2" opacity="0.5"/>
+            <!-- c. 965: Birth -->
+            <circle cx="75" cy="165" r="6" fill="#c97b4b"/>
+            <text x="75" y="145" text-anchor="middle" fill="#c97b4b" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.965</text>
+            <text x="75" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Born</text>
+            <text x="75" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Basra, Iraq</text>
+            <!-- c. 1011: Cairo / House Arrest -->
+            <circle cx="210" cy="165" r="6" fill="#cf7272"/>
+            <text x="210" y="145" text-anchor="middle" fill="#cf7272" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.1011</text>
+            <text x="210" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">House Arrest</text>
+            <text x="210" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Cairo, feigns madness</text>
+            <!-- c. 1011-1021: Book of Optics -->
+            <circle cx="350" cy="165" r="8" fill="#c97b4b" stroke="#c97b4b" stroke-width="2"/>
+            <text x="350" y="142" text-anchor="middle" fill="#c97b4b" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1011&ndash;21</text>
+            <text x="350" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Book of Optics</text>
+            <text x="350" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Kitab al-Manazir</text>
+            <!-- 1021: Release -->
+            <circle cx="470" cy="165" r="6" fill="#4ecca3"/>
+            <text x="470" y="145" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1021</text>
+            <text x="470" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Released</text>
+            <text x="470" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">al-Hakim vanishes</text>
+            <!-- c. 1028: Doubts on Ptolemy -->
+            <circle cx="565" cy="165" r="6" fill="#9b72cf"/>
+            <text x="565" y="145" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.1028</text>
+            <text x="565" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Doubts on</text>
+            <text x="565" y="208" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Ptolemy</text>
+            <!-- c. 1040: Death -->
+            <circle cx="660" cy="165" r="6" fill="#cf7272"/>
+            <text x="660" y="145" text-anchor="middle" fill="#cf7272" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.1040</text>
+            <text x="660" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Death</text>
+            <text x="660" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Cairo, age ~75</text>
+            <!-- Era bar -->
+            <rect x="50" y="270" width="660" height="24" rx="4" fill="rgba(201,123,75,0.08)" stroke="#2a2a3a" stroke-width="1"/>
+            <text x="380" y="286" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans'" font-size="10">Fatimid Caliphate &bull; Buyid Dynasty &bull; First Crusade (1096)</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">15 &mdash; READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Ibn al-Haytham's Optics (Translation)</h4>
+            <p><strong>A. I. Sabra</strong> (1989). The definitive critical edition and English translation of Books I&ndash;III of the Kitab al-Manazir, with extensive commentary.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The World of Ibn al-Haytham</h4>
+            <p><strong>Jim al-Khalili</strong> (2015). Published for the UNESCO International Year of Light, an accessible account of Alhazen's life and scientific contributions.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Theories of Vision from Al-Kindi to Kepler</h4>
+            <p><strong>David C. Lindberg</strong> (1976). The classic scholarly history of optics from late antiquity through the Renaissance, with Alhazen as the central figure.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">The Crest of the Peacock</h4>
+            <p><strong>George Gheverghese Joseph</strong> (2011). Places Alhazen's mathematical contributions in the broader context of non-European mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Mathematics in Medieval Islam</h4>
+            <p><strong>J. Lennart Berggren</strong> (2nd ed., 2016). Covers Alhazen's number theory and geometric work within the Islamic mathematical tradition.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Pathfinders</h4>
+            <p><strong>Jim al-Khalili</strong> (2010). A broader history of Islamic science that contextualizes Alhazen's revolutionary approach to empirical investigation.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:60vh;">
+        <div class="mandala-container" style="width:100px; height:100px;">
+            <svg viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="35" fill="none" stroke="#c97b4b" stroke-width="1" opacity="0.3"/>
+                <line x1="20" y1="50" x2="100" y2="100" stroke="#c97b4b" stroke-width="0.6" opacity="0.25"/>
+                <line x1="20" y1="100" x2="100" y2="100" stroke="#c97b4b" stroke-width="0.6" opacity="0.25"/>
+                <line x1="20" y1="150" x2="100" y2="100" stroke="#c97b4b" stroke-width="0.6" opacity="0.25"/>
+                <circle cx="100" cy="100" r="5" fill="#c97b4b" opacity="0.4"/>
+            </svg>
+        </div>
+        <div class="quote-box" style="max-width:70%;">
+            <p>"The seeker after truth is not one who studies the writings of the ancients and, following his natural disposition, puts his trust in them, but rather the one who suspects his faith in them and questions what he gathers from them, the one who submits to argument and demonstration, and not to the sayings of a human being whose nature is fraught with all kinds of imperfection and deficiency."</p>
+            <span class="attribution">&mdash; Ibn al-Haytham (Alhazen), Doubts Concerning Ptolemy (c. 1028)</span>
+        </div>
+        <div class="separator" style="margin-top:1em;"></div>
+        <p style="text-align:center; color:var(--text-muted); font-size:0.40em; margin-top:0.5em;">Alhazen (Ibn al-Haytham) &bull; c. 965&ndash;1040 CE &bull; The First Scientist</p>
+    </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });
+</script>
+<script>
+(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();
+</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

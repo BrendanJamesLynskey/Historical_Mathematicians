@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pierre-Simon Laplace — The Newton of France</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #d4a053;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1 -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <!-- Spherical harmonics-inspired pattern -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.3"/>
+            <ellipse cx="100" cy="100" rx="80" ry="40" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.4"/>
+            <ellipse cx="100" cy="100" rx="40" ry="80" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.4"/>
+            <ellipse cx="100" cy="100" rx="80" ry="25" fill="none" stroke="#d4a053" stroke-width="0.6" opacity="0.3" transform="rotate(30,100,100)"/>
+            <ellipse cx="100" cy="100" rx="80" ry="25" fill="none" stroke="#d4a053" stroke-width="0.6" opacity="0.3" transform="rotate(60,100,100)"/>
+            <ellipse cx="100" cy="100" rx="80" ry="25" fill="none" stroke="#d4a053" stroke-width="0.6" opacity="0.3" transform="rotate(120,100,100)"/>
+            <ellipse cx="100" cy="100" rx="80" ry="25" fill="none" stroke="#d4a053" stroke-width="0.6" opacity="0.3" transform="rotate(150,100,100)"/>
+            <circle cx="100" cy="100" r="3" fill="#d4a053"/>
+        </svg>
+    </div>
+    <h1>Pierre-Simon Laplace</h1>
+    <p class="subtitle">1749 &ndash; 1827</p>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:600px; margin:0.5em auto;">The French Newton &mdash; who proved the solar system's stability, founded mathematical probability, and gave us the Laplace equation governing everything from gravity to heat</p>
+    <div style="margin-top:0.8em;">
+        <span class="tag amber">Celestial Mechanics</span>
+        <span class="tag green">Probability</span>
+        <span class="tag">Laplace Equation</span>
+        <span class="tag rose">Transforms</span>
+    </div>
+</section>
+
+<!-- Slide 2 -->
+<section>
+    <span class="section-number">01 &mdash; ORIGINS</span>
+    <h2>Early Life &amp; Education</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <ul>
+                <li>Born March 23, 1749, in <strong class="accent">Beaumont-en-Auge</strong>, Normandy, to a farming family of modest means</li>
+                <li>Wealthy neighbours recognized his talent and sponsored his education at the University of Caen</li>
+                <li>At 19, travelled to Paris with a letter of introduction to <strong>d'Alembert</strong>, who initially refused to see him</li>
+                <li>Laplace then sent d'Alembert a paper on mechanics so impressive that d'Alembert secured him a professorship at the &Eacute;cole Militaire within days</li>
+                <li>Rose rapidly through the scientific establishment on pure talent and political acumen</li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent">d'Alembert's Assessment</h4>
+                <p>"You see that I pay little heed to recommendations. You have no need of them; you have made yourself known to me in a much better way." &mdash; d'Alembert's response after reading Laplace's paper on the principles of mechanics.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3 -->
+<section>
+    <span class="section-number">02 &mdash; CAREER</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">M&eacute;canique C&eacute;leste (1799&ndash;1825)</h4>
+            <p>Five volumes systematically applying Newtonian gravity to the entire solar system. Proved the long-term stability of planetary orbits, computed tidal theory, and derived the shape of the Earth.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Th&eacute;orie Analytique des Probabilit&eacute;s (1812)</h4>
+            <p>The first comprehensive mathematical treatment of probability. Introduced the central limit theorem, generating functions, Bayesian reasoning, and least-squares estimation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Political Survivor</h4>
+            <p>Served under Louis XVI, the Revolution, Napoleon (briefly as Minister of the Interior), the Restoration, and the Bourbon monarchy. Adapted his politics to each regime.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Laplace's Equation</h4>
+            <p>&nabla;&sup2;&phi; = 0. Derived in the context of gravitational potential theory, this equation became central to electrostatics, fluid dynamics, and all of mathematical physics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4 -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Mathematics c. 1780</h3>
+            <ul>
+                <li>Euler had just died (1783), leaving an enormous body of work in every branch of mathematics</li>
+                <li>Lagrange had reformulated mechanics analytically</li>
+                <li>The <strong>three-body problem</strong> remained unsolved &mdash; could the solar system be stable, or would planets eventually collide or fly apart?</li>
+                <li>Probability was in its infancy &mdash; Pascal, Bernoulli, and Bayes had established the basics, but no comprehensive theory existed</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Revolutionary France</h3>
+            <ul>
+                <li>The French Revolution (1789) and its aftermath transformed French science</li>
+                <li>The &Eacute;cole Polytechnique (founded 1794) became the world's premier technical school</li>
+                <li>Napoleon valued science for military advantage and prestige</li>
+                <li>French mathematics dominated the world, with Laplace, Lagrange, Legendre, and Fourier all active in Paris simultaneously</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5 -->
+<section>
+    <span class="section-number">04 &mdash; CELESTIAL MECHANICS</span>
+    <h2>The Stability of the Solar System</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>Newton himself worried that planetary perturbations might accumulate and destabilize the solar system. Laplace proved otherwise.</p>
+            <ul>
+                <li>Showed that perturbations in planetary orbits are <strong>periodic</strong>, not secular &mdash; they oscillate rather than growing without bound</li>
+                <li>Proved the <strong>invariability of the semi-major axes</strong> to first order in perturbation theory</li>
+                <li>Explained the <strong>Great Inequality</strong> of Jupiter and Saturn (a near-resonance causing large, slow oscillations)</li>
+                <li>Computed the <strong>oblate shape</strong> of the Earth and derived tidal forces from the Moon and Sun</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 350 300" style="width:100%;">
+                <text x="175" y="18" fill="#d4a053" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">Spherical Harmonics Y<tspan font-size="8" dy="-4">l</tspan><tspan dy="6" font-size="8">m</tspan></text>
+                <!-- Sphere with harmonic patterns -->
+                <circle cx="175" cy="160" r="100" fill="none" stroke="#d4a053" stroke-width="1.5" opacity="0.4"/>
+                <!-- Latitude lines -->
+                <ellipse cx="175" cy="100" rx="95" ry="15" fill="none" stroke="#d4a053" stroke-width="0.6" opacity="0.3"/>
+                <ellipse cx="175" cy="130" rx="100" ry="20" fill="none" stroke="#d4a053" stroke-width="0.6" opacity="0.3"/>
+                <ellipse cx="175" cy="160" rx="100" ry="22" fill="none" stroke="#d4a053" stroke-width="0.6" opacity="0.3"/>
+                <ellipse cx="175" cy="190" rx="100" ry="20" fill="none" stroke="#d4a053" stroke-width="0.6" opacity="0.3"/>
+                <ellipse cx="175" cy="220" rx="95" ry="15" fill="none" stroke="#d4a053" stroke-width="0.6" opacity="0.3"/>
+                <!-- Longitude lines -->
+                <ellipse cx="175" cy="160" rx="20" ry="100" fill="none" stroke="#d4a053" stroke-width="0.6" opacity="0.3"/>
+                <ellipse cx="175" cy="160" rx="60" ry="100" fill="none" stroke="#d4a053" stroke-width="0.6" opacity="0.3"/>
+                <!-- Positive/negative regions (harmonic pattern) -->
+                <path d="M175,60 Q220,100 215,160 Q210,220 175,260" fill="none" stroke="#4ecca3" stroke-width="2" opacity="0.6"/>
+                <path d="M175,60 Q130,100 135,160 Q140,220 175,260" fill="none" stroke="#cf7272" stroke-width="2" opacity="0.6"/>
+                <text x="220" y="130" fill="#4ecca3" font-size="9" font-family="DM Sans">+</text>
+                <text x="125" y="130" fill="#cf7272" font-size="9" font-family="DM Sans">&minus;</text>
+                <text x="220" y="200" fill="#cf7272" font-size="9" font-family="DM Sans">&minus;</text>
+                <text x="125" y="200" fill="#4ecca3" font-size="9" font-family="DM Sans">+</text>
+                <!-- Formula -->
+                <text x="175" y="290" fill="#e8e6e3" font-size="10" text-anchor="middle" font-family="JetBrains Mono">&nabla;&sup2;&phi; = 0 &rArr; &phi; = &Sigma; Y<tspan font-size="7" dy="-3">l</tspan><tspan dy="5" font-size="7">m</tspan><tspan dy="-2">(&theta;,&phi;) r<tspan font-size="7" dy="-3">l</tspan></tspan></text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6 -->
+<section>
+    <span class="section-number">05 &mdash; LAPLACE EQUATION</span>
+    <h2>The Laplace Equation &amp; Potential Theory</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <div class="card" style="margin-bottom:0.3em;">
+                <p style="font-family:'JetBrains Mono'; font-size:0.55em !important; color:var(--accent); text-align:center;">&nabla;&sup2;&phi; = &part;&sup2;&phi;/&part;x&sup2; + &part;&sup2;&phi;/&part;y&sup2; + &part;&sup2;&phi;/&part;z&sup2; = 0</p>
+            </div>
+            <ul>
+                <li>Solutions (harmonic functions) describe the gravitational potential in free space, electrostatic potential, steady-state heat distribution, and incompressible fluid flow</li>
+                <li>In spherical coordinates, solutions decompose into <strong class="accent">spherical harmonics</strong> Y<sub>lm</sub>(&theta;,&phi;)</li>
+                <li>Spherical harmonics form a complete orthogonal basis on the sphere &mdash; the "Fourier analysis" of the sphere</li>
+                <li>Used to model the Earth's gravitational field, cosmic microwave background, and electron orbitals</li>
+            </ul>
+        </div>
+        <div>
+            <h3>The Laplace Transform</h3>
+            <div class="card" style="margin-bottom:0.3em;">
+                <p style="font-family:'JetBrains Mono'; font-size:0.48em !important; color:var(--accent); text-align:center;">F(s) = &int;<sub>0</sub><sup>&infin;</sup> f(t) e<sup>&minus;st</sup> dt</p>
+            </div>
+            <p>Transforms differential equations into algebraic equations. The inverse transform recovers the solution.</p>
+            <ul>
+                <li>Laplace used it to solve ODEs arising in celestial mechanics</li>
+                <li>Became the standard tool of electrical engineering after Heaviside's operational calculus</li>
+                <li>Central to control theory, signal processing, and systems engineering</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7 -->
+<section>
+    <span class="section-number">06 &mdash; PROBABILITY</span>
+    <h2>Probability Theory</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>Laplace created the first <strong class="accent">comprehensive mathematical theory of probability</strong>, going far beyond the gambling problems of Pascal and Fermat.</p>
+            <ul>
+                <li>Stated and proved early versions of the <strong>Central Limit Theorem</strong></li>
+                <li>Developed <strong>generating functions</strong> as a tool for combinatorial probability</li>
+                <li>Introduced <strong>Bayesian inference</strong> (building on Bayes' posthumous paper)</li>
+                <li>Applied probability to demography, judicial decisions, and observational astronomy</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 380 250" style="width:100%;">
+                <text x="190" y="18" fill="#d4a053" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">Central Limit Theorem</text>
+                <!-- Axes -->
+                <line x1="40" y1="200" x2="350" y2="200" stroke="#6a6a7a" stroke-width="1"/>
+                <line x1="40" y1="200" x2="40" y2="30" stroke="#6a6a7a" stroke-width="1"/>
+                <!-- Bell curve -->
+                <path d="M50,198 Q80,195 110,185 Q140,160 160,110 Q175,60 190,40 Q205,60 220,110 Q240,160 270,185 Q300,195 340,198" fill="none" stroke="#d4a053" stroke-width="2.5"/>
+                <!-- Shaded area -->
+                <path d="M110,185 Q140,160 160,110 Q175,60 190,40 Q205,60 220,110 Q240,160 270,185 L270,200 L110,200 Z" fill="#d4a053" opacity="0.1"/>
+                <!-- Mean line -->
+                <line x1="190" y1="200" x2="190" y2="35" stroke="#d4a053" stroke-width="1" stroke-dasharray="3,3"/>
+                <text x="195" y="30" fill="#d4a053" font-size="9" font-family="JetBrains Mono">&mu;</text>
+                <!-- Sigma markers -->
+                <line x1="140" y1="200" x2="140" y2="150" stroke="#4ecca3" stroke-width="0.8" stroke-dasharray="2,3"/>
+                <line x1="240" y1="200" x2="240" y2="150" stroke="#4ecca3" stroke-width="0.8" stroke-dasharray="2,3"/>
+                <text x="140" y="215" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="JetBrains Mono">&mu;-&sigma;</text>
+                <text x="240" y="215" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="JetBrains Mono">&mu;+&sigma;</text>
+                <!-- Caption -->
+                <text x="190" y="240" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">The sum of many independent random variables</text>
+                <text x="190" y="250" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">approaches a Gaussian distribution</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8 -->
+<section>
+    <span class="section-number">07 &mdash; BAYESIAN</span>
+    <h2>Bayesian Reasoning</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Laplace systematized and generalized Bayes' theorem, applying it widely:</p>
+            <div class="card" style="margin:0.3em 0;">
+                <p style="font-family:'JetBrains Mono'; font-size:0.48em !important; color:var(--accent); text-align:center;">P(H|D) = P(D|H) &middot; P(H) / P(D)</p>
+                <p style="text-align:center;">posterior = likelihood &times; prior / evidence</p>
+            </div>
+            <ul>
+                <li>Applied Bayesian methods to estimate the mass of Saturn, the probability of the sun rising tomorrow, and the reliability of witness testimony</li>
+                <li>Introduced the "Rule of Succession": if an event has occurred n times, the probability it occurs next is (n+1)/(n+2)</li>
+                <li>His formulation of Bayesian inference remains central to modern statistics and machine learning</li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent-green">Laplace's Demon</h4>
+                <p>"An intellect which at a certain moment would know all forces and all positions... could embrace in a single formula the movements of the greatest bodies of the universe and those of the tiniest atom; for such an intellect nothing would be uncertain." This famous thought experiment articulated <strong>determinism</strong> &mdash; and paradoxically showed why probability is needed in practice.</p>
+            </div>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-purple">Least Squares</h4>
+                <p>Alongside Gauss and Legendre, Laplace provided probabilistic justification for the method of least squares in data fitting, showing it minimises the expected error under reasonable assumptions.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9 -->
+<section>
+    <span class="section-number">08 &mdash; NEBULAR HYPOTHESIS</span>
+    <h2>The Nebular Hypothesis &amp; Black Holes</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Nebular Hypothesis (1796)</h4>
+            <p>Proposed that the solar system formed from a rotating cloud of gas that contracted and spun off rings, which condensed into planets. This idea, independently proposed by Kant, remains the basis of modern planetary formation theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Dark Stars (1796)</h4>
+            <p>Calculated that a body with the density of the Earth but 250 times the Sun's radius would have an escape velocity exceeding the speed of light. These "dark stars" anticipated black holes by over a century.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Speed of Sound</h4>
+            <p>Corrected Newton's formula for the speed of sound by recognizing that sound propagation is adiabatic (no heat exchange), not isothermal. His correction gave a value matching experiment.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Capillary Action</h4>
+            <p>Developed the mathematical theory of capillary forces and surface tension, explaining how liquids rise in narrow tubes against gravity.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10 -->
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>Laplace's Mathematical Method</h2>
+    <div class="separator"></div>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Model</h4>
+            <p>Express physical systems as differential equations</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-amber">Transform</h4>
+            <p>Use integral transforms to simplify equations</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Perturb</h4>
+            <p>Expand solutions in power series for small parameters</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Quantify</h4>
+            <p>Extract numerical predictions and uncertainties</p>
+        </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.5em;">
+        <div class="card">
+            <h4 class="accent-blue">"It Is Easy to See..."</h4>
+            <p>Laplace notoriously wrote "il est ais&eacute; &agrave; voir" ("it is easy to see") when skipping lengthy calculations. Legend has it he sometimes spent hours reconstructing what he had called "easy." This made his books famously difficult to read.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">No Need for God</h4>
+            <p>When Napoleon asked why the M&eacute;canique C&eacute;leste never mentioned God, Laplace reportedly replied: "Sire, I had no need of that hypothesis." His deterministic universe ran on mathematics alone.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 11 -->
+<section>
+    <span class="section-number">10 &mdash; NETWORK</span>
+    <h2>Connections &amp; Influence</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 650 260" style="width:100%;">
+            <circle cx="325" cy="130" r="38" fill="none" stroke="#d4a053" stroke-width="2"/>
+            <text x="325" y="126" fill="#d4a053" font-size="11" font-family="Playfair Display" text-anchor="middle" font-weight="700">Laplace</text>
+            <text x="325" y="142" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">1749-1827</text>
+            <circle cx="90" cy="70" r="28" fill="none" stroke="#9b72cf" stroke-width="1.2"/>
+            <text x="90" y="68" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">d'Alembert</text>
+            <line x1="118" y1="76" x2="289" y2="120" stroke="#9b72cf" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="90" cy="190" r="28" fill="none" stroke="#9b72cf" stroke-width="1.2"/>
+            <text x="90" y="188" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Lagrange</text>
+            <line x1="118" y1="185" x2="290" y2="140" stroke="#9b72cf" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="50" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="48" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Fourier</text>
+            <line x1="362" y1="115" x2="532" y2="55" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="130" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="128" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Poisson</text>
+            <text x="560" y="140" fill="#6a6a7a" font-size="7" text-anchor="middle">student</text>
+            <line x1="363" y1="130" x2="532" y2="130" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="210" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="208" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Gauss</text>
+            <line x1="358" y1="145" x2="532" y2="205" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 12 -->
+<section>
+    <span class="section-number">11 &mdash; CONTROVERSY</span>
+    <h2>Political Opportunism &amp; Credit Disputes</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <ul>
+                <li>Laplace was notorious for <strong class="accent-rose">appropriating results</strong> without proper credit. He would absorb others' ideas, rework them, and present the polished version as his own</li>
+                <li><strong>Legendre</strong> was particularly aggrieved: his method of least squares, published in 1805, appeared without acknowledgement in Laplace's 1812 probability treatise</li>
+                <li>His political chameleonry was legendary &mdash; he dedicated the same book to different rulers depending on who was in power</li>
+                <li>Napoleon dismissed him as Minister of the Interior after six weeks: "He sought subtleties everywhere, had only problematic ideas, and carried the spirit of the infinitely small into administration"</li>
+            </ul>
+        </div>
+        <div>
+            <div class="quote-box">
+                <p>"He sought subtleties everywhere, had only problematic ideas, and finally carried the spirit of the infinitely small into administration."</p>
+                <span class="attribution">&mdash; Napoleon Bonaparte, on Laplace as minister</span>
+            </div>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-amber">Generosity When It Suited</h4>
+                <p>Despite his reputation, Laplace mentored many young scientists including Poisson, Biot, and Gay-Lussac. He could be generous when there was no threat to his own priority.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13 -->
+<section>
+    <span class="section-number">12 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Partial Differential Equations</h4>
+            <p>The Laplace equation and its inhomogeneous cousin (Poisson's equation) are central to electrostatics, gravitation, heat conduction, and fluid dynamics. Every physics student solves them.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Probability &amp; Statistics</h4>
+            <p>The Central Limit Theorem, Bayesian inference, and generating functions are foundations of modern statistics, data science, and machine learning.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Integral Transforms</h4>
+            <p>The Laplace transform is indispensable in engineering, systems theory, and signal processing. Its discrete analogue, the Z-transform, underpins digital signal processing.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Perturbation Theory</h4>
+            <p>Laplace's methods for solar system stability evolved into modern perturbation theory, used in quantum mechanics, plasma physics, and orbital mechanics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14 -->
+<section>
+    <span class="section-number">13 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Circuit Analysis</h4>
+            <p>The Laplace transform converts circuit differential equations into algebraic equations in the s-domain.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Climate Modeling</h4>
+            <p>Spherical harmonics decompose atmospheric and oceanic fields for global climate simulations.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Medical Imaging</h4>
+            <p>Bayesian methods underpin MRI reconstruction, CT filtering, and machine-learning diagnostic systems.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Geophysics</h4>
+            <p>Earth's gravitational field is modeled as a spherical harmonic expansion &mdash; directly from Laplace's equation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Control Systems</h4>
+            <p>Transfer functions, stability analysis, and feedback control all use the Laplace transform framework.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Spam Filters</h4>
+            <p>Bayesian spam filtering, pioneered by Paul Graham, uses Laplace's probabilistic framework to classify emails.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15 -->
+<section>
+    <span class="section-number">14 &mdash; TIMELINE</span>
+    <h2>Life Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container" style="max-width:90%;">
+        <svg viewBox="0 0 700 110" style="width:100%;">
+            <line x1="20" y1="55" x2="680" y2="55" stroke="#2a2a3a" stroke-width="2"/>
+            <circle cx="50" cy="55" r="4" fill="#d4a053"/>
+            <text x="50" y="40" fill="#d4a053" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1749</text>
+            <text x="50" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Born</text>
+            <circle cx="150" cy="55" r="4" fill="#9b72cf"/>
+            <text x="150" y="40" fill="#9b72cf" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1773</text>
+            <text x="150" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Elected to</text>
+            <text x="150" y="82" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Acad&eacute;mie</text>
+            <circle cx="270" cy="55" r="4" fill="#4ecca3"/>
+            <text x="270" y="40" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1785</text>
+            <text x="270" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Stability proof</text>
+            <circle cx="380" cy="55" r="5" fill="#d4a053"/>
+            <text x="380" y="40" fill="#d4a053" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1799</text>
+            <text x="380" y="72" fill="#d4a053" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">M&eacute;c. C&eacute;leste</text>
+            <circle cx="490" cy="55" r="5" fill="#d4a053"/>
+            <text x="490" y="40" fill="#d4a053" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1812</text>
+            <text x="490" y="72" fill="#d4a053" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">Probability</text>
+            <circle cx="600" cy="55" r="4" fill="#d4a053"/>
+            <text x="600" y="40" fill="#d4a053" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1827</text>
+            <text x="600" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Death</text>
+        </svg>
+    </div>
+    <div style="max-width:85%; margin:0.3em auto;">
+        <div class="timeline-item">
+            <span class="year">1796</span>
+            <div class="event"><strong>Exposition du syst&egrave;me du monde</strong>Popular account of the solar system; included the nebular hypothesis and dark-star prediction</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1799</span>
+            <div class="event"><strong>Minister of the Interior</strong>Appointed by Napoleon; dismissed after six weeks for bringing "the spirit of the infinitely small into administration"</div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 16 -->
+<section>
+    <span class="section-number">15 &mdash; FURTHER READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Pierre-Simon Laplace, 1749&ndash;1827: A Life in Exact Science</h4>
+            <p><em>Charles Coulston Gillispie</em> (1997). The standard scholarly biography.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">A Philosophical Essay on Probabilities</h4>
+            <p><em>Pierre-Simon Laplace</em>, trans. Truscott &amp; Emory (1902). Laplace's popular exposition of his probability theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">The Analytic Theory of Heat / M&eacute;canique C&eacute;leste</h4>
+            <p>Primary sources available in various translations. Essential for understanding the scope of Laplace's mathematical physics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">The Theory That Would Not Die</h4>
+            <p><em>Sharon Bertsch McGrayne</em> (2011). The story of Bayes' theorem from Laplace to modern applications.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17 -->
+<section>
+    <div style="margin-top:3em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.3"/>
+            <ellipse cx="100" cy="100" rx="70" ry="35" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.3"/>
+            <ellipse cx="100" cy="100" rx="35" ry="70" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.3"/>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%; margin:1em auto;">
+        <p>"What we know is not much. What we do not know is immense."</p>
+        <span class="attribution">&mdash; Pierre-Simon Laplace, reportedly his last words (1827)</span>
+    </div>
+    <div class="separator"></div>
+    <p style="text-align:center; color:var(--text-muted); font-size:0.45em !important;">Pierre-Simon Laplace &middot; 1749&ndash;1827 &middot; The Newton of France</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

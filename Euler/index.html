@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leonhard Euler — The Master of Us All</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #5b8cd4;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '>'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <defs>
+                <linearGradient id="euler-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#5b8cd4;stop-opacity:0.9"/>
+                    <stop offset="100%" style="stop-color:#9b72cf;stop-opacity:0.4"/>
+                </linearGradient>
+            </defs>
+            <!-- Euler identity visualization -->
+            <circle cx="100" cy="100" r="70" fill="none" stroke="url(#euler-grad)" stroke-width="1.5"/>
+            <circle cx="100" cy="100" r="50" fill="none" stroke="#5b8cd4" stroke-width="0.8" opacity="0.5"/>
+            <circle cx="100" cy="100" r="30" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.3"/>
+            <!-- e^(i*pi) point on unit circle -->
+            <circle cx="30" cy="100" r="4" fill="#cf7272"/>
+            <text x="15" y="95" fill="#cf7272" font-size="10" font-family="serif">-1</text>
+            <circle cx="170" cy="100" r="3" fill="#4ecca3"/>
+            <text x="175" y="97" fill="#4ecca3" font-size="10" font-family="serif">1</text>
+            <circle cx="100" cy="30" r="3" fill="#d4a053"/>
+            <text x="107" y="30" fill="#d4a053" font-size="10" font-family="serif">i</text>
+            <circle cx="100" cy="170" r="3" fill="#9b72cf"/>
+            <text x="107" y="173" fill="#9b72cf" font-size="10" font-family="serif">-i</text>
+            <!-- Euler's identity -->
+            <text x="100" y="105" text-anchor="middle" fill="#5b8cd4" font-size="14" font-family="serif" font-style="italic">e<tspan baseline-shift="super" font-size="10">i&#960;</tspan> + 1 = 0</text>
+        </svg>
+    </div>
+    <h1>Leonhard Euler</h1>
+    <p class="subtitle">The Master of Us All &mdash; 1707&ndash;1783</p>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:70%; margin:0.4em auto;">The most prolific mathematician in history. Euler's work spans analysis, number theory, graph theory, mechanics, optics, and astronomy &mdash; producing over 800 papers and dozens of books.</p>
+    <div style="margin-top:0.6em;">
+        <span class="tag blue">Analysis</span>
+        <span class="tag amber">Number Theory</span>
+        <span class="tag green">Graph Theory</span>
+        <span class="tag">Mechanics</span>
+        <span class="tag rose">Topology</span>
+    </div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Born April 15, 1707, in <span class="accent">Basel, Switzerland</span>, Leonhard Euler was the son of Paul Euler, a Calvinist pastor who had studied mathematics under Jakob Bernoulli. The family moved to the nearby village of Riehen when Leonhard was an infant.</p>
+            <p>At age 13, Euler enrolled at the University of Basel, receiving a Master of Philosophy in 1723 at just 16. His thesis compared Descartes' and Newton's philosophies. At Basel, Johann Bernoulli recognized Euler's extraordinary talent and gave him <span class="accent">private Saturday tutoring sessions</span>.</p>
+            <p>Paul Euler wanted his son to become a pastor, but Johann Bernoulli intervened, convincing the father that Leonhard was destined for mathematical greatness.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Prodigious Memory</h4>
+                <p>Euler could recite the entire Aeneid from memory, noting which line appeared on each page of his edition. This extraordinary recall served him when he went blind later in life.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">Basel to St. Petersburg</h4>
+                <p>In 1727, at age 20, Euler joined the Imperial Russian Academy of Sciences in St. Petersburg, where Daniel Bernoulli was already working. He would stay for 14 years.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-green">Early Brilliance</h4>
+                <p>At 19, Euler won an accessit (honorable mention) from the Paris Academy for his analysis of mast placement on ships &mdash; remarkable given he had never seen a seagoing vessel.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">St. Petersburg I (1727&ndash;1741)</h4>
+            <p>Rose rapidly through the Academy. Lost sight in his right eye (1738), possibly from overwork or an infection. Published <em>Mechanica</em> (1736), reformulating Newtonian mechanics using analysis rather than geometry.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Berlin (1741&ndash;1766)</h4>
+            <p>Invited by Frederick the Great to the Berlin Academy. Published <em>Introductio in Analysin Infinitorum</em> (1748), <em>Institutiones Calculi Differentialis</em> (1755), and hundreds of papers. Won the Paris Prize 12 times.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">St. Petersburg II (1766&ndash;1783)</h4>
+            <p>Returned to Russia under Catherine the Great. Lost sight in remaining eye (1771), becoming completely blind. Remarkably, his productivity <em>increased</em> &mdash; he dictated to assistants, producing nearly half his total output while blind.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Final Day</h4>
+            <p>On September 18, 1783, after calculating the orbit of Uranus and discussing the newly discovered planet with colleagues, Euler suffered a brain hemorrhage and died. Condorcet wrote: "He ceased to calculate and to live."</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Euler worked during the <span class="accent">Age of Enlightenment</span>, when royal courts competed to attract scientific talent. The academies of St. Petersburg, Berlin, and Paris provided salaries, publication venues, and international prestige.</p>
+            <p>The calculus wars between Newton and Leibniz were fading, but their legacy shaped Euler's career. Working within the <span class="accent-amber">Leibnizian tradition</span> he inherited from Johann Bernoulli, Euler systematized and extended calculus into the dominant language of physical science.</p>
+            <p>Euler navigated political upheavals: the turbulent Russian succession crises, Frederick the Great's wars, and the shifting alliances of European powers, all while maintaining an astonishing focus on mathematics.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-purple">Frederick's Frustration</h4>
+                <p>Frederick the Great wanted a courtly wit; Euler was quiet and deeply religious. Frederick mockingly called him "my Cyclops" after he lost one eye. The friction eventually drove Euler back to Russia.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">Catherine's Generosity</h4>
+                <p>Catherine the Great received Euler warmly, providing a large house, a pension, and assistants. When his house burned, she had it rebuilt at state expense.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-blue">The Republic of Letters</h4>
+                <p>Euler maintained over 4,000 letters with hundreds of correspondents, including the Bernoullis, Goldbach, Lagrange, and d'Alembert.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Euler's Identity + SVG -->
+<section>
+    <span class="section-number">04</span>
+    <h2>Euler's Identity &amp; Complex Analysis</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>Euler's formula <code>e^(ix) = cos(x) + i*sin(x)</code> unifies the exponential function with trigonometry through complex numbers. Setting x = pi yields the celebrated identity:</p>
+            <p style="text-align:center; font-size:0.75em; color:var(--text-primary);"><strong>e<sup style="color:var(--accent)">i&#960;</sup> + 1 = 0</strong></p>
+            <p>This single equation connects the five most fundamental constants in mathematics: <span class="accent">e</span>, <span class="accent-purple">i</span>, <span class="accent-amber">&#960;</span>, <span class="accent-green">1</span>, and <span class="accent-rose">0</span>.</p>
+            <p>Euler derived this in his 1748 <em>Introductio in Analysin Infinitorum</em>, treating sin and cos as infinite series and recognizing their connection to the complex exponential.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 380 320" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Complex plane -->
+                    <defs>
+                        <pattern id="cgrid" width="30" height="30" patternUnits="userSpaceOnUse">
+                            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
+                        </pattern>
+                    </defs>
+                    <rect width="380" height="320" fill="url(#cgrid)"/>
+                    <!-- Axes -->
+                    <line x1="190" y1="10" x2="190" y2="310" stroke="#6a6a7a" stroke-width="1"/>
+                    <line x1="10" y1="160" x2="370" y2="160" stroke="#6a6a7a" stroke-width="1"/>
+                    <text x="375" y="157" fill="#9a9a9a" font-size="11" font-family="serif">Re</text>
+                    <text x="195" y="15" fill="#9a9a9a" font-size="11" font-family="serif">Im</text>
+                    <!-- Unit circle -->
+                    <circle cx="190" cy="160" r="120" fill="none" stroke="#5b8cd4" stroke-width="2" opacity="0.6"/>
+                    <!-- e^(ix) path — arc from 1 to e^(i*pi) = -1 -->
+                    <path d="M 310 160 A 120 120 0 1 0 70 160" fill="none" stroke="#5b8cd4" stroke-width="2.5"/>
+                    <!-- Arrow at -1 -->
+                    <polygon points="70,160 78,155 78,165" fill="#cf7272"/>
+                    <!-- Key points -->
+                    <circle cx="310" cy="160" r="5" fill="#4ecca3"/>
+                    <text x="318" y="155" fill="#4ecca3" font-size="12" font-family="serif" font-weight="bold">1</text>
+                    <circle cx="190" cy="40" r="5" fill="#d4a053"/>
+                    <text x="200" y="40" fill="#d4a053" font-size="12" font-family="serif" font-weight="bold">i</text>
+                    <circle cx="70" cy="160" r="6" fill="#cf7272"/>
+                    <text x="40" y="155" fill="#cf7272" font-size="12" font-family="serif" font-weight="bold">-1</text>
+                    <text x="40" y="170" fill="#cf7272" font-size="10" font-family="serif">= e^(i&#960;)</text>
+                    <circle cx="190" cy="280" r="5" fill="#9b72cf"/>
+                    <text x="200" y="283" fill="#9b72cf" font-size="12" font-family="serif" font-weight="bold">-i</text>
+                    <!-- Angle theta -->
+                    <path d="M 220 160 A 30 30 0 0 0 210 133" fill="none" stroke="#d4a053" stroke-width="1.5"/>
+                    <text x="228" y="143" fill="#d4a053" font-size="11" font-family="serif" font-style="italic">&#952;</text>
+                    <!-- cos/sin labels -->
+                    <line x1="250" y1="75" x2="250" y2="160" stroke="#9b72cf" stroke-width="1" stroke-dasharray="4,3"/>
+                    <line x1="190" y1="75" x2="250" y2="75" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+                    <circle cx="250" cy="75" r="4" fill="#5b8cd4"/>
+                    <text x="210" y="65" fill="#4ecca3" font-size="10" font-family="serif">cos &#952;</text>
+                    <text x="257" y="120" fill="#9b72cf" font-size="10" font-family="serif">sin &#952;</text>
+                    <text x="190" y="305" text-anchor="middle" fill="#5b8cd4" font-size="13" font-family="serif" font-style="italic">e^(i&#952;) = cos&#952; + i sin&#952;</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: Euler's Identity Deeper Dive -->
+<section>
+    <span class="section-number">05</span>
+    <h2>Complex Analysis: Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Power Series Foundation</h4>
+            <p>Euler recognized that e^x = 1 + x + x^2/2! + ..., cos(x) = 1 - x^2/2! + ..., and sin(x) = x - x^3/3! + ... could be unified by substituting ix for x in the exponential series, yielding e^(ix) = cos(x) + i sin(x).</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Logarithms of Negatives</h4>
+            <p>Euler resolved a long debate with Leibniz and Johann Bernoulli about ln(-1). Using his formula: ln(-1) = i*pi. He showed logarithms of negative numbers are complex, settling a 50-year controversy.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Function Concept</h4>
+            <p>Euler was the first to treat functions as the central objects of analysis, defining f(x) as any expression involving x. He introduced the notation f(x), systematized trigonometric functions, and defined e as the base of natural logarithms.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Basel Problem (1735)</h4>
+            <p>Euler astounded the mathematical world by proving the sum 1 + 1/4 + 1/9 + 1/16 + ... = pi^2/6. This result, which had stumped the Bernoullis, launched Euler's reputation and connected number theory to analysis.</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"Who has not been amazed that the sum of the reciprocals of the squares of the positive integers equals exactly pi-squared over six?"</p>
+        <span class="attribution">&mdash; Leonhard Euler, on solving the Basel problem</span>
+    </div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Graph Theory + SVG -->
+<section>
+    <span class="section-number">06</span>
+    <h2>Graph Theory: Konigsberg Bridges</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>In 1736, Euler tackled a popular puzzle: can one walk through the city of <span class="accent">Konigsberg</span> (now Kaliningrad), crossing each of its seven bridges exactly once?</p>
+            <p>Euler proved it was <span class="accent-rose">impossible</span> by abstracting the problem: he replaced landmasses with <strong style="color:var(--text-primary)">vertices</strong> and bridges with <strong style="color:var(--text-primary)">edges</strong>, creating what we now call a <span class="accent">graph</span>.</p>
+            <p>His key insight: such a walk (an Eulerian path) exists only if the graph has exactly 0 or 2 vertices of odd degree. Konigsberg had 4 odd-degree vertices, making the walk impossible.</p>
+            <p>This paper launched <span class="accent-green">graph theory</span> and <span class="accent-purple">topology</span> as mathematical disciplines.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 380 320" xmlns="http://www.w3.org/2000/svg">
+                    <text x="190" y="20" text-anchor="middle" fill="#e8e6e3" font-size="13" font-family="serif">The Seven Bridges of Konigsberg</text>
+                    <!-- River -->
+                    <path d="M 0 130 Q 90 110, 190 130 Q 290 150, 380 130" fill="none" stroke="#5b8cd4" stroke-width="20" opacity="0.15"/>
+                    <path d="M 0 190 Q 90 210, 190 190 Q 290 170, 380 190" fill="none" stroke="#5b8cd4" stroke-width="20" opacity="0.15"/>
+                    <!-- Landmasses as vertices -->
+                    <!-- A: top -->
+                    <circle cx="190" cy="60" r="22" fill="#161622" stroke="#5b8cd4" stroke-width="2"/>
+                    <text x="190" y="65" text-anchor="middle" fill="#5b8cd4" font-size="16" font-family="serif" font-weight="bold">A</text>
+                    <text x="190" y="78" text-anchor="middle" fill="#6a6a7a" font-size="8" font-family="monospace">deg=3</text>
+                    <!-- B: middle (island) -->
+                    <circle cx="190" cy="160" r="22" fill="#161622" stroke="#cf7272" stroke-width="2"/>
+                    <text x="190" y="165" text-anchor="middle" fill="#cf7272" font-size="16" font-family="serif" font-weight="bold">B</text>
+                    <text x="190" y="178" text-anchor="middle" fill="#6a6a7a" font-size="8" font-family="monospace">deg=5</text>
+                    <!-- C: left -->
+                    <circle cx="70" cy="160" r="22" fill="#161622" stroke="#d4a053" stroke-width="2"/>
+                    <text x="70" y="165" text-anchor="middle" fill="#d4a053" font-size="16" font-family="serif" font-weight="bold">C</text>
+                    <text x="70" y="178" text-anchor="middle" fill="#6a6a7a" font-size="8" font-family="monospace">deg=3</text>
+                    <!-- D: bottom -->
+                    <circle cx="190" cy="260" r="22" fill="#161622" stroke="#4ecca3" stroke-width="2"/>
+                    <text x="190" y="265" text-anchor="middle" fill="#4ecca3" font-size="16" font-family="serif" font-weight="bold">D</text>
+                    <text x="190" y="278" text-anchor="middle" fill="#6a6a7a" font-size="8" font-family="monospace">deg=3</text>
+                    <!-- 7 Bridges as edges -->
+                    <line x1="180" y1="82" x2="175" y2="138" stroke="#9a9a9a" stroke-width="2"/>
+                    <line x1="200" y1="82" x2="205" y2="138" stroke="#9a9a9a" stroke-width="2"/>
+                    <path d="M 92 155 L 168 155" stroke="#9a9a9a" stroke-width="2"/>
+                    <path d="M 92 165 L 168 165" stroke="#9a9a9a" stroke-width="2"/>
+                    <line x1="70" y1="138" x2="168" y2="70" stroke="#9a9a9a" stroke-width="2"/>
+                    <line x1="180" y1="182" x2="175" y2="238" stroke="#9a9a9a" stroke-width="2"/>
+                    <line x1="200" y1="182" x2="205" y2="238" stroke="#9a9a9a" stroke-width="2"/>
+                    <!-- Result -->
+                    <rect x="260" y="230" width="110" height="50" rx="6" fill="#161622" stroke="#cf7272" stroke-width="1"/>
+                    <text x="315" y="252" text-anchor="middle" fill="#cf7272" font-size="11" font-family="serif" font-weight="bold">4 odd vertices</text>
+                    <text x="315" y="268" text-anchor="middle" fill="#cf7272" font-size="10" font-family="sans-serif">No Euler path!</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: Graph Theory Deeper Dive -->
+<section>
+    <span class="section-number">07</span>
+    <h2>Graph Theory &amp; Topology: Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>The Polyhedron Formula</h3>
+            <p>In 1750, Euler discovered a beautiful relationship for convex polyhedra:</p>
+            <p style="text-align:center; font-size:0.75em; color:var(--accent);"><strong>V - E + F = 2</strong></p>
+            <p>where V = vertices, E = edges, F = faces. This formula holds for any convex polyhedron and became the foundation of <span class="accent-purple">algebraic topology</span>. The quantity V - E + F is now called the <em>Euler characteristic</em>, a topological invariant.</p>
+            <h3>Beyond Geometry</h3>
+            <p>Euler's formula generalizes: for a connected planar graph, V - E + F = 2 (where F counts regions). For surfaces of genus g (with g "holes"), V - E + F = 2 - 2g. This connects combinatorics to the deep structure of spaces.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+                    <text x="150" y="20" text-anchor="middle" fill="#e8e6e3" font-size="13" font-family="serif">V - E + F = 2</text>
+                    <!-- Cube -->
+                    <g transform="translate(30,50)">
+                        <polygon points="30,20 90,20 105,5 45,5" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
+                        <polygon points="30,20 30,80 90,80 90,20" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
+                        <polygon points="90,20 105,5 105,65 90,80" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
+                        <!-- Hidden edges -->
+                        <line x1="30" y1="80" x2="45" y2="65" stroke="#5b8cd4" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.4"/>
+                        <line x1="45" y1="5" x2="45" y2="65" stroke="#5b8cd4" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.4"/>
+                        <line x1="45" y1="65" x2="105" y2="65" stroke="#5b8cd4" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.4"/>
+                        <text x="60" y="105" text-anchor="middle" fill="#9a9a9a" font-size="10" font-family="sans-serif">Cube</text>
+                        <text x="60" y="118" text-anchor="middle" fill="#5b8cd4" font-size="9" font-family="monospace">8-12+6=2</text>
+                    </g>
+                    <!-- Tetrahedron -->
+                    <g transform="translate(170,50)">
+                        <polygon points="50,5 10,80 90,80" fill="none" stroke="#d4a053" stroke-width="1.5"/>
+                        <line x1="50" y1="5" x2="55" y2="50" stroke="#d4a053" stroke-width="1.5"/>
+                        <line x1="10" y1="80" x2="55" y2="50" stroke="#d4a053" stroke-width="1.5"/>
+                        <line x1="90" y1="80" x2="55" y2="50" stroke="#d4a053" stroke-width="1.5"/>
+                        <text x="50" y="105" text-anchor="middle" fill="#9a9a9a" font-size="10" font-family="sans-serif">Tetrahedron</text>
+                        <text x="50" y="118" text-anchor="middle" fill="#d4a053" font-size="9" font-family="monospace">4-6+4=2</text>
+                    </g>
+                    <!-- Dodecahedron representation -->
+                    <g transform="translate(60,170)">
+                        <polygon points="90,10 160,40 145,110 35,110 20,40" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
+                        <polygon points="90,30 135,50 125,95 55,95 45,50" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.6"/>
+                        <line x1="90" y1="10" x2="90" y2="30" stroke="#4ecca3" stroke-width="1"/>
+                        <line x1="160" y1="40" x2="135" y2="50" stroke="#4ecca3" stroke-width="1"/>
+                        <line x1="145" y1="110" x2="125" y2="95" stroke="#4ecca3" stroke-width="1"/>
+                        <line x1="35" y1="110" x2="55" y2="95" stroke="#4ecca3" stroke-width="1"/>
+                        <line x1="20" y1="40" x2="45" y2="50" stroke="#4ecca3" stroke-width="1"/>
+                        <text x="90" y="130" text-anchor="middle" fill="#9a9a9a" font-size="10" font-family="sans-serif">Dodecahedron</text>
+                        <text x="90" y="143" text-anchor="middle" fill="#4ecca3" font-size="9" font-family="monospace">20-30+12=2</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 -->
+<section>
+    <span class="section-number">08</span>
+    <h2>Number Theory &amp; Analysis</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Euler Product Formula</h4>
+            <p>Euler proved that the sum over all integers equals the product over all primes: Sum(1/n^s) = Product(1/(1-p^(-s))). This bridge between additive and multiplicative number theory was the seed of analytic number theory and the Riemann zeta function.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Euler's Totient Function</h4>
+            <p>phi(n) counts integers less than n that are coprime to n. Euler generalized Fermat's little theorem: a^phi(n) is congruent to 1 (mod n). This result is the foundation of RSA cryptography today.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Calculus of Variations</h4>
+            <p>Euler systematized the Bernoullis' ad hoc methods into a general framework. The Euler-Lagrange equation, derived in 1744, gives necessary conditions for extremals of functionals &mdash; the foundation of classical mechanics and field theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Notation Legacy</h4>
+            <p>Euler introduced: e for the natural base, i for sqrt(-1), f(x) for functions, the sigma notation for sums, pi for the circle ratio, and the standard trigonometric abbreviations sin, cos, tan. He literally created the language of mathematics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">09</span>
+    <h2>The Euler Method</h2>
+    <div class="separator"></div>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Compute</h4>
+            <p>Calculate specific examples exhaustively</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-amber">Pattern</h4>
+            <p>Detect patterns across examples</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Conjecture</h4>
+            <p>Formulate bold general claims</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Prove</h4>
+            <p>Seek rigorous demonstration</p>
+        </div>
+    </div>
+    <div class="two-col" style="margin-top:0.6em;">
+        <div>
+            <h3>Fearless Calculation</h3>
+            <p>Euler was the supreme calculator. He computed effortlessly with divergent series, infinite products, and continued fractions, often arriving at correct results through formal manipulations that later required centuries to rigorize. His motto was essentially: <span class="accent">"Calculate, and the patterns will reveal themselves."</span></p>
+        </div>
+        <div>
+            <h3>Output as Method</h3>
+            <p>Euler's sheer volume was itself a methodology. By working simultaneously across analysis, number theory, mechanics, optics, astronomy, and music theory, he discovered connections invisible to specialists. His 866 publications (with more found posthumously) created a web of interconnection that defined modern mathematics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 11: Connections & Collaborations -->
+<section>
+    <span class="section-number">10</span>
+    <h2>Connections &amp; Collaborations</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+            <!-- Central Euler -->
+            <ellipse cx="350" cy="140" rx="60" ry="25" fill="#161622" stroke="#5b8cd4" stroke-width="2.5"/>
+            <text x="350" y="145" text-anchor="middle" fill="#5b8cd4" font-size="15" font-family="serif" font-weight="bold">Euler</text>
+            <!-- Johann Bernoulli -->
+            <ellipse cx="100" cy="60" rx="60" ry="20" fill="none" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="100" y="64" text-anchor="middle" fill="#cf7272" font-size="11" font-family="serif">J. Bernoulli</text>
+            <line x1="160" y1="68" x2="290" y2="130" stroke="#cf7272" stroke-width="1" opacity="0.6"/>
+            <text x="210" y="90" fill="#cf7272" font-size="9" font-family="sans-serif">mentor</text>
+            <!-- Daniel Bernoulli -->
+            <ellipse cx="100" cy="140" rx="60" ry="20" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="100" y="144" text-anchor="middle" fill="#4ecca3" font-size="11" font-family="serif">D. Bernoulli</text>
+            <line x1="160" y1="140" x2="290" y2="140" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="225" y="135" fill="#4ecca3" font-size="9" font-family="sans-serif">friend &amp; collaborator</text>
+            <!-- Goldbach -->
+            <ellipse cx="100" cy="220" rx="55" ry="20" fill="none" stroke="#d4a053" stroke-width="1.5"/>
+            <text x="100" y="224" text-anchor="middle" fill="#d4a053" font-size="11" font-family="serif">Goldbach</text>
+            <line x1="155" y1="215" x2="290" y2="155" stroke="#d4a053" stroke-width="1" opacity="0.6"/>
+            <text x="210" y="190" fill="#d4a053" font-size="9" font-family="sans-serif">196 letters</text>
+            <!-- Lagrange -->
+            <ellipse cx="600" cy="60" rx="55" ry="20" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="600" y="64" text-anchor="middle" fill="#4ecca3" font-size="11" font-family="serif">Lagrange</text>
+            <line x1="545" y1="68" x2="410" y2="130" stroke="#4ecca3" stroke-width="1" opacity="0.6"/>
+            <text x="490" y="90" fill="#4ecca3" font-size="9" font-family="sans-serif">successor</text>
+            <!-- d'Alembert -->
+            <ellipse cx="600" cy="140" rx="55" ry="20" fill="none" stroke="#9b72cf" stroke-width="1.5"/>
+            <text x="600" y="144" text-anchor="middle" fill="#9b72cf" font-size="11" font-family="serif">d'Alembert</text>
+            <line x1="545" y1="140" x2="410" y2="140" stroke="#9b72cf" stroke-width="1" opacity="0.6"/>
+            <text x="480" y="135" fill="#9b72cf" font-size="9" font-family="sans-serif">rival &amp; colleague</text>
+            <!-- Clairaut -->
+            <ellipse cx="600" cy="220" rx="55" ry="20" fill="none" stroke="#d4a053" stroke-width="1.2"/>
+            <text x="600" y="224" text-anchor="middle" fill="#d4a053" font-size="11" font-family="serif">Clairaut</text>
+            <line x1="545" y1="215" x2="410" y2="155" stroke="#d4a053" stroke-width="0.8" opacity="0.5"/>
+        </svg>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.3em;">
+        <div class="card">
+            <h4 class="accent-amber">The Goldbach Correspondence</h4>
+            <p>Euler and Goldbach exchanged 196 letters over 35 years (1729-1764). It was in this correspondence that Goldbach stated his famous conjecture: every even number greater than 2 is the sum of two primes.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Generosity with Lagrange</h4>
+            <p>When young Lagrange sent Euler his work on the calculus of variations, Euler delayed his own publication to give Lagrange priority &mdash; an extraordinary act of scientific generosity.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 12: Rivalry/Controversy -->
+<section>
+    <span class="section-number">11</span>
+    <h2>Controversies &amp; Struggles</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Euler vs. d'Alembert</h3>
+            <p>Euler and d'Alembert clashed over the vibrating string problem. D'Alembert insisted solutions must be "continuous" (analytic) functions; Euler argued for broader function classes including curves with corners. This debate, unresolved in their lifetimes, anticipated the modern theory of distributions.</p>
+            <h3>Frederick's Court</h3>
+            <p>Frederick the Great found Euler socially awkward and preferred the witty Voltaire and the urbane d'Alembert. Euler was passed over for the presidency of the Berlin Academy in favor of Maupertuis, and later d'Alembert was offered the post (he declined). Frederick's disdain eventually drove Euler back to Russia.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em; border-color:var(--accent-rose);">
+                <h4 class="accent-rose">Blindness</h4>
+                <p>Euler lost his right eye around 1738 and became completely blind in 1771 after a failed cataract operation. Yet he produced roughly 400 papers while blind &mdash; dictating to scribes, computing in his head with breathtaking speed.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">The Maupertuis Affair</h4>
+                <p>Euler supported Maupertuis's principle of least action, becoming entangled in the bitter dispute with Samuel Konig. Voltaire's satirical attacks on Maupertuis embarrassed the entire Berlin Academy.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Rigor Questions</h4>
+                <p>Later critics (Abel, Cauchy) noted Euler's cavalier treatment of convergence. Yet his formal manipulations were almost always correct &mdash; his intuition outran the rigor of his era.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Legacy in Modern Math -->
+<section>
+    <span class="section-number">12</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Analytic Number Theory</h4>
+            <p>Euler's product formula for the zeta function opened the door to Riemann's hypothesis, Dirichlet's theorem on primes in arithmetic progressions, and the entire field of analytic number theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Graph Theory &amp; Networks</h4>
+            <p>From the Konigsberg bridges to modern internet routing, social network analysis, and circuit design. Eulerian paths and circuits remain fundamental concepts in discrete mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Algebraic Topology</h4>
+            <p>The Euler characteristic chi = V - E + F generalizes to higher dimensions and arbitrary topological spaces. It is a cornerstone of algebraic topology, connecting to homology and the Gauss-Bonnet theorem.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Fluid Dynamics</h4>
+            <p>Euler's equations for inviscid fluid flow (1757) remain the foundation of aerodynamics. The Navier-Stokes equations extend them, and the million-dollar Millennium Prize problem concerns their solutions.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Cryptography</h4>
+            <p>RSA encryption relies directly on Euler's totient theorem. Every secure internet transaction uses mathematics Euler developed in the 18th century.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Signal Processing</h4>
+            <p>Euler's formula e^(ix) = cos(x) + i sin(x) is the engine of Fourier analysis, which underpins digital audio, image compression, telecommunications, and quantum mechanics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Applications in Science/Engineering -->
+<section>
+    <span class="section-number">13</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Structural Engineering</h4>
+            <p>Euler's formula for column buckling (critical load = pi^2 EI / L^2) is still used by engineers worldwide. Every tall building and bridge design accounts for Euler buckling of compression members.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Celestial Mechanics</h4>
+            <p>Euler developed perturbation methods for computing planetary orbits, created lunar tables used for maritime navigation, and formulated the three-body problem that continues to challenge mathematicians today.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Electrical Engineering</h4>
+            <p>AC circuit analysis uses Euler's formula to represent sinusoidal voltages and currents as complex exponentials. Impedance, phasors, and transfer functions all rely on e^(iwt) representation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Quantum Mechanics</h4>
+            <p>The Schrodinger equation's solutions are built from complex exponentials. Euler's identity connects the wave-like and particle-like descriptions of quantum systems.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15: Timeline SVG -->
+<section>
+    <span class="section-number">14</span>
+    <h2>Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 750 380" xmlns="http://www.w3.org/2000/svg">
+            <!-- Main line -->
+            <line x1="50" y1="190" x2="720" y2="190" stroke="#2a2a3a" stroke-width="2"/>
+            <!-- Events above line -->
+            <line x1="80" y1="180" x2="80" y2="120" stroke="#5b8cd4" stroke-width="1.5"/>
+            <circle cx="80" cy="190" r="4" fill="#5b8cd4"/>
+            <text x="80" y="112" text-anchor="middle" fill="#5b8cd4" font-size="10" font-family="monospace" font-weight="bold">1707</text>
+            <text x="80" y="100" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Born in Basel</text>
+
+            <line x1="155" y1="200" x2="155" y2="250" stroke="#d4a053" stroke-width="1.5"/>
+            <circle cx="155" cy="190" r="4" fill="#d4a053"/>
+            <text x="155" y="265" text-anchor="middle" fill="#d4a053" font-size="10" font-family="monospace" font-weight="bold">1727</text>
+            <text x="155" y="278" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">St. Petersburg</text>
+
+            <line x1="220" y1="180" x2="220" y2="120" stroke="#4ecca3" stroke-width="1.5"/>
+            <circle cx="220" cy="190" r="4" fill="#4ecca3"/>
+            <text x="220" y="112" text-anchor="middle" fill="#4ecca3" font-size="10" font-family="monospace" font-weight="bold">1735</text>
+            <text x="220" y="100" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Basel problem</text>
+
+            <line x1="285" y1="200" x2="285" y2="250" stroke="#cf7272" stroke-width="1.5"/>
+            <circle cx="285" cy="190" r="4" fill="#cf7272"/>
+            <text x="285" y="265" text-anchor="middle" fill="#cf7272" font-size="10" font-family="monospace" font-weight="bold">1736</text>
+            <text x="285" y="278" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Konigsberg</text>
+
+            <line x1="350" y1="180" x2="350" y2="120" stroke="#9b72cf" stroke-width="1.5"/>
+            <circle cx="350" cy="190" r="4" fill="#9b72cf"/>
+            <text x="350" y="112" text-anchor="middle" fill="#9b72cf" font-size="10" font-family="monospace" font-weight="bold">1741</text>
+            <text x="350" y="100" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Berlin Academy</text>
+
+            <line x1="430" y1="200" x2="430" y2="250" stroke="#5b8cd4" stroke-width="1.5"/>
+            <circle cx="430" cy="190" r="4" fill="#5b8cd4"/>
+            <text x="430" y="265" text-anchor="middle" fill="#5b8cd4" font-size="10" font-family="monospace" font-weight="bold">1748</text>
+            <text x="430" y="278" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Introductio</text>
+
+            <line x1="510" y1="180" x2="510" y2="120" stroke="#d4a053" stroke-width="1.5"/>
+            <circle cx="510" cy="190" r="4" fill="#d4a053"/>
+            <text x="510" y="112" text-anchor="middle" fill="#d4a053" font-size="10" font-family="monospace" font-weight="bold">1766</text>
+            <text x="510" y="100" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Return to Russia</text>
+
+            <line x1="590" y1="200" x2="590" y2="250" stroke="#cf7272" stroke-width="1.5"/>
+            <circle cx="590" cy="190" r="4" fill="#cf7272"/>
+            <text x="590" y="265" text-anchor="middle" fill="#cf7272" font-size="10" font-family="monospace" font-weight="bold">1771</text>
+            <text x="590" y="278" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Total blindness</text>
+
+            <line x1="670" y1="180" x2="670" y2="120" stroke="#6a6a7a" stroke-width="1.5"/>
+            <circle cx="670" cy="190" r="4" fill="#6a6a7a"/>
+            <text x="670" y="112" text-anchor="middle" fill="#6a6a7a" font-size="10" font-family="monospace" font-weight="bold">1783</text>
+            <text x="670" y="100" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Dies in</text>
+            <text x="670" y="88" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">St. Petersburg</text>
+
+            <!-- Era bars -->
+            <rect x="80" y="330" width="270" height="8" rx="4" fill="#5b8cd4" opacity="0.3"/>
+            <text x="215" y="355" text-anchor="middle" fill="#5b8cd4" font-size="9" font-family="sans-serif">St. Petersburg I &amp; Berlin</text>
+            <rect x="510" y="330" width="160" height="8" rx="4" fill="#d4a053" opacity="0.3"/>
+            <text x="590" y="355" text-anchor="middle" fill="#d4a053" font-size="9" font-family="sans-serif">St. Petersburg II (blind)</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">15</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Euler: The Master of Us All</h4>
+            <p><strong style="color:var(--text-primary)">William Dunham</strong> &mdash; A tour through Euler's most brilliant proofs, made accessible without sacrificing mathematical substance. The best single introduction.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Euler's Gem</h4>
+            <p><strong style="color:var(--text-primary)">David Richeson</strong> &mdash; The story of V - E + F = 2 and its journey from Euler's polyhedron formula to the heart of modern topology.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Dr. Euler's Fabulous Formula</h4>
+            <p><strong style="color:var(--text-primary)">Paul Nahin</strong> &mdash; Deep dive into e^(i*pi) + 1 = 0 and its ramifications in physics and engineering. Technical but rewarding.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Leonhard Euler: Mathematical Genius in the Enlightenment</h4>
+            <p><strong style="color:var(--text-primary)">Ronald Calinger</strong> &mdash; The definitive modern biography, covering Euler's scientific work within its full political and cultural context.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">An Introduction to the History of Mathematics</h4>
+            <p><strong style="color:var(--text-primary)">Howard Eves</strong> &mdash; Excellent chapter on Euler situating his work within the broader development of 18th-century mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Introductio in Analysin Infinitorum</h4>
+            <p><strong style="color:var(--text-primary)">Euler (Blanton translation)</strong> &mdash; Euler's 1748 masterpiece in English. Still readable and astonishing for the range and depth of its content.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="display:flex; align-items:center; justify-content:center; min-height:60vh; flex-direction:column;">
+        <div class="mandala-container">
+            <svg viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="80" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.3"/>
+                <circle cx="100" cy="100" r="60" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.4"/>
+                <circle cx="100" cy="100" r="40" fill="none" stroke="#5b8cd4" stroke-width="0.8" opacity="0.5"/>
+                <!-- Graph motif -->
+                <circle cx="100" cy="60" r="5" fill="#5b8cd4" opacity="0.6"/>
+                <circle cx="60" cy="120" r="5" fill="#d4a053" opacity="0.6"/>
+                <circle cx="140" cy="120" r="5" fill="#4ecca3" opacity="0.6"/>
+                <line x1="100" y1="60" x2="60" y2="120" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+                <line x1="100" y1="60" x2="140" y2="120" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+                <line x1="60" y1="120" x2="140" y2="120" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+                <text x="100" y="155" text-anchor="middle" fill="#5b8cd4" font-size="12" font-family="serif" font-style="italic" opacity="0.7">V-E+F=2</text>
+            </svg>
+        </div>
+        <div class="quote-box" style="max-width:70%;">
+            <p>"Read Euler, read Euler, he is the master of us all."</p>
+            <span class="attribution">&mdash; Pierre-Simon Laplace</span>
+        </div>
+        <div class="separator" style="margin-top:1em;"></div>
+        <p style="text-align:center; color:var(--text-muted); font-size:0.42em; margin-top:0.6em;">Leonhard Euler (1707&ndash;1783) &mdash; The Master of Us All</p>
+    </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });
+</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archimedes — The Art of Measurement & Mechanical Genius</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #161622;
+    --accent: #4ecca3;
+    --accent-amber: #d4a053;
+    --accent-green: #4ecca3;
+    --accent-purple: #9b72cf;
+    --accent-rose: #cf7272;
+    --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3;
+    --text-secondary: #9a9a9a;
+    --text-muted: #6a6a7a;
+    --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Archimedean spiral motif -->
+            <path d="M100,100 C100,95 105,90 110,90 C120,90 125,100 125,110 C125,125 110,135 95,135 C75,135 65,115 65,95 C65,70 85,55 110,55 C140,55 155,80 155,110 C155,145 130,165 95,165" fill="none" stroke="#4ecca3" stroke-width="1.5" opacity="0.7"/>
+            <circle cx="100" cy="100" r="3" fill="#4ecca3"/>
+        </svg>
+    </div>
+    <h1>Archimedes</h1>
+    <p class="subtitle">c. 287 -- 212 BC &nbsp;|&nbsp; The Art of Measurement & Mechanical Genius</p>
+    <div class="separator"></div>
+    <p style="max-width:60%;margin:0.4em auto;text-align:center;font-size:0.48em;color:var(--text-muted);">The greatest mathematician of antiquity, who <span class="accent">weighed the Earth, measured the circle</span>, and bridged pure mathematics with physical engineering</p>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; BIOGRAPHY</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Archimedes was born around <strong class="accent">287 BC</strong> in <strong>Syracuse</strong>, the most powerful Greek city on Sicily. His father, <strong>Phidias</strong>, was an astronomer, and the family was connected to King Hieron II.</p>
+            <p>He almost certainly studied in <strong class="accent-amber">Alexandria</strong>, the intellectual capital of the Hellenistic world, where Euclid had recently established the mathematical tradition. There he befriended <strong>Conon of Samos</strong> and <strong>Eratosthenes</strong>, with whom he maintained lifelong correspondence.</p>
+            <p>Returning to Syracuse, he spent his career under the patronage of Hieron II, producing an astonishing body of work in pure mathematics, mechanics, hydrostatics, optics, and engineering.</p>
+            <p>Unlike most Greek mathematicians, Archimedes combined theoretical brilliance with <strong class="accent-green">practical engineering</strong>, designing war machines, water screws, and compound pulleys.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Syracuse</h4>
+                <p>The largest and wealthiest city in Magna Graecia, independent but caught between Rome and Carthage during the Punic Wars. Its fate -- and Archimedes' -- was sealed by this geopolitical struggle.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">Alexandrian Training</h4>
+                <p>His mathematical style shows deep familiarity with Euclid's methods (particularly Eudoxus' exhaustion) but pushed them far beyond what any predecessor had achieved.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">"Eureka!"</h4>
+                <p>The famous story: Hieron asked Archimedes to determine if his crown was pure gold. While bathing, Archimedes realized displaced water reveals volume, and thus density. He ran through the streets shouting "Eureka!" (I have found it!).</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 &mdash; BIOGRAPHY</span>
+    <h2>Career & Key Moments</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Archimedes' surviving works reveal a mathematician of staggering range and depth. His major mathematical treatises include:</p>
+            <ul>
+                <li><strong class="accent">On the Sphere and Cylinder</strong> -- surface area and volume of spheres</li>
+                <li><strong class="accent-amber">Measurement of a Circle</strong> -- bounding &pi; between 3 10/71 and 3 1/7</li>
+                <li><strong class="accent-green">Quadrature of the Parabola</strong> -- area under a parabolic arc</li>
+                <li><strong class="accent-purple">On Spirals</strong> -- the Archimedean spiral and its area</li>
+                <li><strong class="accent-blue">The Sand Reckoner</strong> -- a system for expressing astronomically large numbers</li>
+                <li><strong class="accent-rose">The Method</strong> -- his secret technique for discovering results (found in 1906)</li>
+            </ul>
+            <p>In mechanics: <em>On the Equilibrium of Planes</em> (lever theory), <em>On Floating Bodies</em> (hydrostatics), and practical inventions including war machines that terrified the Roman besiegers of Syracuse.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-rose">Death at Roman Hands</h4>
+                <p>When Rome finally took Syracuse in 212 BC, a soldier found Archimedes drawing geometric diagrams in the sand. His last words, according to tradition: "Do not disturb my circles." The soldier killed him despite orders from General Marcellus to spare him.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">The Lost Palimpsest</h4>
+                <p>In 1906, Heiberg discovered the Archimedes Palimpsest -- a prayer book written over Archimedes' texts, including "The Method," revealing his private heuristic techniques. It was fully imaged using X-ray fluorescence in 2005.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-amber">His Proudest Result</h4>
+                <p>Archimedes asked that his tombstone depict a sphere inscribed in a cylinder, commemorating his proof that the sphere's volume is 2/3 of the cylinder's. Cicero found this tomb, overgrown, in 75 BC.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <p style="max-width:80%;margin:0 auto 0.5em;text-align:center;">Archimedes worked during the <strong class="accent">Hellenistic golden age</strong> of science, when Greek mathematics reached its greatest heights.</p>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Post-Euclidean Mathematics</h4>
+            <p>Euclid's Elements had organized Greek geometry. Archimedes now pushed beyond, developing methods that approached calculus -- finding areas, volumes, and centers of gravity of curved figures.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Hellenistic Science</h4>
+            <p>The era saw Eratosthenes measuring the Earth, Aristarchus proposing heliocentrism, and Hero developing mechanical devices. Science and mathematics were intertwined as never before.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">The Punic Wars</h4>
+            <p>Syracuse was caught between Rome and Carthage. During the Second Punic War (218-201 BC), Syracuse allied with Carthage. Rome besieged the city for two years, partly because Archimedes' war machines held them off.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Pure vs. Applied</h4>
+            <p>Greek intellectual culture valued pure theory over practical application. Archimedes shared this prejudice -- he regarded his engineering as trivial compared to his mathematical discoveries, though both were extraordinary.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Correspondence Networks</h4>
+            <p>Archimedes communicated results to mathematicians in Alexandria: Conon, Dositheus, and Eratosthenes. His letters show a competitive mathematical culture where challenging problems were exchanged.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">The End of an Era</h4>
+            <p>Archimedes' death in the sack of Syracuse in 212 BC symbolizes the beginning of the end for Greek creative mathematics, as Roman conquest gradually redirected intellectual energy toward practical engineering.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 5: Circle Area by Exhaustion with SVG -->
+<section>
+    <span class="section-number">04 &mdash; CORE CONTRIBUTION</span>
+    <h2>Measuring the Circle</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Archimedes proved that the area of a circle equals that of a <strong class="accent">right triangle</strong> whose legs are the radius and the circumference: A = &frac12; &middot; r &middot; C = &pi;r&sup2;.</p>
+            <p>To estimate <strong class="accent-amber">&pi;</strong>, he inscribed and circumscribed regular polygons, starting with hexagons and doubling to 96-gons. By computing their perimeters, he proved:</p>
+            <p style="text-align:center;font-size:0.7em;font-family:'Playfair Display',serif;color:var(--accent);">3 <sup>10</sup>/<sub>71</sub> &lt; &pi; &lt; 3 <sup>1</sup>/<sub>7</sub></p>
+            <p>That is: <code>3.14084... &lt; &pi; &lt; 3.14285...</code></p>
+            <p>This was the best estimate for centuries. The method requires computing square roots and managing complex fractions with 96-sided polygons -- a tour de force of Greek computational arithmetic.</p>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 360 380" xmlns="http://www.w3.org/2000/svg">
+                <text x="180" y="18" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans',sans-serif" font-size="12" font-weight="700">Bounding &pi; with polygons</text>
+                <!-- Circle -->
+                <circle cx="180" cy="170" r="120" fill="none" stroke="#4ecca3" stroke-width="2"/>
+                <!-- Inscribed hexagon -->
+                <polygon points="300,170 240,274 120,274 60,170 120,66 240,66" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+                <!-- Circumscribed hexagon -->
+                <polygon points="320,170 250,291 110,291 40,170 110,49 250,49" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+                <!-- Inscribed 12-gon (dodecagon) - approximation -->
+                <polygon points="300,170 280,230 240,274 190,292 120,274 80,230 60,170 80,110 120,66 190,48 240,66 280,110" fill="rgba(91,140,212,0.06)" stroke="#5b8cd4" stroke-width="1" opacity="0.4"/>
+                <!-- Center and radius -->
+                <circle cx="180" cy="170" r="3" fill="#4ecca3"/>
+                <line x1="180" y1="170" x2="300" y2="170" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+                <text x="240" y="162" fill="#4ecca3" font-family="'Playfair Display',serif" font-size="12" font-style="italic">r</text>
+                <!-- Labels -->
+                <text x="40" y="30" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="10">circumscribed (outer bound)</text>
+                <text x="40" y="315" fill="#4ecca3" font-family="'DM Sans',sans-serif" font-size="10">inscribed (inner bound)</text>
+                <text x="40" y="340" fill="#5b8cd4" font-family="'DM Sans',sans-serif" font-size="10">more sides = tighter bounds</text>
+                <!-- Arrow showing convergence -->
+                <text x="180" y="365" text-anchor="middle" fill="#e8e6e3" font-family="'JetBrains Mono',monospace" font-size="11">6 &rarr; 12 &rarr; 24 &rarr; 48 &rarr; 96 sides</text>
+                <text x="180" y="380" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="10">3.14084 &lt; &pi; &lt; 3.14286</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 6: Pi Deeper Dive -->
+<section>
+    <span class="section-number">05 &mdash; DEEPER DIVE</span>
+    <h2>The Quest for Pi</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Archimedes' Computational Feat</h4>
+            <p>Computing perimeters of 96-gons required iterative square root extractions using only Greek-style fractions. He obtained bounds equivalent to 3.1408 &lt; &pi; &lt; 3.1429 -- accurate to two decimal places and remarkable for hand calculation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Chinese Parallel: Liu Hui (263 AD)</h4>
+            <p>Liu Hui independently used Archimedes' method with a 3072-gon to get &pi; &asymp; 3.14159. Zu Chongzhi (5th c.) reached 355/113 -- correct to 6 decimal places -- a record for a millennium.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Sphere & Cylinder</h4>
+            <p>His proudest result: the volume of a sphere is 2/3 the volume of its circumscribing cylinder (V = 4/3 &pi;r&sup3;), and the surface area is 4&pi;r&sup2; (equal to the cylinder's lateral area). Proved by exhaustion.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Modern Pi</h4>
+            <p>Today &pi; is known to trillions of digits. Infinite series (Madhava, Leibniz, Ramanujan) and algorithms (Borwein, Chudnovsky) have replaced polygon methods, but the idea of bounding from both sides remains foundational in analysis.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 7: Quadrature of the Parabola with SVG -->
+<section>
+    <span class="section-number">06 &mdash; CORE CONTRIBUTION</span>
+    <h2>Quadrature of the Parabola</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Archimedes proved that the area of a <strong class="accent">parabolic segment</strong> (bounded by a parabola and a chord) is exactly <strong class="accent-amber">4/3</strong> the area of the inscribed triangle with the same base and vertex at the parabola's maximum.</p>
+            <p>His method: inscribe a triangle, then inscribe smaller triangles in the remaining segments, and so on. Each step captures 1/4 of the previous additional area:</p>
+            <p style="text-align:center;"><code>A = T(1 + 1/4 + 1/16 + 1/64 + ...) = T &middot; 4/3</code></p>
+            <p>This is the first known <strong class="accent-green">summation of a geometric series</strong>:</p>
+            <p style="text-align:center;font-size:0.65em;color:var(--accent);font-family:'Playfair Display',serif;">1 + 1/4 + 1/16 + ... = 4/3</p>
+            <p>He gave <em>two</em> proofs: a mechanical one (using levers to "weigh" areas) and a rigorous geometric one using exhaustion.</p>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 360 350" xmlns="http://www.w3.org/2000/svg">
+                <!-- Parabola -->
+                <path d="M 40,280 Q 180,10 320,280" fill="rgba(78,204,163,0.06)" stroke="#4ecca3" stroke-width="2"/>
+                <!-- Chord (base) -->
+                <line x1="40" y1="280" x2="320" y2="280" stroke="#4ecca3" stroke-width="1.5"/>
+                <!-- Main inscribed triangle -->
+                <polygon points="40,280 180,40 320,280" fill="rgba(212,160,83,0.12)" stroke="#d4a053" stroke-width="1.5"/>
+                <text x="180" y="200" text-anchor="middle" fill="#d4a053" font-family="'Playfair Display',serif" font-size="16" font-weight="700" font-style="italic">T</text>
+                <!-- Second-level triangles (1/4 each) -->
+                <polygon points="40,280 110,130 180,40" fill="rgba(155,114,207,0.12)" stroke="#9b72cf" stroke-width="1"/>
+                <text x="100" y="180" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono',monospace" font-size="10">T/4</text>
+                <polygon points="180,40 250,130 320,280" fill="rgba(155,114,207,0.12)" stroke="#9b72cf" stroke-width="1"/>
+                <text x="260" y="180" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono',monospace" font-size="10">T/4</text>
+                <!-- Labels -->
+                <text x="180" y="300" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">chord</text>
+                <text x="75" y="145" fill="#4ecca3" font-family="'DM Sans',sans-serif" font-size="9">parabola</text>
+                <!-- Formula -->
+                <text x="180" y="330" text-anchor="middle" fill="#e8e6e3" font-family="'Playfair Display',serif" font-size="14">Area = T + T/4 + T/16 + ... = <tspan fill="#4ecca3" font-weight="700">4T/3</tspan></text>
+                <text x="180" y="348" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="10">First summation of a geometric series</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 8: Quadrature Deeper Dive -->
+<section>
+    <span class="section-number">07 &mdash; DEEPER DIVE</span>
+    <h2>The Mechanical Method</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Discovery vs. Proof</h4>
+            <p>In "The Method," Archimedes revealed his secret: he DISCOVERED results by imagining figures as made of infinitely thin slices and "weighing" them on a balance. He then proved them rigorously by exhaustion. The Method was lost until 1906.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Lever Principle</h4>
+            <p>"Give me a place to stand, and I will move the Earth." Archimedes proved the law of the lever mathematically: weights balance at distances inversely proportional to their magnitudes. This was the first mathematical treatment of a physical law.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Proto-Integration</h4>
+            <p>By slicing figures into infinitesimal strips, Archimedes was performing what we now recognize as integration -- 1800 years before Newton and Leibniz. His method is equivalent to evaluating &int; x&sup2; dx.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Hydrostatics</h4>
+            <p>"On Floating Bodies" founded hydrostatics with the principle: a body immersed in fluid is buoyed up by a force equal to the weight of displaced fluid. He proved this mathematically, not just empirically.</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"Give me a place to stand, and I shall move the Earth."</p>
+        <span class="attribution">-- Archimedes (as reported by Pappus)</span>
+    </div>
+</section>
+
+<!-- SLIDE 9: The Archimedean Spiral -->
+<section>
+    <span class="section-number">08 &mdash; CORE CONTRIBUTION</span>
+    <h2>The Spiral & Sand Reckoner</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3 class="accent" style="font-size:0.9em;">The Archimedean Spiral</h3>
+            <p>Defined as: a point moves along a ray from the origin at constant speed while the ray rotates at constant angular speed. In modern terms: <strong class="accent">r = a&theta;</strong>.</p>
+            <p>Archimedes proved that the area swept after one full turn is <strong>1/3</strong> the area of the circle with radius equal to the spiral's maximum extent. He also used the spiral to <strong class="accent-amber">trisect angles</strong> and <strong>square the circle</strong> (in principle).</p>
+            <h3 class="accent-blue" style="font-size:0.9em;margin-top:0.5em;">The Sand Reckoner</h3>
+            <p>Archimedes created a system to express numbers up to 10<sup>8&times;10^16</sup> -- far beyond any previous notation. He used it to estimate the number of grains of sand that would fill the universe: about 10<sup>63</sup>. This work anticipates <strong class="accent-green">scientific notation</strong> and exponential arithmetic.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">Cattle Problem</h4>
+                <p>Archimedes posed a number theory problem requiring finding the size of the Sun-god's cattle herds. The solution, found only in 1965 by computer, has over 200,000 digits -- suggesting Archimedes understood the problem's enormous complexity.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-purple">War Machines</h4>
+                <p>During the Roman siege of Syracuse (214-212 BC), Archimedes designed catapults, cranes ("the Claw") that lifted ships, and possibly focusing mirrors. The machines delayed the Roman conquest for two years.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-rose">The Stomachion</h4>
+                <p>A 14-piece tangram-like puzzle found in the palimpsest. Archimedes may have been counting arrangements -- an early combinatorics problem. The total: 17,152 distinct arrangements.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 10: The Method -->
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>Archimedes' Dual Method</h2>
+    <div class="separator"></div>
+    <p style="max-width:80%;margin:0 auto 0.5em;text-align:center;">Archimedes uniquely combined <strong class="accent">heuristic discovery</strong> with <strong class="accent-amber">rigorous proof</strong> -- the first mathematician to explicitly separate the two.</p>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Discover</h4>
+            <p>Use mechanics &amp; infinitesimals to find the answer</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-amber">Verify</h4>
+            <p>Check the result numerically or by analogy</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-green">Prove</h4>
+            <p>Construct rigorous exhaustion proof</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-purple">Publish</h4>
+            <p>Present the proof, hide the method</p>
+        </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.5em;">
+        <div class="card">
+            <h4 class="accent-rose">Why Hide the Method?</h4>
+            <p>Archimedes considered mechanical reasoning insufficiently rigorous for mathematics. He used it as scaffolding, then removed it. The Method manuscript reveals: "I thought it proper to write and make known the method... so that it may be possible for others to discover further theorems."</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">The Modern Parallel</h4>
+            <p>Mathematicians today still distinguish discovery from proof. Experimental mathematics (computer exploration) often guides research, but the final paper presents polished proofs. Archimedes established this paradigm.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 11: Connections & Influence -->
+<section>
+    <span class="section-number">10 &mdash; CONNECTIONS</span>
+    <h2>Connections & Influence</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 800 370" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="400" cy="185" r="45" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="2"/>
+            <text x="400" y="178" text-anchor="middle" fill="#4ecca3" font-family="'Playfair Display',serif" font-size="13" font-weight="700">Archimedes</text>
+            <text x="400" y="197" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="9">c. 287-212 BC</text>
+            <!-- Predecessors -->
+            <line x1="270" y1="80" x2="360" y2="155" stroke="#5b8cd4" stroke-width="1.2" opacity="0.5"/>
+            <circle cx="230" cy="55" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="230" y="52" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Euclid</text>
+            <text x="230" y="67" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Foundation</text>
+
+            <line x1="155" y1="155" x2="355" y2="180" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+            <circle cx="115" cy="145" r="32" fill="rgba(212,160,83,0.1)" stroke="#d4a053" stroke-width="1.5"/>
+            <text x="115" y="142" text-anchor="middle" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Eudoxus</text>
+            <text x="115" y="157" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Exhaustion method</text>
+
+            <!-- Contemporaries -->
+            <line x1="440" y1="155" x2="560" y2="70" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+            <circle cx="600" cy="50" r="35" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1.5"/>
+            <text x="600" y="45" text-anchor="middle" fill="#9b72cf" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Eratosthenes</text>
+            <text x="600" y="60" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Correspondent</text>
+
+            <line x1="445" y1="195" x2="575" y2="180" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+            <circle cx="615" cy="175" r="32" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="615" y="172" text-anchor="middle" fill="#cf7272" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Apollonius</text>
+            <text x="615" y="187" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Conics</text>
+
+            <!-- Later influence -->
+            <line x1="420" y1="228" x2="520" y2="310" stroke="#4ecca3" stroke-width="1" opacity="0.3" stroke-dasharray="4,3"/>
+            <circle cx="550" cy="330" r="32" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="550" y="325" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Newton</text>
+            <text x="550" y="340" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Calculus (1900 yrs)</text>
+
+            <line x1="370" y1="228" x2="260" y2="310" stroke="#d4a053" stroke-width="1" opacity="0.3" stroke-dasharray="4,3"/>
+            <circle cx="230" cy="330" r="32" fill="rgba(212,160,83,0.08)" stroke="#d4a053" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="230" y="325" text-anchor="middle" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Galileo</text>
+            <text x="230" y="340" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Mathematical physics</text>
+        </svg>
+    </div>
+</section>
+
+<!-- SLIDE 12: Rivalry & Controversy -->
+<section>
+    <span class="section-number">11 &mdash; CONTROVERSY</span>
+    <h2>The Siege, the Soldier & the Secret Method</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Archimedes' death in <strong class="accent-rose">212 BC</strong> at the hands of a Roman soldier became one of antiquity's most famous tales of the conflict between intellectual pursuit and military power.</p>
+            <p>Multiple versions exist: in one, he refused to leave his diagrams; in another, a soldier mistook his mathematical instruments for gold. Roman general <strong>Marcellus</strong> was reportedly grieved and honored Archimedes with the tombstone he had requested.</p>
+            <p>The deeper controversy concerns <strong class="accent">The Method</strong>. For nearly two millennia, mathematicians wondered how Archimedes discovered his results. The mechanical method -- using infinitesimal slices balanced on levers -- was considered "not rigorous enough" to publish openly.</p>
+            <p>Had The Method been widely known, calculus might have developed centuries earlier. Its loss and recovery is one of the great "what ifs" of mathematical history.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">The Palimpsest Saga</h4>
+                <p>A 10th-century copy of Archimedes' works was scraped clean and overwritten with prayers in the 13th century. Heiberg studied it in 1906. It was auctioned in 1998 for $2M and imaged with X-rays, revealing previously unknown texts.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">Burning Mirrors</h4>
+                <p>Did Archimedes use mirrors to set Roman ships ablaze? Modern experiments suggest it is implausible at distance, but the legend persists and inspired Renaissance optics research by Descartes and others.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Mathematical Pranks</h4>
+                <p>Archimedes sometimes sent false theorems to rival mathematicians to catch them claiming credit for results they hadn't actually proved -- an early example of mathematical "peer review" through deception.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 13: Legacy -->
+<section>
+    <span class="section-number">12 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Integral Calculus</h4>
+            <p>His exhaustion proofs are the direct ancestors of Riemann integration. The Method's infinitesimal slicing anticipates Cavalieri's principle and Leibniz's integral. He was "the first to think like a modern analyst."</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Mathematical Physics</h4>
+            <p>By axiomatizing statics and hydrostatics, Archimedes founded the tradition of mathematical physics -- deriving physical laws from postulates using geometric proof. Newton's Principia follows this model explicitly.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Series & Summation</h4>
+            <p>The quadrature of the parabola contains the first explicit summation of an infinite geometric series. Series are now central to analysis, number theory, and physics (perturbation theory, Feynman diagrams).</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Numerical Methods</h4>
+            <p>His polygon method for &pi; anticipates iterative numerical algorithms. The idea of bounding a quantity from above and below, then refining, is the foundation of all numerical analysis.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Large Number Arithmetic</h4>
+            <p>The Sand Reckoner's notation system anticipates logarithms and scientific notation. His comfort with astronomically large numbers was unmatched until the modern era.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Centers of Gravity</h4>
+            <p>His work on centers of gravity of plane figures and solids founded the field that became central to engineering mechanics, structural analysis, and aerospace design.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 14: Applications -->
+<section>
+    <span class="section-number">13 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science & Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Naval Architecture</h4>
+            <p>Archimedes' principle of buoyancy is used to design every ship, submarine, and floating structure. Stability calculations for vessels directly apply his work on floating bodies and centers of gravity.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Hydraulic Engineering</h4>
+            <p>The Archimedes screw (for lifting water) is still used in wastewater treatment, irrigation, and even modern fish-friendly hydroelectric turbines. The design has barely changed in 2200 years.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Numerical Integration</h4>
+            <p>Simpson's rule, Gaussian quadrature, and Monte Carlo integration all descend from Archimedes' approach: approximate a curve by simpler shapes and bound the error.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Aerospace Engineering</h4>
+            <p>Centers of gravity and moments -- first calculated rigorously by Archimedes -- are essential to aircraft design, satellite orientation, and rocket stability calculations.</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"There was more imagination in the head of Archimedes than in that of Homer."</p>
+        <span class="attribution">-- Voltaire</span>
+    </div>
+</section>
+
+<!-- SLIDE 15: Timeline -->
+<section>
+    <span class="section-number">14 &mdash; TIMELINE</span>
+    <h2>Key Events</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50" y1="110" x2="850" y2="110" stroke="#2a2a3a" stroke-width="2"/>
+            <circle cx="100" cy="110" r="6" fill="#4ecca3"/>
+            <text x="100" y="95" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono',monospace" font-size="11">~287 BC</text>
+            <text x="100" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Born in Syracuse</text>
+
+            <circle cx="230" cy="110" r="6" fill="#d4a053"/>
+            <text x="230" y="95" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="11">~265 BC</text>
+            <text x="230" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Studies in</text>
+            <text x="230" y="150" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">Alexandria</text>
+
+            <circle cx="380" cy="110" r="7" fill="#4ecca3"/>
+            <text x="380" y="95" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono',monospace" font-size="11">~250 BC</text>
+            <text x="380" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Major works</text>
+            <text x="380" y="150" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">published</text>
+
+            <circle cx="520" cy="110" r="6" fill="#9b72cf"/>
+            <text x="520" y="95" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono',monospace" font-size="11">214 BC</text>
+            <text x="520" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Siege of Syracuse</text>
+            <text x="520" y="150" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">begins</text>
+
+            <circle cx="650" cy="110" r="7" fill="#cf7272"/>
+            <text x="650" y="95" text-anchor="middle" fill="#cf7272" font-family="'JetBrains Mono',monospace" font-size="11">212 BC</text>
+            <text x="650" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Killed by</text>
+            <text x="650" y="150" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">Roman soldier</text>
+
+            <circle cx="800" cy="110" r="5" fill="#5b8cd4"/>
+            <text x="800" y="95" text-anchor="middle" fill="#5b8cd4" font-family="'JetBrains Mono',monospace" font-size="11">75 BC</text>
+            <text x="800" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Cicero finds</text>
+            <text x="800" y="150" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">his tomb</text>
+        </svg>
+    </div>
+    <div style="max-width:80%;margin:0.3em auto;">
+        <div class="timeline-item">
+            <span class="year">1906</span>
+            <div class="event"><strong>Heiberg discovers the Palimpsest</strong>Reveals "The Method," showing how Archimedes actually discovered his results using mechanical reasoning and infinitesimals.</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1998</span>
+            <div class="event"><strong>Palimpsest sold at Christie's</strong>Anonymous buyer funds its restoration. X-ray imaging (2005) reveals text invisible to the eye, including the Stomachion.</div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 16: Recommended Reading -->
+<section>
+    <span class="section-number">15 &mdash; READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Works of Archimedes</h4>
+            <p><strong>Thomas Heath</strong>, ed. (1897/2002). The standard English translation with commentary. Includes all surviving treatises and Heath's magisterial analysis.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Archimedes Codex</h4>
+            <p><strong>Reviel Netz &amp; William Noel</strong> (2007). The gripping story of the Palimpsest's discovery, loss, and recovery, intertwined with analysis of The Method and Stomachion.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Archimedes: What Did He Do Besides Cry Eureka?</h4>
+            <p><strong>Sherman Stein</strong> (1999). Accessible introduction to Archimedes' mathematical achievements, requiring minimal background.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Infinite Powers</h4>
+            <p><strong>Steven Strogatz</strong> (2019). Traces the story of calculus from Archimedes through Newton and Leibniz. Beautifully written account of how Archimedes' ideas led to modern analysis.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">A History of Greek Mathematics, Vol. II</h4>
+            <p><strong>Thomas Heath</strong> (1921). Detailed scholarly treatment of Archimedes in context, with thorough analysis of each work and its mathematical significance.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Archimedes' Cattle Problem</h4>
+            <p><strong>H.C. Williams et al.</strong> (1965). The computational paper that finally solved the Cattle Problem, requiring a number with 206,545 digits.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 17: Closing Quote -->
+<section>
+    <div style="margin-top:2em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M100,100 C100,96 104,92 108,92 C116,92 120,100 120,108 C120,120 108,128 96,128 C80,128 72,112 72,96 C72,76 88,64 108,64 C132,64 144,84 144,108 C144,136 124,152 96,152" fill="none" stroke="#4ecca3" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="100" cy="100" r="3" fill="#4ecca3"/>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%;">
+        <p>"Do not disturb my circles."</p>
+        <span class="attribution">-- Archimedes, last words (as reported by Valerius Maximus)</span>
+    </div>
+    <div class="separator" style="margin:1em auto;"></div>
+    <p style="text-align:center;font-size:0.48em;color:var(--text-muted);margin-top:0.5em;">He measured the immeasurable and moved the unmovable.</p>
+    <p style="text-align:center;font-size:0.38em;color:var(--text-muted);margin-top:1em;">Archimedes &middot; c. 287--212 BC &middot; Syracuse &middot; Alexandria &middot; Eternity</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });
+</script>
+<script>
+(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();
+</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

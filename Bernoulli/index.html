@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bernoullis — A Dynasty of Mathematical Genius</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #cf7272;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '>'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <defs>
+                <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#cf7272;stop-opacity:0.8"/>
+                    <stop offset="100%" style="stop-color:#d4a053;stop-opacity:0.4"/>
+                </linearGradient>
+            </defs>
+            <!-- Family tree motif -->
+            <circle cx="100" cy="40" r="12" fill="none" stroke="url(#bg1)" stroke-width="2"/>
+            <line x1="100" y1="52" x2="100" y2="80" stroke="#cf7272" stroke-width="1.5" opacity="0.7"/>
+            <line x1="100" y1="80" x2="60" y2="100" stroke="#cf7272" stroke-width="1.5" opacity="0.7"/>
+            <line x1="100" y1="80" x2="140" y2="100" stroke="#cf7272" stroke-width="1.5" opacity="0.7"/>
+            <circle cx="60" cy="112" r="10" fill="none" stroke="#cf7272" stroke-width="2"/>
+            <circle cx="140" cy="112" r="10" fill="none" stroke="#d4a053" stroke-width="2"/>
+            <line x1="60" y1="122" x2="60" y2="145" stroke="#cf7272" stroke-width="1.5" opacity="0.5"/>
+            <line x1="140" y1="122" x2="140" y2="145" stroke="#d4a053" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="60" cy="155" r="8" fill="none" stroke="#9b72cf" stroke-width="1.5"/>
+            <circle cx="140" cy="155" r="8" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="100" y="44" text-anchor="middle" fill="#cf7272" font-size="10" font-family="serif">N</text>
+            <text x="60" y="116" text-anchor="middle" fill="#cf7272" font-size="8" font-family="serif">J</text>
+            <text x="140" y="116" text-anchor="middle" fill="#d4a053" font-size="8" font-family="serif">J</text>
+            <text x="60" y="159" text-anchor="middle" fill="#9b72cf" font-size="7" font-family="serif">D</text>
+            <text x="140" y="159" text-anchor="middle" fill="#4ecca3" font-size="7" font-family="serif">N</text>
+            <!-- Decorative arcs -->
+            <path d="M 30 180 Q 100 160 170 180" fill="none" stroke="#cf7272" stroke-width="0.8" opacity="0.3"/>
+            <path d="M 20 190 Q 100 170 180 190" fill="none" stroke="#cf7272" stroke-width="0.5" opacity="0.2"/>
+        </svg>
+    </div>
+    <h1>The Bernoullis</h1>
+    <p class="subtitle">A Dynasty of Mathematical Genius &mdash; 17th&ndash;18th Century</p>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:70%; margin:0.4em auto;">Three generations of brilliance from Basel: Jakob, Johann, Daniel, and their kin shaped probability, calculus, mechanics, and hydrodynamics.</p>
+    <div style="margin-top:0.6em;">
+        <span class="tag rose">Probability</span>
+        <span class="tag amber">Calculus</span>
+        <span class="tag green">Mechanics</span>
+        <span class="tag blue">Hydrodynamics</span>
+    </div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01</span>
+    <h2>Early Life &amp; Origins</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The Bernoulli family fled Antwerp in 1583 to escape Spanish persecution of Huguenots, eventually settling in <span class="accent">Basel, Switzerland</span>. Nicolaus Bernoulli Sr. was a prosperous spice merchant who wanted his sons to follow in trade.</p>
+            <p><strong style="color:var(--text-primary)">Jakob I (1655&ndash;1705)</strong> studied theology and philosophy at the University of Basel against his father's wishes, secretly devouring Leibniz's calculus papers.</p>
+            <p><strong style="color:var(--text-primary)">Johann I (1667&ndash;1748)</strong>, twelve years younger, was directed toward medicine but was tutored in mathematics by Jakob &mdash; a decision that would ignite one of history's fiercest intellectual rivalries.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Basel, Switzerland</h4>
+                <p>A center of printing and intellectual life, Basel's university (founded 1460) provided the Bernoullis with an institutional home for generations.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-amber">Against the Family Trade</h4>
+                <p>Nicolaus insisted on commerce. Jakob's tombstone spiral bore the inscription: <em>"Eadem mutata resurgo"</em> &mdash; "Though changed, I arise the same."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02</span>
+    <h2>Careers &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Jakob I</h4>
+            <p>Appointed professor of mathematics at Basel in 1687. Published <em>Ars Conjectandi</em> posthumously (1713). Pioneered work on infinite series, the calculus of variations, and the law of large numbers.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Johann I</h4>
+            <p>Succeeded Jakob at Basel after his death. Became the most influential teacher of his era &mdash; his student was Euler. Solved the catenary problem and secretly authored L'Hopital's textbook.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Daniel</h4>
+            <p>Son of Johann. Won the Paris Academy Prize 10 times. Published <em>Hydrodynamica</em> (1738), founding fluid dynamics. Johann plagiarized his work, backdating his own <em>Hydraulica</em>.</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"The Bernoullis produced eight mathematicians over three generations &mdash; an unparalleled family achievement in the history of science."</p>
+        <span class="attribution">&mdash; E.T. Bell, <em>Men of Mathematics</em></span>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The Bernoullis worked during the explosive growth of calculus following <span class="accent">Leibniz's 1684</span> publication. Continental mathematicians rallied around Leibniz's notation while Newton's supporters in England grew increasingly hostile.</p>
+            <p>The <strong style="color:var(--text-primary)">Paris Academy of Sciences</strong> served as the premier venue for mathematical challenges. Johann's 1696 brachistochrone challenge, issued to "the shrewdest mathematicians in the world," electrified Europe.</p>
+            <p>The era saw mathematics transition from geometric reasoning to <span class="accent">analytic methods</span>, with the Bernoullis at the vanguard of this transformation.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-purple">The Leibniz Circle</h4>
+                <p>Jakob and Johann were among the first to master Leibniz's calculus, corresponding extensively with him and extending its reach into physics and engineering.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-blue">Age of Enlightenment</h4>
+                <p>Scientific academies in Paris, Berlin, and St. Petersburg competed for talent. Daniel spent years at the Russian Academy alongside Euler.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-green">Swiss Neutrality</h4>
+                <p>Basel's stability amid European wars allowed the Bernoullis to maintain correspondence networks across borders.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Brachistochrone + SVG -->
+<section>
+    <span class="section-number">04</span>
+    <h2>The Brachistochrone Problem</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>In June 1696, Johann Bernoulli posed a challenge: <em>"Given two points A and B in a vertical plane, what is the curve traced by a point acted on only by gravity, which starts at A and reaches B in the shortest time?"</em></p>
+            <p>The answer is a <span class="accent">cycloid</span> &mdash; the curve traced by a point on the rim of a rolling circle. Johann's elegant proof used Fermat's principle from optics, treating the falling body as light passing through layers of varying density.</p>
+            <p>Five solutions arrived: Newton (anonymous, overnight), Leibniz, L'Hopital, Tschirnhaus, and Jakob Bernoulli. Johann reportedly said: "I recognize the lion by his claw."</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Background grid -->
+                    <defs>
+                        <pattern id="grid-b" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
+                        </pattern>
+                    </defs>
+                    <rect width="400" height="300" fill="url(#grid-b)"/>
+                    <!-- Point A -->
+                    <circle cx="40" cy="40" r="6" fill="#cf7272"/>
+                    <text x="28" y="30" fill="#cf7272" font-size="14" font-family="serif" font-weight="bold">A</text>
+                    <!-- Point B -->
+                    <circle cx="350" cy="250" r="6" fill="#cf7272"/>
+                    <text x="360" y="250" fill="#cf7272" font-size="14" font-family="serif" font-weight="bold">B</text>
+                    <!-- Straight line (slowest) -->
+                    <line x1="40" y1="40" x2="350" y2="250" stroke="#6a6a7a" stroke-width="1.5" stroke-dasharray="6,4"/>
+                    <text x="200" y="120" fill="#6a6a7a" font-size="11" font-family="sans-serif">Straight line</text>
+                    <!-- Circular arc -->
+                    <path d="M 40 40 Q 120 280 350 250" fill="none" stroke="#d4a053" stroke-width="1.5" stroke-dasharray="4,3"/>
+                    <text x="90" y="220" fill="#d4a053" font-size="11" font-family="sans-serif">Circular arc</text>
+                    <!-- Cycloid (brachistochrone) -->
+                    <path d="M 40 40 C 60 40, 80 100, 120 150 C 160 200, 220 260, 280 265 C 310 266, 335 258, 350 250" fill="none" stroke="#cf7272" stroke-width="3"/>
+                    <text x="180" y="280" fill="#cf7272" font-size="13" font-family="sans-serif" font-weight="bold">Cycloid (fastest!)</text>
+                    <!-- Rolling circle illustration -->
+                    <circle cx="320" cy="30" r="20" fill="none" stroke="#9b72cf" stroke-width="1" stroke-dasharray="3,2"/>
+                    <circle cx="340" cy="30" r="2.5" fill="#9b72cf"/>
+                    <text x="295" y="60" fill="#9b72cf" font-size="9" font-family="sans-serif">Rolling circle</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: Brachistochrone Deeper Dive -->
+<section>
+    <span class="section-number">05</span>
+    <h2>Brachistochrone: Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Johann's Optical Analogy</h3>
+            <p>Johann modeled the problem by analogy with <span class="accent">Snell's law</span>: a ray of light passing through media of continuously varying refractive index follows a cycloid path. By dividing the vertical plane into infinitely thin horizontal layers, each with velocity v = sqrt(2gy), he derived the cycloid as the path of least time.</p>
+            <h3>Jakob's Rigorous Approach</h3>
+            <p>Jakob solved the problem using a <span class="accent-amber">direct variational method</span>, effectively developing early calculus of variations. His approach was more general and could handle constraint modifications &mdash; a method later refined by Euler and Lagrange.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Parametric Equations</h4>
+                <p>x = r(t - sin t), y = r(1 - cos t) where r is the radius of the generating circle. The cycloid is also tautochrone: all starting points reach the bottom in equal time.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">Tautochrone Property</h4>
+                <p>Huygens had already shown (1673) that the cycloid is isochronous &mdash; a pendulum constrained to a cycloidal path has a period independent of amplitude.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Birth of Variational Calculus</h4>
+                <p>This single problem catalyzed an entire branch of mathematics, from Euler-Lagrange equations to modern optimal control theory.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Law of Large Numbers + SVG -->
+<section>
+    <span class="section-number">06</span>
+    <h2>The Law of Large Numbers</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>In <em>Ars Conjectandi</em> (1713), Jakob Bernoulli proved the first fundamental theorem of probability: as the number of trials increases, the <span class="accent">sample proportion</span> converges to the true probability.</p>
+            <p>Jakob worked on this proof for over 20 years. He showed that for any desired degree of certainty, one can find a number of trials sufficient to make the observed frequency arbitrarily close to the theoretical probability.</p>
+            <p>This was the first rigorous bridge between <span class="accent-amber">theoretical probability</span> and <span class="accent-green">empirical observation</span>, giving mathematical weight to the intuition that "averages stabilize."</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Axes -->
+                    <line x1="50" y1="240" x2="380" y2="240" stroke="#6a6a7a" stroke-width="1"/>
+                    <line x1="50" y1="20" x2="50" y2="240" stroke="#6a6a7a" stroke-width="1"/>
+                    <!-- True probability line at 0.5 -->
+                    <line x1="50" y1="130" x2="380" y2="130" stroke="#cf7272" stroke-width="2" stroke-dasharray="8,4"/>
+                    <text x="385" y="134" fill="#cf7272" font-size="11" font-family="monospace">p = 0.5</text>
+                    <!-- Converging sample paths -->
+                    <polyline points="60,80 80,170 100,100 120,155 140,120 160,145 180,135 200,128 220,132 240,130 260,131 280,129 300,130 320,130.5 340,130 360,130" fill="none" stroke="#d4a053" stroke-width="1.5" opacity="0.7"/>
+                    <polyline points="60,190 80,90 100,160 120,110 140,140 160,125 180,132 200,134 220,131 240,129 260,130 280,130.5 300,130 320,130 340,130.2 360,130" fill="none" stroke="#4ecca3" stroke-width="1.5" opacity="0.7"/>
+                    <polyline points="60,50 80,200 100,70 120,175 140,115 160,138 180,128 200,133 220,129 240,131 260,130 280,130 300,129.8 320,130 340,130 360,130" fill="none" stroke="#9b72cf" stroke-width="1.5" opacity="0.7"/>
+                    <!-- Convergence bands -->
+                    <rect x="50" y="120" width="330" height="20" fill="#cf7272" opacity="0.08"/>
+                    <!-- Labels -->
+                    <text x="200" y="265" fill="#9a9a9a" font-size="11" font-family="sans-serif" text-anchor="middle">Number of trials (n)</text>
+                    <text x="15" y="130" fill="#9a9a9a" font-size="10" font-family="sans-serif" transform="rotate(-90,15,130)">Proportion</text>
+                    <text x="200" y="15" fill="#e8e6e3" font-size="12" font-family="serif" text-anchor="middle">Convergence of Sample Proportions</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: Law of Large Numbers Deeper Dive -->
+<section>
+    <span class="section-number">07</span>
+    <h2>Ars Conjectandi: Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Part I: Huygens' Problems</h4>
+            <p>Jakob annotated and extended Huygens' <em>De Ratiociniis in Ludo Aleae</em> (1657), the first printed probability text. He added solutions to problems Huygens had left open and introduced new combinatorial methods.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Part II: Combinatorics</h4>
+            <p>Systematic treatment of permutations and combinations. Introduced the Bernoulli numbers (B_k) through the formula for sums of integer powers: connections to the Riemann zeta function discovered much later.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Part III: Games of Chance</h4>
+            <p>Applied probability to card games, dice, and jeu de paume. These weren't frivolous &mdash; gambling problems were the testing ground for developing rigorous probabilistic reasoning.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Part IV: The Golden Theorem</h4>
+            <p>The law of large numbers. Jakob called it his "golden theorem" and labored over it for 20 years. He proved: P(|p_hat - p| < epsilon) > 1 - delta for sufficiently large n, the first convergence theorem in probability.</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"Even the most stupid of men, by some instinct of nature, by himself and without any instruction, is convinced that the more observations have been made, the less danger there is of wandering from one's aim."</p>
+        <span class="attribution">&mdash; Jakob Bernoulli, <em>Ars Conjectandi</em> (1713)</span>
+    </div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 -->
+<section>
+    <span class="section-number">08</span>
+    <h2>Daniel's Hydrodynamica</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Daniel Bernoulli's <em>Hydrodynamica</em> (1738) unified fluid mechanics with the new Newtonian dynamics. His central result &mdash; <span class="accent">Bernoulli's principle</span> &mdash; states that in a steady flow, an increase in fluid speed occurs simultaneously with a decrease in pressure.</p>
+            <p>The equation: <code>P + 1/2 rho v^2 + rho g h = const</code></p>
+            <p>Daniel derived this from conservation of <em>vis viva</em> (kinetic energy), anticipating the formal energy conservation principle by a century. He also provided the first kinetic theory of gases, modeling gas pressure as the impact of countless tiny particles.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Bernoulli's Principle</h4>
+                <p>Higher velocity = lower pressure. This explains airplane lift, carburetors, and the curve of a spinning baseball.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">Kinetic Theory of Gases</h4>
+                <p>Modeled gas pressure as molecular bombardment &mdash; over a century before Maxwell and Boltzmann formalized statistical mechanics.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">The Plagiarism Scandal</h4>
+                <p>Johann backdated his own <em>Hydraulica</em> to 1732 to claim priority. Daniel never forgave his father, calling it "the most bitter event of my life."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">09</span>
+    <h2>The Bernoulli Method</h2>
+    <div class="separator"></div>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Challenge</h4>
+            <p>Pose problems publicly to rival mathematicians</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-amber">Compete</h4>
+            <p>Race to solve, often against each other</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Generalize</h4>
+            <p>Extract broader principles from specific solutions</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Publish</h4>
+            <p>Disseminate in <em>Acta Eruditorum</em> and Academy memoirs</p>
+        </div>
+    </div>
+    <div class="two-col" style="margin-top:0.6em;">
+        <div>
+            <h3>Physical Intuition + Analytic Rigor</h3>
+            <p>The Bernoullis were supreme at translating physical problems into differential equations. Johann's solution of the catenary (the shape of a hanging chain) exemplifies this: he set up the equilibrium conditions, formulated a differential equation, and solved it to find y = a cosh(x/a).</p>
+        </div>
+        <div>
+            <h3>Teaching as Legacy</h3>
+            <p>Johann's greatest "method" may have been his teaching. He educated <span class="accent">Leonhard Euler</span>, the most prolific mathematician in history, as well as Guillaume de L'Hopital, for whom he ghostwrote the first calculus textbook (1696). The Bernoulli pedagogical tradition shaped 18th-century mathematics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 11: Connections & Collaborations -->
+<section>
+    <span class="section-number">10</span>
+    <h2>Connections &amp; Collaborations</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+            <!-- Central family -->
+            <ellipse cx="250" cy="80" rx="55" ry="22" fill="none" stroke="#cf7272" stroke-width="2"/>
+            <text x="250" y="84" text-anchor="middle" fill="#cf7272" font-size="13" font-family="serif" font-weight="bold">Jakob I</text>
+            <ellipse cx="250" cy="170" rx="55" ry="22" fill="none" stroke="#d4a053" stroke-width="2"/>
+            <text x="250" y="174" text-anchor="middle" fill="#d4a053" font-size="13" font-family="serif" font-weight="bold">Johann I</text>
+            <ellipse cx="250" cy="260" rx="55" ry="22" fill="none" stroke="#4ecca3" stroke-width="2"/>
+            <text x="250" y="264" text-anchor="middle" fill="#4ecca3" font-size="13" font-family="serif" font-weight="bold">Daniel</text>
+            <!-- Family connections -->
+            <line x1="250" y1="102" x2="250" y2="148" stroke="#6a6a7a" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="250" y1="192" x2="250" y2="238" stroke="#6a6a7a" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <!-- External figures -->
+            <ellipse cx="80" cy="125" rx="50" ry="20" fill="none" stroke="#9b72cf" stroke-width="1.5"/>
+            <text x="80" y="129" text-anchor="middle" fill="#9b72cf" font-size="12" font-family="serif">Leibniz</text>
+            <line x1="130" y1="120" x2="195" y2="90" stroke="#9b72cf" stroke-width="1" opacity="0.6"/>
+            <line x1="130" y1="130" x2="195" y2="165" stroke="#9b72cf" stroke-width="1" opacity="0.6"/>
+            <ellipse cx="460" cy="170" rx="50" ry="20" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="460" y="174" text-anchor="middle" fill="#5b8cd4" font-size="12" font-family="serif">Euler</text>
+            <line x1="305" y1="170" x2="410" y2="170" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="355" y="163" text-anchor="middle" fill="#5b8cd4" font-size="9" font-family="sans-serif">student</text>
+            <ellipse cx="460" cy="260" rx="55" ry="20" fill="none" stroke="#5b8cd4" stroke-width="1.2"/>
+            <text x="460" y="264" text-anchor="middle" fill="#5b8cd4" font-size="11" font-family="serif">Euler (collab)</text>
+            <line x1="305" y1="260" x2="405" y2="260" stroke="#4ecca3" stroke-width="1" opacity="0.6"/>
+            <ellipse cx="460" cy="80" rx="55" ry="20" fill="none" stroke="#d4a053" stroke-width="1.2"/>
+            <text x="460" y="84" text-anchor="middle" fill="#d4a053" font-size="11" font-family="serif">L'Hopital</text>
+            <line x1="305" y1="165" x2="405" y2="85" stroke="#d4a053" stroke-width="1" opacity="0.6"/>
+            <text x="370" y="115" fill="#d4a053" font-size="9" font-family="sans-serif">paid tutor</text>
+            <!-- Newton -->
+            <ellipse cx="620" cy="125" rx="50" ry="20" fill="none" stroke="#6a6a7a" stroke-width="1.2"/>
+            <text x="620" y="129" text-anchor="middle" fill="#6a6a7a" font-size="11" font-family="serif">Newton</text>
+            <line x1="515" y1="165" x2="570" y2="130" stroke="#6a6a7a" stroke-width="0.8" opacity="0.4" stroke-dasharray="3,3"/>
+            <text x="555" y="140" fill="#6a6a7a" font-size="8" font-family="sans-serif">rival</text>
+        </svg>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.3em;">
+        <div class="card">
+            <h4 class="accent-purple">The Leibniz Connection</h4>
+            <p>Both Jakob and Johann corresponded extensively with Leibniz, forming the core of the Continental calculus tradition that would ultimately triumph over Newton's fluxions.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Euler: The Greatest Student</h4>
+            <p>Johann tutored Euler privately on Saturdays. Euler later collaborated closely with Daniel at the St. Petersburg Academy, their friendship lasting decades.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 12: Rivalry/Controversy -->
+<section>
+    <span class="section-number">11</span>
+    <h2>The Bernoulli Feuds</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Jakob vs. Johann</h3>
+            <p>What began as a teacher-student relationship soured into bitter rivalry. After Johann solved the catenary problem in 1691, both brothers competed ferociously on isoperimetric problems. Their public attacks in <em>Acta Eruditorum</em> grew increasingly personal.</p>
+            <p>Johann once dismissed Jakob's work as containing "nothing new or profound." Jakob retaliated by highlighting errors in Johann's proofs. The feud continued until <span class="accent">Jakob's death in 1705</span>.</p>
+            <h3>Johann vs. Daniel</h3>
+            <p>Johann plagiarized his own son's <em>Hydrodynamica</em>, backdating his <em>Hydraulica</em> to claim priority. He also expelled Daniel from the family home. In 1734, they jointly won the Paris Academy Prize, and Johann was reportedly <span class="accent-rose">furious at having to share the honor</span>.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em; border-color: var(--accent-rose);">
+                <h4 class="accent-rose">The L'Hopital Deal</h4>
+                <p>Johann secretly sold his mathematical discoveries to the Marquis de L'Hopital for 300 livres per year. L'Hopital published them as his own in <em>Analyse des Infiniment Petits</em> (1696). Johann could not reveal the arrangement during L'Hopital's lifetime.</p>
+            </div>
+            <div class="card" style="border-color: var(--accent-amber);">
+                <h4 class="accent-amber">A Pattern of Jealousy</h4>
+                <p>Johann's jealousy was pathological. When Daniel won the Paris Prize independently, Johann tried to claim the work. When Euler surpassed him, Johann channeled his resentment into renewed creative output rather than attacks &mdash; a rare moment of restraint.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Legacy in Modern Math -->
+<section>
+    <span class="section-number">12</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Bernoulli Numbers</h4>
+            <p>Jakob's B_k appear throughout number theory: Euler-Maclaurin formula, Riemann zeta function special values, topology (Hirzebruch signature theorem). Ada Lovelace's famous program computed them.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Bernoulli Distribution</h4>
+            <p>The simplest non-trivial probability distribution: a single trial with probability p of success. Foundation of the binomial distribution, logistic regression, and information theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Bernoulli's Equation (Fluids)</h4>
+            <p>Daniel's principle remains central to aerodynamics, hydraulic engineering, and meteorology. Every aircraft wing is designed using extensions of his work.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Calculus of Variations</h4>
+            <p>Jakob and Johann's brachistochrone work launched the field. Today it underpins general relativity (geodesics), quantum mechanics (Feynman path integrals), and machine learning (variational autoencoders).</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Bernoulli Differential Equation</h4>
+            <p>y' + P(x)y = Q(x)y^n. Jakob's technique of substitution v = y^(1-n) reduces nonlinear ODEs to linear ones, a standard method in every differential equations course.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Bernoulli Polynomials</h4>
+            <p>Used in numerical analysis (Euler-Maclaurin summation), approximation theory, and the study of special functions. They connect discrete and continuous mathematics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Applications in Science/Engineering -->
+<section>
+    <span class="section-number">13</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Aeronautics</h4>
+            <p>Bernoulli's principle explains how airplane wings generate lift. The curved upper surface forces air to travel faster, reducing pressure above the wing relative to below. Every modern CFD simulation builds on Daniel's foundations.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Insurance &amp; Actuarial Science</h4>
+            <p>Jakob's law of large numbers is the mathematical bedrock of insurance: with enough policyholders, aggregate losses become predictable. Daniel's "St. Petersburg paradox" (1738) introduced expected utility theory, revolutionizing economics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Structural Engineering</h4>
+            <p>Jakob's work on the elastica &mdash; the shape of a bent elastic beam &mdash; provided early solutions to structural deformation problems. Euler later extended this into his theory of column buckling.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Statistics &amp; Machine Learning</h4>
+            <p>Bernoulli trials are the atomic unit of binary classification. Modern logistic regression, naive Bayes classifiers, and A/B testing all rest on the Bernoulli distribution and the law of large numbers.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15: Timeline SVG -->
+<section>
+    <span class="section-number">14</span>
+    <h2>Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 750 350" xmlns="http://www.w3.org/2000/svg">
+            <!-- Main line -->
+            <line x1="50" y1="175" x2="720" y2="175" stroke="#2a2a3a" stroke-width="2"/>
+            <!-- Tick marks and events -->
+            <line x1="80" y1="165" x2="80" y2="185" stroke="#cf7272" stroke-width="2"/>
+            <text x="80" y="155" text-anchor="middle" fill="#cf7272" font-size="10" font-family="monospace" font-weight="bold">1655</text>
+            <text x="80" y="200" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Jakob born</text>
+
+            <line x1="150" y1="165" x2="150" y2="185" stroke="#d4a053" stroke-width="2"/>
+            <text x="150" y="155" text-anchor="middle" fill="#d4a053" font-size="10" font-family="monospace" font-weight="bold">1667</text>
+            <text x="150" y="200" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Johann born</text>
+
+            <line x1="220" y1="165" x2="220" y2="185" stroke="#9b72cf" stroke-width="2"/>
+            <text x="220" y="155" text-anchor="middle" fill="#9b72cf" font-size="10" font-family="monospace" font-weight="bold">1687</text>
+            <text x="220" y="200" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Jakob: Basel</text>
+            <text x="220" y="212" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">professor</text>
+
+            <line x1="300" y1="165" x2="300" y2="185" stroke="#cf7272" stroke-width="2"/>
+            <text x="300" y="155" text-anchor="middle" fill="#cf7272" font-size="10" font-family="monospace" font-weight="bold">1696</text>
+            <text x="300" y="200" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Brachistochrone</text>
+            <text x="300" y="212" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">challenge</text>
+
+            <line x1="370" y1="165" x2="370" y2="185" stroke="#4ecca3" stroke-width="2"/>
+            <text x="370" y="155" text-anchor="middle" fill="#4ecca3" font-size="10" font-family="monospace" font-weight="bold">1700</text>
+            <text x="370" y="200" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Daniel born</text>
+
+            <line x1="430" y1="165" x2="430" y2="185" stroke="#6a6a7a" stroke-width="2"/>
+            <text x="430" y="155" text-anchor="middle" fill="#6a6a7a" font-size="10" font-family="monospace" font-weight="bold">1705</text>
+            <text x="430" y="200" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Jakob dies</text>
+
+            <line x1="500" y1="165" x2="500" y2="185" stroke="#cf7272" stroke-width="2"/>
+            <text x="500" y="155" text-anchor="middle" fill="#cf7272" font-size="10" font-family="monospace" font-weight="bold">1713</text>
+            <text x="500" y="200" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Ars Conjectandi</text>
+
+            <line x1="570" y1="165" x2="570" y2="185" stroke="#4ecca3" stroke-width="2"/>
+            <text x="570" y="155" text-anchor="middle" fill="#4ecca3" font-size="10" font-family="monospace" font-weight="bold">1738</text>
+            <text x="570" y="200" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Hydrodynamica</text>
+
+            <line x1="640" y1="165" x2="640" y2="185" stroke="#d4a053" stroke-width="2"/>
+            <text x="640" y="155" text-anchor="middle" fill="#d4a053" font-size="10" font-family="monospace" font-weight="bold">1748</text>
+            <text x="640" y="200" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Johann dies</text>
+
+            <line x1="700" y1="165" x2="700" y2="185" stroke="#4ecca3" stroke-width="2"/>
+            <text x="700" y="155" text-anchor="middle" fill="#4ecca3" font-size="10" font-family="monospace" font-weight="bold">1782</text>
+            <text x="700" y="200" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Daniel dies</text>
+
+            <!-- Legend -->
+            <rect x="200" y="260" width="12" height="12" fill="#cf7272" rx="2"/>
+            <text x="218" y="270" fill="#9a9a9a" font-size="10" font-family="sans-serif">Jakob</text>
+            <rect x="280" y="260" width="12" height="12" fill="#d4a053" rx="2"/>
+            <text x="298" y="270" fill="#9a9a9a" font-size="10" font-family="sans-serif">Johann</text>
+            <rect x="370" y="260" width="12" height="12" fill="#4ecca3" rx="2"/>
+            <text x="388" y="270" fill="#9a9a9a" font-size="10" font-family="sans-serif">Daniel</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">15</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Bernoullis and the Harmonic Series</h4>
+            <p><strong style="color:var(--text-primary)">L. P. Bos</strong> &mdash; Explores the family's contributions to series convergence, divergence tests, and their lasting impact on analysis.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Significant Figures</h4>
+            <p><strong style="color:var(--text-primary)">Ian Stewart</strong> &mdash; Chapter on the Bernoullis provides an accessible account of the family's feuds and breakthroughs within the broader sweep of mathematical history.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">A History of the Calculus of Variations</h4>
+            <p><strong style="color:var(--text-primary)">Herman H. Goldstine</strong> &mdash; Traces the brachistochrone and isoperimetric problems from the Bernoullis through Euler and Lagrange to the modern era.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">The Unfinished Game</h4>
+            <p><strong style="color:var(--text-primary)">Keith Devlin</strong> &mdash; On the development of probability from Pascal and Fermat through Jakob Bernoulli's <em>Ars Conjectandi</em> to modern statistics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Hydrodynamics by Daniel Bernoulli</h4>
+            <p><strong style="color:var(--text-primary)">Dover Reprint</strong> &mdash; The original 1738 treatise with its companion, Johann's <em>Hydraulica</em>, translated and annotated for modern readers.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Men of Mathematics</h4>
+            <p><strong style="color:var(--text-primary)">E.T. Bell</strong> &mdash; Classic (if dramatized) account of the Bernoulli dynasty. The chapter "Nature or Nurture?" captures the family saga vividly.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="display:flex; align-items:center; justify-content:center; min-height:60vh; flex-direction:column;">
+        <div class="mandala-container">
+            <svg viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="80" fill="none" stroke="#cf7272" stroke-width="0.5" opacity="0.3"/>
+                <circle cx="100" cy="100" r="60" fill="none" stroke="#cf7272" stroke-width="0.5" opacity="0.4"/>
+                <circle cx="100" cy="100" r="40" fill="none" stroke="#cf7272" stroke-width="0.8" opacity="0.5"/>
+                <path d="M 100 20 Q 140 100 100 180 Q 60 100 100 20" fill="none" stroke="#cf7272" stroke-width="1" opacity="0.6"/>
+                <path d="M 20 100 Q 100 60 180 100 Q 100 140 20 100" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+                <text x="100" y="105" text-anchor="middle" fill="#cf7272" font-size="20" font-family="serif" font-style="italic" opacity="0.8">B</text>
+            </svg>
+        </div>
+        <div class="quote-box" style="max-width:70%;">
+            <p>"I recognize the lion by his claw."</p>
+            <span class="attribution">&mdash; Johann Bernoulli, upon reading Newton's anonymous solution to the brachistochrone problem, 1697</span>
+        </div>
+        <div class="separator" style="margin-top:1em;"></div>
+        <p style="text-align:center; color:var(--text-muted); font-size:0.42em; margin-top:0.6em;">The Bernoullis &mdash; A Dynasty of Mathematical Genius</p>
+    </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });
+</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leopold Kronecker — God Made the Integers &amp; the Constructivist Crusade</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #cf7272;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 200 200">
+  <!-- Constructivist hierarchy - nested integer structure -->
+  <circle cx="100" cy="100" r="75" fill="none" stroke="#cf7272" stroke-width="0.8" opacity="0.2"/>
+  <circle cx="100" cy="100" r="55" fill="none" stroke="#cf7272" stroke-width="1" opacity="0.3"/>
+  <circle cx="100" cy="100" r="35" fill="none" stroke="#cf7272" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="100" cy="100" r="15" fill="none" stroke="#cf7272" stroke-width="2" opacity="0.8"/>
+  <text x="100" y="105" fill="#cf7272" font-size="12" font-family="JetBrains Mono" text-anchor="middle" font-weight="bold">Z</text>
+  <text x="100" y="72" fill="#cf7272" font-size="9" font-family="JetBrains Mono" text-anchor="middle" opacity="0.6">Q</text>
+  <text x="100" y="52" fill="#cf7272" font-size="9" font-family="JetBrains Mono" text-anchor="middle" opacity="0.4">Alg</text>
+  <text x="100" y="32" fill="#cf7272" font-size="8" font-family="JetBrains Mono" text-anchor="middle" opacity="0.2">R? C?</text>
+</svg>
+</div>
+<h1>Leopold Kronecker</h1>
+<p class="subtitle">1823 &ndash; 1891 &bull; God Made the Integers &amp; the Constructivist Crusade</p>
+<div class="separator"></div>
+<p style="max-width:60%;margin:0.5em auto;text-align:center;">The brilliant algebraist and number theorist who challenged the foundations of analysis, insisting that mathematics must be built from the integers alone.</p>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+<span class="section-number">01 &mdash; ORIGINS</span>
+<h2>Wealthy Beginnings in Liegnitz</h2>
+<div class="two-col">
+<div>
+<p>Born on <strong class="accent">December 7, 1823</strong> in Liegnitz (now Legnica, Poland), Leopold Kronecker came from a prosperous Jewish merchant family. Unlike many mathematicians, he never faced financial hardship.</p>
+<p>At the Liegnitz Gymnasium, he was taught by the great <strong class="accent-blue">Ernst Kummer</strong>, who recognized Kronecker's talent and became his lifelong mentor and friend. At the University of Berlin, he studied under Dirichlet and Steiner, completing his doctorate in 1845 under Dirichlet on the units of algebraic number fields.</p>
+<p>After his doctorate, Kronecker spent nearly a decade managing the family banking and land business, returning to mathematics only after achieving financial independence in 1855.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Financial Independence</h4>
+<p>Kronecker's wealth meant he never needed a university salary. He was a member of the Berlin Academy from 1861 (which gave him the right to lecture at the university) and took a formal professorship only in 1883, after Kummer's retirement.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Early Brilliance</h4>
+<p>His 1845 dissertation on algebraic units contained results that later proved central to algebraic number theory. Even in his business years, Kronecker published mathematical papers, maintaining his connection to the field.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 3: Career -->
+<section>
+<span class="section-number">02 &mdash; CAREER</span>
+<h2>The Power Broker of Berlin Mathematics</h2>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Berlin Academy (1861&ndash;1891)</h4>
+<p>Elected to the Berlin Academy of Sciences, Kronecker gained the right to lecture at the university. His position, combined with his editorial role at Crelle's Journal, gave him enormous influence over the direction of German mathematics.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Algebraic Number Theory</h4>
+<p>Kronecker's contributions to algebraic number theory were profound. His Jugendtraum (youthful dream) envisioned generating all abelian extensions of number fields using special values of analytic functions &mdash; a vision largely realized by class field theory.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">The Kronecker-Weber Theorem</h4>
+<p>Every abelian extension of Q is contained in a cyclotomic field. Kronecker announced this in 1853; Weber provided the first complete proof in 1886. This result is a cornerstone of algebraic number theory and a precursor to class field theory.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">The Constructivist Turn</h4>
+<p>In his later years (1880s), Kronecker became increasingly vocal in his demand that all mathematics be reducible to finite constructions involving integers. This brought him into bitter conflict with Weierstrass, Cantor, and much of the mathematical establishment.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>The Foundations Crisis Takes Shape</h2>
+<div class="two-col">
+<div>
+<p>Kronecker worked during a period when the foundations of mathematics were under intense scrutiny. Weierstrass had arithmetized analysis using real numbers and limits. Dedekind defined real numbers as cuts. Cantor introduced infinite sets and transfinite numbers.</p>
+<p>Kronecker saw these developments as <strong class="accent-rose">dangerous abstractions</strong> that moved mathematics away from its proper foundation in <strong>finite, constructive processes</strong>. He demanded that every mathematical existence claim come with an explicit construction.</p>
+<p>His famous dictum: <em>"Die ganzen Zahlen hat der liebe Gott gemacht, alles andere ist Menschenwerk"</em> &mdash; God made the integers, all the rest is the work of man.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-purple">Ahead of His Time</h4>
+<p>Kronecker's insistence on constructive methods anticipated Brouwer's intuitionism (1910s), Bishop's constructive analysis (1960s), and modern computer science, where only computable objects exist. His philosophical position, once considered extreme, is now mainstream in parts of mathematics.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Berlin's Golden Age</h4>
+<p>Berlin in Kronecker's era was the world center of mathematics: Weierstrass, Kronecker, and Kummer formed a powerful triumvirate. Students came from across Europe to study at Berlin, and the rivalry between approaches generated extraordinary mathematics.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Constructivism + SVG -->
+<section>
+<span class="section-number">04 &mdash; CONSTRUCTIVISM</span>
+<h2>Kronecker's Constructivist Vision</h2>
+<div class="two-col">
+<div>
+<p>Kronecker's constructivism held that a mathematical object <strong class="accent">exists only if it can be explicitly constructed in finitely many steps from the natural numbers</strong>. This principle had radical consequences:</p>
+<ul>
+<li>Irrational numbers like &radic;2 exist only as algorithms for generating decimal approximations</li>
+<li>Cantor's uncountable infinities are meaningless</li>
+<li>Non-constructive existence proofs prove nothing</li>
+<li>All of analysis must be rebuilt on finite, algebraic foundations</li>
+</ul>
+<p>Kronecker began this program with his 1882 paper <em>"Grundzuge einer arithmetischen Theorie der algebraischen Grossen"</em>, which developed algebra purely constructively, avoiding any appeal to infinite processes.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 280 310" xmlns="http://www.w3.org/2000/svg">
+  <text x="140" y="18" fill="#cf7272" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Constructivist Hierarchy</text>
+  <!-- Bottom: Integers -->
+  <rect x="40" y="240" width="200" height="45" rx="6" fill="#cf7272" fill-opacity="0.15" stroke="#cf7272" stroke-width="2"/>
+  <text x="140" y="260" fill="#cf7272" font-size="13" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">Z (Integers)</text>
+  <text x="140" y="275" fill="#9a9a9a" font-size="9" font-family="DM Sans" text-anchor="middle">Given by God &mdash; foundation</text>
+  <!-- Rationals -->
+  <rect x="40" y="180" width="200" height="45" rx="6" fill="#d4a053" fill-opacity="0.1" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="140" y="200" fill="#d4a053" font-size="12" font-family="JetBrains Mono" text-anchor="middle">Q (Rationals)</text>
+  <text x="140" y="215" fill="#9a9a9a" font-size="9" font-family="DM Sans" text-anchor="middle">Finite construction from Z</text>
+  <!-- Algebraic numbers -->
+  <rect x="40" y="120" width="200" height="45" rx="6" fill="#4ecca3" fill-opacity="0.08" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="140" y="140" fill="#4ecca3" font-size="12" font-family="JetBrains Mono" text-anchor="middle">Algebraic Numbers</text>
+  <text x="140" y="155" fill="#9a9a9a" font-size="9" font-family="DM Sans" text-anchor="middle">Roots of polynomials over Q</text>
+  <!-- Questionable zone -->
+  <rect x="40" y="35" width="200" height="70" rx="6" fill="none" stroke="#6a6a7a" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="140" y="55" fill="#6a6a7a" font-size="11" font-family="JetBrains Mono" text-anchor="middle">R, C, transfinite...</text>
+  <text x="140" y="75" fill="#cf7272" font-size="10" font-family="DM Sans" text-anchor="middle" font-style="italic">"The work of man"</text>
+  <text x="140" y="92" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">Kronecker: meaningless without</text>
+  <text x="140" y="102" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">finite construction</text>
+  <!-- Arrows -->
+  <line x1="140" y1="230" x2="140" y2="225" stroke="#cf7272" stroke-width="1.5" marker-end="url(#kUp)"/>
+  <line x1="140" y1="170" x2="140" y2="165" stroke="#d4a053" stroke-width="1.5" marker-end="url(#kUp2)"/>
+  <line x1="140" y1="112" x2="140" y2="105" stroke="#4ecca3" stroke-width="1" stroke-dasharray="3,3"/>
+  <defs>
+    <marker id="kUp" markerWidth="6" markerHeight="5" refX="3" refY="5" orient="auto">
+      <polygon points="0 5, 3 0, 6 5" fill="#cf7272"/>
+    </marker>
+    <marker id="kUp2" markerWidth="6" markerHeight="5" refX="3" refY="5" orient="auto">
+      <polygon points="0 5, 3 0, 6 5" fill="#d4a053"/>
+    </marker>
+  </defs>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 6: Constructivism Deeper Dive -->
+<section>
+<span class="section-number">04 &mdash; DEEPER DIVE</span>
+<h2>What Kronecker Would &amp; Would Not Accept</h2>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent-green">Accepted: Finite Algebra</h4>
+<p>Polynomial arithmetic, modular arithmetic, Galois theory (finite groups), and algebraic number theory (finitely generated extensions) were all acceptable to Kronecker. His algebraic contributions were done in this constructive spirit.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Rejected: Completed Infinity</h4>
+<p>Cantor's transfinite numbers, Dedekind's infinite sets, and Weierstrass' use of arbitrary real numbers were all rejected. Kronecker saw these as metaphysical rather than mathematical concepts.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">The Kronecker Delta</h4>
+<p>The Kronecker delta &delta;_{ij} (1 if i=j, 0 otherwise) is perhaps the most widely used symbol in all of mathematics and physics. It is characteristically Kroneckerian: a perfectly finite, constructive, and combinatorial object.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Modern Vindication</h4>
+<p>Computer algebra systems work exactly as Kronecker envisioned: manipulating polynomials and algebraic numbers using finite algorithms. Constructive type theory (Coq, Agda, Lean) formalizes mathematics in Kronecker's spirit, requiring explicit constructions for all existence claims.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Number Theory + SVG -->
+<section>
+<span class="section-number">05 &mdash; NUMBER THEORY</span>
+<h2>Kronecker-Weber &amp; Algebraic Number Theory</h2>
+<div class="two-col">
+<div>
+<p>The <strong class="accent">Kronecker-Weber theorem</strong> states that every abelian extension of the rationals Q is contained in a cyclotomic field Q(&zeta;_n), where &zeta;_n = e^{2&pi;i/n} is a primitive nth root of unity.</p>
+<p>In other words, every Galois extension of Q with abelian Galois group can be obtained by adjoining roots of unity. This beautiful result connects algebraic number theory to the concrete world of regular polygons and cyclotomy.</p>
+<p>Kronecker's <strong class="accent-green">Jugendtraum</strong> (youthful dream) extended this: he envisioned describing all abelian extensions of <em>any</em> number field using special values of analytic functions. For imaginary quadratic fields, this was achieved using CM (complex multiplication) of elliptic functions.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg">
+  <text x="140" y="18" fill="#cf7272" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Kronecker-Weber Theorem</text>
+  <!-- Tower of fields -->
+  <rect x="80" y="230" width="120" height="35" rx="4" fill="#161622" stroke="#cf7272" stroke-width="2"/>
+  <text x="140" y="252" fill="#cf7272" font-size="12" font-family="JetBrains Mono" text-anchor="middle" font-weight="bold">Q</text>
+  <!-- Cyclotomic fields -->
+  <rect x="40" y="140" width="200" height="35" rx="4" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="140" y="155" fill="#d4a053" font-size="11" font-family="JetBrains Mono" text-anchor="middle">Q(&zeta;_n)</text>
+  <text x="140" y="170" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">cyclotomic field</text>
+  <!-- Abelian extension -->
+  <rect x="60" y="60" width="160" height="35" rx="4" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="140" y="75" fill="#4ecca3" font-size="11" font-family="JetBrains Mono" text-anchor="middle">K (abelian ext. of Q)</text>
+  <text x="140" y="90" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">Gal(K/Q) abelian</text>
+  <!-- Arrows -->
+  <line x1="140" y1="95" x2="140" y2="140" stroke="#4ecca3" stroke-width="1.5"/>
+  <line x1="140" y1="175" x2="140" y2="230" stroke="#d4a053" stroke-width="1.5"/>
+  <!-- Containment -->
+  <text x="200" y="118" fill="#9b72cf" font-size="10" font-family="DM Sans">&sube;</text>
+  <!-- Examples -->
+  <rect x="20" y="200" width="240" height="20" rx="3" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
+  <text x="140" y="214" fill="#6a6a7a" font-size="8" font-family="JetBrains Mono" text-anchor="middle">Q(&radic;5) &sub; Q(&zeta;_5), Q(i) &sub; Q(&zeta;_4)</text>
+  <!-- Roots of unity -->
+  <circle cx="140" cy="285" r="2" fill="#d4a053"/>
+  <circle cx="155" cy="278" r="2" fill="#d4a053"/>
+  <circle cx="160" cy="290" r="2" fill="#d4a053"/>
+  <circle cx="147" cy="296" r="2" fill="#d4a053"/>
+  <circle cx="130" cy="295" r="2" fill="#d4a053"/>
+  <circle cx="123" cy="282" r="2" fill="#d4a053"/>
+  <text x="140" y="275" fill="#d4a053" font-size="8" font-family="DM Sans" text-anchor="middle">roots of unity</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 8: Number Theory Deeper Dive -->
+<section>
+<span class="section-number">05 &mdash; DEEPER DIVE</span>
+<h2>The Jugendtraum &amp; Class Field Theory</h2>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Kronecker's Dream for Q(i)</h4>
+<p>For the Gaussian integers Q(i), Kronecker showed that all abelian extensions can be generated by special values of the lemniscatic elliptic function &mdash; analogous to how abelian extensions of Q come from roots of unity (values of e^{2&pi;ix}).</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Complex Multiplication</h4>
+<p>The theory of complex multiplication (CM) of elliptic curves realizes Kronecker's Jugendtraum for imaginary quadratic fields. The j-invariant and modular functions generate abelian extensions just as Kronecker envisioned.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Hilbert's 12th Problem</h4>
+<p>Hilbert made Kronecker's Jugendtraum his 12th problem (1900): explicitly generate all abelian extensions of a number field. For Q and imaginary quadratic fields, this is solved. For general number fields, it remains one of the great open problems.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Density Theorems</h4>
+<p>Kronecker proved important density results about primes in arithmetic progressions and the distribution of algebraic numbers, contributing to analytic number theory alongside his algebraic work.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 -->
+<section>
+<span class="section-number">06 &mdash; ALGEBRA</span>
+<h2>Kronecker's Algebraic Contributions</h2>
+<div class="two-col">
+<div>
+<p>The <strong class="accent">Kronecker product</strong> (tensor product of matrices) A &otimes; B creates a block matrix where each entry a_{ij} of A is replaced by a_{ij}B. This operation is fundamental in:</p>
+<ul>
+<li>Quantum mechanics (tensor products of state spaces)</li>
+<li>Signal processing (multidimensional systems)</li>
+<li>Statistics (covariance of vectorized matrices)</li>
+<li>Machine learning (Kronecker-factored approximations)</li>
+</ul>
+<p>Kronecker also developed a purely algebraic theory of algebraic quantities, defining field extensions through polynomial quotient rings rather than through abstract existence claims. This approach is <em>exactly</em> how modern computer algebra systems represent algebraic numbers.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">Kronecker's Theorem on Primes</h4>
+<p>Kronecker proved that if f(x) is an irreducible polynomial over Z, then f(x) has a root modulo p for infinitely many primes p. This result connects polynomial algebra to the distribution of primes.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-purple">Divisor Theory</h4>
+<p>As an alternative to Dedekind's ideals, Kronecker developed a theory of "divisors" for algebraic number fields. Though less elegant than Dedekind's approach, it was more constructive and computationally explicit.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">The Kronecker Symbol</h4>
+<p>Generalizing the Jacobi and Legendre symbols, the Kronecker symbol extends quadratic reciprocity to all integers, not just odd primes. It is ubiquitous in number theory and modular forms.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+<span class="section-number">07 &mdash; METHOD</span>
+<h2>Kronecker's Mathematical Method</h2>
+<div class="quote-box">
+<p>"Die ganzen Zahlen hat der liebe Gott gemacht, alles andere ist Menschenwerk."</p>
+<span class="attribution">&mdash; Leopold Kronecker (attributed by Weber, 1893)</span>
+</div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Finite Constructibility</h4>
+<p>Every proof must provide an explicit construction. Existence without construction is meaningless. This principle &mdash; radical in the 1880s &mdash; anticipated constructive mathematics, proof theory, and the computational viewpoint that dominates modern theoretical computer science.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Arithmetic as Foundation</h4>
+<p>All mathematics should reduce to integer arithmetic and finite polynomial operations. Real numbers, limits, and infinite sets are at best convenient shorthand for finite approximation procedures.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Algebraic Concreteness</h4>
+<p>Kronecker preferred working with specific polynomial equations rather than abstract structures. His algebra was always grounded in explicit computations with polynomials, residues, and congruences.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Philosophical Conviction</h4>
+<p>Unlike most mathematicians who adopted methods pragmatically, Kronecker held to his constructivism as a matter of deep philosophical principle. He was willing to reject mathematical results that most considered valid if they violated his constructive standards.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 11: Connections -->
+<section>
+<span class="section-number">08 &mdash; CONNECTIONS</span>
+<h2>Connections &amp; Collaborations</h2>
+<div class="diagram-container">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="350" cy="140" r="35" fill="#cf7272" fill-opacity="0.15" stroke="#cf7272" stroke-width="2"/>
+  <text x="350" y="138" fill="#cf7272" font-size="12" font-family="Playfair Display" font-weight="700" text-anchor="middle">Kron-</text>
+  <text x="350" y="153" fill="#cf7272" font-size="12" font-family="Playfair Display" font-weight="700" text-anchor="middle">ecker</text>
+
+  <circle cx="120" cy="70" r="28" fill="#161622" stroke="#5b8cd4" stroke-width="1.5"/>
+  <text x="120" y="74" fill="#5b8cd4" font-size="11" font-family="DM Sans" text-anchor="middle">Kummer</text>
+  <line x1="148" y1="80" x2="315" y2="130" stroke="#5b8cd4" stroke-width="1.5" opacity="0.6"/>
+  <text x="210" y="95" fill="#6a6a7a" font-size="8" font-family="DM Sans">teacher &amp; friend</text>
+
+  <circle cx="120" cy="210" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="120" y="214" fill="#d4a053" font-size="11" font-family="DM Sans" text-anchor="middle">Dirichlet</text>
+  <line x1="148" y1="200" x2="315" y2="150" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+
+  <circle cx="580" cy="70" r="28" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
+  <text x="580" y="66" fill="#cf7272" font-size="10" font-family="DM Sans" text-anchor="middle">Weier-</text>
+  <text x="580" y="78" fill="#cf7272" font-size="10" font-family="DM Sans" text-anchor="middle">strass</text>
+  <line x1="552" y1="80" x2="385" y2="130" stroke="#cf7272" stroke-width="1" opacity="0.4" stroke-dasharray="5,3"/>
+  <text x="480" y="90" fill="#cf7272" font-size="8" font-family="DM Sans">bitter rival</text>
+
+  <circle cx="580" cy="210" r="28" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="580" y="214" fill="#4ecca3" font-size="11" font-family="DM Sans" text-anchor="middle">Cantor</text>
+  <line x1="552" y1="200" x2="385" y2="150" stroke="#4ecca3" stroke-width="1" opacity="0.4" stroke-dasharray="5,3"/>
+  <text x="480" y="195" fill="#cf7272" font-size="8" font-family="DM Sans">opposed</text>
+
+  <circle cx="350" cy="260" r="28" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
+  <text x="350" y="264" fill="#9b72cf" font-size="11" font-family="DM Sans" text-anchor="middle">Dedekind</text>
+  <line x1="350" y1="232" x2="350" y2="175" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+
+  <circle cx="250" cy="35" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="250" y="39" fill="#d4a053" font-size="11" font-family="DM Sans" text-anchor="middle">Hermite</text>
+  <line x1="268" y1="55" x2="330" y2="112" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+</svg>
+</div>
+<p style="text-align:center;">Dashed lines represent adversarial relationships. Kronecker's opposition to Weierstrass and Cantor was personal as well as philosophical, making Berlin mathematics politically charged.</p>
+</section>
+
+<!-- Slide 12: Controversy -->
+<section>
+<span class="section-number">09 &mdash; CONTROVERSY</span>
+<h2>The War on Cantor &amp; Weierstrass</h2>
+<div class="two-col">
+<div>
+<p>Kronecker's campaign against non-constructive mathematics became <strong class="accent-rose">increasingly aggressive</strong> in the 1880s. He used his editorial power at Crelle's Journal to delay or obstruct publications by Cantor and others whose work he considered illegitimate.</p>
+<p>Cantor, who was developing set theory and transfinite arithmetic, was a particular target. Kronecker called him a "corrupter of youth" and publicly attacked his work at meetings. Many historians believe Kronecker's opposition contributed to Cantor's recurring mental breakdowns.</p>
+<p>The conflict with <strong class="accent-amber">Weierstrass</strong> was perhaps even more painful, as they had once been friends and colleagues at Berlin. Weierstrass reportedly said that Kronecker's attacks drove him to tears and made him consider leaving Berlin.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-purple">Was Kronecker Right?</h4>
+<p>Modern constructive mathematics (Bishop, Martin-Lof type theory) shows that much of analysis CAN be done constructively, validating Kronecker's instinct if not his methods. Proof assistants like Lean essentially implement his vision of finite, verifiable mathematics.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">The Human Cost</h4>
+<p>Cantor spent his career at the provincial University of Halle, unable to secure a Berlin appointment partly due to Kronecker's opposition. His repeated depressive episodes may have been exacerbated by the professional isolation Kronecker enforced.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Late Reconciliation?</h4>
+<p>Shortly before his death in 1891, Kronecker reportedly sought reconciliation with Cantor. But by then, the damage to Cantor's career and health was irreversible.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 13: Legacy -->
+<section>
+<span class="section-number">10 &mdash; LEGACY</span>
+<h2>Legacy in Modern Mathematics</h2>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Class Field Theory</h4>
+<p>Kronecker's Jugendtraum was the seed of class field theory, developed by Hilbert, Artin, and Takagi. It remains central to modern algebraic number theory and the Langlands program.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Constructive Mathematics</h4>
+<p>Kronecker's philosophy directly anticipated Brouwer's intuitionism, Bishop's constructive analysis, and the modern constructive type theories that underlie proof assistants.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Computer Algebra</h4>
+<p>Kronecker's polynomial-based approach to algebra is exactly how Mathematica, Sage, and other computer algebra systems represent and compute with algebraic numbers.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Tensor Products</h4>
+<p>The Kronecker product is ubiquitous in quantum mechanics, signal processing, and machine learning. Kronecker-factored approximations speed up training of deep neural networks.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Number Theory</h4>
+<p>The Kronecker-Weber theorem, Kronecker symbol, and Kronecker's density theorem remain fundamental tools in algebraic and analytic number theory.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Foundations</h4>
+<p>The debate Kronecker started about constructive vs. classical mathematics remains alive. His challenge forced mathematicians to think more carefully about what "existence" means in mathematics.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 14: Applications -->
+<section>
+<span class="section-number">11 &mdash; APPLICATIONS</span>
+<h2>Applications in Science &amp; Engineering</h2>
+<div class="two-col">
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Quantum Information</h4>
+<p>The Kronecker product constructs composite quantum systems: the state space of two qubits is the Kronecker product of two 2D spaces, giving a 4D space. Multi-qubit gates are Kronecker products of single-qubit gates.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">Image Processing</h4>
+<p>The Kronecker product structure of 2D discrete transforms (DFT, DCT) enables efficient computation. JPEG compression exploits this structure: a 2D DCT equals the Kronecker product of two 1D DCTs.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Formal Verification</h4>
+<p>Proof assistants (Coq, Lean, Agda) implement Kronecker's vision of constructive mathematics. Software and hardware are verified using constructive proofs that provide explicit evidence for every claim.</p>
+</div>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-amber">Deep Learning</h4>
+<p>KFAC (Kronecker-Factored Approximate Curvature) uses Kronecker product structure to approximate the Fisher information matrix, dramatically speeding up second-order optimization of neural networks.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-rose">Control Theory</h4>
+<p>The Kronecker product appears in the vectorization of matrix equations: vec(AXB) = (B' &otimes; A) vec(X). This identity is fundamental in linear systems theory and optimal control.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Cryptography</h4>
+<p>The Kronecker-Weber theorem underlies the use of cyclotomic fields in algebraic number-theoretic cryptography. Ring-LWE cryptosystems use cyclotomic polynomial rings.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 15: Timeline -->
+<section>
+<span class="section-number">12 &mdash; TIMELINE</span>
+<h2>Life &amp; Works</h2>
+<div class="diagram-container">
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg">
+  <line x1="50" y1="170" x2="750" y2="170" stroke="#2a2a3a" stroke-width="2"/>
+  <circle cx="70" cy="170" r="5" fill="#cf7272"/>
+  <text x="70" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1823</text>
+  <text x="70" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Born in</text>
+  <text x="70" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Liegnitz</text>
+
+  <circle cx="180" cy="170" r="5" fill="#d4a053"/>
+  <text x="180" y="200" fill="#d4a053" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1845</text>
+  <text x="180" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Doctorate</text>
+
+  <circle cx="270" cy="170" r="5" fill="#4ecca3"/>
+  <text x="270" y="200" fill="#4ecca3" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1853</text>
+  <text x="270" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Kronecker-</text>
+  <text x="270" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Weber</text>
+
+  <circle cx="370" cy="170" r="5" fill="#9b72cf"/>
+  <text x="370" y="200" fill="#9b72cf" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1861</text>
+  <text x="370" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Berlin</text>
+  <text x="370" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Academy</text>
+
+  <circle cx="510" cy="170" r="7" fill="#cf7272"/>
+  <text x="510" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1882</text>
+  <text x="510" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Constructivist</text>
+  <text x="510" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">program</text>
+
+  <circle cx="610" cy="170" r="5" fill="#5b8cd4"/>
+  <text x="610" y="200" fill="#5b8cd4" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1883</text>
+  <text x="610" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Full</text>
+  <text x="610" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">professor</text>
+
+  <circle cx="720" cy="170" r="5" fill="#cf7272"/>
+  <text x="720" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1891</text>
+  <text x="720" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Dies in</text>
+  <text x="720" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Berlin</text>
+
+  <rect x="180" y="230" width="90" height="6" rx="3" fill="#d4a053" opacity="0.3"/>
+  <text x="225" y="255" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Business years</text>
+</svg>
+</div>
+</section>
+
+<!-- Slide 16: Reading -->
+<section>
+<span class="section-number">13 &mdash; READING</span>
+<h2>Recommended Reading</h2>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Leopold Kronecker's Werke</h4>
+<p><strong>Hensel, ed. (1895&ndash;1931)</strong> &mdash; Five volumes of collected works. The primary source, revealing the depth of Kronecker's algebraic and number-theoretic contributions.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">From Kant to Hilbert</h4>
+<p><strong>William Ewald (1996)</strong> &mdash; Source book in the foundations of mathematics, including Kronecker's philosophical writings on constructivism. Essential context for the foundational debates.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Kronecker's Algorithmic Mathematics</h4>
+<p><strong>Harold Edwards (2005)</strong> &mdash; Edwards champions Kronecker's constructive approach, showing its relevance to modern computational algebra and number theory.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Galois Theory of Algebraic Equations</h4>
+<p><strong>Jean-Pierre Tignol (2001)</strong> &mdash; Covers the history of equation solving including Kronecker's contributions to algebraic number theory and his constructive philosophy.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;">
+<div class="mandala-container">
+<svg viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="70" fill="none" stroke="#cf7272" stroke-width="0.5" opacity="0.2"/>
+  <circle cx="100" cy="100" r="50" fill="none" stroke="#cf7272" stroke-width="0.8" opacity="0.3"/>
+  <circle cx="100" cy="100" r="30" fill="none" stroke="#cf7272" stroke-width="1.2" opacity="0.5"/>
+  <circle cx="100" cy="100" r="10" fill="#cf7272" fill-opacity="0.3" stroke="#cf7272" stroke-width="1.5"/>
+  <text x="100" y="104" fill="#cf7272" font-size="10" font-family="JetBrains Mono" text-anchor="middle" font-weight="bold">Z</text>
+</svg>
+</div>
+<div class="quote-box" style="max-width:70%;">
+<p>"God made the integers, all the rest is the work of man."</p>
+<span class="attribution">&mdash; Leopold Kronecker (attributed)</span>
+</div>
+<div class="separator"></div>
+<p style="text-align:center;color:var(--text-muted);font-size:0.42em;">Die ganzen Zahlen hat der liebe Gott gemacht, alles andere ist Menschenwerk</p>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

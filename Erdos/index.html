@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paul Erdos — The Wandering Mathematician</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #e8b84b;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 140 140">
+            <!-- Graph/network pattern -->
+            <circle cx="70" cy="40" r="4" fill="#e8b84b" opacity="0.6"/>
+            <circle cx="40" cy="70" r="4" fill="#4ecca3" opacity="0.5"/>
+            <circle cx="100" cy="70" r="4" fill="#5b8cd4" opacity="0.5"/>
+            <circle cx="50" cy="100" r="4" fill="#9b72cf" opacity="0.5"/>
+            <circle cx="90" cy="100" r="4" fill="#cf7272" opacity="0.5"/>
+            <circle cx="70" cy="70" r="5" fill="#e8b84b" opacity="0.3"/>
+            <line x1="70" y1="40" x2="40" y2="70" stroke="#e8b84b" stroke-width="0.7" opacity="0.4"/>
+            <line x1="70" y1="40" x2="100" y2="70" stroke="#e8b84b" stroke-width="0.7" opacity="0.4"/>
+            <line x1="40" y1="70" x2="50" y2="100" stroke="#e8b84b" stroke-width="0.7" opacity="0.4"/>
+            <line x1="100" y1="70" x2="90" y2="100" stroke="#e8b84b" stroke-width="0.7" opacity="0.4"/>
+            <line x1="50" y1="100" x2="90" y2="100" stroke="#e8b84b" stroke-width="0.7" opacity="0.4"/>
+            <line x1="70" y1="40" x2="70" y2="70" stroke="#e8b84b" stroke-width="0.7" opacity="0.3"/>
+            <line x1="40" y1="70" x2="100" y2="70" stroke="#e8b84b" stroke-width="0.7" opacity="0.3"/>
+        </svg>
+    </div>
+    <h1>Paul Erdos</h1>
+    <p class="subtitle">1913 &ndash; 1996 &bull; The Wandering Mathematician</p>
+    <div class="separator"></div>
+    <p style="max-width:600px;margin:0.5em auto;text-align:center;">The most prolific mathematician in history, who published over 1,500 papers with 500+ collaborators, inventing the probabilistic method and making mathematics the most social of enterprises.</p>
+</section>
+
+<section>
+    <span class="section-number">01</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Paul Erdos was born on <span class="accent">March 26, 1913</span> in Budapest, Hungary. Both his parents were high school mathematics teachers. His two older sisters died of scarlet fever just days before his birth, making his parents fiercely protective.</p>
+            <p>A prodigy, he could multiply three-digit numbers in his head by age three and independently discovered negative numbers by age four. His mother, Anna, was devoted to his education and remained his closest companion until her death in 1971.</p>
+        </div>
+        <div>
+            <p>At age 17, he entered the University of Budapest. By 20, he had published an <span class="accent">elegant new proof</span> of Chebyshev's theorem (that there is always a prime between n and 2n), which brought him international attention.</p>
+            <p>He received his doctorate in 1934, then left Hungary due to rising anti-Semitism. He would never again have a permanent home, spending his life traveling between mathematical colleagues worldwide.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">02</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">1933 &mdash; Chebyshev's Theorem</h4>
+            <p>At age 20, published a beautiful elementary proof that a prime exists between n and 2n (Bertrand's postulate). This established his reputation and began his lifelong love of prime number theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">1947 &mdash; Probabilistic Method</h4>
+            <p>Pioneered the probabilistic method in combinatorics: to prove a combinatorial object exists, show a random construction has positive probability. This became one of the most powerful tools in discrete mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">1949 &mdash; Elementary Prime Number Theorem</h4>
+            <p>With Atle Selberg, gave an "elementary" proof of the prime number theorem (no complex analysis). The priority dispute that followed was one of the rare bitter episodes in Erdos's life.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">1959&ndash;1996 &mdash; The Wandering Years</h4>
+            <p>Lived out of two suitcases, traveling constantly between collaborators. Published over 1,500 papers, won the Wolf Prize (1983) and the Cole Prize (1951), and inspired the concept of the Erdos number.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">03</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>The Hungarian School</h3>
+            <p>Budapest's mathematical culture, centered on the journal KoMaL and the Eotvos competitions, produced a remarkable generation. Erdos, Turan, Gallai, and Szekeres grew up solving problems together in the city parks.</p>
+            <p>This problem-solving tradition, emphasizing concrete problems over grand theories, shaped Erdos's mathematical identity throughout his life.</p>
+        </div>
+        <div>
+            <h3>Combinatorics Comes of Age</h3>
+            <p>In the mid-20th century, combinatorics was often dismissed as "mere counting." Erdos, along with contemporaries like Turan, Ramsey, and later Szemer&eacute;di, transformed it into a deep, central branch of mathematics.</p>
+            <p>The rise of computer science made Erdos's combinatorial and graph-theoretic work unexpectedly relevant, and fields he helped create (Ramsey theory, extremal graph theory) became cornerstones of theoretical CS.</p>
+            <p><span class="tag amber">Hungarian Tradition</span> <span class="tag green">Combinatorics</span> <span class="tag blue">Analytic Number Theory</span></p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Probabilistic Method + SVG -->
+<section>
+    <span class="section-number">04</span>
+    <h2>The Probabilistic Method</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The <span class="accent">probabilistic method</span> proves the existence of mathematical objects with desired properties by showing that a random object has the property with positive probability.</p>
+            <p>Key insight: if P(X has property P) > 0, then an object with property P <em>must exist</em>, even if we cannot construct one explicitly.</p>
+            <p>Erdos used this to prove results in graph coloring, Ramsey theory, number theory, and combinatorial geometry that seemed intractable by deterministic methods. The method has since become a standard tool across mathematics and computer science.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+                    <text x="160" y="20" fill="#e8b84b" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">Probabilistic Method</text>
+                    <!-- Universe of all objects -->
+                    <ellipse cx="160" cy="140" rx="130" ry="90" fill="rgba(232,184,75,0.05)" stroke="#e8b84b" stroke-width="1.5"/>
+                    <text x="160" y="55" fill="#e8b84b" font-size="9" text-anchor="middle" font-family="DM Sans">All possible objects</text>
+                    <!-- "Bad" region -->
+                    <ellipse cx="110" cy="130" rx="60" ry="45" fill="rgba(207,114,114,0.08)" stroke="#cf7272" stroke-width="1" stroke-dasharray="3,2"/>
+                    <text x="110" y="125" fill="#cf7272" font-size="8" text-anchor="middle" font-family="DM Sans">P(bad) < 1</text>
+                    <!-- "Good" region -->
+                    <circle cx="220" cy="145" r="30" fill="rgba(78,204,163,0.12)" stroke="#4ecca3" stroke-width="1.5"/>
+                    <text x="220" y="140" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Good!</text>
+                    <text x="220" y="153" fill="#4ecca3" font-size="7" text-anchor="middle" font-family="DM Sans">P > 0</text>
+                    <!-- Arrow -->
+                    <text x="160" y="235" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="JetBrains Mono">P(good) > 0 ==> exists!</text>
+                    <text x="160" y="252" fill="#6a6a7a" font-size="8" text-anchor="middle" font-family="DM Sans">No explicit construction needed</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">05</span>
+    <h2>Probabilistic Method: Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Ramsey Numbers</h4>
+            <p>Erdos proved R(k,k) >= 2^(k/2) by showing a random 2-coloring of edges of a complete graph avoids monochromatic cliques of size k with positive probability. This lower bound remains essentially the best known after 75+ years.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Graph Coloring</h4>
+            <p>Using the probabilistic method, Erdos showed graphs with high girth (no short cycles) can still have high chromatic number, refuting the intuition that "locally tree-like" graphs should be easy to color.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Lovasz Local Lemma (1975)</h4>
+            <p>With Lovasz, Erdos proved a powerful extension: if bad events are mostly independent and individually unlikely, they can all be simultaneously avoided. This "local lemma" has become one of the most important tools in combinatorics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Derandomization</h4>
+            <p>Probabilistic existence proofs often lead to efficient algorithms: if random objects usually have a property, a deterministic algorithm can find one. This "derandomization" paradigm is central to theoretical computer science.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Collaboration Graph + SVG -->
+<section>
+    <span class="section-number">06</span>
+    <h2>The Erdos Collaboration Graph</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Erdos co-authored papers with <span class="accent">511 people</span>, the most collaborators in the history of mathematics. These collaborators have Erdos number 1; their co-authors have Erdos number 2; and so on.</p>
+            <p>The <span class="accent">Erdos number</span> concept, introduced half-jokingly, became a cultural phenomenon and an early example of social network analysis. Most active mathematicians have Erdos number at most 5 or 6.</p>
+            <p>The collaboration graph revealed the "small world" property of the mathematical community and anticipated the study of social networks by decades.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Central Erdos node -->
+                    <circle cx="160" cy="130" r="18" fill="rgba(232,184,75,0.2)" stroke="#e8b84b" stroke-width="2"/>
+                    <text x="160" y="127" fill="#e8b84b" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Erdos</text>
+                    <text x="160" y="137" fill="#e8b84b" font-size="7" text-anchor="middle" font-family="JetBrains Mono">#0</text>
+                    <!-- Erdos number 1 ring -->
+                    <circle cx="100" cy="70" r="10" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1"/>
+                    <text x="100" y="73" fill="#4ecca3" font-size="7" text-anchor="middle" font-family="JetBrains Mono">#1</text>
+                    <circle cx="220" cy="70" r="10" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1"/>
+                    <text x="220" y="73" fill="#4ecca3" font-size="7" text-anchor="middle" font-family="JetBrains Mono">#1</text>
+                    <circle cx="80" cy="140" r="10" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1"/>
+                    <text x="80" y="143" fill="#4ecca3" font-size="7" text-anchor="middle" font-family="JetBrains Mono">#1</text>
+                    <circle cx="240" cy="140" r="10" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1"/>
+                    <text x="240" y="143" fill="#4ecca3" font-size="7" text-anchor="middle" font-family="JetBrains Mono">#1</text>
+                    <circle cx="120" cy="195" r="10" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1"/>
+                    <text x="120" y="198" fill="#4ecca3" font-size="7" text-anchor="middle" font-family="JetBrains Mono">#1</text>
+                    <circle cx="200" cy="195" r="10" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1"/>
+                    <text x="200" y="198" fill="#4ecca3" font-size="7" text-anchor="middle" font-family="JetBrains Mono">#1</text>
+                    <!-- Edges to Erdos -->
+                    <line x1="145" y1="118" x2="105" y2="78" stroke="#4ecca3" stroke-width="0.8" opacity="0.4"/>
+                    <line x1="175" y1="118" x2="215" y2="78" stroke="#4ecca3" stroke-width="0.8" opacity="0.4"/>
+                    <line x1="142" y1="130" x2="90" y2="138" stroke="#4ecca3" stroke-width="0.8" opacity="0.4"/>
+                    <line x1="178" y1="130" x2="230" y2="138" stroke="#4ecca3" stroke-width="0.8" opacity="0.4"/>
+                    <line x1="150" y1="145" x2="128" y2="188" stroke="#4ecca3" stroke-width="0.8" opacity="0.4"/>
+                    <line x1="170" y1="145" x2="192" y2="188" stroke="#4ecca3" stroke-width="0.8" opacity="0.4"/>
+                    <!-- Erdos number 2 (smaller) -->
+                    <circle cx="55" cy="45" r="6" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="0.8"/>
+                    <circle cx="75" cy="30" r="6" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="0.8"/>
+                    <circle cx="260" cy="50" r="6" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="0.8"/>
+                    <line x1="62" y1="52" x2="93" y2="66" stroke="#5b8cd4" stroke-width="0.5" opacity="0.3"/>
+                    <line x1="80" y1="37" x2="95" y2="64" stroke="#5b8cd4" stroke-width="0.5" opacity="0.3"/>
+                    <line x1="253" y1="57" x2="225" y2="65" stroke="#5b8cd4" stroke-width="0.5" opacity="0.3"/>
+                    <!-- Legend -->
+                    <text x="160" y="240" fill="#e8b84b" font-size="8" text-anchor="middle" font-family="DM Sans">511 direct collaborators (Erdos number 1)</text>
+                    <text x="160" y="255" fill="#5b8cd4" font-size="8" text-anchor="middle" font-family="DM Sans">~11,000 with Erdos number 2</text>
+                    <text x="160" y="270" fill="#6a6a7a" font-size="8" text-anchor="middle" font-family="DM Sans">Most mathematicians: Erdos number &le; 6</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">07</span>
+    <h2>Collaboration: Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">1,525 Papers</h4>
+            <p>Erdos published more papers than any mathematician in history. He worked in number theory, combinatorics, graph theory, probability, set theory, approximation theory, and more. His breadth was matched only by Euler.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">The "Book" Proofs</h4>
+            <p>Erdos imagined God keeping a book of the most elegant proofs. "You don't have to believe in God, but you have to believe in The Book." The posthumous collection "Proofs from THE BOOK" (Aigner & Ziegler) became a bestseller.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Erdos Problems</h4>
+            <p>He posed thousands of problems, many with cash prizes ($25 to $10,000). These "Erdos problems" drove research in combinatorics and number theory for decades. Many remain open and are actively pursued today.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Social Mathematics</h4>
+            <p>Erdos showed that mathematics could be a deeply collaborative enterprise. His model of open problem-posing and itinerant collaboration anticipated modern open-source and crowdsourced research.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">08</span>
+    <h2>Ramsey Theory &amp; Extremal Combinatorics</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Ramsey Theory</h3>
+            <p>Erdos was the principal developer of <span class="accent">Ramsey theory</span>: the study of conditions under which order must appear in large enough structures. "Complete disorder is impossible."</p>
+            <p>He proved foundational bounds on Ramsey numbers and showed they grow at least exponentially. The Erdos-Szekeres theorem (1935) on monotone subsequences is a classic of the field.</p>
+        </div>
+        <div>
+            <h3>Extremal Graph Theory</h3>
+            <p>With Turan, Gallai, and others, Erdos developed <span class="accent">extremal graph theory</span>: what is the maximum number of edges a graph can have without containing a particular subgraph?</p>
+            <p>The Erdos-Stone theorem (1946) gives the asymptotic answer for any forbidden subgraph with chromatic number >= 3. It is considered the fundamental theorem of extremal graph theory.</p>
+            <p><span class="tag amber">Ramsey Numbers</span> <span class="tag green">Extremal Problems</span> <span class="tag blue">Szemer&eacute;di Regularity</span></p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">09</span>
+    <h2>The Method</h2>
+    <div class="separator"></div>
+    <p style="max-width:85%;margin:0 auto 0.5em auto;">Erdos was the supreme problem-poser and problem-solver, favoring elegant short proofs over grand theoretical frameworks.</p>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Pose</h4>
+            <p>Identify a clean, concrete problem</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Collaborate</h4>
+            <p>Discuss with the right co-author</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Simplify</h4>
+            <p>Find the "Book" proof</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-blue">Generalize</h4>
+            <p>Pose new problems suggested by the solution</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>His mathematical vocabulary was unique: "epsilons" (children), "bosses" (wives), "Sam" (USA), "Joe" (USSR), "noise" (music), "poison" (alcohol). He lived for mathematics and little else.</p>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">10</span>
+    <h2>Connections &amp; Collaborations</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="300" cy="140" r="30" fill="rgba(232,184,75,0.15)" stroke="#e8b84b" stroke-width="2"/>
+            <text x="300" y="137" fill="#e8b84b" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">Paul</text>
+            <text x="300" y="149" fill="#e8b84b" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">Erdos</text>
+            <circle cx="120" cy="60" r="24" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="120" y="57" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="DM Sans">Paul</text>
+            <text x="120" y="68" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="DM Sans">Turan</text>
+            <line x1="145" y1="72" x2="272" y2="128" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+            <circle cx="480" cy="60" r="24" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="480" y="57" fill="#5b8cd4" font-size="8" text-anchor="middle" font-family="DM Sans">Atle</text>
+            <text x="480" y="68" fill="#5b8cd4" font-size="8" text-anchor="middle" font-family="DM Sans">Selberg</text>
+            <line x1="456" y1="72" x2="328" y2="128" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+            <circle cx="120" cy="220" r="24" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1.5"/>
+            <text x="120" y="220" fill="#9b72cf" font-size="8" text-anchor="middle" font-family="DM Sans">Szemer&eacute;di</text>
+            <line x1="145" y1="210" x2="272" y2="152" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+            <circle cx="480" cy="220" r="24" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="480" y="217" fill="#cf7272" font-size="8" text-anchor="middle" font-family="DM Sans">Ronald</text>
+            <text x="480" y="228" fill="#cf7272" font-size="8" text-anchor="middle" font-family="DM Sans">Graham</text>
+            <line x1="456" y1="210" x2="328" y2="152" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+            <text x="300" y="270" fill="#6a6a7a" font-size="8" text-anchor="middle" font-family="DM Sans">511 co-authors across all branches of discrete mathematics</text>
+        </svg>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">11</span>
+    <h2>The Selberg-Erdos Dispute</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent-rose">The Elementary PNT</h4>
+            <p>In 1948, Erdos and Selberg collaborated on an elementary proof of the prime number theorem. But Selberg felt his fundamental lemma was the key contribution and wanted to publish alone. The resulting priority dispute was one of the ugliest in modern mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Erdos's Exile from the US</h4>
+            <p>During the McCarthy era, Erdos was denied re-entry to the US after visiting Hungary (1954). He was suspected of communist sympathies. He spent years unable to visit American collaborators, deeply affecting his mathematical life.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">A Life Without Possessions</h4>
+            <p>Erdos owned almost nothing: two suitcases, a few changes of clothes. He gave away prize money. He was cared for by a network of mathematical friends who housed and fed him as he traveled the world proving theorems.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Amphetamine Use</h4>
+            <p>Erdos relied on amphetamines for decades to maintain his prodigious output. When friend Ron Graham bet him $500 he couldn't stop for a month, Erdos won the bet but complained: "You've set mathematics back a month."</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">12</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <ul>
+                <li>The <span class="accent">probabilistic method</span> is now a standard tool across combinatorics, number theory, and CS</li>
+                <li><span class="accent">Ramsey theory</span> grew from Erdos's work into a major subfield of combinatorics</li>
+                <li><span class="accent">Extremal graph theory</span> (Erdos-Stone theorem) is fundamental to graph theory</li>
+                <li>The <span class="accent">Erdos-Renyi model</span> of random graphs launched network science</li>
+            </ul>
+        </div>
+        <div>
+            <ul>
+                <li>The <span class="accent">Erdos number</span> pioneered social network analysis in science</li>
+                <li>His <span class="accent">thousands of problems</span> continue to drive research; solving an Erdos problem is a career milestone</li>
+                <li><span class="accent">Additive combinatorics</span> (Erdos-Ginzburg-Ziv, sumset problems) led to the Green-Tao theorem on primes in AP</li>
+                <li>He demonstrated that mathematics is fundamentally a <span class="accent">social activity</span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">13</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Network Science</h4>
+            <p>The Erdos-Renyi random graph model (1959) is the foundation of network science, used to study the internet, social networks, epidemiology, and biological networks.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Algorithm Design</h4>
+            <p>The probabilistic method directly yields randomized algorithms. Derandomization techniques convert these into efficient deterministic algorithms for optimization, satisfiability, and network design.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Coding Theory</h4>
+            <p>Probabilistic arguments show good error-correcting codes exist, guiding the search for practical codes. The Lovasz Local Lemma has direct applications to code construction.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Bioinformatics</h4>
+            <p>Random graph theory underpins methods for genome assembly, protein interaction networks, and phylogenetic analysis. Erdos-Renyi thresholds model phase transitions in biological systems.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Cryptography</h4>
+            <p>Ramsey-theoretic and extremal combinatorial results provide bounds in communication complexity and cryptographic protocols.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Machine Learning</h4>
+            <p>Random graph and probabilistic method ideas appear in the analysis of neural network architectures, random feature models, and compressed sensing.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">14</span>
+    <h2>Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50" y1="160" x2="650" y2="160" stroke="#2a2a3a" stroke-width="2"/>
+            <circle cx="80" cy="160" r="5" fill="#e8b84b"/>
+            <text x="80" y="145" fill="#e8b84b" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1913</text>
+            <text x="80" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Born in</text>
+            <text x="80" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Budapest</text>
+            <circle cx="185" cy="160" r="5" fill="#4ecca3"/>
+            <text x="185" y="145" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1933</text>
+            <text x="185" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Bertrand's</text>
+            <text x="185" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">postulate proof</text>
+            <circle cx="290" cy="160" r="5" fill="#5b8cd4"/>
+            <text x="290" y="145" fill="#5b8cd4" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1947</text>
+            <text x="290" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Probabilistic</text>
+            <text x="290" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">method</text>
+            <circle cx="395" cy="160" r="5" fill="#cf7272"/>
+            <text x="395" y="145" fill="#cf7272" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1949</text>
+            <text x="395" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Elementary</text>
+            <text x="395" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">PNT</text>
+            <circle cx="500" cy="160" r="5" fill="#9b72cf"/>
+            <text x="500" y="145" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1959</text>
+            <text x="500" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Erdos-Renyi</text>
+            <text x="500" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">random graphs</text>
+            <circle cx="600" cy="160" r="5" fill="#6a6a7a"/>
+            <text x="600" y="145" fill="#6a6a7a" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1996</text>
+            <text x="600" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Dies at</text>
+            <text x="600" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">conference</text>
+        </svg>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">15</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Man Who Loved Only Numbers</h4>
+            <p>Paul Hoffman (1998). A warm, entertaining biography capturing Erdos's eccentric personality and his mathematical world.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Proofs from THE BOOK</h4>
+            <p>Aigner & Ziegler (1998, 6th ed. 2018). A collection of the most elegant proofs in mathematics, inspired by Erdos's concept of "The Book." A joy to read.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">The Probabilistic Method</h4>
+            <p>Alon & Spencer (2016, 4th ed.). The standard textbook on the technique Erdos pioneered. Graduate-level but accessible to anyone with combinatorics background.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">My Brain Is Open</h4>
+            <p>Bruce Schechter (1998). Another engaging biography, with more mathematical detail than Hoffman's book and a focus on Erdos's collaborations.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;">
+        <div class="mandala-container">
+            <svg viewBox="0 0 140 140">
+                <circle cx="70" cy="70" r="5" fill="#e8b84b" opacity="0.4"/>
+                <circle cx="50" cy="50" r="3" fill="#e8b84b" opacity="0.3"/>
+                <circle cx="90" cy="50" r="3" fill="#e8b84b" opacity="0.3"/>
+                <circle cx="50" cy="90" r="3" fill="#e8b84b" opacity="0.3"/>
+                <circle cx="90" cy="90" r="3" fill="#e8b84b" opacity="0.3"/>
+                <line x1="70" y1="70" x2="50" y2="50" stroke="#e8b84b" stroke-width="0.5" opacity="0.3"/>
+                <line x1="70" y1="70" x2="90" y2="50" stroke="#e8b84b" stroke-width="0.5" opacity="0.3"/>
+                <line x1="70" y1="70" x2="50" y2="90" stroke="#e8b84b" stroke-width="0.5" opacity="0.3"/>
+                <line x1="70" y1="70" x2="90" y2="90" stroke="#e8b84b" stroke-width="0.5" opacity="0.3"/>
+            </svg>
+        </div>
+        <div class="quote-box" style="max-width:70%;">
+            <p>"A mathematician is a device for turning coffee into theorems."</p>
+            <span class="attribution">&mdash; Paul Erdos (often attributed to Alfr&eacute;d R&eacute;nyi)</span>
+        </div>
+        <div class="separator" style="margin-top:1em;"></div>
+        <p style="color:var(--text-muted);font-size:0.38em;margin-top:0.5em;">1913 &ndash; 1996</p>
+    </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

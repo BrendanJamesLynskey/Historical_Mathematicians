@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jean le Rond d'Alembert — Philosopher-Mathematician of the Enlightenment</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #4ecca3;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '>'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <defs>
+                <linearGradient id="wave-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#4ecca3;stop-opacity:0.8"/>
+                    <stop offset="100%" style="stop-color:#5b8cd4;stop-opacity:0.4"/>
+                </linearGradient>
+            </defs>
+            <!-- Wave motif -->
+            <path d="M 20 100 Q 50 60, 80 100 Q 110 140, 140 100 Q 170 60, 200 100" fill="none" stroke="url(#wave-grad)" stroke-width="2"/>
+            <path d="M 20 80 Q 50 50, 80 80 Q 110 110, 140 80 Q 170 50, 200 80" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.4"/>
+            <path d="M 20 120 Q 50 80, 80 120 Q 110 160, 140 120 Q 170 80, 200 120" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.4"/>
+            <!-- Nodal points -->
+            <circle cx="80" cy="100" r="3" fill="#4ecca3" opacity="0.7"/>
+            <circle cx="140" cy="100" r="3" fill="#4ecca3" opacity="0.7"/>
+            <!-- Equation hint -->
+            <text x="100" y="160" text-anchor="middle" fill="#4ecca3" font-size="11" font-family="serif" font-style="italic" opacity="0.6">d'Alembert</text>
+        </svg>
+    </div>
+    <h1>Jean le Rond d'Alembert</h1>
+    <p class="subtitle">Philosopher-Mathematician of the Enlightenment &mdash; 1710&ndash;1783</p>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:70%; margin:0.4em auto;">Co-editor of the <em>Encyclopedie</em>, pioneer of the wave equation, and architect of rational mechanics. D'Alembert bridged mathematics and philosophy like no other figure of his century.</p>
+    <div style="margin-top:0.6em;">
+        <span class="tag green">Mechanics</span>
+        <span class="tag amber">Wave Theory</span>
+        <span class="tag">Philosophy</span>
+        <span class="tag blue">Analysis</span>
+        <span class="tag rose">Encyclopedie</span>
+    </div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Born November 16, 1717, d'Alembert was abandoned as an infant on the steps of the <span class="accent">church of Saint-Jean-le-Rond</span> in Paris &mdash; from which he took his name. He was the illegitimate son of the writer Claudine Guerin de Tencin and the chevalier Louis-Camus Destouches.</p>
+            <p>Destouches secretly arranged for the child to be raised by Madame Rousseau, a glazier's wife. D'Alembert lived with her for nearly 50 years, even after achieving fame, calling her his "true mother."</p>
+            <p>He studied at the <span class="accent-amber">College des Quatre-Nations</span> (a Jansenist institution), then briefly pursued law and medicine before devoting himself entirely to mathematics. At 22, he submitted his first paper to the <span class="accent">Academie des Sciences</span>.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">An Abandoned Foundling</h4>
+                <p>Left on church steps in November cold, d'Alembert was taken to an orphanage, then placed with Mme Rousseau. His noble mother never publicly acknowledged him, though his father quietly funded his education.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">Self-Taught Mathematician</h4>
+                <p>D'Alembert's Jansenist education was hostile to Cartesian and Newtonian science. He largely taught himself mathematics from books, developing an independent and sometimes idiosyncratic approach.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Rapid Rise</h4>
+                <p>Elected to the Academie des Sciences in 1741 at age 24, making him one of its youngest members. His talent was unmistakable.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Traite de dynamique (1743)</h4>
+            <p>At just 26, d'Alembert published his masterwork reformulating Newtonian mechanics. D'Alembert's principle reduced dynamics to statics, transforming how physicists think about constrained motion.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Wave Equation (1747)</h4>
+            <p>Derived and solved the one-dimensional wave equation for a vibrating string, initiating the theory of partial differential equations and triggering a decades-long debate with Euler about the nature of functions.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">The Encyclopedie (1751&ndash;1772)</h4>
+            <p>Co-editor with Diderot of the great <em>Encyclopedie</em>. D'Alembert wrote the famous "Preliminary Discourse" and over 1,500 articles, mostly on mathematics and science. He withdrew as co-editor in 1758 amid political pressure.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Academy Secretary (1772)</h4>
+            <p>Became permanent secretary of the Academie Francaise (the literary academy, distinct from the Sciences). He wielded enormous influence over French intellectual life until his death in 1783.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>D'Alembert was the quintessential <span class="accent">philosophe</span> of the French Enlightenment. He moved in the salons of Mme du Deffand and Julie de Lespinasse, debated with Voltaire and Rousseau, and used the <em>Encyclopedie</em> as a weapon against obscurantism and religious authority.</p>
+            <p>Mathematically, the mid-18th century saw the transition from the geometric methods of Newton to the <span class="accent-amber">analytic methods</span> championed by Euler and the Bernoullis. D'Alembert stood at this crossroads, contributing to analysis while maintaining a philosophical concern for rigor that was unusual for his time.</p>
+            <p>He declined offers from <span class="accent-purple">Frederick the Great</span> to head the Berlin Academy and from <span class="accent-blue">Catherine the Great</span> to tutor her son, preferring the intellectual freedom of Paris.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-rose">The Encyclopedie Wars</h4>
+                <p>The Encyclopedie was repeatedly banned, its printers raided, and its editors threatened. D'Alembert's withdrawal in 1758, after the article "Geneva" provoked outrage, was a pragmatic retreat from escalating danger.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">Salon Culture</h4>
+                <p>D'Alembert's wit and conversational brilliance made him a fixture of Parisian salons. His relationship with Julie de Lespinasse, who ran a rival salon, became the defining personal attachment of his life.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-amber">Pre-Revolutionary France</h4>
+                <p>The intellectual ferment d'Alembert helped create contributed directly to the French Revolution, which came just six years after his death.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — D'Alembert's Principle + SVG -->
+<section>
+    <span class="section-number">04</span>
+    <h2>D'Alembert's Principle</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>Published in <em>Traite de dynamique</em> (1743), d'Alembert's principle states that the sum of the differences between the applied forces and the inertial forces for a system in dynamic equilibrium is zero:</p>
+            <p style="text-align:center; color:var(--accent); font-size:0.7em;"><strong>F - ma = 0</strong></p>
+            <p>This seemingly simple rearrangement of Newton's second law has profound consequences: it transforms every <span class="accent">dynamics problem</span> into a <span class="accent-amber">statics problem</span>. By introducing "inertial forces" (fictitious forces), d'Alembert enabled the use of virtual work methods for constrained systems.</p>
+            <p>This principle became the bridge from Newton to Lagrange, enabling the formulation of mechanics without forces, using only energies and constraints.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg">
+                    <text x="190" y="20" text-anchor="middle" fill="#e8e6e3" font-size="13" font-family="serif">D'Alembert's Principle</text>
+                    <!-- Inclined plane -->
+                    <polygon points="50,250 330,250 330,100" fill="none" stroke="#2a2a3a" stroke-width="2"/>
+                    <!-- Ground -->
+                    <line x1="30" y1="250" x2="350" y2="250" stroke="#6a6a7a" stroke-width="1"/>
+                    <!-- Block on incline -->
+                    <g transform="translate(210,155) rotate(-28)">
+                        <rect x="-20" y="-20" width="40" height="40" rx="3" fill="#161622" stroke="#4ecca3" stroke-width="2"/>
+                        <text x="0" y="5" text-anchor="middle" fill="#4ecca3" font-size="12" font-family="serif" font-weight="bold">m</text>
+                    </g>
+                    <!-- Applied force (gravity component along plane) -->
+                    <line x1="210" y1="160" x2="265" y2="190" stroke="#cf7272" stroke-width="2.5" marker-end="url(#arrowR)"/>
+                    <text x="260" y="210" fill="#cf7272" font-size="11" font-family="serif">F = mg sin&#952;</text>
+                    <!-- Inertial force (opposing) -->
+                    <line x1="210" y1="155" x2="155" y2="125" stroke="#5b8cd4" stroke-width="2.5" marker-end="url(#arrowB)"/>
+                    <text x="115" y="115" fill="#5b8cd4" font-size="11" font-family="serif">-ma</text>
+                    <!-- Normal force -->
+                    <line x1="205" y1="150" x2="180" y2="195" stroke="#d4a053" stroke-width="1.5" marker-end="url(#arrowA)"/>
+                    <text x="160" y="210" fill="#d4a053" font-size="10" font-family="serif">N</text>
+                    <!-- Gravity -->
+                    <line x1="210" y1="165" x2="210" y2="230" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="4,3"/>
+                    <text x="220" y="240" fill="#9a9a9a" font-size="10" font-family="serif">mg</text>
+                    <!-- Angle -->
+                    <path d="M 300 250 A 40 40 0 0 0 290 230" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+                    <text x="280" y="245" fill="#9a9a9a" font-size="11" font-family="serif">&#952;</text>
+                    <!-- Arrow markers -->
+                    <defs>
+                        <marker id="arrowR" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#cf7272"/></marker>
+                        <marker id="arrowB" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#5b8cd4"/></marker>
+                        <marker id="arrowA" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#d4a053"/></marker>
+                    </defs>
+                    <!-- Equation box -->
+                    <rect x="60" y="265" width="260" height="28" rx="4" fill="#161622" stroke="#4ecca3" stroke-width="1"/>
+                    <text x="190" y="284" text-anchor="middle" fill="#4ecca3" font-size="12" font-family="serif">F + (-ma) = 0  (virtual equilibrium)</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: D'Alembert's Principle Deeper Dive -->
+<section>
+    <span class="section-number">05</span>
+    <h2>Rational Mechanics: Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Virtual Work Formulation</h3>
+            <p>D'Alembert combined his principle with the <span class="accent">principle of virtual work</span>: for any virtual displacement consistent with constraints, the total virtual work of applied and inertial forces vanishes. In modern notation:</p>
+            <p style="color:var(--accent); text-align:center;"><code>Sum( (F_i - m_i a_i) . delta_r_i ) = 0</code></p>
+            <p>This formulation eliminates constraint forces entirely, since they do no virtual work. It provided the springboard for Lagrange's analytical mechanics.</p>
+            <h3>Philosophical Foundations</h3>
+            <p>D'Alembert sought to ground mechanics in pure reason rather than empirical principles. He was skeptical of Newton's concept of "force" as a primitive notion, preferring to define it through its effects on motion.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">From Newton to Lagrange</h4>
+                <p>Newton: F = ma (forces and accelerations). D'Alembert: F - ma = 0 (equilibrium perspective). Lagrange: d/dt(dL/dq') - dL/dq = 0 (energy perspective). Each step moves further from forces toward generalized coordinates.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">Precession of the Equinoxes</h4>
+                <p>D'Alembert applied his principle to explain the precession of Earth's axis (1749), solving a problem that had challenged astronomers since Hipparchus.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Three-Body Problem</h4>
+                <p>D'Alembert contributed to the three-body problem (Earth-Moon-Sun), competing with Euler and Clairaut. His lunar theory, while less accurate than Clairaut's, demonstrated the power of his analytical methods.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Wave Equation + SVG -->
+<section>
+    <span class="section-number">06</span>
+    <h2>The Wave Equation</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>In 1747, d'Alembert derived and solved the <span class="accent">one-dimensional wave equation</span>:</p>
+            <p style="text-align:center; color:var(--accent); font-size:0.7em;"><strong>d^2u/dt^2 = c^2 d^2u/dx^2</strong></p>
+            <p>He showed the general solution is a superposition of two traveling waves:</p>
+            <p style="text-align:center; color:var(--accent-amber);"><code>u(x,t) = f(x+ct) + g(x-ct)</code></p>
+            <p>This was the <span class="accent-rose">first partial differential equation</span> ever solved. The function f represents a wave traveling left, g a wave traveling right, each maintaining its shape at speed c.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <text x="200" y="18" text-anchor="middle" fill="#e8e6e3" font-size="12" font-family="serif">Wave Equation Solution: Traveling Waves</text>
+                    <!-- String at rest -->
+                    <text x="15" y="65" fill="#6a6a7a" font-size="10" font-family="sans-serif">t=0</text>
+                    <line x1="50" y1="60" x2="370" y2="60" stroke="#2a2a3a" stroke-width="0.5"/>
+                    <path d="M 50 60 Q 130 25, 210 60 Q 290 95, 370 60" fill="none" stroke="#4ecca3" stroke-width="2.5"/>
+                    <!-- Wave traveling right -->
+                    <text x="15" y="135" fill="#6a6a7a" font-size="10" font-family="sans-serif">t=1</text>
+                    <line x1="50" y1="130" x2="370" y2="130" stroke="#2a2a3a" stroke-width="0.5"/>
+                    <path d="M 50 130 Q 100 130, 130 130 Q 160 107, 220 130 Q 250 142, 280 130 Q 340 100, 370 130" fill="none" stroke="#5b8cd4" stroke-width="2"/>
+                    <path d="M 50 130 Q 80 100, 130 130 Q 160 145, 220 130" fill="none" stroke="#cf7272" stroke-width="2"/>
+                    <!-- Arrows showing direction -->
+                    <text x="310" y="105" fill="#5b8cd4" font-size="10" font-family="serif">g(x-ct) &rarr;</text>
+                    <text x="60" y="105" fill="#cf7272" font-size="10" font-family="serif">&larr; f(x+ct)</text>
+                    <!-- Wave at later time -->
+                    <text x="15" y="210" fill="#6a6a7a" font-size="10" font-family="sans-serif">t=2</text>
+                    <line x1="50" y1="205" x2="370" y2="205" stroke="#2a2a3a" stroke-width="0.5"/>
+                    <path d="M 50 205 Q 80 205, 130 205 Q 180 205, 250 205 Q 300 180, 370 205" fill="none" stroke="#5b8cd4" stroke-width="2"/>
+                    <path d="M 50 205 Q 70 180, 120 205 Q 150 215, 200 205" fill="none" stroke="#cf7272" stroke-width="2"/>
+                    <!-- Vibrating string schematic -->
+                    <rect x="80" y="240" width="240" height="50" rx="4" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+                    <circle cx="80" cy="265" r="4" fill="#6a6a7a"/>
+                    <circle cx="320" cy="265" r="4" fill="#6a6a7a"/>
+                    <path d="M 80 265 Q 140 240, 200 265 Q 260 290, 320 265" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
+                    <text x="200" y="258" text-anchor="middle" fill="#9a9a9a" font-size="9" font-family="sans-serif">vibrating string</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: Wave Equation Deeper Dive -->
+<section>
+    <span class="section-number">07</span>
+    <h2>The Vibrating String Debate</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>D'Alembert vs. Euler</h3>
+            <p>The wave equation triggered one of the most important debates in the history of mathematics. D'Alembert insisted that solutions must be <span class="accent">"continuous"</span> functions expressible by a single analytic formula. Euler argued for a much broader class of <span class="accent-amber">"arbitrary" functions</span>, including those with corners or discontinuities.</p>
+            <p>Daniel Bernoulli added a third voice, proposing that all solutions could be expressed as <span class="accent-purple">superpositions of sinusoidal modes</span> (what we now call Fourier series). D'Alembert and Euler both rejected this as too restrictive.</p>
+            <p>The resolution came only with Fourier (1807) and, rigorously, with Dirichlet (1829). The debate forced mathematicians to define precisely what a "function" is.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">D'Alembert's Position</h4>
+                <p>Only analytic (infinitely differentiable) initial conditions are admissible. The wave equation demands twice-differentiable solutions, so "arbitrary" curves are meaningless.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">Euler's Position</h4>
+                <p>Any curve "freely drawn by the hand" should be a valid initial condition. Mathematics must accommodate physical reality, even if current formalism cannot capture it.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-purple">Bernoulli's Position</h4>
+                <p>All vibrations decompose into harmonics: u(x,t) = Sum(a_n sin(n*pi*x/L) cos(n*pi*c*t/L)). Physical observation supports this &mdash; we hear overtones.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-green">Modern Resolution</h4>
+                <p>All three were partly right. Fourier series converge for broad function classes (Bernoulli). Distributions extend solutions beyond classical functions (Euler). Regularity conditions matter (d'Alembert).</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 -->
+<section>
+    <span class="section-number">08</span>
+    <h2>The Encyclopedie &amp; Convergence Tests</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Encyclopedie</h4>
+            <p>D'Alembert's "Discours preliminaire" (1751) was a manifesto for the Enlightenment. It traced the tree of human knowledge from Bacon through Locke to Newton, presenting reason and empirical science as the path to progress. His 1,500+ articles covered mathematics, mechanics, music, and philosophy.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">D'Alembert's Ratio Test</h4>
+            <p>The ratio test for series convergence: if lim |a_(n+1)/a_n| < 1, the series converges; if > 1, it diverges. This was one of the first systematic convergence criteria, fundamental to real analysis. Every calculus student still learns it.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Fundamental Theorem Attempt</h4>
+            <p>In 1746, d'Alembert gave the first serious attempt to prove the Fundamental Theorem of Algebra: every polynomial has a complex root. His proof had gaps (he assumed continuity of algebraic functions), but the approach was influential. The theorem is sometimes called the d'Alembert-Gauss theorem.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Fluid Mechanics</h4>
+            <p>D'Alembert's paradox (1752) showed that a body moving through an ideal (inviscid, incompressible) fluid experiences zero drag &mdash; contradicting observation. This paradox drove the development of boundary layer theory by Prandtl 150 years later.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">09</span>
+    <h2>The D'Alembert Method</h2>
+    <div class="separator"></div>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Philosophize</h4>
+            <p>Clarify foundational concepts</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-amber">Reduce</h4>
+            <p>Transform to simpler equivalent problems</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Analyze</h4>
+            <p>Apply differential equations</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Critique</h4>
+            <p>Examine validity and limitations</p>
+        </div>
+    </div>
+    <div class="two-col" style="margin-top:0.6em;">
+        <div>
+            <h3>Philosophical Rigor</h3>
+            <p>Unlike Euler, who computed freely and worried about foundations later, d'Alembert insisted on <span class="accent">conceptual clarity first</span>. He questioned the meaning of "force," the nature of functions, and the logical foundations of calculus. This sometimes slowed his output but anticipated 19th-century rigorization.</p>
+        </div>
+        <div>
+            <h3>Reduction to Statics</h3>
+            <p>D'Alembert's signature technique was transforming dynamic problems into static ones. His principle works by introducing fictitious inertial forces that bring a system into virtual equilibrium, eliminating the need to track accelerations directly. This <span class="accent-amber">"statics-first"</span> approach proved more general than Newton's force-based methods.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 11: Connections & Collaborations -->
+<section>
+    <span class="section-number">10</span>
+    <h2>Connections &amp; Collaborations</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+            <!-- Central d'Alembert -->
+            <ellipse cx="350" cy="140" rx="65" ry="25" fill="#161622" stroke="#4ecca3" stroke-width="2.5"/>
+            <text x="350" y="145" text-anchor="middle" fill="#4ecca3" font-size="14" font-family="serif" font-weight="bold">d'Alembert</text>
+            <!-- Diderot -->
+            <ellipse cx="100" cy="60" rx="50" ry="20" fill="none" stroke="#d4a053" stroke-width="1.5"/>
+            <text x="100" y="64" text-anchor="middle" fill="#d4a053" font-size="11" font-family="serif">Diderot</text>
+            <line x1="150" y1="68" x2="285" y2="128" stroke="#d4a053" stroke-width="1.5"/>
+            <text x="200" y="85" fill="#d4a053" font-size="9" font-family="sans-serif">Encyclopedie co-editor</text>
+            <!-- Euler -->
+            <ellipse cx="600" cy="60" rx="45" ry="20" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="600" y="64" text-anchor="middle" fill="#5b8cd4" font-size="11" font-family="serif">Euler</text>
+            <line x1="555" y1="68" x2="415" y2="128" stroke="#5b8cd4" stroke-width="1"/>
+            <text x="500" y="85" fill="#5b8cd4" font-size="9" font-family="sans-serif">rival on strings</text>
+            <!-- Voltaire -->
+            <ellipse cx="100" cy="140" rx="50" ry="20" fill="none" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="100" y="144" text-anchor="middle" fill="#cf7272" font-size="11" font-family="serif">Voltaire</text>
+            <line x1="150" y1="140" x2="285" y2="140" stroke="#cf7272" stroke-width="1" opacity="0.6"/>
+            <text x="215" y="135" fill="#cf7272" font-size="9" font-family="sans-serif">ally &amp; friend</text>
+            <!-- Lagrange -->
+            <ellipse cx="600" cy="140" rx="50" ry="20" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="600" y="144" text-anchor="middle" fill="#4ecca3" font-size="11" font-family="serif">Lagrange</text>
+            <line x1="550" y1="140" x2="415" y2="140" stroke="#4ecca3" stroke-width="1" opacity="0.6"/>
+            <text x="480" y="135" fill="#4ecca3" font-size="9" font-family="sans-serif">influenced</text>
+            <!-- Frederick -->
+            <ellipse cx="100" cy="220" rx="55" ry="20" fill="none" stroke="#9b72cf" stroke-width="1.2"/>
+            <text x="100" y="224" text-anchor="middle" fill="#9b72cf" font-size="11" font-family="serif">Frederick II</text>
+            <line x1="155" y1="215" x2="285" y2="155" stroke="#9b72cf" stroke-width="0.8" opacity="0.5"/>
+            <text x="200" y="195" fill="#9b72cf" font-size="9" font-family="sans-serif">patron (declined)</text>
+            <!-- Julie de Lespinasse -->
+            <ellipse cx="600" cy="220" rx="60" ry="20" fill="none" stroke="#cf7272" stroke-width="1.2"/>
+            <text x="600" y="224" text-anchor="middle" fill="#cf7272" font-size="10" font-family="serif">J. de Lespinasse</text>
+            <line x1="540" y1="215" x2="415" y2="155" stroke="#cf7272" stroke-width="0.8" opacity="0.5"/>
+            <text x="490" y="195" fill="#cf7272" font-size="9" font-family="sans-serif">companion</text>
+        </svg>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.3em;">
+        <div class="card">
+            <h4 class="accent-amber">Diderot &amp; the Encyclopedie</h4>
+            <p>D'Alembert and Diderot formed one of the great intellectual partnerships. D'Alembert brought mathematical precision; Diderot brought passion and breadth. Their Encyclopedie was the Enlightenment's defining achievement.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">The Euler Correspondence</h4>
+            <p>Despite their disagreements over the vibrating string, d'Alembert and Euler maintained a respectful correspondence. Their debate elevated the standards of mathematical argumentation for an entire generation.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 12: Rivalry/Controversy -->
+<section>
+    <span class="section-number">11</span>
+    <h2>Rivalries &amp; Controversies</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>D'Alembert vs. Clairaut</h3>
+            <p>D'Alembert and Clairaut competed bitterly over lunar theory and the precession of the equinoxes. When Clairaut announced his results first, d'Alembert accused him of having seen advance copies of his own work. The dispute grew personal and was never fully resolved.</p>
+            <h3>The Rameau Affair</h3>
+            <p>D'Alembert's <em>Elements de musique</em> (1752) applied mathematical principles to Rameau's harmonic theory. When Rameau objected to d'Alembert's interpretations, a public quarrel erupted that drew in the entire musical establishment of Paris.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em; border-color:var(--accent-rose);">
+                <h4 class="accent-rose">D'Alembert's Paradox</h4>
+                <p>His 1752 result &mdash; that ideal fluids produce zero drag &mdash; was dismissed by practical engineers as absurd. D'Alembert himself recognized the paradox, writing: "I do not see how one can explain the resistance of fluids by theory in a satisfactory manner." The resolution waited 150 years for Prandtl.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">Julie de Lespinasse</h4>
+                <p>D'Alembert's decades-long devotion to Julie was shattered when, after her death in 1776, he discovered her secret love letters to two other men. He was devastated and never fully recovered, dying seven years later.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Academic Politics</h4>
+                <p>As permanent secretary of the Academie Francaise, d'Alembert was accused of manipulating elections to favor philosophes. His influence was real but came at the cost of lasting enmities.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Legacy in Modern Math -->
+<section>
+    <span class="section-number">12</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Partial Differential Equations</h4>
+            <p>D'Alembert's solution of the wave equation inaugurated the theory of PDEs, now central to physics, engineering, and finance. The d'Alembert formula remains the textbook starting point for wave equation courses.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Analytical Mechanics</h4>
+            <p>D'Alembert's principle of virtual work flows directly into Lagrangian and Hamiltonian mechanics. The variational formulation of physics &mdash; from general relativity to quantum field theory &mdash; traces back to his insight.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Convergence Theory</h4>
+            <p>The ratio test is among the most used convergence tests in analysis. It appears in every real analysis and calculus course worldwide, a daily tool for mathematicians, physicists, and engineers.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Function Theory</h4>
+            <p>The vibrating string debate forced the mathematical community to define "function" rigorously, leading through Fourier and Dirichlet to the modern epsilon-delta foundations of analysis.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">D'Alembert-Gauss Theorem</h4>
+            <p>The fundamental theorem of algebra guarantees that every non-constant polynomial has a complex root. D'Alembert's 1746 attempt was the first serious proof, and the theorem bears his name in French mathematical tradition.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Fluid Dynamics</h4>
+            <p>D'Alembert's paradox remains a cornerstone of fluid mechanics education, illustrating the gap between idealized and real fluids, and motivating the study of viscosity and turbulence.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Applications -->
+<section>
+    <span class="section-number">13</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Acoustics &amp; Vibration</h4>
+            <p>The wave equation governs sound propagation in air, vibrations in strings and membranes, and seismic wave analysis. D'Alembert's traveling wave solution is the foundation of acoustical engineering.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Robotics &amp; Multibody Dynamics</h4>
+            <p>D'Alembert's principle of virtual work is the basis of modern computational multibody dynamics. Robot arm control, vehicle suspension design, and biomechanical modeling all use his framework.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Aerodynamics</h4>
+            <p>D'Alembert's paradox directly motivated Prandtl's boundary layer theory (1904), which made modern aerodynamics possible. Every aircraft design accounts for the viscous effects that resolve d'Alembert's paradox.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Signal Processing</h4>
+            <p>The wave equation and its solutions underpin telecommunications, radar, and sonar. Understanding wave propagation, reflection, and superposition began with d'Alembert's 1747 paper.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15: Timeline SVG -->
+<section>
+    <span class="section-number">14</span>
+    <h2>Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 750 340" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50" y1="170" x2="720" y2="170" stroke="#2a2a3a" stroke-width="2"/>
+
+            <line x1="80" y1="160" x2="80" y2="110" stroke="#4ecca3" stroke-width="1.5"/>
+            <circle cx="80" cy="170" r="4" fill="#4ecca3"/>
+            <text x="80" y="102" text-anchor="middle" fill="#4ecca3" font-size="10" font-family="monospace" font-weight="bold">1717</text>
+            <text x="80" y="90" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Born, abandoned</text>
+
+            <line x1="160" y1="180" x2="160" y2="220" stroke="#d4a053" stroke-width="1.5"/>
+            <circle cx="160" cy="170" r="4" fill="#d4a053"/>
+            <text x="160" y="235" text-anchor="middle" fill="#d4a053" font-size="10" font-family="monospace" font-weight="bold">1741</text>
+            <text x="160" y="248" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Academie member</text>
+
+            <line x1="240" y1="160" x2="240" y2="110" stroke="#cf7272" stroke-width="1.5"/>
+            <circle cx="240" cy="170" r="4" fill="#cf7272"/>
+            <text x="240" y="102" text-anchor="middle" fill="#cf7272" font-size="10" font-family="monospace" font-weight="bold">1743</text>
+            <text x="240" y="90" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Traite de dynamique</text>
+
+            <line x1="320" y1="180" x2="320" y2="220" stroke="#5b8cd4" stroke-width="1.5"/>
+            <circle cx="320" cy="170" r="4" fill="#5b8cd4"/>
+            <text x="320" y="235" text-anchor="middle" fill="#5b8cd4" font-size="10" font-family="monospace" font-weight="bold">1747</text>
+            <text x="320" y="248" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Wave equation</text>
+
+            <line x1="400" y1="160" x2="400" y2="110" stroke="#9b72cf" stroke-width="1.5"/>
+            <circle cx="400" cy="170" r="4" fill="#9b72cf"/>
+            <text x="400" y="102" text-anchor="middle" fill="#9b72cf" font-size="10" font-family="monospace" font-weight="bold">1751</text>
+            <text x="400" y="90" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Encyclopedie vol.1</text>
+
+            <line x1="480" y1="180" x2="480" y2="220" stroke="#cf7272" stroke-width="1.5"/>
+            <circle cx="480" cy="170" r="4" fill="#cf7272"/>
+            <text x="480" y="235" text-anchor="middle" fill="#cf7272" font-size="10" font-family="monospace" font-weight="bold">1752</text>
+            <text x="480" y="248" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">D'Alembert paradox</text>
+
+            <line x1="560" y1="160" x2="560" y2="110" stroke="#d4a053" stroke-width="1.5"/>
+            <circle cx="560" cy="170" r="4" fill="#d4a053"/>
+            <text x="560" y="102" text-anchor="middle" fill="#d4a053" font-size="10" font-family="monospace" font-weight="bold">1758</text>
+            <text x="560" y="90" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Leaves Encyclopedie</text>
+
+            <line x1="640" y1="180" x2="640" y2="220" stroke="#4ecca3" stroke-width="1.5"/>
+            <circle cx="640" cy="170" r="4" fill="#4ecca3"/>
+            <text x="640" y="235" text-anchor="middle" fill="#4ecca3" font-size="10" font-family="monospace" font-weight="bold">1772</text>
+            <text x="640" y="248" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Acad. Francaise sec.</text>
+
+            <line x1="700" y1="160" x2="700" y2="110" stroke="#6a6a7a" stroke-width="1.5"/>
+            <circle cx="700" cy="170" r="4" fill="#6a6a7a"/>
+            <text x="700" y="102" text-anchor="middle" fill="#6a6a7a" font-size="10" font-family="monospace" font-weight="bold">1783</text>
+            <text x="700" y="90" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Dies in Paris</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">15</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Jean d'Alembert: Science and the Enlightenment</h4>
+            <p><strong style="color:var(--text-primary)">Thomas Hankins</strong> &mdash; The definitive intellectual biography, covering both d'Alembert's mathematics and his philosophical contributions in rich detail.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Analytical Spirit</h4>
+            <p><strong style="color:var(--text-primary)">R. Grimsley</strong> &mdash; Explores d'Alembert's philosophical writings and his vision of rational inquiry as the foundation for human progress.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">A History of Mechanics</h4>
+            <p><strong style="color:var(--text-primary)">Rene Dugas</strong> &mdash; Excellent treatment of d'Alembert's principle in the broader context of the development of analytical mechanics from Newton to Hamilton.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">The Encyclopedie of Diderot and d'Alembert</h4>
+            <p><strong style="color:var(--text-primary)">Various (collaborative translation)</strong> &mdash; Selected articles now available online at the University of Michigan, including d'Alembert's mathematical and philosophical entries.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="display:flex; align-items:center; justify-content:center; min-height:60vh; flex-direction:column;">
+        <div class="mandala-container">
+            <svg viewBox="0 0 200 200">
+                <path d="M 20 100 Q 50 60, 80 100 Q 110 140, 140 100 Q 170 60, 200 100" fill="none" stroke="#4ecca3" stroke-width="1.5" opacity="0.5"/>
+                <path d="M 20 100 Q 50 80, 80 100 Q 110 120, 140 100 Q 170 80, 200 100" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.3"/>
+                <circle cx="100" cy="100" r="50" fill="none" stroke="#4ecca3" stroke-width="0.5" opacity="0.3"/>
+                <circle cx="100" cy="100" r="35" fill="none" stroke="#4ecca3" stroke-width="0.5" opacity="0.4"/>
+                <text x="100" y="105" text-anchor="middle" fill="#4ecca3" font-size="10" font-family="serif" font-style="italic" opacity="0.7">d'Alembert</text>
+            </svg>
+        </div>
+        <div class="quote-box" style="max-width:70%;">
+            <p>"Just go on ... and faith will soon return."</p>
+            <span class="attribution">&mdash; Jean le Rond d'Alembert, advice to a student struggling with calculus</span>
+        </div>
+        <div class="separator" style="margin-top:1em;"></div>
+        <p style="text-align:center; color:var(--text-muted); font-size:0.42em; margin-top:0.6em;">Jean le Rond d'Alembert (1717&ndash;1783) &mdash; Philosopher-Mathematician of the Enlightenment</p>
+    </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });
+</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

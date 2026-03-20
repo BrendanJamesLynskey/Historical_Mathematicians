@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emmy Noether — Mother of Modern Algebra</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #9b72cf;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 140 140">
+            <defs><linearGradient id="ng1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9b72cf"/><stop offset="100%" stop-color="#7b52af"/></linearGradient></defs>
+            <!-- Symmetry symbol: hexagonal with rotation arrows -->
+            <polygon points="70,15 115,42 115,98 70,125 25,98 25,42" fill="none" stroke="url(#ng1)" stroke-width="1.2" opacity="0.5"/>
+            <polygon points="70,30 100,48 100,92 70,110 40,92 40,48" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.3"/>
+            <circle cx="70" cy="70" r="3" fill="#9b72cf" opacity="0.6"/>
+            <path d="M60,25 A15,15 0 0,1 80,25" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.4"/>
+        </svg>
+    </div>
+    <h1>Emmy Noether</h1>
+    <p class="subtitle">1882 &ndash; 1935 &bull; Mother of Modern Algebra</p>
+    <div class="separator"></div>
+    <p style="max-width:600px;margin:0.5em auto;text-align:center;">The mathematician who revealed the deep connection between symmetry and conservation laws, and transformed algebra from a study of equations into the abstract structural science it is today.</p>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Amalie Emmy Noether was born on <span class="accent">March 23, 1882</span> in Erlangen, Bavaria. Her father Max Noether was a distinguished algebraic geometer at the University of Erlangen. Her mother Ida Kaufmann came from a wealthy Jewish family.</p>
+            <p>Emmy initially trained as a language teacher but turned to mathematics, auditing courses at Erlangen (women could not formally enroll). She earned her doctorate in 1907 under Paul Gordan, writing on computational invariant theory.</p>
+        </div>
+        <div>
+            <p>From 1908 to 1915, she worked unpaid at Erlangen, slowly moving from Gordan's computational style toward the abstract methods of <span class="accent">Hilbert</span> and the Gottingen school.</p>
+            <p>In 1915, Hilbert and Klein invited her to Gottingen to help them with general relativity. The philosophy faculty objected to a woman lecturer; Hilbert retorted: <em>"I do not see that the sex of the candidate is an argument against her admission. After all, we are a university, not a bath house."</em></p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career -->
+<section>
+    <span class="section-number">02</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">1918 &mdash; Noether's Theorem</h4>
+            <p>Published her theorem linking continuous symmetries of a physical system to conservation laws. Every symmetry yields a conserved quantity: time translation gives energy conservation, spatial translation gives momentum, rotational symmetry gives angular momentum.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">1920&ndash;1926 &mdash; Abstract Algebra Revolution</h4>
+            <p>Developed the theory of ideals in commutative rings, introduced the ascending chain condition (Noetherian rings), and reformulated algebraic structures in terms of abstract axioms rather than specific representations.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">1927&ndash;1935 &mdash; Noncommutative Algebra</h4>
+            <p>Extended her work to noncommutative algebras, developing the theory of representations and laying the groundwork for what became homological algebra. Her Gottingen seminar attracted students from around the world.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">1933 &mdash; Exile to America</h4>
+            <p>Dismissed from Gottingen under Nazi anti-Jewish laws. Emigrated to the US and joined Bryn Mawr College. Died unexpectedly in 1935 from complications following surgery, at age 53.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>The Gottingen School</h3>
+            <p>Gottingen in the 1910s&ndash;1930s was the world center of mathematics and physics. Hilbert, Klein, Minkowski, Weyl, Courant, Born, Heisenberg, and many others worked there. Noether arrived to help with Einstein's general relativity and stayed to transform algebra.</p>
+            <p>The "Noether school" at Gottingen became legendary for its collaborative spirit and abstraction-first approach, influencing an entire generation of algebraists.</p>
+        </div>
+        <div>
+            <h3>Algebra Before Noether</h3>
+            <p>Before Noether, "algebra" largely meant solving polynomial equations or computing with specific algebraic objects. Noether shifted the focus to <span class="accent">abstract structures</span>: rings, ideals, modules, and their mappings.</p>
+            <p>This "structural" approach, developed in her landmark papers and propagated through van der Waerden's <em>Moderne Algebra</em> (1930&ndash;31), became the standard language of all modern algebra.</p>
+            <p><span class="tag amber">Gottingen Golden Age</span> <span class="tag">Structural Approach</span> <span class="tag rose">Weimar Republic</span></p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Noether's Theorem + SVG -->
+<section>
+    <span class="section-number">04</span>
+    <h2>Noether's Theorem</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Noether's theorem (1918) states: <span class="accent">Every continuous symmetry of a physical system's action corresponds to a conserved quantity.</span></p>
+            <p>This profound connection between symmetry and conservation is the deepest principle in theoretical physics. It explains <em>why</em> conservation laws exist, not just that they do.</p>
+            <p>The theorem has two parts: the first handles global (finite-dimensional) symmetries; the second handles local (gauge) symmetries and produces identities between the equations of motion, crucial for general relativity and gauge field theories.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 340 300" xmlns="http://www.w3.org/2000/svg">
+                    <text x="170" y="20" fill="#9b72cf" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">Symmetry &harr; Conservation Law</text>
+                    <!-- Symmetry side -->
+                    <rect x="20" y="45" width="130" height="40" rx="6" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1.5"/>
+                    <text x="85" y="69" fill="#9b72cf" font-size="10" text-anchor="middle" font-family="DM Sans">Time Translation</text>
+                    <rect x="20" y="100" width="130" height="40" rx="6" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+                    <text x="85" y="124" fill="#4ecca3" font-size="10" text-anchor="middle" font-family="DM Sans">Space Translation</text>
+                    <rect x="20" y="155" width="130" height="40" rx="6" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <text x="85" y="179" fill="#5b8cd4" font-size="10" text-anchor="middle" font-family="DM Sans">Rotation</text>
+                    <rect x="20" y="210" width="130" height="40" rx="6" fill="rgba(232,184,75,0.1)" stroke="#e8b84b" stroke-width="1.5"/>
+                    <text x="85" y="234" fill="#e8b84b" font-size="10" text-anchor="middle" font-family="DM Sans">Gauge (Phase)</text>
+                    <!-- Arrows -->
+                    <line x1="155" y1="65" x2="185" y2="65" stroke="#9b72cf" stroke-width="1.5" marker-end="url(#arrowN)"/>
+                    <line x1="155" y1="120" x2="185" y2="120" stroke="#4ecca3" stroke-width="1.5" marker-end="url(#arrowN2)"/>
+                    <line x1="155" y1="175" x2="185" y2="175" stroke="#5b8cd4" stroke-width="1.5" marker-end="url(#arrowN3)"/>
+                    <line x1="155" y1="230" x2="185" y2="230" stroke="#e8b84b" stroke-width="1.5" marker-end="url(#arrowN4)"/>
+                    <defs>
+                        <marker id="arrowN" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#9b72cf"/></marker>
+                        <marker id="arrowN2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#4ecca3"/></marker>
+                        <marker id="arrowN3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#5b8cd4"/></marker>
+                        <marker id="arrowN4" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#e8b84b"/></marker>
+                    </defs>
+                    <!-- Conservation side -->
+                    <rect x="190" y="45" width="130" height="40" rx="6" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1.5"/>
+                    <text x="255" y="69" fill="#9b72cf" font-size="10" text-anchor="middle" font-family="DM Sans">Energy</text>
+                    <rect x="190" y="100" width="130" height="40" rx="6" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+                    <text x="255" y="124" fill="#4ecca3" font-size="10" text-anchor="middle" font-family="DM Sans">Momentum</text>
+                    <rect x="190" y="155" width="130" height="40" rx="6" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <text x="255" y="179" fill="#5b8cd4" font-size="10" text-anchor="middle" font-family="DM Sans">Angular Momentum</text>
+                    <rect x="190" y="210" width="130" height="40" rx="6" fill="rgba(232,184,75,0.1)" stroke="#e8b84b" stroke-width="1.5"/>
+                    <text x="255" y="234" fill="#e8b84b" font-size="10" text-anchor="middle" font-family="DM Sans">Electric Charge</text>
+                    <!-- Footer -->
+                    <text x="170" y="280" fill="#6a6a7a" font-size="9" text-anchor="middle" font-family="DM Sans">Each continuous symmetry of the action produces</text>
+                    <text x="170" y="293" fill="#6a6a7a" font-size="9" text-anchor="middle" font-family="DM Sans">a conserved current via Noether's theorem</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: Noether's Theorem Deeper -->
+<section>
+    <span class="section-number">05</span>
+    <h2>Noether's Theorem: Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The First Theorem</h4>
+            <p>If the action integral is invariant under a continuous group of transformations with r parameters, there are r conserved currents. This covers all the classical conservation laws and extends to quantum field theory via Ward identities.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">The Second Theorem</h4>
+            <p>If the action is invariant under a group with arbitrary functions as parameters (infinite-dimensional, like gauge transformations), the Euler-Lagrange equations satisfy identities. In GR, these give the contracted Bianchi identities.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Context: General Relativity</h4>
+            <p>Hilbert and Klein were puzzled by energy conservation in GR (coordinate invariance makes the energy pseudo-tensor). They invited Noether specifically to resolve this. Her second theorem showed the apparent problem arises from the infinite-dimensional gauge symmetry.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Modern Impact</h4>
+            <p>The Standard Model of particle physics is built on gauge symmetries. Every conserved charge (electric, color, weak isospin) corresponds to a gauge symmetry via Noether's theorem. It is arguably the most important theorem in physics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Abstract Algebra + SVG -->
+<section>
+    <span class="section-number">06</span>
+    <h2>Abstract Algebra &amp; Noetherian Rings</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Noether's 1921 paper "Idealtheorie in Ringbereichen" introduced the <span class="accent">ascending chain condition</span> (ACC): every ascending chain of ideals stabilizes. Rings satisfying this are called <span class="accent">Noetherian</span>.</p>
+            <p>She proved that in a Noetherian ring, every ideal is finitely generated, and every ideal has a primary decomposition (the ring-theoretic analogue of unique factorization).</p>
+            <p>This axiomatic approach replaced Dedekind's concrete number rings with an abstract framework applicable across all of algebra, geometry, and number theory.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+                    <text x="160" y="20" fill="#9b72cf" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">Ascending Chain Condition</text>
+                    <!-- Chain of ideals -->
+                    <rect x="80" y="220" width="160" height="30" rx="4" fill="rgba(155,114,207,0.08)" stroke="#9b72cf" stroke-width="1"/>
+                    <text x="160" y="239" fill="#9b72cf" font-size="10" text-anchor="middle" font-family="JetBrains Mono">I1</text>
+                    <rect x="70" y="175" width="180" height="30" rx="4" fill="rgba(155,114,207,0.12)" stroke="#9b72cf" stroke-width="1"/>
+                    <text x="160" y="194" fill="#9b72cf" font-size="10" text-anchor="middle" font-family="JetBrains Mono">I2 (contains I1)</text>
+                    <rect x="60" y="130" width="200" height="30" rx="4" fill="rgba(155,114,207,0.16)" stroke="#9b72cf" stroke-width="1.2"/>
+                    <text x="160" y="149" fill="#9b72cf" font-size="10" text-anchor="middle" font-family="JetBrains Mono">I3 (contains I2)</text>
+                    <!-- Dots -->
+                    <text x="160" y="120" fill="#6a6a7a" font-size="14" text-anchor="middle">...</text>
+                    <!-- Stabilized -->
+                    <rect x="50" y="75" width="220" height="30" rx="4" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="2"/>
+                    <text x="160" y="94" fill="#4ecca3" font-size="10" text-anchor="middle" font-family="JetBrains Mono">In = In+1 = ... (stabilizes!)</text>
+                    <!-- Arrow -->
+                    <text x="30" y="155" fill="#e8b84b" font-size="20">&uarr;</text>
+                    <text x="15" y="175" fill="#e8b84b" font-size="8" font-family="DM Sans" transform="rotate(-90,15,175)">ascending</text>
+                    <!-- Label -->
+                    <text x="160" y="270" fill="#6a6a7a" font-size="9" text-anchor="middle" font-family="DM Sans">Every ascending chain of ideals must terminate</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: Abstract Algebra Deeper -->
+<section>
+    <span class="section-number">07</span>
+    <h2>Abstract Algebra: Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Primary Decomposition</h4>
+            <p>Noether proved that in a Noetherian ring, every ideal can be expressed as an intersection of primary ideals. This generalized the Lasker-Macaulay theorem from polynomial rings to abstract rings, unifying number theory and algebraic geometry.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Homomorphism Theorems</h4>
+            <p>The isomorphism theorems for rings, groups, and modules that every algebra student learns were formulated in their modern abstract form by Noether. She emphasized that morphisms (structure-preserving maps) are as important as the structures themselves.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Representation Theory</h4>
+            <p>Her work on noncommutative algebras and modules over them laid the foundation for representation theory. The connection between group representations and module theory (over the group ring) was her insight.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Influence on Algebraic Geometry</h4>
+            <p>Noether's ideal-theoretic methods directly influenced the algebraic geometry of Zariski and eventually Grothendieck's scheme theory. The "Noetherian hypothesis" is central to modern algebraic geometry.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9: Core #3 -->
+<section>
+    <span class="section-number">08</span>
+    <h2>Homological Algebra &amp; the Noether Legacy</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Noether's Vision of Homology</h3>
+            <p>In the late 1920s, Noether attended Hopf and Alexandrov's topology lectures and immediately saw that homology groups should be treated as <span class="accent">algebraic objects in their own right</span>, not merely as numerical invariants (Betti numbers).</p>
+            <p>This insight, emphasizing the group structure and the maps between them, was the seed of <span class="accent">homological algebra</span>: the study of functors, exact sequences, and derived categories that pervades modern mathematics.</p>
+        </div>
+        <div>
+            <h3>The Noether School</h3>
+            <p>Her students and intellectual descendants include van der Waerden, Artin, Hasse, Krull, Chevalley, Eilenberg, and Mac Lane. The textbook <em>Moderne Algebra</em> by van der Waerden (based on her and Artin's lectures) defined the subject for decades.</p>
+            <p>Through Eilenberg-Mac Lane's category theory and Grothendieck's scheme theory, Noether's abstract structural approach became the dominant paradigm of 20th-century mathematics.</p>
+            <p><span class="tag">Noetherian Rings</span> <span class="tag green">Homological Algebra</span> <span class="tag blue">Category Theory</span></p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">09</span>
+    <h2>The Method</h2>
+    <div class="separator"></div>
+    <p style="max-width:85%;margin:0 auto 0.5em auto;">Noether's approach was characterized by relentless abstraction: stripping away inessential details to reveal the structural core.</p>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Identify Structure</h4>
+            <p>What algebraic structure governs the problem?</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Axiomatize</h4>
+            <p>State minimal axioms capturing the essential properties</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Prove Generally</h4>
+            <p>Derive consequences from axioms alone</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-blue">Apply Widely</h4>
+            <p>Instantiate in number theory, geometry, physics...</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>Her lectures were famously intense, delivered at breakneck speed with maximal abstraction. "It's all already in Noether" became a common refrain among algebraists.</p>
+    </div>
+</section>
+
+<!-- Slide 11: Connections -->
+<section>
+    <span class="section-number">10</span>
+    <h2>Connections &amp; Collaborations</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="300" cy="140" r="30" fill="rgba(155,114,207,0.15)" stroke="#9b72cf" stroke-width="2"/>
+            <text x="300" y="137" fill="#9b72cf" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">Emmy</text>
+            <text x="300" y="149" fill="#9b72cf" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">Noether</text>
+
+            <circle cx="120" cy="70" r="24" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="120" y="67" fill="#5b8cd4" font-size="8" text-anchor="middle" font-family="DM Sans">David</text>
+            <text x="120" y="78" fill="#5b8cd4" font-size="8" text-anchor="middle" font-family="DM Sans">Hilbert</text>
+            <line x1="145" y1="82" x2="272" y2="128" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+            <text x="180" y="90" fill="#6a6a7a" font-size="7" font-family="DM Sans">Champion & host</text>
+
+            <circle cx="480" cy="70" r="24" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="480" y="67" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="DM Sans">B.L. van der</text>
+            <text x="480" y="78" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="DM Sans">Waerden</text>
+            <line x1="456" y1="82" x2="328" y2="128" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+            <text x="405" y="90" fill="#6a6a7a" font-size="7" font-family="DM Sans">Student & propagator</text>
+
+            <circle cx="120" cy="210" r="24" fill="rgba(232,184,75,0.1)" stroke="#e8b84b" stroke-width="1.5"/>
+            <text x="120" y="207" fill="#e8b84b" font-size="8" text-anchor="middle" font-family="DM Sans">Hermann</text>
+            <text x="120" y="218" fill="#e8b84b" font-size="8" text-anchor="middle" font-family="DM Sans">Weyl</text>
+            <line x1="145" y1="200" x2="272" y2="152" stroke="#e8b84b" stroke-width="1" opacity="0.5"/>
+            <text x="180" y="195" fill="#6a6a7a" font-size="7" font-family="DM Sans">Colleague & eulogist</text>
+
+            <circle cx="480" cy="210" r="24" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="480" y="207" fill="#cf7272" font-size="8" text-anchor="middle" font-family="DM Sans">Pavel</text>
+            <text x="480" y="218" fill="#cf7272" font-size="8" text-anchor="middle" font-family="DM Sans">Alexandrov</text>
+            <line x1="456" y1="200" x2="328" y2="152" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+            <text x="400" y="195" fill="#6a6a7a" font-size="7" font-family="DM Sans">Close friend</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 12: Struggles -->
+<section>
+    <span class="section-number">11</span>
+    <h2>Struggles &amp; Discrimination</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent-rose">Gender Discrimination</h4>
+            <p>Despite being the most important algebraist of her era, Noether was never given a proper professorship. At Gottingen, she lectured under Hilbert's name for years. Her official position was as an unofficial, unpaid "associate" for most of her career.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Nazi Persecution</h4>
+            <p>In April 1933, the Law for the Restoration of the Professional Civil Service dismissed Jewish academics. Noether was among the first expelled from Gottingen. She emigrated to the US, taking a position at Bryn Mawr College.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Unrecognized Genius</h4>
+            <p>She was repeatedly passed over for honors. Even sympathetic colleagues like Weyl patronized her. It was only after her death that the mathematical world fully recognized the depth and breadth of her contributions.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Einstein's Tribute</h4>
+            <p>In a letter to the New York Times after her death, Einstein wrote: "In the judgment of the most competent living mathematicians, Fraulein Noether was the most significant creative mathematical genius thus far produced since the higher education of women began."</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Legacy -->
+<section>
+    <span class="section-number">12</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <ul>
+                <li><span class="accent">Noether's theorem</span> is the foundation of modern theoretical physics, from the Standard Model to string theory</li>
+                <li>The concept of <span class="accent">Noetherian rings</span> is ubiquitous in commutative algebra and algebraic geometry</li>
+                <li>Her abstract structural approach defined <span class="accent">modern algebra</span> as a discipline</li>
+                <li>Homological algebra, category theory, and topos theory trace back to her insights on homology</li>
+            </ul>
+        </div>
+        <div>
+            <ul>
+                <li><span class="accent">Algebraic geometry</span> from Zariski through Grothendieck relies on Noetherian hypotheses</li>
+                <li>Her emphasis on morphisms over objects anticipated <span class="accent">category theory</span></li>
+                <li>Every physics student learns her theorem; every algebra student learns her rings</li>
+                <li>The <span class="accent">Emmy Noether Programme</span> (German Research Foundation) supports outstanding women researchers</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Applications -->
+<section>
+    <span class="section-number">13</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Particle Physics</h4>
+            <p>The entire Standard Model is built on gauge symmetries. Every conserved quantum number (charge, color, lepton number) arises from Noether's theorem applied to gauge invariance.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">General Relativity</h4>
+            <p>Noether's second theorem explains why energy conservation in GR is subtle (diffeomorphism invariance). The ADM formalism and quasi-local mass definitions rely on her insights.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Cryptography</h4>
+            <p>Ring theory and ideal theory (Noetherian rings over finite fields) underpin algebraic coding theory and lattice-based cryptography, including post-quantum cryptographic schemes.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Condensed Matter</h4>
+            <p>Symmetry-breaking (the failure of a Noether symmetry) explains phase transitions, superconductivity, and the Higgs mechanism in condensed matter and particle physics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Computational Algebra</h4>
+            <p>Grobner basis algorithms in computer algebra systems rely on the Noetherian property of polynomial rings (Hilbert's basis theorem, refined by Noether's methods).</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Robotics & Control</h4>
+            <p>Conservation laws derived from Noether's theorem constrain the dynamics of mechanical systems, enabling efficient control algorithms for robotic arms and spacecraft.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15: Timeline -->
+<section>
+    <span class="section-number">14</span>
+    <h2>Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50" y1="160" x2="650" y2="160" stroke="#2a2a3a" stroke-width="2"/>
+
+            <circle cx="80" cy="160" r="5" fill="#9b72cf"/>
+            <text x="80" y="145" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1882</text>
+            <text x="80" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Born in</text>
+            <text x="80" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Erlangen</text>
+
+            <circle cx="185" cy="160" r="5" fill="#4ecca3"/>
+            <text x="185" y="145" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1907</text>
+            <text x="185" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Doctorate</text>
+
+            <circle cx="285" cy="160" r="5" fill="#e8b84b"/>
+            <text x="285" y="145" fill="#e8b84b" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1918</text>
+            <text x="285" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Noether's</text>
+            <text x="285" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">theorem</text>
+
+            <circle cx="385" cy="160" r="5" fill="#5b8cd4"/>
+            <text x="385" y="145" fill="#5b8cd4" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1921</text>
+            <text x="385" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Idealtheorie</text>
+            <text x="385" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">(Noetherian rings)</text>
+
+            <circle cx="490" cy="160" r="5" fill="#cf7272"/>
+            <text x="490" y="145" fill="#cf7272" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1933</text>
+            <text x="490" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Exiled by</text>
+            <text x="490" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Nazi regime</text>
+
+            <circle cx="590" cy="160" r="5" fill="#6a6a7a"/>
+            <text x="590" y="145" fill="#6a6a7a" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1935</text>
+            <text x="590" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Dies at</text>
+            <text x="590" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Bryn Mawr</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 16: Reading -->
+<section>
+    <span class="section-number">15</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Emmy Noether: A Tribute to Her Life and Work</h4>
+            <p>James Brewer & Martha Smith, eds. (1981). A collection of essays on Noether's mathematics and life by leading algebraists.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Emmy Noether's Wonderful Theorem</h4>
+            <p>Dwight Neuenschwander (2010). An accessible account of Noether's theorem aimed at physics students, with historical context and modern applications.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Moderne Algebra</h4>
+            <p>B.L. van der Waerden (1930). The textbook that codified Noether's abstract approach for a generation. Still worth reading for its clarity and historical importance.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Emmy Noether: The Mother of Modern Algebra</h4>
+            <p>M.B.W. Tent (2008). A biography aimed at a general audience, covering her life in Erlangen, Gottingen, and the US.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Quote -->
+<section>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;">
+        <div class="mandala-container">
+            <svg viewBox="0 0 140 140">
+                <polygon points="70,15 115,42 115,98 70,125 25,98 25,42" fill="none" stroke="#9b72cf" stroke-width="0.5" opacity="0.3"/>
+                <polygon points="70,30 100,48 100,92 70,110 40,92 40,48" fill="none" stroke="#9b72cf" stroke-width="0.5" opacity="0.3"/>
+                <circle cx="70" cy="70" r="4" fill="#9b72cf" opacity="0.5"/>
+            </svg>
+        </div>
+        <div class="quote-box" style="max-width:70%;">
+            <p>"In the judgment of the most competent living mathematicians, Fraulein Noether was the most significant creative mathematical genius thus far produced since the higher education of women began."</p>
+            <span class="attribution">&mdash; Albert Einstein, New York Times, May 4, 1935</span>
+        </div>
+        <div class="separator" style="margin-top:1em;"></div>
+        <p style="color:var(--text-muted);font-size:0.38em;margin-top:0.5em;">1882 &ndash; 1935</p>
+    </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

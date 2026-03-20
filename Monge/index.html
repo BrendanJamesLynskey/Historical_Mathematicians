@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaspard Monge — Father of Descriptive Geometry</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #c97b4b;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <!-- Projection lines motif -->
+            <rect x="30" y="30" width="60" height="60" fill="none" stroke="#c97b4b" stroke-width="1" opacity="0.5"/>
+            <rect x="80" y="80" width="60" height="60" fill="none" stroke="#c97b4b" stroke-width="1" opacity="0.5"/>
+            <line x1="30" y1="30" x2="80" y2="80" stroke="#c97b4b" stroke-width="0.8" opacity="0.3" stroke-dasharray="3,3"/>
+            <line x1="90" y1="30" x2="140" y2="80" stroke="#c97b4b" stroke-width="0.8" opacity="0.3" stroke-dasharray="3,3"/>
+            <line x1="30" y1="90" x2="80" y2="140" stroke="#c97b4b" stroke-width="0.8" opacity="0.3" stroke-dasharray="3,3"/>
+            <line x1="90" y1="90" x2="140" y2="140" stroke="#c97b4b" stroke-width="0.8" opacity="0.3" stroke-dasharray="3,3"/>
+            <polygon points="100,40 130,70 100,100 70,70" fill="none" stroke="#c97b4b" stroke-width="1.5" opacity="0.6"/>
+        </svg>
+    </div>
+    <h1>Gaspard Monge</h1>
+    <p class="subtitle">1746 &ndash; 1818</p>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:600px; margin:0.5em auto;">Father of descriptive geometry and differential geometry of surfaces &mdash; who founded the &Eacute;cole Polytechnique and shaped modern engineering education</p>
+    <div style="margin-top:0.8em;">
+        <span class="tag amber">Descriptive Geometry</span>
+        <span class="tag green">Differential Geometry</span>
+        <span class="tag rose">&Eacute;cole Polytechnique</span>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">01 &mdash; ORIGINS</span>
+    <h2>Early Life &amp; Education</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <ul>
+                <li>Born May 9, 1746, in <strong class="accent">Beaune</strong>, Burgundy, son of a modest merchant and knife-grinder</li>
+                <li>Showed early brilliance; at age 14, built a fire engine from plans he designed himself</li>
+                <li>Attended the military school at M&eacute;zi&egrave;res, where he was initially restricted to surveying and draughtsmanship (not the "noble" curriculum)</li>
+                <li>Solved a fortification design problem using geometric projection rather than tedious arithmetic &mdash; a method so effective it was <strong>classified as a military secret</strong> for 15 years</li>
+                <li>This geometric method became the foundation of <strong>descriptive geometry</strong></li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent">The Military Secret</h4>
+                <p>The problem was to determine defilade positions for a fortress &mdash; which points are shielded from enemy fire. Traditional methods took days of calculation. Monge's geometric solution was so fast that his superiors initially disbelieved it, then classified it to prevent enemy use. He couldn't publish his methods for 15 years.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">02 &mdash; CAREER</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Professor at M&eacute;zi&egrave;res (1769&ndash;84)</h4>
+            <p>Taught at the Royal Military School, developing descriptive geometry and differential geometry of surfaces. His lectures attracted students from across Europe.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">&Eacute;cole Polytechnique (1794)</h4>
+            <p>Co-founded France's premier engineering school. As its first director, Monge designed the curriculum combining mathematics, physics, and hands-on engineering &mdash; a model copied worldwide.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">The Egyptian Campaign (1798)</h4>
+            <p>Accompanied Napoleon to Egypt as one of 167 savants. Helped found the Institut d'&Eacute;gypte and organized the scientific survey that produced the <em>Description de l'&Eacute;gypte</em>.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">G&eacute;om&eacute;trie Descriptive (1799)</h4>
+            <p>Finally published his methods after the military classification was lifted by the Revolution. This became the standard textbook for engineering education throughout the 19th century.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Engineering Mathematics c. 1770</h3>
+            <ul>
+                <li>Fortress design was the high technology of the age, requiring precise three-dimensional reasoning</li>
+                <li>Engineers communicated designs through <strong>plans</strong> (top views) and <strong>elevations</strong> (front/side views), but no systematic theory connected them</li>
+                <li>Euler's differential geometry was purely analytical; engineers needed visual, constructive methods</li>
+                <li>The gap between abstract mathematics and practical engineering was enormous</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Revolutionary Science</h3>
+            <ul>
+                <li>The French Revolution created unprecedented opportunities for scientific reorganization</li>
+                <li>Old aristocratic institutions were swept away; new meritocratic schools took their place</li>
+                <li>The &Eacute;cole Polytechnique became the template for technical education worldwide</li>
+                <li>Monge's vision: every engineer should think both analytically <em>and</em> geometrically</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Descriptive Geometry -->
+<section>
+    <span class="section-number">04 &mdash; DESCRIPTIVE GEOMETRY</span>
+    <h2>Descriptive Geometry</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>Descriptive geometry represents <strong class="accent">three-dimensional objects</strong> on a two-dimensional surface using systematic orthogonal projections.</p>
+            <ul>
+                <li><strong>Plan view:</strong> projection onto the horizontal plane (looking down)</li>
+                <li><strong>Elevation:</strong> projection onto the vertical plane (looking from front)</li>
+                <li>A <strong>fold line</strong> connects the two views, allowing exact 3D reconstruction</li>
+                <li>Any geometric problem in 3D can be solved by operations in these two views</li>
+                <li>Monge showed how to find intersections, tangent planes, and true shapes using only straightedge and compass</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 380 320" style="width:100%;">
+                <text x="190" y="18" fill="#c97b4b" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">Plan and Elevation Projections</text>
+                <!-- Ground line (fold line) -->
+                <line x1="30" y1="170" x2="360" y2="170" stroke="#c97b4b" stroke-width="2"/>
+                <text x="370" y="174" fill="#c97b4b" font-size="9" font-family="DM Sans">GL</text>
+                <!-- Plan view (below) -->
+                <text x="50" y="195" fill="#6a6a7a" font-size="9" font-family="DM Sans">PLAN (top view)</text>
+                <rect x="120" y="200" width="80" height="60" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
+                <circle cx="240" cy="240" r="30" fill="none" stroke="#d4a053" stroke-width="1.5"/>
+                <!-- Elevation (above) -->
+                <text x="50" y="45" fill="#6a6a7a" font-size="9" font-family="DM Sans">ELEVATION (front view)</text>
+                <rect x="120" y="60" width="80" height="100" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
+                <circle cx="240" cy="120" r="30" fill="none" stroke="#d4a053" stroke-width="1.5"/>
+                <!-- Projection lines -->
+                <line x1="120" y1="170" x2="120" y2="200" stroke="#c97b4b" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.5"/>
+                <line x1="200" y1="170" x2="200" y2="200" stroke="#c97b4b" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.5"/>
+                <line x1="120" y1="170" x2="120" y2="160" stroke="#c97b4b" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.5"/>
+                <line x1="200" y1="170" x2="200" y2="160" stroke="#c97b4b" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.5"/>
+                <line x1="240" y1="170" x2="240" y2="210" stroke="#c97b4b" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.5"/>
+                <line x1="240" y1="170" x2="240" y2="150" stroke="#c97b4b" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.5"/>
+                <!-- 3D suggestion -->
+                <text x="160" y="310" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">Two 2D views encode full 3D information</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">05 &mdash; APPLICATIONS OF DG</span>
+    <h2>Descriptive Geometry in Practice</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Fortress Design</h4>
+            <p>Determining which positions are hidden from enemy fire (defilade), computing angles of walls, and optimizing defensive geometry &mdash; the original application.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Stone Cutting</h4>
+            <p>Determining the exact shape of each stone in an arch, vault, or dome. Monge formalized stereotomy (the art of cutting stone) into a geometric science.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Machine Design</h4>
+            <p>Representing gears, cams, and mechanisms in precise 2D views. This became the basis for all engineering drawing until the advent of CAD software.</p>
+        </div>
+    </div>
+    <div class="quote-box" style="margin-top:0.5em;">
+        <p>"Descriptive geometry has two objects: first, to give methods for representing on a sheet of drawing paper which has only two dimensions all solids of nature which have three; second, to teach how to recognize from an exact description the forms of solids and to deduce all truths which result from their forms."</p>
+        <span class="attribution">&mdash; Monge, G&eacute;om&eacute;trie Descriptive (1799)</span>
+    </div>
+</section>
+
+<!-- Slide 7: Differential Geometry -->
+<section>
+    <span class="section-number">06 &mdash; SURFACES</span>
+    <h2>Differential Geometry of Surfaces</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>Monge pioneered the study of <strong class="accent">curved surfaces</strong> using calculus, laying groundwork for Gauss and Riemann.</p>
+            <ul>
+                <li>Classified surfaces by the type of curves that generate them (<strong>ruled surfaces</strong>, surfaces of revolution, etc.)</li>
+                <li>Studied <strong>lines of curvature</strong> &mdash; curves on a surface where the normal curvature is extremal</li>
+                <li>Introduced the concept of <strong>developable surfaces</strong> &mdash; surfaces that can be flattened without stretching</li>
+                <li>His student Dupin extended these ideas to triply orthogonal coordinate systems</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 350 280" style="width:100%;">
+                <text x="175" y="18" fill="#c97b4b" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">Lines of Curvature on a Surface</text>
+                <!-- Surface (torus-like) -->
+                <ellipse cx="175" cy="140" rx="140" ry="70" fill="none" stroke="#6a6a7a" stroke-width="1"/>
+                <ellipse cx="175" cy="140" rx="140" ry="70" fill="none" stroke="#6a6a7a" stroke-width="0.5" transform="translate(0,-20)"/>
+                <!-- Lines of curvature - one family -->
+                <ellipse cx="175" cy="130" rx="30" ry="60" fill="none" stroke="#c97b4b" stroke-width="1.5" opacity="0.7"/>
+                <ellipse cx="175" cy="130" rx="70" ry="65" fill="none" stroke="#c97b4b" stroke-width="1.5" opacity="0.5"/>
+                <ellipse cx="175" cy="130" rx="110" ry="68" fill="none" stroke="#c97b4b" stroke-width="1.5" opacity="0.3"/>
+                <!-- Lines of curvature - other family -->
+                <path d="M60,130 Q100,90 175,85 Q250,80 290,130" fill="none" stroke="#4ecca3" stroke-width="1.5" opacity="0.6"/>
+                <path d="M45,145 Q100,120 175,115 Q250,110 305,145" fill="none" stroke="#4ecca3" stroke-width="1.5" opacity="0.5"/>
+                <path d="M40,160 Q100,145 175,140 Q250,135 310,160" fill="none" stroke="#4ecca3" stroke-width="1.5" opacity="0.4"/>
+                <!-- Normal vector -->
+                <line x1="175" y1="85" x2="175" y2="35" stroke="#cf7272" stroke-width="1.5"/>
+                <polygon points="175,35 171,45 179,45" fill="#cf7272"/>
+                <text x="185" y="40" fill="#cf7272" font-size="9" font-family="DM Sans">normal</text>
+                <!-- Labels -->
+                <text x="50" y="260" fill="#c97b4b" font-size="9" font-family="DM Sans">Meridian curves (one family)</text>
+                <text x="50" y="275" fill="#4ecca3" font-size="9" font-family="DM Sans">Parallel curves (other family)</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">07 &mdash; MONGE'S THEOREM</span>
+    <h2>Monge's Theorem &amp; Related Results</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p><strong class="accent">Monge's Theorem:</strong> For any three circles of different radii in the plane, the three pairs of external tangent lines meet in three collinear points.</p>
+            <ul>
+                <li>An elegant result in projective geometry that connects three circles through their external centres of similitude</li>
+                <li>Generalizes to higher dimensions and has applications in computational geometry</li>
+                <li>Monge also studied the <strong>Monge-Amp&egrave;re equation</strong>, a fully nonlinear PDE arising in differential geometry and optimal transport</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 300 260" style="width:100%;">
+                <!-- Three circles -->
+                <circle cx="80" cy="160" r="45" fill="none" stroke="#6a6a7a" stroke-width="1.5"/>
+                <circle cx="200" cy="140" r="30" fill="none" stroke="#6a6a7a" stroke-width="1.5"/>
+                <circle cx="160" cy="60" r="20" fill="none" stroke="#6a6a7a" stroke-width="1.5"/>
+                <text x="80" y="165" fill="#6a6a7a" font-size="9" text-anchor="middle" font-family="DM Sans">C1</text>
+                <text x="200" y="145" fill="#6a6a7a" font-size="9" text-anchor="middle" font-family="DM Sans">C2</text>
+                <text x="160" y="65" fill="#6a6a7a" font-size="9" text-anchor="middle" font-family="DM Sans">C3</text>
+                <!-- External tangent intersection points -->
+                <circle cx="145" cy="200" r="4" fill="#c97b4b"/>
+                <circle cx="260" cy="95" r="4" fill="#c97b4b"/>
+                <circle cx="115" cy="20" r="4" fill="#c97b4b"/>
+                <!-- Line through all three -->
+                <line x1="90" y1="230" x2="280" y2="75" stroke="#c97b4b" stroke-width="2" opacity="0.7"/>
+                <text x="285" y="72" fill="#c97b4b" font-size="9" font-family="DM Sans" font-weight="700">collinear!</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">08 &mdash; OPTIMAL TRANSPORT</span>
+    <h2>Monge's Transport Problem</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Original Problem (1781)</h4>
+            <p>"Given piles of soil at various locations, and holes to fill at other locations, find the optimal way to move soil from piles to holes, minimizing total transport cost." This is the <em>Monge optimal transport problem</em>.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Modern Revival</h4>
+            <p>Kantorovich generalized this in 1942, earning a Nobel Prize in Economics (1975). The Monge-Kantorovich problem is now central to machine learning (Wasserstein distances), economics, and image processing.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Fields Medal (2018)</h4>
+            <p>Alessio Figalli won the Fields Medal partly for work on optimal transport regularity &mdash; problems descending directly from Monge's 1781 formulation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Wasserstein Distance</h4>
+            <p>The "Earth Mover's Distance" used in generative adversarial networks (GANs) and distribution comparison is precisely the solution to Monge's optimal transport problem.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>Monge's Mathematical Method</h2>
+    <div class="separator"></div>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Visualize</h4>
+            <p>Start with a geometric picture of the 3D problem</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-amber">Project</h4>
+            <p>Reduce to 2D through orthogonal projection</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Construct</h4>
+            <p>Solve in 2D using straightedge and compass</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Lift</h4>
+            <p>Reconstruct the 3D solution from the 2D answer</p>
+        </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.5em;">
+        <div class="card">
+            <h4 class="accent-blue">The Visual Thinker</h4>
+            <p>Monge was legendary for his ability to "see" in three dimensions. He could rotate objects mentally and find intersections of surfaces that others needed hours of computation to determine.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Bridge Between Theory and Practice</h4>
+            <p>Unlike most 18th-century mathematicians, Monge valued practical application as much as theoretical elegance. His method was designed to be usable by engineers, not just mathematicians.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">10 &mdash; NETWORK</span>
+    <h2>Connections &amp; Influence</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 650 260" style="width:100%;">
+            <circle cx="325" cy="130" r="38" fill="none" stroke="#c97b4b" stroke-width="2"/>
+            <text x="325" y="126" fill="#c97b4b" font-size="11" font-family="Playfair Display" text-anchor="middle" font-weight="700">Monge</text>
+            <text x="325" y="142" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">1746-1818</text>
+            <circle cx="90" cy="80" r="28" fill="none" stroke="#9b72cf" stroke-width="1.2"/>
+            <text x="90" y="78" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Euler</text>
+            <line x1="118" y1="85" x2="289" y2="120" stroke="#9b72cf" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="90" cy="190" r="28" fill="none" stroke="#9b72cf" stroke-width="1.2"/>
+            <text x="90" y="188" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Lagrange</text>
+            <line x1="118" y1="185" x2="290" y2="140" stroke="#9b72cf" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="50" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="48" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Fourier</text>
+            <text x="560" y="60" fill="#6a6a7a" font-size="7" text-anchor="middle">student</text>
+            <line x1="362" y1="118" x2="532" y2="55" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="130" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="128" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Dupin</text>
+            <text x="560" y="140" fill="#6a6a7a" font-size="7" text-anchor="middle">student</text>
+            <line x1="363" y1="130" x2="532" y2="130" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="210" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="208" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Gauss</text>
+            <text x="560" y="220" fill="#6a6a7a" font-size="7" text-anchor="middle">extended work</text>
+            <line x1="358" y1="148" x2="532" y2="205" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+        </svg>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">11 &mdash; FALL FROM GRACE</span>
+    <h2>Devotion to Napoleon &amp; Disgrace</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Monge was one of Napoleon's most devoted supporters &mdash; a loyalty that cost him everything after Waterloo.</p>
+            <ul>
+                <li>Accompanied Napoleon to Egypt (1798), Italy, and throughout the early campaigns</li>
+                <li>Made a Count of Pelusium and Senator by Napoleon</li>
+                <li>After Waterloo (1815), the Bourbon restoration <strong>stripped him of all honours</strong></li>
+                <li>Expelled from the <strong>Acad&eacute;mie des Sciences</strong> (the only member ever expelled)</li>
+                <li>He was broken by this; his health declined rapidly</li>
+                <li>Died on July 28, 1818. His students were forbidden from attending the funeral by the royalist government</li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent-rose">The Forbidden Funeral</h4>
+                <p>When Monge died, the government of Louis XVIII banned students of the &Eacute;cole Polytechnique from attending his funeral, fearing a political demonstration. The students defied the order, attending en masse in one of the first student protests in French history.</p>
+            </div>
+            <div class="quote-box" style="margin-top:0.4em;">
+                <p>"The students of the Polytechnique will always honour the memory of their founder."</p>
+                <span class="attribution">&mdash; Student declaration at Monge's funeral, 1818</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">12 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Engineering Drawing &amp; CAD</h4>
+            <p>Descriptive geometry was the foundation of all engineering drawing for 200 years. Modern CAD software (AutoCAD, SolidWorks) implements Monge's projection methods digitally.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Differential Geometry</h4>
+            <p>His study of surfaces directly inspired Gauss's <em>Disquisitiones generales circa superficies curvas</em> (1827) and ultimately Riemann's generalization to arbitrary dimensions &mdash; the geometry of general relativity.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Optimal Transport</h4>
+            <p>The Monge-Kantorovich problem is experiencing a renaissance in machine learning (Wasserstein GANs), economics, and mathematical physics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Engineering Education</h4>
+            <p>The &Eacute;cole Polytechnique model &mdash; rigorous mathematics + science + engineering practice &mdash; was copied by West Point, ETH Zurich, and technical universities worldwide.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">13 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">CAD/CAM</h4>
+            <p>All modern computer-aided design descends from Monge's systematic projection methods.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Architecture</h4>
+            <p>Complex roof intersections, vault geometry, and shell structures rely on descriptive geometry principles.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Machine Learning</h4>
+            <p>Wasserstein distances (optimal transport) are used in GANs, domain adaptation, and distribution matching.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Computer Vision</h4>
+            <p>Multi-view geometry and 3D reconstruction from 2D images use projective methods rooted in descriptive geometry.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">General Relativity</h4>
+            <p>The differential geometry of curved surfaces, pioneered by Monge, generalized to spacetime by Einstein.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">3D Printing</h4>
+            <p>Slicing 3D models into 2D layers for additive manufacturing is fundamentally descriptive geometry.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">14 &mdash; TIMELINE</span>
+    <h2>Life Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container" style="max-width:90%;">
+        <svg viewBox="0 0 700 110" style="width:100%;">
+            <line x1="20" y1="55" x2="680" y2="55" stroke="#2a2a3a" stroke-width="2"/>
+            <circle cx="50" cy="55" r="4" fill="#c97b4b"/>
+            <text x="50" y="40" fill="#c97b4b" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1746</text>
+            <text x="50" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Born Beaune</text>
+            <circle cx="150" cy="55" r="4" fill="#d4a053"/>
+            <text x="150" y="40" fill="#d4a053" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1764</text>
+            <text x="150" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Defilade solution</text>
+            <circle cx="280" cy="55" r="5" fill="#c97b4b"/>
+            <text x="280" y="40" fill="#c97b4b" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1794</text>
+            <text x="280" y="72" fill="#c97b4b" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">&Eacute;cole Poly.</text>
+            <text x="280" y="82" fill="#c97b4b" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">founded</text>
+            <circle cx="380" cy="55" r="4" fill="#4ecca3"/>
+            <text x="380" y="40" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1798</text>
+            <text x="380" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Egypt campaign</text>
+            <circle cx="480" cy="55" r="4" fill="#9b72cf"/>
+            <text x="480" y="40" fill="#9b72cf" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1799</text>
+            <text x="480" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">G&eacute;om. Desc.</text>
+            <text x="480" y="82" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">published</text>
+            <circle cx="580" cy="55" r="4" fill="#cf7272"/>
+            <text x="580" y="40" fill="#cf7272" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1816</text>
+            <text x="580" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Expelled from</text>
+            <text x="580" y="82" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Acad&eacute;mie</text>
+            <circle cx="650" cy="55" r="4" fill="#c97b4b"/>
+            <text x="650" y="40" fill="#c97b4b" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1818</text>
+            <text x="650" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Death</text>
+        </svg>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">15 &mdash; FURTHER READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Gaspard Monge: Savant and Revolutionary</h4>
+            <p><em>Ren&eacute; Taton</em> (1951). The standard biography, detailing Monge's scientific and political life.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">G&eacute;om&eacute;trie Descriptive</h4>
+            <p><em>Gaspard Monge</em> (1799). The foundational text of descriptive geometry, still readable today.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Optimal Transport: Old and New</h4>
+            <p><em>C&eacute;dric Villani</em> (2008). Comprehensive modern treatment of the Monge-Kantorovich problem by a Fields Medalist.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Napoleon's Savants</h4>
+            <p><em>Nina Burleigh</em> (2007). The story of the scientists and engineers Napoleon brought to Egypt, with Monge as a central figure.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div style="margin-top:3em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <rect x="40" y="40" width="50" height="50" fill="none" stroke="#c97b4b" stroke-width="1" opacity="0.3"/>
+            <rect x="80" y="80" width="50" height="50" fill="none" stroke="#c97b4b" stroke-width="1" opacity="0.3"/>
+            <line x1="40" y1="40" x2="80" y2="80" stroke="#c97b4b" stroke-width="0.5" opacity="0.3"/>
+            <line x1="90" y1="40" x2="130" y2="80" stroke="#c97b4b" stroke-width="0.5" opacity="0.3"/>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%; margin:1em auto;">
+        <p>"Descriptive geometry has two objects: first, to give methods for representing on a sheet of drawing paper all solids of nature which have three dimensions; second, to teach how to recognise from an exact description the forms of solids and to deduce all truths which result."</p>
+        <span class="attribution">&mdash; Gaspard Monge, G&eacute;om&eacute;trie Descriptive (1799)</span>
+    </div>
+    <div class="separator"></div>
+    <p style="text-align:center; color:var(--text-muted); font-size:0.45em !important;">Gaspard Monge &middot; 1746&ndash;1818 &middot; Father of Descriptive Geometry</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

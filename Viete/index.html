@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viete — Father of Modern Algebra</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #9b72cf;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 200 200">
+  <defs><linearGradient id="vg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#9b72cf;stop-opacity:0.9"/><stop offset="100%" style="stop-color:#9b72cf;stop-opacity:0.2"/></linearGradient></defs>
+  <!-- Algebraic notation symbols -->
+  <text x="100" y="55" text-anchor="middle" font-family="Playfair Display, serif" font-size="28" fill="#9b72cf" opacity="0.8">A</text>
+  <text x="60" y="110" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" fill="#9b72cf" opacity="0.5">B</text>
+  <text x="140" y="110" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" fill="#9b72cf" opacity="0.5">C</text>
+  <text x="100" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" fill="#9b72cf" opacity="0.4">+ &minus; =</text>
+  <!-- Connecting arcs -->
+  <path d="M 85 50 Q 50 80 60 100" fill="none" stroke="url(#vg1)" stroke-width="1.5"/>
+  <path d="M 115 50 Q 150 80 140 100" fill="none" stroke="url(#vg1)" stroke-width="1.5"/>
+  <path d="M 70 115 Q 100 140 130 115" fill="none" stroke="url(#vg1)" stroke-width="1.5"/>
+  <!-- Decorative circles -->
+  <circle cx="100" cy="100" r="60" fill="none" stroke="#9b72cf" stroke-width="0.5" opacity="0.3"/>
+  <circle cx="100" cy="100" r="80" fill="none" stroke="#9b72cf" stroke-width="0.5" opacity="0.2"/>
+</svg>
+</div>
+<h1>Francois Viete</h1>
+<p class="subtitle">1540 &ndash; 1603 &bull; Father of Modern Algebra</p>
+<div class="separator"></div>
+<p style="max-width:70%; margin:0.5em auto;">Lawyer, privy councillor, and codebreaker who revolutionized algebra by introducing systematic literal notation &mdash; using letters for both knowns and unknowns.</p>
+<div style="margin-top:0.8em;">
+<span class="tag">Algebraic Notation</span>
+<span class="tag amber">Trigonometry</span>
+<span class="tag green">Cryptanalysis</span>
+<span class="tag blue">Infinite Products</span>
+</div>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+<span class="section-number">01 &mdash; BIOGRAPHY</span>
+<h2>Early Life</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Francois Viete (Latin: Franciscus Vieta) was born in 1540 in Fontenay-le-Comte, in the Poitou region of western France. His father, Etienne Viete, was an attorney, and his mother came from a prominent local family.</p>
+<p>Viete studied law at the University of Poitiers, earning his degree in 1560. He practiced law briefly before becoming a private tutor to Catherine de Parthenay, daughter of a prominent Huguenot family. This position, tutoring a young noblewoman in mathematics and astronomy, ignited his lifelong passion for mathematics.</p>
+<p>His legal career brought him into contact with the French court, and by the 1570s he was serving as a member of the Parlement of Brittany.</p>
+</div>
+<div>
+<ul>
+<li>Born 1540 in Fontenay-le-Comte, France</li>
+<li>Trained as a lawyer at the University of Poitiers</li>
+<li>Tutored Catherine de Parthenay in mathematics</li>
+<li>Mathematics was his avocation, not profession</li>
+<li>Huguenot connections in Catholic France</li>
+<li>Rose through legal ranks to royal service</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 3: Career & Key Moments -->
+<section>
+<span class="section-number">02 &mdash; BIOGRAPHY</span>
+<h2>Career & Key Moments</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Viete served as privy councillor to both Henry III and Henry IV of France. During the Wars of Religion, he used his mathematical skills to break Spanish ciphers, giving France a crucial intelligence advantage.</p>
+<p>Despite being a practicing lawyer and government official, Viete produced a remarkable body of mathematical work. He published at his own expense, distributing copies to a select circle of scholars rather than selling them commercially.</p>
+<p>His mathematical career was punctuated by periods of political exile. During one such period (1584&ndash;1589), banned from court by Catholic political enemies, he devoted himself fully to mathematics and produced his most important works.</p>
+</div>
+<div>
+<ul>
+<li>Privy councillor to Henry III and Henry IV</li>
+<li>Broke the Spanish cipher (c. 1590) &mdash; Spain accused France of sorcery</li>
+<li>Published <em>In Artem Analyticem Isagoge</em> (1591)</li>
+<li>Solved the "Belgian Problem" (45th-degree equation) in 1593</li>
+<li>Developed systematic trigonometric identities</li>
+<li>Died February 23, 1603, in Paris</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>The French Wars of Religion</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Political Turmoil</h4>
+<p>France was torn by religious civil wars (1562&ndash;1598) between Catholics and Huguenots. Viete navigated this dangerous landscape as a Huguenot sympathizer serving Catholic monarchs, using his mathematical talents as a diplomatic asset.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Rise of Symbolic Thinking</h4>
+<p>The 16th century saw algebra transition from rhetorical (all words) to syncopated (abbreviated words) toward symbolic form. Viete took the decisive step of making algebra fully symbolic, using letters systematically for all quantities.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">European Competition</h4>
+<p>Spain was the dominant European power. Breaking Spanish military ciphers gave France a strategic advantage. Philip II of Spain was so incredulous that the French could read his codes that he complained to the Pope that France was using black magic.</p>
+</div>
+</div>
+<div class="quote-box">
+<p>"There is a certain way of searching for the truth in mathematics that Plato is said first to have discovered. Theon called it analysis."</p>
+<span class="attribution">&mdash; Francois Viete, In Artem Analyticem Isagoge (1591)</span>
+</div>
+</section>
+
+<!-- SLIDE 5: Core Contribution #1 — Notation -->
+<section>
+<span class="section-number">04 &mdash; NOTATION</span>
+<h2>The New Algebra: Literal Notation</h2>
+<div class="separator"></div>
+<p>Viete's most revolutionary contribution: using vowels (A, E, I, O, U) for unknowns and consonants (B, C, D, ...) for known quantities.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 800 340" style="width:100%; max-width:800px;">
+  <text x="400" y="30" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="16" fill="#e8e6e3">Evolution of Algebraic Notation</text>
+  <!-- Before Viete -->
+  <rect x="30" y="50" width="350" height="260" rx="10" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+  <text x="205" y="78" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="700" fill="#cf7272">Before Viete</text>
+  <!-- Rhetorical -->
+  <text x="50" y="110" font-family="DM Sans, sans-serif" font-size="12" fill="#d4a053">Rhetorical (al-Khwarizmi, c. 820):</text>
+  <text x="50" y="130" font-family="Playfair Display, serif" font-style="italic" font-size="11" fill="#9a9a9a">"A square and ten things equal thirty-nine"</text>
+  <!-- Syncopated -->
+  <text x="50" y="165" font-family="DM Sans, sans-serif" font-size="12" fill="#d4a053">Syncopated (Diophantus / medieval):</text>
+  <text x="50" y="185" font-family="JetBrains Mono, monospace" font-size="12" fill="#9a9a9a">1Q p. 10N aequatur 39</text>
+  <!-- Cardano-era -->
+  <text x="50" y="220" font-family="DM Sans, sans-serif" font-size="12" fill="#d4a053">Italian abbacists (Cardano, 1545):</text>
+  <text x="50" y="240" font-family="JetBrains Mono, monospace" font-size="12" fill="#9a9a9a">cubus p. 6 rebus aequalis 20</text>
+  <text x="205" y="280" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#6a6a7a">Each equation was a unique problem</text>
+  <text x="205" y="296" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#6a6a7a">No general theory possible</text>
+
+  <!-- Arrow -->
+  <text x="405" y="185" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="28" fill="#9b72cf">&rarr;</text>
+
+  <!-- After Viete -->
+  <rect x="420" y="50" width="350" height="260" rx="10" fill="rgba(155,114,207,0.06)" stroke="#9b72cf" stroke-width="1.5"/>
+  <text x="595" y="78" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="700" fill="#9b72cf">Viete's Innovation (1591)</text>
+  <!-- Vowels = unknowns -->
+  <text x="440" y="110" font-family="DM Sans, sans-serif" font-size="12" fill="#4ecca3">Vowels = unknowns:</text>
+  <text x="440" y="130" font-family="JetBrains Mono, monospace" font-size="14" fill="#e8e6e3">A, E, I, O, U</text>
+  <!-- Consonants = knowns -->
+  <text x="440" y="165" font-family="DM Sans, sans-serif" font-size="12" fill="#4ecca3">Consonants = known parameters:</text>
+  <text x="440" y="185" font-family="JetBrains Mono, monospace" font-size="14" fill="#e8e6e3">B, C, D, F, G, ...</text>
+  <!-- Example -->
+  <text x="440" y="220" font-family="DM Sans, sans-serif" font-size="12" fill="#4ecca3">General equation:</text>
+  <text x="440" y="245" font-family="JetBrains Mono, monospace" font-size="14" fill="#e8e6e3">A cubus + B3 in A aequatur C</text>
+  <text x="440" y="268" font-family="JetBrains Mono, monospace" font-size="12" fill="#9b72cf">Modern: x&sup3; + 3Bx = C</text>
+  <text x="595" y="296" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#9b72cf">One formula covers all cases!</text>
+</svg>
+</div>
+</section>
+
+<!-- SLIDE 6: Notation — Deeper Dive -->
+<section>
+<span class="section-number">05 &mdash; NOTATION</span>
+<h2>The Power of Symbolic Generality</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Before Viete, mathematicians solved individual equations. Cardano classified cubics into 13 types because he could not write negative coefficients. Each type required a separate formula.</p>
+<p>Viete's notation allowed writing a <strong>single general equation</strong> with literal coefficients: <code>A cubus + B plano 3 in A aequatur C solido</code>. He called this "logistica speciosa" (calculation with species/types) as opposed to "logistica numerosa" (calculation with numbers).</p>
+<p>This was the birth of <strong>algebraic generality</strong>: the ability to reason about entire classes of equations at once, not just individual numerical instances.</p>
+</div>
+<div>
+<h3>Viete's Three-Stage Method</h3>
+<ul>
+<li><strong>Zetetics</strong> &mdash; Setting up the equation from the problem</li>
+<li><strong>Poristics</strong> &mdash; Exploring the equation's properties and relationships</li>
+<li><strong>Exegetics</strong> &mdash; Solving the equation numerically</li>
+</ul>
+<p>This framework separated the <em>structural</em> analysis of equations from their <em>numerical</em> solution &mdash; a profoundly modern idea that anticipated abstract algebra.</p>
+<p>Viete also insisted on <strong>dimensional homogeneity</strong>: in <code>A&sup3; + 3BA = C</code>, B must have dimension of area and C of volume, preserving geometric meaning.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 7: Core Contribution #2 — Vieta's Formulas -->
+<section>
+<span class="section-number">06 &mdash; ROOTS & COEFFICIENTS</span>
+<h2>Vieta's Formulas</h2>
+<div class="separator"></div>
+<p>Viete discovered the fundamental relationship between the roots of a polynomial and its coefficients.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 800 320" style="width:100%; max-width:800px;">
+  <rect x="30" y="10" width="740" height="300" rx="12" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+  <!-- Quadratic -->
+  <text x="400" y="45" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" font-weight="700" fill="#9b72cf">For x&sup2; + bx + c = 0 with roots r&sub1;, r&sub2;:</text>
+  <rect x="100" y="60" width="260" height="50" rx="8" fill="rgba(155,114,207,0.08)" stroke="#9b72cf" stroke-width="1"/>
+  <text x="230" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" fill="#e8e6e3">r&sub1; + r&sub2; = &minus;b</text>
+  <rect x="440" y="60" width="260" height="50" rx="8" fill="rgba(155,114,207,0.08)" stroke="#9b72cf" stroke-width="1"/>
+  <text x="570" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" fill="#e8e6e3">r&sub1; &middot; r&sub2; = c</text>
+  <!-- Cubic -->
+  <text x="400" y="145" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" font-weight="700" fill="#d4a053">For x&sup3; + bx&sup2; + cx + d = 0 with roots r&sub1;, r&sub2;, r&sub3;:</text>
+  <rect x="50" y="160" width="220" height="50" rx="8" fill="rgba(212,160,83,0.08)" stroke="#d4a053" stroke-width="1"/>
+  <text x="160" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#e8e6e3">&sum;r&sub1; = &minus;b</text>
+  <rect x="290" y="160" width="220" height="50" rx="8" fill="rgba(212,160,83,0.08)" stroke="#d4a053" stroke-width="1"/>
+  <text x="400" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#e8e6e3">&sum;r&sub1;r&sub2; = c</text>
+  <rect x="530" y="160" width="220" height="50" rx="8" fill="rgba(212,160,83,0.08)" stroke="#d4a053" stroke-width="1"/>
+  <text x="640" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#e8e6e3">r&sub1;r&sub2;r&sub3; = &minus;d</text>
+  <!-- General -->
+  <text x="400" y="245" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" font-weight="700" fill="#4ecca3">General pattern (degree n):</text>
+  <text x="400" y="275" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#e8e6e3">e&sub;k;(r&sub1;,...,r&sub;n;) = (&minus;1)&sup;k; &middot; a&sub;n&minus;k; / a&sub;n;</text>
+  <text x="400" y="298" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#6a6a7a">where e&sub;k; is the k-th elementary symmetric polynomial in the roots</text>
+</svg>
+</div>
+<p>These formulas established that the coefficients of a polynomial are (up to sign) the <strong>elementary symmetric polynomials</strong> of its roots &mdash; a cornerstone of algebra.</p>
+</section>
+
+<!-- SLIDE 8: Vieta's Formulas — Deeper Dive -->
+<section>
+<span class="section-number">07 &mdash; ROOTS & COEFFICIENTS</span>
+<h2>Symmetric Functions & Modern Algebra</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Viete's insight that coefficients encode symmetric information about roots was the seed of an enormous mathematical development:</p>
+<ul>
+<li><strong>Newton's identities</strong> (1660s) relate power sums of roots to elementary symmetric polynomials</li>
+<li><strong>Galois theory</strong> (1830s) studies which permutations of roots leave the coefficients invariant</li>
+<li><strong>Symmetric function theory</strong> is now a major branch of algebraic combinatorics</li>
+<li><strong>Invariant theory</strong> grew from studying what remains unchanged under permutations</li>
+</ul>
+<p>Viete himself used these relationships to solve equations: knowing the sum and product of roots, he could factor polynomials and relate equations of different degrees.</p>
+</div>
+<div>
+<p>Viete also recognized that polynomial equations can have multiple roots, and that the number of positive roots relates to sign changes in the coefficients &mdash; anticipating Descartes' rule of signs by decades.</p>
+<p>His work on symmetric functions of roots was the first step toward understanding that the fundamental objects of algebra are not individual numbers but rather the <em>relationships</em> between them.</p>
+<p>The "fundamental theorem of symmetric polynomials" &mdash; that every symmetric polynomial can be expressed in terms of elementary symmetric polynomials &mdash; is a direct descendant of Viete's observations.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 9: Core Contribution #3 — Infinite Product & Trigonometry -->
+<section>
+<span class="section-number">08 &mdash; ANALYSIS</span>
+<h2>Infinite Product for Pi & Trigonometric Identities</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<h3>Viete's Product (1593)</h3>
+<p>The first known infinite product in mathematics:</p>
+<p style="font-size:0.55em; color:var(--text-primary); font-family:'JetBrains Mono',monospace;">2/&pi; = &radic;2/2 &middot; &radic;(2+&radic;2)/2 &middot; &radic;(2+&radic;(2+&radic;2))/2 &middot; ...</p>
+<p>Derived by inscribing regular polygons with 4, 8, 16, 32, ... sides in a circle and taking the limit. Each factor involves nested square roots corresponding to the half-angle formula for cosine.</p>
+<p>This was the first exact, non-geometric expression for &pi; &mdash; a milestone in the transition from geometry to analysis.</p>
+</div>
+<div>
+<h3>Trigonometric Identities</h3>
+<p>Viete systematically developed multiple-angle formulas. He expressed <code>cos(n&theta;)</code> as a polynomial in <code>cos(&theta;)</code> and derived identities connecting trigonometry with algebra.</p>
+<p>He used these to solve the "Belgian Problem" posed by Adriaan van Roomen in 1593: finding the roots of a degree-45 polynomial. Viete recognized it as equivalent to expressing <code>sin(45&alpha;)</code> in terms of <code>sin(&alpha;)</code> and solved it immediately.</p>
+<p>His trigonometric work was collected in the posthumous <em>Ad Harmonicon Coeleste</em>.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 10: The Method -->
+<section>
+<span class="section-number">09 &mdash; METHOD</span>
+<h2>Viete's Analytical Art</h2>
+<div class="separator"></div>
+<div class="process-flow">
+<div class="process-step">
+<h4 class="accent">Zetetics</h4>
+<p>Translate problem to equation</p>
+</div>
+<span class="process-arrow">&rarr;</span>
+<div class="process-step">
+<h4 class="accent-amber">Poristics</h4>
+<p>Analyze structure & relations</p>
+</div>
+<span class="process-arrow">&rarr;</span>
+<div class="process-step">
+<h4 class="accent-green">Exegetics</h4>
+<p>Extract numerical solution</p>
+</div>
+</div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Dimensional Homogeneity</h4>
+<p>Viete required all terms in an equation to have the same geometric dimension. He wrote "B plano" (B flat) for a two-dimensional quantity and "C solido" (C solid) for a three-dimensional one. This maintained the link between algebra and geometry while enabling abstract manipulation.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Species vs. Numbers</h4>
+<p>Viete distinguished "logistica speciosa" (calculation with letters/species) from "logistica numerosa" (calculation with numbers). The former was about general relationships; the latter about specific instances. This distinction between structure and instance is the essence of abstract algebra.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Numerical Methods</h4>
+<p>Viete developed a method for approximating roots of polynomial equations digit by digit, anticipating Newton's method by a century. His procedure worked systematically for polynomials of any degree.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Cryptanalysis as Mathematics</h4>
+<p>Viete's codebreaking applied mathematical pattern recognition to substitution ciphers. He exploited statistical regularities in language, anticipating frequency analysis techniques that remain central to cryptography.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 11: Connections & Collaborations -->
+<section>
+<span class="section-number">10 &mdash; CONNECTIONS</span>
+<h2>Connections & Influence</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 800 350" style="width:100%; max-width:800px;">
+  <!-- Central node -->
+  <circle cx="400" cy="175" r="45" fill="rgba(155,114,207,0.15)" stroke="#9b72cf" stroke-width="2"/>
+  <text x="400" y="180" text-anchor="middle" font-family="Playfair Display, serif" font-size="16" fill="#9b72cf">Viete</text>
+  <!-- Predecessors -->
+  <circle cx="120" cy="80" r="35" fill="rgba(212,160,83,0.1)" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="120" y="85" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#d4a053">Cardano</text>
+  <line x1="155" y1="95" x2="358" y2="160" stroke="#d4a053" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="230" y="115" font-family="DM Sans, sans-serif" font-size="10" fill="#6a6a7a">cubic solutions</text>
+
+  <circle cx="120" cy="270" r="35" fill="rgba(212,160,83,0.1)" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="120" y="265" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#d4a053">Diophantus</text>
+  <line x1="155" y1="255" x2="358" y2="195" stroke="#d4a053" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="220" y="240" font-family="DM Sans, sans-serif" font-size="10" fill="#6a6a7a">syncopated algebra</text>
+
+  <!-- Successors -->
+  <circle cx="680" cy="80" r="35" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="680" y="85" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#4ecca3">Descartes</text>
+  <line x1="442" y1="158" x2="645" y2="95" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="560" y="110" font-family="DM Sans, sans-serif" font-size="10" fill="#6a6a7a">notation refined</text>
+
+  <circle cx="680" cy="175" r="35" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="680" y="180" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#4ecca3">Fermat</text>
+  <line x1="445" y1="175" x2="645" y2="175" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="545" y="168" font-family="DM Sans, sans-serif" font-size="10" fill="#6a6a7a">algebraic methods</text>
+
+  <circle cx="680" cy="270" r="35" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="680" y="275" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#4ecca3">Newton</text>
+  <line x1="442" y1="195" x2="645" y2="255" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="560" y="240" font-family="DM Sans, sans-serif" font-size="10" fill="#6a6a7a">symbolic calculus</text>
+
+  <!-- Contemporary -->
+  <circle cx="400" cy="330" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1"/>
+  <text x="400" y="326" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#5b8cd4">van Roomen</text>
+  <line x1="400" y1="220" x2="400" y2="298" stroke="#5b8cd4" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="440" y="268" font-family="DM Sans, sans-serif" font-size="10" fill="#6a6a7a">45th-degree challenge</text>
+</svg>
+</div>
+<p>Viete's notation was the bridge between the rhetorical algebra of the Islamic and Italian traditions and the fully symbolic algebra of Descartes, Fermat, and Newton.</p>
+</section>
+
+<!-- SLIDE 12: Controversy -->
+<section>
+<span class="section-number">11 &mdash; CONTROVERSY</span>
+<h2>Codebreaking & Political Intrigue</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>During the Wars of Religion, Viete was tasked by Henry IV with breaking the cipher used by Philip II of Spain to communicate with his forces in the Netherlands and with Catholic allies in France.</p>
+<p>The Spanish cipher was a complex substitution system with over 500 symbols. Viete systematically decoded it, giving France access to Spanish diplomatic and military communications for over two years.</p>
+<p>When Philip II discovered his codes had been broken, he was so astonished that he complained to Pope Clement VIII that the French must be using sorcery and black magic &mdash; which he argued violated Christian principles of warfare.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.5em;">
+<h4 class="accent-rose">Mathematical Disputes</h4>
+<p>Viete engaged in sharp polemics with other mathematicians. He accused Joseph Justus Scaliger of elementary errors in attempting to square the circle, publishing a detailed refutation. He also feuded with Christoph Clavius over the Gregorian calendar reform.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">The Belgian Problem</h4>
+<p>When Adriaan van Roomen published a challenge to solve a 45th-degree polynomial, Viete solved it in minutes by recognizing it as a trigonometric identity. Van Roomen was so impressed he traveled to France to meet Viete, and they became friends.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 13: Legacy in Modern Math -->
+<section>
+<span class="section-number">12 &mdash; LEGACY</span>
+<h2>Applications & Legacy in Modern Mathematics</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Abstract Algebra</h4>
+<p>Viete's "logistica speciosa" was the first step toward abstract algebra. The idea of computing with symbols rather than numbers led directly to polynomial rings, fields, and ultimately to the algebraic structures studied today.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Symmetric Functions</h4>
+<p>Vieta's formulas are the foundation of the theory of symmetric polynomials, which appears throughout algebra, combinatorics, representation theory, and algebraic geometry.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Analytic Number Theory</h4>
+<p>Viete's infinite product for &pi; was the first of many such expressions, inspiring the Wallis product, Euler's product formulas, and the rich theory connecting infinite products to number-theoretic functions.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Coding Theory</h4>
+<p>Vieta's formulas relating roots to coefficients underpin error-correcting codes (Reed-Solomon, BCH) used in CDs, QR codes, deep-space communication, and data storage.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Cryptography</h4>
+<p>Viete's systematic approach to codebreaking anticipated modern cryptanalysis. His mathematical methodology &mdash; pattern recognition, systematic elimination, and algebraic structure &mdash; remains at the heart of the discipline.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Mathematical Notation</h4>
+<p>Every time we write "let x be..." in algebra, we are using Viete's innovation. His principle of using letters for quantities &mdash; refined by Descartes &mdash; became the universal language of mathematics.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 14: Applications in Science & Engineering -->
+<section>
+<span class="section-number">13 &mdash; APPLICATIONS</span>
+<h2>Applications in Science & Engineering</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Signal Processing</h4>
+<p>Vieta's formulas connect filter polynomials to their pole and zero locations, fundamental to designing digital and analog filters used in audio, telecommunications, and control systems.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Numerical Methods</h4>
+<p>Viete's digit-by-digit root extraction algorithm was a precursor to modern iterative numerical methods. Today, Viete-style successive approximation appears in computer arithmetic for computing transcendental functions.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Error-Correcting Codes</h4>
+<p>The Reed-Solomon codes that protect data on CDs, DVDs, Blu-ray discs, and QR codes rely on Vieta's formulas to reconstruct corrupted polynomial evaluations from their roots and coefficients.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Control Theory</h4>
+<p>In control engineering, Vieta's formulas relate the characteristic polynomial of a system to its eigenvalues (poles), enabling stability analysis and controller design through pole placement.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 15: Timeline -->
+<section>
+<span class="section-number">14 &mdash; TIMELINE</span>
+<h2>Key Events</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 800 380" style="width:100%; max-width:800px;">
+  <line x1="80" y1="30" x2="80" y2="370" stroke="#2a2a3a" stroke-width="2"/>
+
+  <circle cx="80" cy="40" r="5" fill="#9b72cf"/>
+  <text x="100" y="38" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b72cf">1540</text>
+  <text x="170" y="38" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Born in Fontenay-le-Comte, France</text>
+
+  <circle cx="80" cy="80" r="5" fill="#9b72cf"/>
+  <text x="100" y="78" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b72cf">1560</text>
+  <text x="170" y="78" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Earns law degree from University of Poitiers</text>
+
+  <circle cx="80" cy="120" r="5" fill="#9b72cf"/>
+  <text x="100" y="118" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b72cf">1564</text>
+  <text x="170" y="118" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Becomes tutor to Catherine de Parthenay</text>
+
+  <circle cx="80" cy="160" r="5" fill="#d4a053"/>
+  <text x="100" y="158" font-family="JetBrains Mono, monospace" font-size="13" fill="#d4a053">1579</text>
+  <text x="170" y="158" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Publishes Canon Mathematicus (trigonometric tables)</text>
+
+  <circle cx="80" cy="200" r="5" fill="#9b72cf"/>
+  <text x="100" y="198" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b72cf">1584</text>
+  <text x="170" y="198" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Exiled from court; devotes himself to mathematics</text>
+
+  <circle cx="80" cy="240" r="5" fill="#9b72cf" stroke="#9b72cf" stroke-width="3"/>
+  <text x="100" y="238" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b72cf" font-weight="700">1591</text>
+  <text x="170" y="238" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3" font-weight="700">In Artem Analyticem Isagoge &mdash; literal algebraic notation</text>
+
+  <circle cx="80" cy="280" r="5" fill="#4ecca3"/>
+  <text x="100" y="278" font-family="JetBrains Mono, monospace" font-size="13" fill="#4ecca3">1593</text>
+  <text x="170" y="278" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Viete's product for &pi;; solves the Belgian Problem</text>
+
+  <circle cx="80" cy="320" r="5" fill="#d4a053"/>
+  <text x="100" y="318" font-family="JetBrains Mono, monospace" font-size="13" fill="#d4a053">~1590</text>
+  <text x="170" y="318" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Breaks the Spanish cipher for Henry IV</text>
+
+  <circle cx="80" cy="360" r="5" fill="#9b72cf"/>
+  <text x="100" y="358" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b72cf">1603</text>
+  <text x="170" y="358" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Dies in Paris on February 23</text>
+</svg>
+</div>
+</section>
+
+<!-- SLIDE 16: Recommended Reading -->
+<section>
+<span class="section-number">15 &mdash; READING</span>
+<h2>Recommended Reading</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">The Analytic Art</h4>
+<p><strong>Francois Viete</strong> (tr. T. Richard Witmer, 1983). English translation of Viete's major mathematical works, including the Isagoge and his treatises on equations. Essential primary source.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">A History of Algebra</h4>
+<p><strong>B.L. van der Waerden</strong> (1985). Classic account placing Viete's notation revolution in the broader context of algebra from Babylon to the 19th century.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Taming the Unknown</h4>
+<p><strong>Victor J. Katz &amp; Karen Parshall</strong> (2014). Detailed treatment of the evolution of algebraic notation, with excellent coverage of Viete's pivotal role.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">The Codebreakers</h4>
+<p><strong>David Kahn</strong> (1967). The definitive history of cryptography, including a vivid account of Viete's decryption of Spanish ciphers during the Wars of Religion.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Unknown Quantity: A Real and Imaginary History of Algebra</h4>
+<p><strong>John Derbyshire</strong> (2006). Accessible popular history of algebra from ancient to modern times, with good coverage of Viete's innovations in notation and method.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 17: Closing Quote -->
+<section>
+<div style="display:flex; align-items:center; justify-content:center; min-height:60vh; flex-direction:column;">
+<div class="quote-box" style="max-width:70%;">
+<p>"Behold, the art which I present is new, but in truth so old, so spoiled and defiled by the barbarians, that I considered it necessary, in order to introduce an entirely new form into it, to think out and publish a new vocabulary."</p>
+<span class="attribution">&mdash; Francois Viete, In Artem Analyticem Isagoge (1591)</span>
+</div>
+<div class="separator" style="margin-top:1.5em;"></div>
+<p style="color:var(--text-muted); font-size:0.42em; margin-top:0.8em;">Francois Viete (1540&ndash;1603)</p>
+<p style="color:var(--text-muted); font-size:0.38em;">Lawyer &bull; Codebreaker &bull; Father of Modern Algebraic Notation</p>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });
+</script>
+<script>
+(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();
+</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

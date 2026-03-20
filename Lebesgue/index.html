@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Henri Lebesgue — The Measure of All Things</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #4ecca3;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <rect x="40" y="40" width="120" height="120" rx="4" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.3"/>
+            <rect x="55" y="55" width="90" height="90" rx="3" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.4"/>
+            <rect x="70" y="70" width="60" height="60" rx="2" fill="none" stroke="#4ecca3" stroke-width="0.6" opacity="0.5"/>
+            <rect x="85" y="85" width="30" height="30" rx="1" fill="#4ecca3" opacity="0.15"/>
+            <text x="100" y="106" text-anchor="middle" fill="#4ecca3" font-size="16" font-family="serif" font-weight="bold">&mu;</text>
+        </svg>
+    </div>
+    <h1>Henri Lebesgue</h1>
+    <p class="subtitle">1875 &ndash; 1941 &bull; The Measure of All Things</p>
+    <div class="separator"></div>
+    <p style="max-width:600px;margin:0.5em auto;text-align:center;">He redefined the integral from the ground up, creating measure theory and transforming real analysis into a rigorous, powerful discipline that underpins modern mathematics.</p>
+    <div style="margin-top:0.6em;">
+        <span class="tag green">Measure Theory</span>
+        <span class="tag amber">Lebesgue Integral</span>
+        <span class="tag">Convergence Theorems</span>
+        <span class="tag rose">L^p Spaces</span>
+    </div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; ORIGINS</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Henri Leon Lebesgue was born on <strong class="accent">28 June 1875</strong> in Beauvais, Oise, in northern France. His father was a typesetter and his mother a schoolteacher. The family was modest but valued education deeply.</p>
+            <p>Tragedy struck early: his father died of tuberculosis when Henri was still young, and he himself suffered from poor health throughout his life. Despite this, he excelled at school, particularly in mathematics.</p>
+            <p>He entered the Ecole Normale Superieure in Paris in 1894, where he studied under <strong class="accent">Emile Borel</strong> and was influenced by the work of <strong class="accent-amber">Camille Jordan</strong> on the theory of "content" (a precursor to measure).</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">A Problem Solver from Youth</h4>
+                <p>Even as a student, Lebesgue was drawn to the pathological functions that defied Riemann integration &mdash; functions like Dirichlet's that were "everywhere discontinuous."</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-amber">The ENS Generation</h4>
+                <p>Lebesgue's cohort at the Ecole Normale included Borel, Baire, and Denjoy &mdash; the "French school of analysis" that would remake the foundations of real analysis.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 &mdash; CAREER</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="timeline-item">
+        <div class="year">1898</div>
+        <div class="event"><strong>Teaching at Nancy</strong>After graduating from ENS, Lebesgue taught at a lycee in Nancy while developing his revolutionary thesis.</div>
+    </div>
+    <div class="timeline-item">
+        <div class="year">1902</div>
+        <div class="event"><strong>The Thesis</strong>Published "Integrale, longueur, aire" &mdash; his doctoral dissertation introducing measure theory and the Lebesgue integral, one of the most important theses in mathematical history.</div>
+    </div>
+    <div class="timeline-item">
+        <div class="year">1903</div>
+        <div class="event"><strong>Lecons sur l'integration</strong>His first book, systematising the new theory and demonstrating its superiority over the Riemann integral.</div>
+    </div>
+    <div class="timeline-item">
+        <div class="year">1910</div>
+        <div class="event"><strong>Sorbonne Professorship</strong>Appointed Maitre de Conferences at the Sorbonne, gaining a platform for his ideas.</div>
+    </div>
+    <div class="timeline-item">
+        <div class="year">1921</div>
+        <div class="event"><strong>College de France</strong>Elected professor at the College de France, the most prestigious academic appointment in France.</div>
+    </div>
+    <div class="timeline-item">
+        <div class="year">1922</div>
+        <div class="event"><strong>Academie des Sciences</strong>Elected member of the French Academy of Sciences in recognition of his foundational contributions.</div>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>By 1900, Riemann's integral had served mathematics well for decades, but its limitations were becoming painfully clear. Functions arising naturally in Fourier analysis, point-set topology, and the theory of real functions resisted Riemann integration.</p>
+            <p><strong class="accent">Emile Borel</strong> had introduced measurable sets in 1898, and <strong class="accent-amber">Rene Baire</strong> had classified discontinuous functions. The stage was set for someone to build a comprehensive theory of integration based on measuring sets rather than partitioning domains.</p>
+            <p>The <strong class="accent-purple">French school of analysis</strong> (Borel, Baire, Lebesgue, Denjoy) was also engaged in a philosophical debate about constructivism, with Borel and Baire holding more restrictive views than Lebesgue about what constituted a valid mathematical object.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-rose">The Problem with Riemann</h4>
+                <p>The characteristic function of the rationals in [0,1] has no Riemann integral. Fourier series of well-behaved functions could converge to non-Riemann-integrable functions. The fundamental theorem of calculus had gaps.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-blue">The Set Theory Revolution</h4>
+                <p>Cantor's set theory provided the language. Jordan and Borel provided proto-measure concepts. Lebesgue fused them into a complete theory.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Lebesgue Integral -->
+<section>
+    <span class="section-number">04 &mdash; CONTRIBUTION I</span>
+    <h2>Lebesgue vs. Riemann Integration</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 800 340" style="width:100%;font-family:'DM Sans',sans-serif;">
+            <!-- Left: Riemann -->
+            <text x="190" y="25" text-anchor="middle" fill="#cf7272" font-size="15" font-weight="700">Riemann Integral</text>
+            <text x="190" y="42" text-anchor="middle" fill="#9a9a9a" font-size="10">Partition the domain (x-axis)</text>
+            <!-- Axes -->
+            <line x1="40" y1="280" x2="360" y2="280" stroke="#6a6a7a" stroke-width="1"/>
+            <line x1="40" y1="280" x2="40" y2="60" stroke="#6a6a7a" stroke-width="1"/>
+            <!-- Curve -->
+            <path d="M40,220 Q100,80 160,180 Q220,260 280,120 Q320,60 360,140" fill="none" stroke="#e8e6e3" stroke-width="2"/>
+            <!-- Vertical rectangles -->
+            <rect x="40" y="180" width="64" height="100" fill="#cf7272" opacity="0.15" stroke="#cf7272" stroke-width="0.8"/>
+            <rect x="104" y="110" width="64" height="170" fill="#cf7272" opacity="0.15" stroke="#cf7272" stroke-width="0.8"/>
+            <rect x="168" y="200" width="64" height="80" fill="#cf7272" opacity="0.15" stroke="#cf7272" stroke-width="0.8"/>
+            <rect x="232" y="100" width="64" height="180" fill="#cf7272" opacity="0.15" stroke="#cf7272" stroke-width="0.8"/>
+            <rect x="296" y="120" width="64" height="160" fill="#cf7272" opacity="0.15" stroke="#cf7272" stroke-width="0.8"/>
+            <!-- Labels -->
+            <text x="72" y="300" text-anchor="middle" fill="#9a9a9a" font-size="9">x1</text>
+            <text x="136" y="300" text-anchor="middle" fill="#9a9a9a" font-size="9">x2</text>
+            <text x="200" y="300" text-anchor="middle" fill="#9a9a9a" font-size="9">x3</text>
+            <text x="264" y="300" text-anchor="middle" fill="#9a9a9a" font-size="9">x4</text>
+            <text x="328" y="300" text-anchor="middle" fill="#9a9a9a" font-size="9">x5</text>
+            <text x="190" y="325" text-anchor="middle" fill="#cf7272" font-size="10">Slice vertically by x-intervals</text>
+
+            <!-- Right: Lebesgue -->
+            <text x="600" y="25" text-anchor="middle" fill="#4ecca3" font-size="15" font-weight="700">Lebesgue Integral</text>
+            <text x="600" y="42" text-anchor="middle" fill="#9a9a9a" font-size="10">Partition the range (y-axis)</text>
+            <!-- Axes -->
+            <line x1="440" y1="280" x2="760" y2="280" stroke="#6a6a7a" stroke-width="1"/>
+            <line x1="440" y1="280" x2="440" y2="60" stroke="#6a6a7a" stroke-width="1"/>
+            <!-- Curve -->
+            <path d="M440,220 Q500,80 560,180 Q620,260 680,120 Q720,60 760,140" fill="none" stroke="#e8e6e3" stroke-width="2"/>
+            <!-- Horizontal bands -->
+            <rect x="440" y="220" width="320" height="30" fill="#4ecca3" opacity="0.06" stroke="#4ecca3" stroke-width="0.5"/>
+            <rect x="440" y="190" width="320" height="30" fill="#4ecca3" opacity="0.1" stroke="#4ecca3" stroke-width="0.5"/>
+            <rect x="440" y="160" width="320" height="30" fill="#4ecca3" opacity="0.14" stroke="#4ecca3" stroke-width="0.5"/>
+            <rect x="440" y="130" width="320" height="30" fill="#4ecca3" opacity="0.18" stroke="#4ecca3" stroke-width="0.5"/>
+            <rect x="440" y="100" width="320" height="30" fill="#4ecca3" opacity="0.22" stroke="#4ecca3" stroke-width="0.5"/>
+            <rect x="440" y="70" width="320" height="30" fill="#4ecca3" opacity="0.26" stroke="#4ecca3" stroke-width="0.5"/>
+            <!-- y labels -->
+            <text x="430" y="240" text-anchor="end" fill="#4ecca3" font-size="9">y1</text>
+            <text x="430" y="210" text-anchor="end" fill="#4ecca3" font-size="9">y2</text>
+            <text x="430" y="180" text-anchor="end" fill="#4ecca3" font-size="9">y3</text>
+            <text x="430" y="150" text-anchor="end" fill="#4ecca3" font-size="9">y4</text>
+            <text x="430" y="120" text-anchor="end" fill="#4ecca3" font-size="9">y5</text>
+            <text x="430" y="90" text-anchor="end" fill="#4ecca3" font-size="9">y6</text>
+            <!-- Highlighted preimage sets -->
+            <text x="600" y="325" text-anchor="middle" fill="#4ecca3" font-size="10">Slice horizontally: measure {x : f(x) &isin; [y_i, y_{i+1}]}</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 6: Lebesgue Integral Deeper Dive -->
+<section>
+    <span class="section-number">05 &mdash; DEEP DIVE</span>
+    <h2>The Lebesgue Integral &mdash; Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3 style="font-size:0.75em;">The Key Idea</h3>
+            <p>Instead of partitioning the <strong class="accent-rose">domain</strong> into intervals (Riemann), Lebesgue partitioned the <strong class="accent">range</strong> into intervals and measured the size of the preimage sets.</p>
+            <p>For a non-negative function f, the Lebesgue integral is:</p>
+            <p style="text-align:center;color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:0.55em;">&int; f d&mu; = sup { &Sigma; y_i &middot; &mu;(E_i) }</p>
+            <p>where E_i = {x : f(x) &ge; y_i} and &mu; is Lebesgue measure. The "size" of these preimage sets is measured using <strong class="accent-green">Lebesgue measure</strong>, which extends the notion of length to vastly more sets than intervals.</p>
+        </div>
+        <div>
+            <h3 style="font-size:0.75em;">Advantages</h3>
+            <ul>
+                <li>Integrates <strong class="accent">far more functions</strong> than Riemann (e.g., the Dirichlet function)</li>
+                <li>The <strong class="accent-green">Dominated Convergence Theorem</strong>: powerful tool for exchanging limits and integrals</li>
+                <li>The <strong class="accent-purple">Monotone Convergence Theorem</strong>: limits of increasing sequences behave perfectly</li>
+                <li><strong class="accent-blue">L^p spaces</strong> become complete (Banach/Hilbert spaces)</li>
+                <li>The <strong class="accent-rose">Fundamental Theorem of Calculus</strong> is recovered in full generality</li>
+            </ul>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-amber">Lebesgue's Metaphor</h4>
+                <p>"I have to pay a certain sum. I can take the bills from my pocket and hand them over one by one (Riemann). Or I can sort them by denomination first, then pay (Lebesgue)."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Measure Theory -->
+<section>
+    <span class="section-number">06 &mdash; CONTRIBUTION II</span>
+    <h2>Measure Theory</h2>
+    <div class="separator"></div>
+    <p style="text-align:center;max-width:75%;margin:0 auto 0.3em;">Lebesgue measure extends "length" from intervals to a vast &sigma;-algebra of measurable sets.</p>
+    <div class="diagram-container">
+        <svg viewBox="0 0 750 300" style="width:100%;font-family:'DM Sans',sans-serif;">
+            <!-- Nested sets diagram -->
+            <!-- Outer: All subsets of R -->
+            <ellipse cx="375" cy="155" rx="350" ry="140" fill="none" stroke="#6a6a7a" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="375" y="20" text-anchor="middle" fill="#6a6a7a" font-size="11">All subsets of R (includes non-measurable!)</text>
+            <!-- Lebesgue measurable -->
+            <ellipse cx="375" cy="160" rx="280" ry="115" fill="#4ecca3" opacity="0.05" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="375" y="48" text-anchor="middle" fill="#4ecca3" font-size="12" font-weight="600">Lebesgue Measurable Sets</text>
+            <!-- Borel sets -->
+            <ellipse cx="375" cy="165" rx="200" ry="85" fill="#5b8cd4" opacity="0.08" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="375" y="90" text-anchor="middle" fill="#5b8cd4" font-size="11" font-weight="600">Borel Sets</text>
+            <!-- Open/Closed -->
+            <ellipse cx="330" cy="170" rx="100" ry="50" fill="#d4a053" opacity="0.08" stroke="#d4a053" stroke-width="1"/>
+            <text x="330" y="160" text-anchor="middle" fill="#d4a053" font-size="10">Open &amp; Closed</text>
+            <text x="330" y="175" text-anchor="middle" fill="#d4a053" font-size="10">Sets</text>
+            <!-- Intervals -->
+            <ellipse cx="310" cy="170" rx="45" ry="25" fill="#cf7272" opacity="0.1" stroke="#cf7272" stroke-width="1"/>
+            <text x="310" y="174" text-anchor="middle" fill="#cf7272" font-size="9">Intervals</text>
+
+            <!-- Annotations -->
+            <text x="540" y="170" fill="#9b72cf" font-size="10">G&delta;, F&sigma; sets</text>
+            <text x="600" y="200" fill="#4ecca3" font-size="10">+ null set modifications</text>
+            <text x="640" y="260" fill="#6a6a7a" font-size="9">Vitali set (non-measurable)</text>
+
+            <!-- Properties box -->
+            <rect x="30" y="230" width="180" height="60" rx="6" fill="var(--bg-card)" stroke="#2a2a3a" stroke-width="1"/>
+            <text x="120" y="248" text-anchor="middle" fill="#4ecca3" font-size="10" font-weight="600">Measure Properties</text>
+            <text x="120" y="263" text-anchor="middle" fill="#9a9a9a" font-size="9">&mu;(&empty;) = 0</text>
+            <text x="120" y="278" text-anchor="middle" fill="#9a9a9a" font-size="9">&mu;(&cup; A_n) = &Sigma; &mu;(A_n)</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 8: Measure Theory Deeper Dive -->
+<section>
+    <span class="section-number">07 &mdash; DEEP DIVE</span>
+    <h2>Measure Theory &mdash; Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3 style="font-size:0.75em;">Building Lebesgue Measure</h3>
+            <p>Lebesgue's construction proceeds in stages:</p>
+            <ul>
+                <li><strong class="accent">Outer measure</strong>: Cover any set with countably many intervals; take the infimum of total length</li>
+                <li><strong class="accent-green">Measurability</strong>: A set E is measurable if for every set A, &mu;*(A) = &mu;*(A&cap;E) + &mu;*(A&cap;E^c) (Caratheodory criterion)</li>
+                <li><strong class="accent-purple">&sigma;-algebra</strong>: Measurable sets form a &sigma;-algebra, closed under countable unions and complements</li>
+                <li><strong class="accent-rose">Completeness</strong>: Every subset of a null set is measurable (unlike Borel measure)</li>
+            </ul>
+        </div>
+        <div>
+            <h3 style="font-size:0.75em;">Non-Measurable Sets</h3>
+            <p>Not every subset of R is Lebesgue measurable. The <strong class="accent-rose">Vitali set</strong> (1905) was the first counterexample, constructed using the Axiom of Choice.</p>
+            <p>This was deeply unsettling: it showed that a "natural" measure on R cannot consistently assign a size to every set. The Banach-Tarski paradox later dramatised this in higher dimensions.</p>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-blue">Abstract Measure Theory</h4>
+                <p>Lebesgue's ideas were later abstracted by Caratheodory, Radon, and Kolmogorov. Kolmogorov's 1933 axiomatisation of probability is built directly on Lebesgue measure theory.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 — Convergence Theorems -->
+<section>
+    <span class="section-number">08 &mdash; CONTRIBUTION III</span>
+    <h2>The Convergence Theorems</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2" style="margin-top:0.4em;">
+        <div class="card">
+            <h4 class="accent">Dominated Convergence Theorem</h4>
+            <p>If f_n &rarr; f pointwise and |f_n| &le; g for some integrable g, then:</p>
+            <p style="text-align:center;color:var(--accent);font-family:'JetBrains Mono',monospace;">lim &int; f_n = &int; lim f_n</p>
+            <p>This is arguably the single most useful theorem in analysis. It provides a simple, checkable condition for passing limits through integrals.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Monotone Convergence Theorem</h4>
+            <p>If 0 &le; f_1 &le; f_2 &le; ... and f_n &rarr; f pointwise, then:</p>
+            <p style="text-align:center;color:var(--accent-green);font-family:'JetBrains Mono',monospace;">lim &int; f_n = &int; f</p>
+            <p>No domination condition needed for increasing sequences. This builds the integral "from below" in a natural way.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Fatou's Lemma</h4>
+            <p>For non-negative measurable functions:</p>
+            <p style="text-align:center;color:var(--accent-purple);font-family:'JetBrains Mono',monospace;">&int; lim inf f_n &le; lim inf &int; f_n</p>
+            <p>A one-sided inequality that serves as the key lemma underlying the other convergence theorems.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Why These Matter</h4>
+            <p>Under Riemann integration, exchanging limits and integrals required uniform convergence &mdash; an extremely restrictive condition. Lebesgue's theorems provide far more flexible tools, enabling modern PDE theory, probability, and functional analysis.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>Lebesgue's Method</h2>
+    <div class="separator"></div>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Identify Failure</h4>
+            <p>Find where Riemann breaks</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Reconceptualise</h4>
+            <p>Partition range, not domain</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Build Foundation</h4>
+            <p>Construct measure on sets</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-rose">Harvest Results</h4>
+            <p>Derive powerful theorems</p>
+        </div>
+    </div>
+    <div class="two-col" style="margin-top:0.8em;">
+        <div>
+            <h3 style="font-size:0.75em;">Concrete Intuition</h3>
+            <p>Lebesgue always emphasized <strong class="accent">geometric intuition</strong>. His thesis title, "Integrale, longueur, aire" (Integral, length, area), reveals his approach: start from concrete geometric problems (measuring lengths and areas) and build abstract theory to solve them.</p>
+            <p>His famous "paying bills" metaphor (sorting by denomination rather than order) made his abstract ideas accessible.</p>
+        </div>
+        <div>
+            <h3 style="font-size:0.75em;">Generality from Specifics</h3>
+            <p>Lebesgue began with specific pathological examples &mdash; functions that defeated Riemann integration &mdash; and built a theory general enough to handle them all. His approach exemplifies the French analytical tradition: rigorous, systematic, building from clear foundations to powerful abstractions.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 11: Connections & Collaborations -->
+<section>
+    <span class="section-number">10 &mdash; CONNECTIONS</span>
+    <h2>Connections &amp; Collaborations</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 750 300" style="width:100%;font-family:'DM Sans',sans-serif;">
+            <circle cx="375" cy="150" r="40" fill="#4ecca3" opacity="0.15" stroke="#4ecca3" stroke-width="2"/>
+            <text x="375" y="155" text-anchor="middle" fill="#4ecca3" font-size="13" font-weight="700">Lebesgue</text>
+            <!-- Borel -->
+            <line x1="335" y1="140" x2="150" y2="60" stroke="#d4a053" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="150" cy="60" r="30" fill="#d4a053" opacity="0.1" stroke="#d4a053" stroke-width="1.5"/>
+            <text x="150" y="56" text-anchor="middle" fill="#d4a053" font-size="10" font-weight="600">Borel</text>
+            <text x="150" y="70" text-anchor="middle" fill="#9a9a9a" font-size="8">Measurable Sets</text>
+            <!-- Baire -->
+            <line x1="340" y1="170" x2="130" y2="230" stroke="#5b8cd4" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="130" cy="230" r="30" fill="#5b8cd4" opacity="0.1" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="130" y="226" text-anchor="middle" fill="#5b8cd4" font-size="10" font-weight="600">Baire</text>
+            <text x="130" y="240" text-anchor="middle" fill="#9a9a9a" font-size="8">Function Classes</text>
+            <!-- Jordan -->
+            <line x1="375" y1="110" x2="375" y2="35" stroke="#9b72cf" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="375" cy="35" r="28" fill="#9b72cf" opacity="0.1" stroke="#9b72cf" stroke-width="1.5"/>
+            <text x="375" y="32" text-anchor="middle" fill="#9b72cf" font-size="10" font-weight="600">Jordan</text>
+            <text x="375" y="44" text-anchor="middle" fill="#9a9a9a" font-size="8">Content Theory</text>
+            <!-- Riesz -->
+            <line x1="415" y1="140" x2="600" y2="60" stroke="#cf7272" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="600" cy="60" r="30" fill="#cf7272" opacity="0.1" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="600" y="56" text-anchor="middle" fill="#cf7272" font-size="10" font-weight="600">F. Riesz</text>
+            <text x="600" y="70" text-anchor="middle" fill="#9a9a9a" font-size="8">L^p Spaces</text>
+            <!-- Kolmogorov -->
+            <line x1="415" y1="170" x2="620" y2="230" stroke="#4ecca3" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="620" cy="230" r="30" fill="#4ecca3" opacity="0.1" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="620" y="226" text-anchor="middle" fill="#4ecca3" font-size="10" font-weight="600">Kolmogorov</text>
+            <text x="620" y="240" text-anchor="middle" fill="#9a9a9a" font-size="8">Probability</text>
+            <!-- Denjoy -->
+            <line x1="375" y1="190" x2="375" y2="280" stroke="#d4a053" stroke-width="1.5" opacity="0.6" stroke-dasharray="5,3"/>
+            <circle cx="375" cy="280" r="28" fill="#d4a053" opacity="0.1" stroke="#d4a053" stroke-width="1.5"/>
+            <text x="375" y="276" text-anchor="middle" fill="#d4a053" font-size="10" font-weight="600">Denjoy</text>
+            <text x="375" y="288" text-anchor="middle" fill="#9a9a9a" font-size="8">Extended Integrals</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 12: Rivalry & Struggle -->
+<section>
+    <span class="section-number">11 &mdash; CONFLICT</span>
+    <h2>Controversies &amp; Struggles</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3 style="font-size:0.75em;" class="accent-rose">The "Five Letters"</h3>
+            <p>In 1905, Borel, Baire, Lebesgue, and Hadamard exchanged famous letters on the Axiom of Choice and the nature of mathematical existence. Lebesgue and Borel were sceptical of Zermelo's well-ordering theorem.</p>
+            <p>Ironically, Lebesgue himself had unwittingly used forms of the Axiom of Choice in his own work &mdash; a fact later pointed out by others, causing considerable embarrassment.</p>
+        </div>
+        <div>
+            <h3 style="font-size:0.75em;" class="accent-purple">Priority Disputes</h3>
+            <p>Lebesgue had tense relations with several contemporaries over priority. He clashed with <strong class="accent-rose">Borel</strong> over who deserved credit for measure theory, and with <strong class="accent-amber">Fubini</strong> over the double integral theorem.</p>
+            <p>These disputes, while painful, reflected the rapid, revolutionary nature of the field. Multiple mathematicians were converging on similar ideas simultaneously.</p>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent">Personal Hardship</h4>
+                <p>Lebesgue suffered from chronic ill health throughout his life and experienced periods of depression. He worked during both World Wars, witnessing the devastation of French intellectual life.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Legacy in Modern Math -->
+<section>
+    <span class="section-number">12 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Probability Theory</h4>
+            <p>Kolmogorov's 1933 axiomatisation of probability is built on Lebesgue measure. Every probability space is a measure space.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Functional Analysis</h4>
+            <p>L^p spaces (Lebesgue spaces) are the fundamental Banach spaces. L^2 is a Hilbert space central to quantum mechanics and signal processing.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">PDE Theory</h4>
+            <p>Weak solutions, Sobolev spaces, and distributional derivatives all rest on Lebesgue integration. Modern PDE theory is inconceivable without it.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Harmonic Analysis</h4>
+            <p>The Lebesgue integral resolved foundational questions about Fourier series convergence that had motivated the theory in the first place.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Ergodic Theory</h4>
+            <p>Birkhoff's ergodic theorem, the Poincare recurrence theorem, and all of dynamical systems theory use Lebesgue measure.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Every Analysis Course</h4>
+            <p>The Lebesgue integral has entirely replaced Riemann in advanced mathematics. It is the starting point for graduate real analysis worldwide.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Applications -->
+<section>
+    <span class="section-number">13 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Signal Processing</h4>
+            <p>Digital audio, image processing, and telecommunications all rely on L^2 theory (energy-finite signals). The Fourier transform is defined via the Lebesgue integral.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Quantum Mechanics</h4>
+            <p>Wave functions live in L^2(R^3). The Born rule (probability = |&psi;|^2) requires Lebesgue integration. Quantum measurement theory uses measure-theoretic probability.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Financial Mathematics</h4>
+            <p>Stochastic calculus (Ito integrals), option pricing (Black-Scholes), and risk theory all rest on measure-theoretic probability founded on Lebesgue's work.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Machine Learning</h4>
+            <p>Statistical learning theory, convergence of empirical measures, and PAC learning bounds use measure theory as their foundational language.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15: Timeline -->
+<section>
+    <span class="section-number">14 &mdash; TIMELINE</span>
+    <h2>Life &amp; Work Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 800 300" style="width:100%;font-family:'DM Sans',sans-serif;">
+            <line x1="50" y1="150" x2="750" y2="150" stroke="#2a2a3a" stroke-width="2"/>
+
+            <circle cx="80" cy="150" r="5" fill="#4ecca3"/>
+            <text x="80" y="135" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="600">1875</text>
+            <text x="80" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">Born in</text>
+            <text x="80" y="187" text-anchor="middle" fill="#9a9a9a" font-size="9">Beauvais</text>
+
+            <circle cx="190" cy="150" r="5" fill="#5b8cd4"/>
+            <text x="190" y="135" text-anchor="middle" fill="#5b8cd4" font-size="11" font-weight="600">1894</text>
+            <text x="190" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">Enters ENS</text>
+
+            <circle cx="290" cy="150" r="8" fill="#4ecca3"/>
+            <text x="290" y="130" text-anchor="middle" fill="#4ecca3" font-size="12" font-weight="700">1902</text>
+            <text x="290" y="175" text-anchor="middle" fill="#e8e6e3" font-size="9">Thesis!</text>
+
+            <circle cx="370" cy="150" r="5" fill="#d4a053"/>
+            <text x="370" y="135" text-anchor="middle" fill="#d4a053" font-size="11" font-weight="600">1903</text>
+            <text x="370" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">Lecons sur</text>
+            <text x="370" y="187" text-anchor="middle" fill="#9a9a9a" font-size="9">l'integration</text>
+
+            <circle cx="460" cy="150" r="5" fill="#9b72cf"/>
+            <text x="460" y="135" text-anchor="middle" fill="#9b72cf" font-size="11" font-weight="600">1910</text>
+            <text x="460" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">Sorbonne</text>
+
+            <circle cx="550" cy="150" r="6" fill="#d4a053"/>
+            <text x="550" y="135" text-anchor="middle" fill="#d4a053" font-size="11" font-weight="600">1921</text>
+            <text x="550" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">College de</text>
+            <text x="550" y="187" text-anchor="middle" fill="#9a9a9a" font-size="9">France</text>
+
+            <circle cx="640" cy="150" r="5" fill="#5b8cd4"/>
+            <text x="640" y="135" text-anchor="middle" fill="#5b8cd4" font-size="11" font-weight="600">1922</text>
+            <text x="640" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">Academie</text>
+
+            <circle cx="720" cy="150" r="5" fill="#4ecca3"/>
+            <text x="720" y="135" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="600">1941</text>
+            <text x="720" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">Dies in Paris</text>
+
+            <!-- Era labels -->
+            <rect x="80" y="220" width="200" height="24" rx="4" fill="#4ecca3" opacity="0.08" stroke="#4ecca3" stroke-width="0.5"/>
+            <text x="180" y="236" text-anchor="middle" fill="#4ecca3" font-size="9">Foundational Period</text>
+
+            <rect x="350" y="250" width="200" height="24" rx="4" fill="#d4a053" opacity="0.08" stroke="#d4a053" stroke-width="0.5"/>
+            <text x="450" y="266" text-anchor="middle" fill="#d4a053" font-size="9">Applications &amp; Teaching</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">15 &mdash; READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Measure and Integration</h4>
+            <p><strong>Inder K. Rana</strong> (2002). Clear graduate text covering Lebesgue measure and integration with historical context.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Real Analysis</h4>
+            <p><strong>H.L. Royden &amp; P.M. Fitzpatrick</strong> (4th ed., 2010). The classic graduate text, building measure theory from the ground up in Lebesgue's tradition.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Lebesgue's Theory of Integration</h4>
+            <p><strong>Thomas Hawkins</strong> (1975). Definitive historical account of how Lebesgue's theory developed from its 19th-century precursors.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Measure Theory and Integration</h4>
+            <p><strong>G. de Barra</strong> (2003). Accessible introduction that follows Lebesgue's original approach closely.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Lecons sur l'integration</h4>
+            <p><strong>Henri Lebesgue</strong> (1903/1928). The original lectures &mdash; remarkably readable and available in French. A masterclass in mathematical exposition.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="margin-top:2em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <rect x="50" y="50" width="100" height="100" rx="4" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.3"/>
+            <rect x="65" y="65" width="70" height="70" rx="3" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.25"/>
+            <text x="100" y="108" text-anchor="middle" fill="#4ecca3" font-size="28" font-family="serif" opacity="0.5">&int;</text>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%;">
+        <p>"Reduced to general theories, mathematics would be a beautiful form without content. It would quickly die."</p>
+        <span class="attribution">&mdash; Henri Lebesgue</span>
+    </div>
+    <div class="separator" style="margin-top:1em;"></div>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.42em;margin-top:0.5em;">Henri Lebesgue &bull; 1875&ndash;1941 &bull; He measured the unmeasurable</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

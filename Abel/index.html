@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niels Henrik Abel — A Flame That Burned Too Briefly</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #cf7272;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <!-- S5 symmetric group motif - pentagon with permutation arrows -->
+            <polygon points="100,25 175,75 155,160 45,160 25,75" fill="none" stroke="#cf7272" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="100" cy="25" r="4" fill="#cf7272" opacity="0.7"/>
+            <circle cx="175" cy="75" r="4" fill="#cf7272" opacity="0.7"/>
+            <circle cx="155" cy="160" r="4" fill="#cf7272" opacity="0.7"/>
+            <circle cx="45" cy="160" r="4" fill="#cf7272" opacity="0.7"/>
+            <circle cx="25" cy="75" r="4" fill="#cf7272" opacity="0.7"/>
+            <!-- Internal diagonals -->
+            <line x1="100" y1="25" x2="155" y2="160" stroke="#cf7272" stroke-width="0.6" opacity="0.25"/>
+            <line x1="100" y1="25" x2="45" y2="160" stroke="#cf7272" stroke-width="0.6" opacity="0.25"/>
+            <line x1="175" y1="75" x2="45" y2="160" stroke="#cf7272" stroke-width="0.6" opacity="0.25"/>
+            <line x1="175" y1="75" x2="155" y2="160" stroke="#cf7272" stroke-width="0.3" opacity="0.25"/>
+            <line x1="25" y1="75" x2="155" y2="160" stroke="#cf7272" stroke-width="0.6" opacity="0.25"/>
+            <text x="100" y="105" fill="#cf7272" font-size="12" text-anchor="middle" font-family="JetBrains Mono" opacity="0.4">S&#x2085;</text>
+        </svg>
+    </div>
+    <h1>Niels Henrik Abel</h1>
+    <p class="subtitle">1802 &ndash; 1829</p>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:620px; margin:0.5em auto;">A mathematical genius who proved the quintic equation has no algebraic solution, revolutionized the theory of elliptic functions, and died of tuberculosis at twenty-six</p>
+    <div style="margin-top:0.8em;">
+        <span class="tag rose">Quintic Unsolvability</span>
+        <span class="tag green">Elliptic Functions</span>
+        <span class="tag amber">Abelian Groups</span>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">01 &mdash; ORIGINS</span>
+    <h2>Early Life &amp; Education</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <ul>
+                <li>Born August 5, 1802, on the island of <strong class="accent">Finn&oslash;y</strong>, near Stavanger, Norway</li>
+                <li>Son of a rural pastor; grew up in poverty in one of Europe's most remote countries</li>
+                <li>Attended the <strong>Cathedral School</strong> in Christiania (Oslo), where his teacher <strong>Bernt Michael Holmboe</strong> recognized his genius</li>
+                <li>By age 16, Abel was reading Euler, Lagrange, Gauss, and Laplace on his own</li>
+                <li>His father died in 1820, leaving the family destitute; Abel supported his mother and siblings while pursuing mathematics</li>
+                <li>Initially believed he had solved the quintic equation; his teacher helped him find the error, which led to his proof of <em>impossibility</em></li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent">From "Solution" to Impossibility</h4>
+                <p>At age 19, Abel believed he had found a formula for solving the general quintic equation. When asked to provide a worked example, he discovered an error. This failure led him to the far more profound question: <em>can</em> the quintic be solved by radicals? His answer &mdash; no &mdash; was one of the great theorems of the 19th century.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">02 &mdash; CAREER</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Impossibility Proof (1824)</h4>
+            <p>Published a pamphlet proving that the general equation of degree 5 or higher cannot be solved by radicals. He compressed the proof into 6 pages to save printing costs &mdash; making it nearly unreadable. Sent it to Gauss, who apparently discarded it without reading.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Grand Tour (1825&ndash;27)</h4>
+            <p>Received a small Norwegian government grant to visit mathematical centres in Europe. Met Crelle in Berlin, who founded <em>Crelle's Journal</em> partly to publish Abel's work. Failed to meet Gauss (who was unapproachable) or get a position in Paris.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Crelle's Journal (1826&ndash;29)</h4>
+            <p>Published prolifically in the new <em>Journal f&uuml;r die reine und angewandte Mathematik</em>. His papers on elliptic functions, infinite series, and algebra established him as one of the century's greatest mathematicians.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Death at 26 (1829)</h4>
+            <p>Returned to Norway in ill health. Contracted tuberculosis, exacerbated by poverty, overwork, and the harsh Norwegian winter. Died on April 6, 1829, at Froland. Two days later, a letter arrived offering him a professorship in Berlin.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Algebra c. 1820</h3>
+            <ul>
+                <li>Formulas existed for solving equations of degree 2 (known to Babylonians), 3 (Cardano, 1545), and 4 (Ferrari, 1545)</li>
+                <li>For 280 years, mathematicians searched for a formula for degree 5 &mdash; the <strong>quintic equation</strong></li>
+                <li>Lagrange (1770) had analyzed why methods for degrees 2&ndash;4 fail for degree 5, but couldn't prove impossibility</li>
+                <li>Ruffini (1799) gave an incomplete proof of impossibility; the mathematical community was unconvinced</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Norway in the 1820s</h3>
+            <ul>
+                <li>Norway had gained independence from Denmark in 1814 (under Swedish crown) and was building its national institutions</li>
+                <li>The University of Christiania was only 10 years old; Norway had no mathematical tradition</li>
+                <li>Abel was essentially the <em>first</em> Norwegian mathematician of international stature</li>
+                <li>Poverty was severe; Abel never had a permanent academic position in his lifetime</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Quintic Unsolvability with S5 diagram -->
+<section>
+    <span class="section-number">04 &mdash; THE QUINTIC</span>
+    <h2>The Unsolvability of the Quintic</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>Abel proved that there is <strong class="accent">no general formula</strong> using only addition, subtraction, multiplication, division, and root extraction (radicals) that solves every polynomial equation of degree 5 or higher.</p>
+            <ul>
+                <li>Quadratic: x = (&minus;b &plusmn; &radic;(b&sup2;&minus;4ac)) / 2a &check;</li>
+                <li>Cubic: Cardano's formula &check;</li>
+                <li>Quartic: Ferrari's method &check;</li>
+                <li><strong class="accent">Quintic: NO FORMULA EXISTS</strong></li>
+                <li>This doesn't mean quintics have no solutions &mdash; they do, by the Fundamental Theorem of Algebra &mdash; but the solutions cannot be expressed using radicals in general</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 380 320" style="width:100%;">
+                <text x="190" y="18" fill="#cf7272" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">The Symmetric Group S&#x2085;</text>
+                <!-- Pentagon representing S5's structure -->
+                <polygon points="190,45 310,115 275,250 105,250 70,115" fill="none" stroke="#cf7272" stroke-width="2" opacity="0.6"/>
+                <!-- Vertices labeled 1-5 -->
+                <circle cx="190" cy="45" r="14" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
+                <text x="190" y="49" fill="#cf7272" font-size="12" text-anchor="middle" font-family="JetBrains Mono">1</text>
+                <circle cx="310" cy="115" r="14" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+                <text x="310" y="119" fill="#d4a053" font-size="12" text-anchor="middle" font-family="JetBrains Mono">2</text>
+                <circle cx="275" cy="250" r="14" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+                <text x="275" y="254" fill="#4ecca3" font-size="12" text-anchor="middle" font-family="JetBrains Mono">3</text>
+                <circle cx="105" cy="250" r="14" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
+                <text x="105" y="254" fill="#9b72cf" font-size="12" text-anchor="middle" font-family="JetBrains Mono">4</text>
+                <circle cx="70" cy="115" r="14" fill="#161622" stroke="#5b8cd4" stroke-width="1.5"/>
+                <text x="70" y="119" fill="#5b8cd4" font-size="12" text-anchor="middle" font-family="JetBrains Mono">5</text>
+                <!-- Permutation arrows (internal) -->
+                <path d="M200,55 Q250,80 300,108" fill="none" stroke="#e8e6e3" stroke-width="1" opacity="0.3" marker-end="none"/>
+                <path d="M300,125 Q290,190 280,240" fill="none" stroke="#e8e6e3" stroke-width="1" opacity="0.3"/>
+                <path d="M265,255 Q190,270 115,255" fill="none" stroke="#e8e6e3" stroke-width="1" opacity="0.3"/>
+                <path d="M95,245 Q80,180 72,125" fill="none" stroke="#e8e6e3" stroke-width="1" opacity="0.3"/>
+                <path d="M80,108 Q130,70 180,50" fill="none" stroke="#e8e6e3" stroke-width="1" opacity="0.3"/>
+                <!-- Info text -->
+                <text x="190" y="155" fill="#e8e6e3" font-size="10" text-anchor="middle" font-family="DM Sans">|S&#x2085;| = 120</text>
+                <text x="190" y="172" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">Permutations of 5 roots</text>
+                <text x="190" y="300" fill="#cf7272" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">S&#x2085; is not solvable &rArr; no radical formula</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">05 &mdash; WHY IT FAILS</span>
+    <h2>Why Radicals Fail for Degree 5</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Abel's key insight (later clarified by Galois): solvability by radicals is connected to the <strong class="accent">structure of the symmetry group</strong> of the equation.</p>
+            <ul>
+                <li>For degrees 2, 3, 4: the symmetric groups S<sub>2</sub>, S<sub>3</sub>, S<sub>4</sub> have a property called <strong>solvability</strong> &mdash; they can be decomposed into a chain of abelian (commutative) quotients</li>
+                <li>For degree 5: S<sub>5</sub> contains the <strong>alternating group A<sub>5</sub></strong>, which is <em>simple</em> (has no normal subgroups except the trivial ones)</li>
+                <li>Because A<sub>5</sub> is simple and non-abelian, the chain of quotients breaks down &mdash; no decomposition into abelian steps is possible</li>
+                <li>Since each radical step corresponds to an abelian quotient, the quintic cannot be solved by radicals</li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent-amber">The Abel-Ruffini Theorem</h4>
+                <p>Named after Abel's proof (1824) and Ruffini's incomplete earlier attempt (1799). Ruffini's proof had gaps; Abel's was the first rigorous demonstration, though it was very compressed. The clearest proof came from Galois (1830), who created an entire theory &mdash; group theory &mdash; to explain it.</p>
+            </div>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-green">Specific Quintics Can Be Solved</h4>
+                <p>Abel's theorem says no <em>general</em> formula exists. Some specific quintic equations can be solved by radicals &mdash; for example, x&#x2075; &minus; 1 = 0 (the 5th roots of unity). Galois theory tells us exactly which equations are solvable and which are not.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Core #2 — Elliptic Functions -->
+<section>
+    <span class="section-number">06 &mdash; ELLIPTIC FUNCTIONS</span>
+    <h2>Elliptic Functions &amp; Abelian Integrals</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>Abel inverted the <strong class="accent">elliptic integrals</strong> studied by Euler and Legendre, creating <strong>elliptic functions</strong> &mdash; doubly periodic functions of a complex variable.</p>
+            <ul>
+                <li>Elliptic integral: u = &int; dt/&radic;P(t), where P is a cubic or quartic polynomial</li>
+                <li>Abel's insight: instead of studying u as a function of its upper limit, study the <em>inverse</em> &mdash; the upper limit as a function of u</li>
+                <li>These inverse functions are <strong>doubly periodic</strong> in the complex plane, with two independent periods</li>
+                <li>Generalized to <strong>Abelian integrals</strong> over higher-genus algebraic curves</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 350 280" style="width:100%;">
+                <text x="175" y="18" fill="#cf7272" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">Double Periodicity in the Complex Plane</text>
+                <!-- Complex plane grid -->
+                <!-- Period lattice -->
+                <g stroke="#cf7272" stroke-width="0.8" opacity="0.3">
+                    <!-- Horizontal period lines -->
+                    <line x1="30" y1="60" x2="330" y2="60"/>
+                    <line x1="60" y1="120" x2="330" y2="120"/>
+                    <line x1="90" y1="180" x2="330" y2="180"/>
+                    <line x1="120" y1="240" x2="330" y2="240"/>
+                    <!-- Slanted period lines -->
+                    <line x1="30" y1="60" x2="120" y2="240"/>
+                    <line x1="120" y1="60" x2="210" y2="240"/>
+                    <line x1="210" y1="60" x2="300" y2="240"/>
+                    <line x1="300" y1="60" x2="330" y2="120"/>
+                </g>
+                <!-- Fundamental domain (parallelogram) -->
+                <polygon points="120,120 210,120 240,180 150,180" fill="#cf7272" fill-opacity="0.1" stroke="#cf7272" stroke-width="2"/>
+                <!-- Period vectors -->
+                <line x1="120" y1="120" x2="210" y2="120" stroke="#4ecca3" stroke-width="2"/>
+                <polygon points="210,120 202,116 202,124" fill="#4ecca3"/>
+                <text x="165" y="112" fill="#4ecca3" font-size="10" text-anchor="middle" font-family="JetBrains Mono">&omega;1</text>
+                <line x1="120" y1="120" x2="150" y2="180" stroke="#d4a053" stroke-width="2"/>
+                <polygon points="150,180 144,172 152,172" fill="#d4a053"/>
+                <text x="125" y="155" fill="#d4a053" font-size="10" font-family="JetBrains Mono">&omega;2</text>
+                <!-- Label -->
+                <text x="180" y="155" fill="#cf7272" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">fundamental</text>
+                <text x="180" y="167" fill="#cf7272" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">domain</text>
+                <!-- Lattice points -->
+                <circle cx="120" cy="120" r="3" fill="#e8e6e3"/>
+                <circle cx="210" cy="120" r="3" fill="#e8e6e3"/>
+                <circle cx="150" cy="180" r="3" fill="#e8e6e3"/>
+                <circle cx="240" cy="180" r="3" fill="#e8e6e3"/>
+                <circle cx="300" cy="120" r="3" fill="#e8e6e3"/>
+                <circle cx="180" cy="240" r="3" fill="#e8e6e3"/>
+                <!-- Key equation -->
+                <text x="175" y="265" fill="#e8e6e3" font-size="10" text-anchor="middle" font-family="JetBrains Mono">f(z + &omega;1) = f(z + &omega;2) = f(z)</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">07 &mdash; ABEL'S THEOREM</span>
+    <h2>Abel's Theorem &amp; Abelian Groups</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Abel's Theorem on Integrals</h4>
+            <p>Abel's addition theorem for elliptic integrals generalizes to algebraic curves of any genus, establishing fundamental relationships between Abelian integrals. This result is central to modern algebraic geometry and the theory of algebraic curves.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Abelian Groups</h4>
+            <p>A group where the operation is commutative (ab = ba) is called "Abelian" in Abel's honour. The theory of Abelian groups pervades all of algebra &mdash; every vector space, every module, and every homology group involves Abelian structure.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Convergence of Series</h4>
+            <p>Abel's theorem on power series: if &Sigma;a<sub>n</sub> converges, then &Sigma;a<sub>n</sub>x<sup>n</sup> converges to the same sum as x &rarr; 1&minus;. He also gave the first rigorous treatment of the binomial series for complex exponents.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Abel Summation</h4>
+            <p>Abel summation (summation by parts) is the discrete analogue of integration by parts. Abel also defined a general notion of convergence for series (Abel summability) used in analytic number theory.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">08 &mdash; RIGOUR</span>
+    <h2>Rigour in Analysis</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Abel was among the first to insist on <strong class="accent">rigorous proofs</strong> in analysis, at a time when many results were accepted on faith.</p>
+            <ul>
+                <li>Criticized Cauchy's careless handling of uniform convergence: "Cauchy is mad, and there is no way of getting along with him, even though right now he is the only one who knows how mathematics should be done"</li>
+                <li>Gave the first rigorous proof that the <strong>binomial series</strong> converges for complex exponents</li>
+                <li><strong>Abel's theorem on power series:</strong> if &Sigma;a<sub>n</sub> converges, then lim<sub>x&rarr;1&minus;</sub> &Sigma;a<sub>n</sub>x<sup>n</sup> = &Sigma;a<sub>n</sub></li>
+                <li>His insistence on rigour influenced Weierstrass and the arithmetization of analysis</li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent-amber">Abel's Limit Theorem</h4>
+                <p>If f(x) = &Sigma;a<sub>n</sub>x<sup>n</sup> converges for |x| &lt; 1 and &Sigma;a<sub>n</sub> converges, then f(x) &rarr; &Sigma;a<sub>n</sub> as x &rarr; 1&minus;. This seemingly obvious result requires careful proof and fails without the convergence hypothesis.</p>
+            </div>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-green">Abel Summability</h4>
+                <p>A divergent series &Sigma;a<sub>n</sub> is "Abel summable" to S if lim<sub>x&rarr;1&minus;</sub> &Sigma;a<sub>n</sub>x<sup>n</sup> = S. This extends the notion of summation beyond classical convergence and is used in analytic number theory and quantum field theory.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>Abel's Mathematical Method</h2>
+    <div class="separator"></div>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Question</h4>
+            <p>Ask whether a solution is possible, not just how to find one</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-amber">Invert</h4>
+            <p>Study the inverse of a known function to discover new structure</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Generalize</h4>
+            <p>Extend results to the broadest possible setting</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Rigorize</h4>
+            <p>Demand complete proof, not just plausible argument</p>
+        </div>
+    </div>
+    <div class="quote-box" style="max-width:80%; margin-top:0.5em;">
+        <p>"He has left mathematicians enough to keep them busy for five hundred years."</p>
+        <span class="attribution">&mdash; Charles Hermite, on Abel's work</span>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">09 &mdash; NETWORK</span>
+    <h2>Connections &amp; Influence</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 650 260" style="width:100%;">
+            <circle cx="325" cy="130" r="38" fill="none" stroke="#cf7272" stroke-width="2"/>
+            <text x="325" y="126" fill="#cf7272" font-size="11" font-family="Playfair Display" text-anchor="middle" font-weight="700">Abel</text>
+            <text x="325" y="142" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">1802-1829</text>
+            <circle cx="90" cy="80" r="28" fill="none" stroke="#d4a053" stroke-width="1.2"/>
+            <text x="90" y="78" fill="#d4a053" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Euler</text>
+            <line x1="118" y1="85" x2="289" y2="120" stroke="#d4a053" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="90" cy="190" r="28" fill="none" stroke="#d4a053" stroke-width="1.2"/>
+            <text x="90" y="188" fill="#d4a053" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Lagrange</text>
+            <line x1="118" y1="185" x2="290" y2="140" stroke="#d4a053" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="325" cy="25" r="25" fill="none" stroke="#5b8cd4" stroke-width="1.2"/>
+            <text x="325" y="23" fill="#5b8cd4" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Crelle</text>
+            <text x="325" y="35" fill="#6a6a7a" font-size="7" text-anchor="middle">publisher, friend</text>
+            <line x1="325" y1="50" x2="325" y2="92" stroke="#5b8cd4" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="50" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="48" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Galois</text>
+            <text x="560" y="60" fill="#6a6a7a" font-size="7" text-anchor="middle">completed the theory</text>
+            <line x1="363" y1="118" x2="532" y2="55" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="130" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="128" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Jacobi</text>
+            <text x="560" y="140" fill="#6a6a7a" font-size="7" text-anchor="middle">rival in elliptic func.</text>
+            <line x1="363" y1="130" x2="532" y2="130" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="210" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="208" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Riemann</text>
+            <line x1="358" y1="148" x2="532" y2="205" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+        </svg>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">10 &mdash; TRAGEDY</span>
+    <h2>Poverty, Neglect &amp; Tragic Death</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <ul>
+                <li>Abel lived his entire adult life in <strong>crushing poverty</strong>, never holding a permanent academic position</li>
+                <li>His major paper on transcendental functions was sent to the <strong>Paris Academy</strong> in 1826, where it was refereed by <strong>Cauchy</strong> &mdash; who lost it in a pile of papers. It was not published until 1841, twelve years after Abel's death</li>
+                <li>Returned from his European tour to Norway with no job, surviving on a temporary lectureship paying a pittance</li>
+                <li>Tuberculosis worsened through the winter of 1828&ndash;29. He died at Froland ironworks, visiting his fianc&eacute;e, on April 6, 1829</li>
+                <li><strong>Two days after his death</strong>, Crelle's letter arrived offering him a professorship in Berlin</li>
+            </ul>
+        </div>
+        <div>
+            <div class="quote-box">
+                <p>"Abel has left mathematicians enough to keep them busy for five hundred years."</p>
+                <span class="attribution">&mdash; Charles Hermite</span>
+            </div>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-amber">The Lost Paris Memoir</h4>
+                <p>Abel's memoir on transcendental functions, submitted to the Paris Academy in 1826, contained results decades ahead of their time. Cauchy was supposed to review it. The manuscript was misplaced and only rediscovered and published in 1841. Jacobi called it "the most important mathematical discovery of the century."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">11 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Group Theory &amp; Galois Theory</h4>
+            <p>Abel's impossibility theorem, completed by Galois, gave birth to abstract algebra. The concept of solvable groups (Abelian quotient chains) is named after Abel's work. Every algebra textbook begins with this story.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Algebraic Geometry</h4>
+            <p>Abelian varieties (higher-dimensional generalizations of elliptic curves) are central objects in algebraic geometry. The Abel-Jacobi map connects algebraic curves to complex tori. Abelian integrals remain fundamental.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">The Abel Prize</h4>
+            <p>Established in 2002 by the Norwegian government, the Abel Prize is often called "the Nobel Prize of mathematics." It is awarded annually for outstanding contributions to mathematics, honouring Abel's legacy.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Elliptic Curve Cryptography</h4>
+            <p>The elliptic functions Abel studied are the ancestors of the elliptic curves used in modern cryptography (Bitcoin, TLS, Signal). The group law on elliptic curves descends from Abel's addition theorems.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">12 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card"><h4 class="accent">Cryptography</h4><p>Elliptic curve cryptography uses the group structure of curves that Abel first studied.</p></div>
+        <div class="card"><h4 class="accent-amber">String Theory</h4><p>Abelian varieties and moduli spaces of algebraic curves appear throughout string theory compactifications.</p></div>
+        <div class="card"><h4 class="accent-green">Coding Theory</h4><p>Algebraic geometry codes (Goppa codes) built on algebraic curves generalize Reed-Solomon codes using Abel's framework.</p></div>
+        <div class="card"><h4 class="accent-purple">Integrable Systems</h4><p>Many physical systems (solitons, spinning tops) are solved using elliptic and Abelian functions.</p></div>
+        <div class="card"><h4 class="accent-blue">Number Theory</h4><p>The Birch and Swinnerton-Dyer conjecture (Millennium Prize) concerns the arithmetic of elliptic curves &mdash; Abel's domain.</p></div>
+        <div class="card"><h4 class="accent-rose">Control Theory</h4><p>Abel's summation formula and convergence theorems are used in signal processing and control system analysis.</p></div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">13 &mdash; TIMELINE</span>
+    <h2>Life Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container" style="max-width:90%;">
+        <svg viewBox="0 0 700 110" style="width:100%;">
+            <line x1="20" y1="55" x2="680" y2="55" stroke="#2a2a3a" stroke-width="2"/>
+            <circle cx="60" cy="55" r="4" fill="#cf7272"/>
+            <text x="60" y="40" fill="#cf7272" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1802</text>
+            <text x="60" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Born Finn&oslash;y</text>
+            <circle cx="180" cy="55" r="5" fill="#cf7272"/>
+            <text x="180" y="40" fill="#cf7272" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1824</text>
+            <text x="180" y="72" fill="#cf7272" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">Quintic proof</text>
+            <circle cx="300" cy="55" r="4" fill="#d4a053"/>
+            <text x="300" y="40" fill="#d4a053" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1825</text>
+            <text x="300" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Meets Crelle</text>
+            <text x="300" y="82" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">in Berlin</text>
+            <circle cx="400" cy="55" r="4" fill="#9b72cf"/>
+            <text x="400" y="40" fill="#9b72cf" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1826</text>
+            <text x="400" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Paris memoir</text>
+            <text x="400" y="82" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">(lost by Cauchy)</text>
+            <circle cx="510" cy="55" r="5" fill="#cf7272"/>
+            <text x="510" y="40" fill="#cf7272" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1827</text>
+            <text x="510" y="72" fill="#cf7272" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">Elliptic functions</text>
+            <circle cx="630" cy="55" r="5" fill="#cf7272"/>
+            <text x="630" y="40" fill="#cf7272" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1829</text>
+            <text x="630" y="72" fill="#cf7272" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">Death, age 26</text>
+        </svg>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">14 &mdash; FURTHER READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card"><h4 class="accent">Abel's Proof</h4><p><em>Peter Pesic</em> (2003). An accessible account of Abel's impossibility theorem and its context.</p></div>
+        <div class="card"><h4 class="accent-amber">Niels Henrik Abel and His Times</h4><p><em>Arild Stubhaug</em> (2000). The definitive biography, rich in personal and mathematical detail.</p></div>
+        <div class="card"><h4 class="accent-green">Abel's Theorem in Problems and Solutions</h4><p><em>V.B. Alekseev</em> (2004). Based on Arnol'd's lectures, an accessible path to Abel's theorem via topology.</p></div>
+        <div class="card"><h4 class="accent-purple">Galois Theory</h4><p><em>Ian Stewart</em> (4th ed., 2015). The full story from Abel through Galois to modern algebra, beautifully told.</p></div>
+    </div>
+</section>
+
+<section>
+    <div style="margin-top:3em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <polygon points="100,30 165,70 150,145 50,145 35,70" fill="none" stroke="#cf7272" stroke-width="0.8" opacity="0.3"/>
+            <circle cx="100" cy="30" r="3" fill="#cf7272" opacity="0.4"/>
+            <circle cx="165" cy="70" r="3" fill="#cf7272" opacity="0.4"/>
+            <circle cx="150" cy="145" r="3" fill="#cf7272" opacity="0.4"/>
+            <circle cx="50" cy="145" r="3" fill="#cf7272" opacity="0.4"/>
+            <circle cx="35" cy="70" r="3" fill="#cf7272" opacity="0.4"/>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%; margin:1em auto;">
+        <p>"He has left mathematicians enough to keep them busy for five hundred years."</p>
+        <span class="attribution">&mdash; Charles Hermite, on the work of Niels Henrik Abel</span>
+    </div>
+    <div class="separator"></div>
+    <p style="text-align:center; color:var(--text-muted); font-size:0.45em !important;">Niels Henrik Abel &middot; 1802&ndash;1829 &middot; A Flame That Burned Too Briefly</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

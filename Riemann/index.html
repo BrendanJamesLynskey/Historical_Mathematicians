@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bernhard Riemann — Geometry, the Zeta Function &amp; the Shape of Space</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #3ec9b0;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 200 200">
+  <defs><linearGradient id="rgrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#3ec9b0;stop-opacity:0.8"/><stop offset="100%" style="stop-color:#3ec9b0;stop-opacity:0.1"/></linearGradient></defs>
+  <ellipse cx="100" cy="100" rx="75" ry="50" fill="none" stroke="url(#rgrad)" stroke-width="1.5"/>
+  <path d="M25,100 Q100,30 175,100 Q100,170 25,100" fill="none" stroke="#3ec9b0" stroke-width="0.8" opacity="0.4"/>
+  <circle cx="100" cy="100" r="5" fill="#3ec9b0" opacity="0.8"/>
+  <circle cx="70" cy="85" r="2" fill="#cf7272" opacity="0.6"/>
+  <circle cx="130" cy="115" r="2" fill="#cf7272" opacity="0.6"/>
+</svg>
+</div>
+<h1>Bernhard Riemann</h1>
+<p class="subtitle">1826 &ndash; 1866 &bull; Geometry, the Zeta Function &amp; the Shape of Space</p>
+<div class="separator"></div>
+<p style="max-width:60%;margin:0.5em auto;text-align:center;">In just 39 years, Riemann transformed geometry, complex analysis, and number theory &mdash; his hypothesis about the zeros of the zeta function remains the most important unsolved problem in mathematics.</p>
+</section>
+
+<section>
+<span class="section-number">01 &mdash; ORIGINS</span>
+<h2>A Pastor's Son in Hanover</h2>
+<div class="two-col">
+<div>
+<p>Born on <strong class="accent">September 17, 1826</strong> in Breselenz, Kingdom of Hanover, Bernhard Riemann was the second of six children of a Lutheran pastor. The family was poor, and Riemann's childhood was marked by shyness and physical frailty.</p>
+<p>At the Gymnasium in Luneburg, the director lent Riemann Legendre's 859-page <em>Theorie des Nombres</em>. The boy returned it six days later, saying he had read it &mdash; and could answer detailed questions about its contents. His mathematical memory was photographic.</p>
+<p>He entered Gottingen in 1846 to study theology (his father's wish) but switched to mathematics within a semester. He then spent two years at Berlin (1847-49) studying under Dirichlet, Jacobi, and Steiner before returning to Gottingen.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Painful Shyness</h4>
+<p>Riemann suffered from extreme social anxiety throughout his life. His Habilitation lecture, delivered before Gauss in 1854, caused him enormous stress &mdash; yet produced one of the most revolutionary works in the history of mathematics.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Health</h4>
+<p>Tuberculosis plagued Riemann from early adulthood. He spent his final years in Italy seeking relief, dying near Lake Maggiore at 39. The mathematics community lost one of its greatest minds at the height of his powers.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">02 &mdash; CAREER</span>
+<h2>Gottingen &amp; the Revolution in Mathematics</h2>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Doctoral Thesis (1851)</h4>
+<p>Riemann's dissertation on complex function theory introduced Riemann surfaces, the Cauchy-Riemann equations as a defining property, and the Riemann mapping theorem. Gauss, his advisor, praised it as showing "genuine mathematical creativity."</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Habilitation (1854)</h4>
+<p>The Habilitation lecture "On the Hypotheses Which Lie at the Foundations of Geometry" introduced Riemannian geometry: curved spaces of arbitrary dimension described by a metric tensor. This became the mathematical language of general relativity 60 years later.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">The 1859 Paper</h4>
+<p>His only paper on number theory, "On the Number of Primes Less Than a Given Magnitude," introduced the Riemann zeta function to the complex plane and stated the Riemann Hypothesis. It contained more ideas per page than almost any paper ever written.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Professor at Gottingen (1859&ndash;1866)</h4>
+<p>Riemann succeeded Dirichlet at Gottingen. Despite deteriorating health, he continued producing groundbreaking work on minimal surfaces, shock waves, theta functions, and the foundations of geometry until tuberculosis claimed him.</p>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>The Age of Geometry &amp; Analysis</h2>
+<div class="two-col">
+<div>
+<p>Riemann worked during the golden age of German mathematics. Gauss had shown that geometry need not be Euclidean. Lobachevsky and Bolyai had constructed hyperbolic geometry. The question was: <em>What is the most general notion of "space"?</em></p>
+<p>In analysis, complex function theory was developing rapidly through Cauchy's integrals and Weierstrass' power series. Riemann offered a third approach: <strong class="accent">geometric</strong>, treating functions as mappings between surfaces and studying their topological properties.</p>
+<p>The deep connection between prime numbers and analysis, glimpsed by Euler and Dirichlet, awaited the crucial insight that the zeta function's behavior in the <strong>complex plane</strong> controls the distribution of primes.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-purple">Gauss's Influence</h4>
+<p>Gauss, who had privately developed non-Euclidean geometry decades earlier, chose Riemann's topic for the Habilitation lecture. When Riemann presented his revolutionary ideas, the aging Gauss was reportedly deeply moved &mdash; seeing his own unpublished ideas surpassed.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Dirichlet's Legacy</h4>
+<p>Dirichlet's analytic number theory (L-functions, primes in arithmetic progressions) directly inspired Riemann's approach. Riemann extended Dirichlet's methods by moving from the real line to the entire complex plane.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 5: Riemann Hypothesis + SVG -->
+<section>
+<span class="section-number">04 &mdash; THE ZETA FUNCTION</span>
+<h2>The Riemann Zeta Function &amp; the Hypothesis</h2>
+<div class="two-col">
+<div>
+<p>The <strong class="accent">Riemann zeta function</strong> is defined for Re(s) &gt; 1 by:</p>
+<div class="card">
+<p style="font-family:'JetBrains Mono';font-size:0.45em !important;color:#3ec9b0;">&zeta;(s) = &sum; 1/n^s = &prod; (1 - p^{-s})^{-1}</p>
+</div>
+<p>Riemann extended this to all complex numbers (except s=1) via analytic continuation. The <strong>Euler product</strong> over primes p connects &zeta;(s) to prime number theory.</p>
+<p>The <strong class="accent-rose">Riemann Hypothesis</strong> (1859): All non-trivial zeros of &zeta;(s) have real part 1/2. This is the most important unsolved problem in mathematics, carrying a $1 million Millennium Prize. Over 10 trillion zeros have been computed &mdash; all on the critical line.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <text x="150" y="18" fill="#3ec9b0" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Critical Strip &amp; Non-trivial Zeros</text>
+  <!-- Axes -->
+  <line x1="30" y1="280" x2="280" y2="280" stroke="#2a2a3a" stroke-width="1"/>
+  <line x1="30" y1="280" x2="30" y2="30" stroke="#2a2a3a" stroke-width="1"/>
+  <text x="275" y="295" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono">Re(s)</text>
+  <text x="15" y="35" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono">Im(s)</text>
+  <!-- Re(s) = 0 and Re(s) = 1 lines (critical strip) -->
+  <rect x="80" y="30" width="120" height="250" fill="#3ec9b0" fill-opacity="0.05" stroke="none"/>
+  <line x1="80" y1="30" x2="80" y2="280" stroke="#3ec9b0" stroke-width="1" opacity="0.3"/>
+  <line x1="200" y1="30" x2="200" y2="280" stroke="#3ec9b0" stroke-width="1" opacity="0.3"/>
+  <text x="80" y="295" fill="#3ec9b0" font-size="9" font-family="JetBrains Mono" text-anchor="middle">0</text>
+  <text x="200" y="295" fill="#3ec9b0" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1</text>
+  <!-- Critical line Re(s) = 1/2 -->
+  <line x1="140" y1="30" x2="140" y2="280" stroke="#cf7272" stroke-width="2"/>
+  <text x="140" y="295" fill="#cf7272" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1/2</text>
+  <!-- Non-trivial zeros on the critical line -->
+  <circle cx="140" cy="80" r="5" fill="#cf7272" fill-opacity="0.3" stroke="#cf7272" stroke-width="1.5"/>
+  <circle cx="140" cy="115" r="5" fill="#cf7272" fill-opacity="0.3" stroke="#cf7272" stroke-width="1.5"/>
+  <circle cx="140" cy="145" r="5" fill="#cf7272" fill-opacity="0.3" stroke="#cf7272" stroke-width="1.5"/>
+  <circle cx="140" cy="185" r="5" fill="#cf7272" fill-opacity="0.3" stroke="#cf7272" stroke-width="1.5"/>
+  <circle cx="140" cy="210" r="5" fill="#cf7272" fill-opacity="0.3" stroke="#cf7272" stroke-width="1.5"/>
+  <circle cx="140" cy="250" r="5" fill="#cf7272" fill-opacity="0.3" stroke="#cf7272" stroke-width="1.5"/>
+  <!-- Trivial zeros -->
+  <circle cx="45" cy="155" r="3" fill="#6a6a7a"/>
+  <circle cx="45" cy="180" r="3" fill="#6a6a7a"/>
+  <circle cx="45" cy="205" r="3" fill="#6a6a7a"/>
+  <text x="52" y="183" fill="#6a6a7a" font-size="7" font-family="DM Sans">trivial</text>
+  <!-- Labels -->
+  <text x="110" y="50" fill="#3ec9b0" font-size="8" font-family="DM Sans" text-anchor="middle">critical</text>
+  <text x="110" y="60" fill="#3ec9b0" font-size="8" font-family="DM Sans" text-anchor="middle">strip</text>
+  <text x="245" y="80" fill="#cf7272" font-size="8" font-family="DM Sans">All zeros here?</text>
+  <path d="M242,83 L148,83" stroke="#cf7272" stroke-width="0.5" marker-end="url(#rArr)" opacity="0.5"/>
+  <defs><marker id="rArr" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#cf7272" opacity="0.5"/></marker></defs>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">04 &mdash; DEEPER DIVE</span>
+<h2>Why the Riemann Hypothesis Matters</h2>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Prime Number Distribution</h4>
+<p>The zeros of &zeta;(s) control the error term in the prime-counting function &pi;(x). If RH is true, the primes are distributed as regularly as possible: &pi;(x) = Li(x) + O(&radic;x log x). Without RH, we cannot bound the error term nearly as well.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Explicit Formula</h4>
+<p>Riemann showed that &pi;(x) can be written as a sum over the zeros of &zeta;(s). Each zero contributes an oscillatory term. The critical line Re(s)=1/2 means these oscillations decay as fast as possible.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Consequences</h4>
+<p>Over 1,000 mathematical results are proven "assuming RH." Its proof (or disproof) would have cascading consequences across number theory, random matrix theory, quantum chaos, and even cryptography.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Random Matrix Connection</h4>
+<p>Montgomery (1973) and Odlyzko (1987) discovered that the statistics of zeta zeros match those of eigenvalues of random Hermitian matrices (GUE). This mysterious connection links number theory to quantum physics.</p>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">05 &mdash; RIEMANNIAN GEOMETRY</span>
+<h2>Riemannian Geometry</h2>
+<div class="two-col">
+<div>
+<p>In his 1854 Habilitation lecture, Riemann introduced the concept of an <strong class="accent">n-dimensional manifold</strong> equipped with a <strong>metric tensor</strong> g_{ij} that measures infinitesimal distances:</p>
+<div class="card">
+<p style="font-family:'JetBrains Mono';font-size:0.45em !important;color:#3ec9b0;">ds^2 = &sum; g_{ij} dx^i dx^j</p>
+</div>
+<p>This generalized Gauss's theory of curved surfaces to arbitrary dimensions. The <strong>Riemann curvature tensor</strong> R^i_{jkl} measures how parallel transport around a closed loop rotates a vector &mdash; the intrinsic curvature of space.</p>
+<p>Einstein used exactly this framework for <strong>general relativity</strong> (1915): spacetime is a 4-dimensional Riemannian manifold whose curvature is determined by the distribution of matter and energy.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 280 260" xmlns="http://www.w3.org/2000/svg">
+  <text x="140" y="18" fill="#3ec9b0" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Curvature of Space</text>
+  <!-- Flat -->
+  <rect x="15" y="40" width="75" height="60" rx="2" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
+  <line x1="15" y1="55" x2="90" y2="55" stroke="#2a2a3a" stroke-width="0.5"/>
+  <line x1="15" y1="70" x2="90" y2="70" stroke="#2a2a3a" stroke-width="0.5"/>
+  <line x1="15" y1="85" x2="90" y2="85" stroke="#2a2a3a" stroke-width="0.5"/>
+  <line x1="35" y1="40" x2="35" y2="100" stroke="#2a2a3a" stroke-width="0.5"/>
+  <line x1="55" y1="40" x2="55" y2="100" stroke="#2a2a3a" stroke-width="0.5"/>
+  <line x1="75" y1="40" x2="75" y2="100" stroke="#2a2a3a" stroke-width="0.5"/>
+  <text x="52" y="118" fill="#4ecca3" font-size="9" font-family="DM Sans" text-anchor="middle">K = 0 (flat)</text>
+  <!-- Positive curvature (sphere) -->
+  <ellipse cx="145" cy="70" rx="38" ry="30" fill="none" stroke="#3ec9b0" stroke-width="1.5"/>
+  <path d="M107,70 Q145,50 183,70" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
+  <path d="M107,70 Q145,90 183,70" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
+  <ellipse cx="145" cy="70" rx="20" ry="30" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
+  <text x="145" y="118" fill="#3ec9b0" font-size="9" font-family="DM Sans" text-anchor="middle">K &gt; 0 (sphere)</text>
+  <!-- Negative curvature (saddle) -->
+  <path d="M210,55 Q245,85 280,55" fill="none" stroke="#cf7272" stroke-width="1.5"/>
+  <path d="M230,40 Q245,60 230,100" fill="none" stroke="#cf7272" stroke-width="1.5"/>
+  <path d="M260,40 Q245,60 260,100" fill="none" stroke="#cf7272" stroke-width="1.5"/>
+  <path d="M215,75 Q245,60 275,75" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
+  <text x="245" y="118" fill="#cf7272" font-size="9" font-family="DM Sans" text-anchor="middle">K &lt; 0 (saddle)</text>
+  <!-- Einstein equation below -->
+  <rect x="30" y="140" width="220" height="50" rx="6" fill="#161622" stroke="#3ec9b0" stroke-width="1"/>
+  <text x="140" y="160" fill="#e8e6e3" font-size="10" font-family="Playfair Display" font-weight="700" text-anchor="middle">Einstein Field Equation</text>
+  <text x="140" y="178" fill="#3ec9b0" font-size="11" font-family="JetBrains Mono" text-anchor="middle">R_ij - &frac12;Rg_ij = 8&pi;GT_ij</text>
+  <text x="140" y="210" fill="#9a9a9a" font-size="9" font-family="DM Sans" text-anchor="middle">Curvature = Matter-Energy</text>
+  <text x="140" y="225" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">Written in Riemann's mathematical language</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">05 &mdash; DEEPER DIVE</span>
+<h2>Riemann Surfaces &amp; Topology</h2>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Riemann Surfaces</h4>
+<p>To make multi-valued functions like &radic;z single-valued, Riemann invented branched covering surfaces. The function &radic;z lives naturally on a two-sheeted surface joined along a branch cut. This idea created the field of algebraic topology.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Riemann Mapping Theorem</h4>
+<p>Any simply connected proper subset of C can be conformally mapped onto the unit disk. This powerful result unifies the study of all planar domains and remains central to complex analysis and fluid dynamics.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Riemann-Roch Theorem</h4>
+<p>Relates the number of linearly independent meromorphic functions on a Riemann surface to its genus. This theorem connects analysis, algebra, and topology and was generalized by Hirzebruch, Grothendieck, and Atiyah-Singer.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Riemann Integral</h4>
+<p>Riemann's definition of the integral as a limit of sums gave the first rigorous foundation for integration. Though later superseded by the Lebesgue integral, the Riemann integral remains the standard in introductory calculus.</p>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">06 &mdash; FURTHER CONTRIBUTIONS</span>
+<h2>Shock Waves, Theta Functions &amp; More</h2>
+<div class="two-col">
+<div>
+<p>Riemann's published output was small (fewer than 20 papers) but almost every paper founded or transformed a field:</p>
+<ul>
+<li><strong class="accent">Riemann-Hilbert problem</strong>: Recovering a function from its jump across a contour &mdash; central to integrable systems</li>
+<li><strong class="accent-green">Shock waves</strong>: First rigorous treatment of discontinuous solutions to hyperbolic PDEs</li>
+<li><strong class="accent-purple">Theta functions</strong>: Extended Jacobi's theory to higher dimensions, connecting to abelian varieties</li>
+</ul>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-amber">Minimal Surfaces</h4>
+<p>Riemann studied surfaces of least area, developing techniques now central to geometric analysis and the calculus of variations.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Riemann's Nachlass</h4>
+<p>After his death, notebooks and unpublished manuscripts revealed further ideas, including work on the zeta function and insights into algebraic geometry that anticipated developments decades later.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">07 &mdash; METHOD</span>
+<h2>Riemann's Mathematical Method</h2>
+<div class="quote-box">
+<p>"If only I had the theorems! Then I should find the proofs easily enough."</p>
+<span class="attribution">&mdash; Bernhard Riemann</span>
+</div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Geometric Intuition</h4>
+<p>Riemann thought geometrically. Where Weierstrass built analysis from power series, Riemann visualized functions as mappings between surfaces, using topology and geometry to reveal structure invisible to algebraic methods.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Global over Local</h4>
+<p>Riemann consistently sought the global picture: the topology of a surface, the distribution of all zeros, the geometry of the whole manifold. Local power series calculations were subordinate to global geometric understanding.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Economy of Expression</h4>
+<p>Riemann's papers are famously dense. Each paper contains enough ideas for a lifetime of work. He stated results without full proof, trusting that the ideas spoke for themselves &mdash; which they did, although it took decades to fill in the details.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Physics as Inspiration</h4>
+<p>Riemann drew freely on physical intuition: potential theory, electrostatics, and fluid flow informed his mathematical work. His use of the Dirichlet principle (minimizing energy) to prove existence of harmonic functions was inspired by physics.</p>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">08 &mdash; CONNECTIONS</span>
+<h2>Connections &amp; Influence</h2>
+<div class="diagram-container">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="350" cy="140" r="35" fill="#3ec9b0" fill-opacity="0.15" stroke="#3ec9b0" stroke-width="2"/>
+  <text x="350" y="145" fill="#3ec9b0" font-size="14" font-family="Playfair Display" font-weight="700" text-anchor="middle">Riemann</text>
+  <circle cx="120" cy="70" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="120" y="74" fill="#d4a053" font-size="11" font-family="DM Sans" text-anchor="middle">Gauss</text>
+  <line x1="148" y1="80" x2="315" y2="130" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+  <circle cx="120" cy="210" r="28" fill="#161622" stroke="#5b8cd4" stroke-width="1.5"/>
+  <text x="120" y="214" fill="#5b8cd4" font-size="11" font-family="DM Sans" text-anchor="middle">Dirichlet</text>
+  <line x1="148" y1="200" x2="315" y2="150" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="60" r="28" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
+  <text x="580" y="64" fill="#cf7272" font-size="11" font-family="DM Sans" text-anchor="middle">Einstein</text>
+  <line x1="552" y1="72" x2="385" y2="130" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="140" r="28" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
+  <text x="580" y="144" fill="#9b72cf" font-size="11" font-family="DM Sans" text-anchor="middle">Dedekind</text>
+  <line x1="552" y1="140" x2="385" y2="140" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="220" r="28" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="580" y="224" fill="#4ecca3" font-size="11" font-family="DM Sans" text-anchor="middle">Klein</text>
+  <line x1="552" y1="210" x2="385" y2="150" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+  <circle cx="250" cy="260" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="250" y="256" fill="#d4a053" font-size="10" font-family="DM Sans" text-anchor="middle">Weier-</text>
+  <text x="250" y="268" fill="#d4a053" font-size="10" font-family="DM Sans" text-anchor="middle">strass</text>
+  <line x1="268" y1="242" x2="335" y2="170" stroke="#d4a053" stroke-width="1" opacity="0.4"/>
+</svg>
+</div>
+<p style="text-align:center;">Riemann's friend Dedekind preserved his manuscripts and biography. Klein championed and popularized his geometric approach. Einstein used his geometry to reshape our understanding of the universe.</p>
+</section>
+
+<section>
+<span class="section-number">09 &mdash; STRUGGLE</span>
+<h2>Poverty, Illness &amp; the Race Against Time</h2>
+<div class="two-col">
+<div>
+<p>Riemann's life was a race against tuberculosis. He was never financially secure until his Gottingen professorship in 1859, and even then his salary was modest. Four of his five siblings also died of tuberculosis.</p>
+<p>His published work was minimal because he was a <strong class="accent-rose">perfectionist</strong>: he would not publish until every aspect of a result was understood to his satisfaction. This means his posthumous manuscripts (the <em>Nachlass</em>) contain many unpublished insights.</p>
+<p>When Riemann died on July 20, 1866, his housekeeper reportedly <strong>burned many of his papers</strong>, destroying an unknown quantity of mathematical work. What survives is enough to place him among the greatest mathematicians in history.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-purple">The Lost Papers</h4>
+<p>Dedekind and Weber saved what they could from the Nachlass, but the housekeeper's destruction is one of the great tragedies in the history of mathematics. We will never know what insights perished.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Italian Exile</h4>
+<p>From 1862, Riemann spent most of his time in Italy, seeking the warmer climate. He continued working between bouts of illness, producing his last papers on minimal surfaces and the distribution of primes.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">10 &mdash; LEGACY</span>
+<h2>Legacy in Modern Mathematics</h2>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">General Relativity</h4>
+<p>Einstein's field equations are written in Riemannian geometry. Every GPS satellite, gravitational wave detector, and cosmological model uses Riemann's mathematical framework.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Number Theory</h4>
+<p>The Riemann Hypothesis is the most important open problem. L-functions generalizing &zeta;(s) are central to modern number theory, the Langlands program, and the Birch-Swinnerton-Dyer conjecture.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Algebraic Geometry</h4>
+<p>Riemann surfaces evolved into the modern theory of algebraic curves and complex manifolds. The Riemann-Roch theorem was generalized by Grothendieck and is foundational in modern algebraic geometry.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">String Theory</h4>
+<p>String theory compactifies extra dimensions on Calabi-Yau manifolds &mdash; complex manifolds whose study descends from Riemann's work on surfaces and higher-dimensional geometry.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Topology</h4>
+<p>Riemann invented the concept of a manifold and initiated the study of connectivity and genus. His topological ideas were developed by Poincare into the modern field of algebraic topology.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Complex Analysis</h4>
+<p>Riemann surfaces, conformal mapping, and the Riemann mapping theorem remain central to complex analysis, with applications in fluid dynamics, electrostatics, and aerodynamics.</p>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">11 &mdash; APPLICATIONS</span>
+<h2>Applications in Science &amp; Engineering</h2>
+<div class="two-col">
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">GPS &amp; Satellite Navigation</h4>
+<p>GPS requires general relativistic corrections (time dilation from both velocity and gravity). Without Riemannian geometry, GPS would drift by ~10 km per day.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">Gravitational Waves</h4>
+<p>LIGO's detection of gravitational waves (2015) confirmed predictions derived directly from Einstein's equations, which are formulated in Riemann's geometric language.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Cryptography</h4>
+<p>The distribution of primes, governed by the zeta function, underlies RSA encryption. The security of internet commerce depends on properties of primes that Riemann studied.</p>
+</div>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-amber">Aerodynamics</h4>
+<p>Conformal mapping (Riemann mapping theorem) transforms complex airfoil shapes into circles, enabling analytic computation of lift and drag. The Joukowski transform is a direct application.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-rose">Machine Learning</h4>
+<p>Riemannian optimization on manifolds (Stiefel, Grassmann manifolds) is used for low-rank matrix completion, natural language processing, and optimization with geometric constraints.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Medical Imaging</h4>
+<p>Brain surface mapping uses Riemannian geometry to compare cortical surfaces across patients. Ricci flow (a curvature evolution equation) flattens brain surfaces for analysis.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">12 &mdash; TIMELINE</span>
+<h2>Life &amp; Works</h2>
+<div class="diagram-container">
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg">
+  <line x1="50" y1="170" x2="750" y2="170" stroke="#2a2a3a" stroke-width="2"/>
+  <circle cx="70" cy="170" r="5" fill="#3ec9b0"/>
+  <text x="70" y="200" fill="#3ec9b0" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1826</text>
+  <text x="70" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Born</text>
+  <circle cx="200" cy="170" r="5" fill="#d4a053"/>
+  <text x="200" y="200" fill="#d4a053" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1851</text>
+  <text x="200" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Doctoral</text>
+  <text x="200" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">thesis</text>
+  <circle cx="310" cy="170" r="7" fill="#3ec9b0"/>
+  <text x="310" y="200" fill="#3ec9b0" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1854</text>
+  <text x="310" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Habilitation</text>
+  <text x="310" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">geometry</text>
+  <circle cx="440" cy="170" r="7" fill="#cf7272"/>
+  <text x="440" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1859</text>
+  <text x="440" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Zeta paper;</text>
+  <text x="440" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">professor</text>
+  <circle cx="570" cy="170" r="5" fill="#9b72cf"/>
+  <text x="570" y="200" fill="#9b72cf" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1862</text>
+  <text x="570" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Illness;</text>
+  <text x="570" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Italy</text>
+  <circle cx="700" cy="170" r="5" fill="#cf7272"/>
+  <text x="700" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1866</text>
+  <text x="700" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Dies at 39</text>
+  <rect x="200" y="230" width="240" height="6" rx="3" fill="#3ec9b0" opacity="0.3"/>
+  <text x="320" y="255" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">All major works in ~15 years</text>
+</svg>
+</div>
+</section>
+
+<section>
+<span class="section-number">13 &mdash; READING</span>
+<h2>Recommended Reading</h2>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Riemann's Zeta Function</h4>
+<p><strong>H. M. Edwards (1974)</strong> &mdash; The classic exposition of Riemann's 1859 paper and its consequences, accessible to mathematically mature readers.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">The Music of the Primes</h4>
+<p><strong>Marcus du Sautoy (2003)</strong> &mdash; Popular account of the Riemann Hypothesis and its history, making deep mathematics accessible to general readers.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Bernhard Riemann 1826&ndash;1866</h4>
+<p><strong>Detlef Laugwitz (1999)</strong> &mdash; The most comprehensive mathematical biography, covering all of Riemann's contributions with modern perspective.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Riemannian Geometry</h4>
+<p><strong>do Carmo (1992)</strong> &mdash; The standard textbook on Riemannian geometry, building from Riemann's original ideas to modern differential geometry.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;">
+<div class="mandala-container">
+<svg viewBox="0 0 200 200">
+  <ellipse cx="100" cy="100" rx="70" ry="45" fill="none" stroke="#3ec9b0" stroke-width="1" opacity="0.3"/>
+  <ellipse cx="100" cy="100" rx="45" ry="70" fill="none" stroke="#3ec9b0" stroke-width="1" opacity="0.3"/>
+  <circle cx="100" cy="100" r="55" fill="none" stroke="#3ec9b0" stroke-width="0.5" opacity="0.2"/>
+  <circle cx="100" cy="100" r="4" fill="#3ec9b0"/>
+</svg>
+</div>
+<div class="quote-box" style="max-width:70%;">
+<p>"If only I had the theorems! Then I should find the proofs easily enough."</p>
+<span class="attribution">&mdash; Bernhard Riemann</span>
+</div>
+<div class="separator"></div>
+<p style="text-align:center;color:var(--text-muted);font-size:0.42em;">All non-trivial zeros of &zeta;(s) have real part 1/2 &mdash; still unproven</p>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gottfried Wilhelm Leibniz — The Notation of Calculus</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #3ec9b0;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <!-- Integral symbol motif -->
+            <path d="M70,30 C50,60 50,140 70,170 C80,185 95,185 100,170" fill="none" stroke="#3ec9b0" stroke-width="2" opacity="0.6"/>
+            <path d="M130,30 C110,60 110,140 130,170 C140,185 155,185 160,170" fill="none" stroke="#3ec9b0" stroke-width="1.5" opacity="0.4" transform="rotate(30,130,100)"/>
+            <!-- dx dy symbols -->
+            <text x="85" y="105" fill="#3ec9b0" font-size="16" font-family="JetBrains Mono" opacity="0.5">dx</text>
+            <text x="120" y="130" fill="#3ec9b0" font-size="14" font-family="JetBrains Mono" opacity="0.35">dy</text>
+            <!-- Binary digits -->
+            <text x="30" y="100" fill="#3ec9b0" font-size="8" font-family="JetBrains Mono" opacity="0.3">01101</text>
+            <text x="140" y="60" fill="#3ec9b0" font-size="8" font-family="JetBrains Mono" opacity="0.3">10010</text>
+        </svg>
+    </div>
+    <h1>Gottfried Wilhelm Leibniz</h1>
+    <p class="subtitle">1646 &ndash; 1716</p>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:620px; margin:0.5em auto;">Universal genius &mdash; co-inventor of the calculus, architect of modern notation, pioneer of binary arithmetic, formal logic, and the dream of a universal calculus of reason</p>
+    <div style="margin-top:0.8em;">
+        <span class="tag green">Calculus Notation</span>
+        <span class="tag amber">Binary Arithmetic</span>
+        <span class="tag">Formal Logic</span>
+        <span class="tag rose">Philosophy</span>
+    </div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; ORIGINS</span>
+    <h2>Early Life &amp; Education</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <ul>
+                <li>Born July 1, 1646, in <strong class="accent">Leipzig</strong>, Saxony, to a professor of moral philosophy</li>
+                <li>Father died when Leibniz was six; raised with access to his father's substantial library</li>
+                <li>Self-taught in Latin by age 12, reading scholastic philosophy and classical authors</li>
+                <li>Enrolled at the <strong>University of Leipzig</strong> at 14; studied philosophy, law, and mathematics</li>
+                <li>Denied a doctorate in law at Leipzig (too young), obtained it immediately at <strong>Altdorf</strong> (1666)</li>
+                <li>Chose a career as a courtier and diplomat rather than an academic professor</li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent">The Last Universal Genius</h4>
+                <p>Leibniz made significant contributions to mathematics, philosophy, physics, engineering, linguistics, geology, law, theology, and library science. He may be the last person to have mastered the entirety of human knowledge in his era.</p>
+            </div>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-amber">Early Mathematical Influences</h4>
+                <p>His mathematical education was initially weak compared to Newton's. He learned much from Huygens during a visit to Paris (1672&ndash;76), where he was exposed to the latest work on infinite series and tangent problems.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 &mdash; CAREER</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Paris Years (1672&ndash;76)</h4>
+            <p>Sent on a diplomatic mission, Leibniz used his time in Paris to study mathematics intensively under Huygens. By 1675 he had independently developed the calculus, with notation far superior to Newton's fluxional dots.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Publication of the Calculus (1684&ndash;86)</h4>
+            <p>"Nova Methodus" (1684) presented the differential calculus; a 1686 paper presented the integral calculus. These publications established Leibniz's notation (dx, dy, &int;) as the standard.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Court of Hanover (1676&ndash;1716)</h4>
+            <p>Served the House of Hanover for 40 years as librarian, historian, and counsellor. Tasked with writing a history of the Guelph dynasty &mdash; a project he never finished, distracted by mathematics and philosophy.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Philosophical Works</h4>
+            <p>Published the <em>Th&eacute;odic&eacute;e</em> (1710) and left the <em>Monadology</em> (1714). Developed the philosophical doctrine that we live in "the best of all possible worlds" &mdash; later satirized by Voltaire in <em>Candide</em>.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Mathematics c. 1670</h3>
+            <ul>
+                <li><strong>Pascal</strong> had developed the theory of probability and the arithmetical triangle</li>
+                <li><strong>Huygens</strong> was the leading mathematician on the Continent, working on evolutes, clocks, and probability</li>
+                <li>The methods of <strong>Cavalieri</strong> and <strong>Wallis</strong> for computing areas using "indivisibles" were powerful but lacked rigour</li>
+                <li>The key challenge: systematize these ad hoc methods into a <em>calculus</em> &mdash; an algorithm that anyone could apply</li>
+            </ul>
+        </div>
+        <div>
+            <h3>The Republic of Letters</h3>
+            <ul>
+                <li>Europe's intellectual life was conducted through an extensive network of correspondence &mdash; the "Republic of Letters"</li>
+                <li>Leibniz was perhaps its most prolific correspondent, writing over <strong>15,000 letters</strong> to more than 1,000 recipients</li>
+                <li>New scientific journals (<em>Acta Eruditorum</em>, founded 1682) provided venues for rapid publication</li>
+                <li>Leibniz published in <em>Acta Eruditorum</em>, while Newton published in the <em>Philosophical Transactions</em> of the Royal Society</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Calculus Notation -->
+<section>
+    <span class="section-number">04 &mdash; NOTATION</span>
+    <h2>The Calculus &amp; Its Notation</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>Leibniz's greatest mathematical legacy may be his <strong class="accent">notation</strong> &mdash; the symbols dx, dy, dy/dx, and &int; that made calculus <em>operational</em>.</p>
+            <ul>
+                <li><strong class="accent">d</strong> &mdash; the differential operator, representing an infinitesimally small difference</li>
+                <li><strong class="accent">dy/dx</strong> &mdash; the derivative as a ratio of differentials</li>
+                <li><strong class="accent">&int;</strong> &mdash; an elongated "S" for <em>summa</em>, representing integration</li>
+                <li>The <strong>chain rule</strong> becomes transparent: dy/dx = (dy/du)(du/dx)</li>
+                <li>Integration by substitution: &int;f(g(x))g'(x)dx = &int;f(u)du</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 380 320" style="width:100%;">
+                <text x="190" y="22" fill="#3ec9b0" font-size="12" text-anchor="middle" font-family="Playfair Display" font-weight="700">Leibniz Notation vs. Newton's Fluxions</text>
+                <!-- Leibniz column -->
+                <rect x="20" y="40" width="160" height="250" rx="8" fill="#161622" stroke="#3ec9b0" stroke-width="1.5"/>
+                <text x="100" y="62" fill="#3ec9b0" font-size="11" text-anchor="middle" font-family="DM Sans" font-weight="700">Leibniz</text>
+                <text x="100" y="95" fill="#e8e6e3" font-size="14" text-anchor="middle" font-family="JetBrains Mono">dy/dx</text>
+                <text x="100" y="115" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">derivative</text>
+                <text x="100" y="155" fill="#e8e6e3" font-size="16" text-anchor="middle" font-family="JetBrains Mono">&int;y dx</text>
+                <text x="100" y="175" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">integral</text>
+                <text x="100" y="215" fill="#e8e6e3" font-size="13" text-anchor="middle" font-family="JetBrains Mono">d&sup2;y/dx&sup2;</text>
+                <text x="100" y="235" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">2nd derivative</text>
+                <text x="100" y="272" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Suggestive, algebraic</text>
+
+                <!-- Newton column -->
+                <rect x="200" y="40" width="160" height="250" rx="8" fill="#161622" stroke="#d4a053" stroke-width="1"/>
+                <text x="280" y="62" fill="#d4a053" font-size="11" text-anchor="middle" font-family="DM Sans" font-weight="700">Newton</text>
+                <text x="280" y="95" fill="#e8e6e3" font-size="14" text-anchor="middle" font-family="JetBrains Mono">y&#x0307;</text>
+                <text x="280" y="115" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">fluxion</text>
+                <text x="280" y="155" fill="#e8e6e3" font-size="14" text-anchor="middle" font-family="JetBrains Mono">[y]</text>
+                <text x="280" y="175" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">fluent</text>
+                <text x="280" y="215" fill="#e8e6e3" font-size="14" text-anchor="middle" font-family="JetBrains Mono">y&#x0308;</text>
+                <text x="280" y="235" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">2nd fluxion</text>
+                <text x="280" y="272" fill="#cf7272" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Compact but opaque</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: Calculus Deeper Dive -->
+<section>
+    <span class="section-number">05 &mdash; RULES</span>
+    <h2>The Power of Good Notation</h2>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:80%; margin:0 auto 0.4em auto;">Leibniz's notation makes the fundamental rules of calculus appear as natural algebraic operations:</p>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Product Rule</h4>
+            <p style="font-family:'JetBrains Mono'; font-size:0.48em !important; color:var(--text-primary);">d(uv) = u dv + v du</p>
+            <p>Differentials of a product &mdash; transparent and memorable.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Chain Rule</h4>
+            <p style="font-family:'JetBrains Mono'; font-size:0.48em !important; color:var(--text-primary);">dy/dx = (dy/du)(du/dx)</p>
+            <p>Fractions "cancel" &mdash; suggesting the correct formula by formal algebra.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Integration by Parts</h4>
+            <p style="font-family:'JetBrains Mono'; font-size:0.48em !important; color:var(--text-primary);">&int;u dv = uv - &int;v du</p>
+            <p>Follows immediately from integrating the product rule.</p>
+        </div>
+    </div>
+    <div class="diagram-container" style="max-width:70%; margin-top:0.5em;">
+        <svg viewBox="0 0 450 160" style="width:100%;">
+            <text x="225" y="20" fill="#3ec9b0" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">The Fundamental Theorem in Leibniz Notation</text>
+            <!-- The integral as summing differentials -->
+            <text x="225" y="65" fill="#e8e6e3" font-size="20" text-anchor="middle" font-family="JetBrains Mono">&int;<tspan font-size="12" dy="-8">b</tspan><tspan dy="16" font-size="12">a</tspan><tspan dy="-8"> dF = F(b) - F(a)</tspan></text>
+            <text x="225" y="100" fill="#9a9a9a" font-size="10" text-anchor="middle" font-family="DM Sans">"The integral of the differential recovers the function"</text>
+            <line x1="100" y1="115" x2="350" y2="115" stroke="#3ec9b0" stroke-width="1" opacity="0.3"/>
+            <text x="225" y="145" fill="#3ec9b0" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">d and &int; are inverse operations &mdash; made visible by the notation itself</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Binary Arithmetic -->
+<section>
+    <span class="section-number">06 &mdash; BINARY</span>
+    <h2>Binary Arithmetic &amp; Computing</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>In 1679, Leibniz developed the <strong class="accent">binary (base-2) number system</strong>, showing that all arithmetic could be performed using only 0 and 1.</p>
+            <ul>
+                <li>Published "Explication de l'Arithm&eacute;tique Binaire" (1703)</li>
+                <li>Saw a mystical significance: 1 = God, 0 = void; all of creation from these two</li>
+                <li>Noted the connection to the Chinese <em>I Ching</em> hexagrams</li>
+                <li>Designed (but never built) a binary calculating machine</li>
+                <li>This system became the foundation of all modern digital computing 250 years later</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 380 280" style="width:100%;">
+                <text x="190" y="20" fill="#3ec9b0" font-size="12" text-anchor="middle" font-family="Playfair Display" font-weight="700">Leibniz's Binary Table</text>
+                <!-- Table -->
+                <rect x="30" y="35" width="320" height="235" rx="6" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+                <!-- Header -->
+                <text x="90" y="58" fill="#3ec9b0" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">Decimal</text>
+                <text x="220" y="58" fill="#3ec9b0" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">Binary</text>
+                <line x1="40" y1="65" x2="340" y2="65" stroke="#2a2a3a" stroke-width="1"/>
+                <line x1="155" y1="40" x2="155" y2="265" stroke="#2a2a3a" stroke-width="1"/>
+                <!-- Rows -->
+                <text x="90" y="88" fill="#e8e6e3" font-size="12" text-anchor="middle" font-family="JetBrains Mono">0</text>
+                <text x="220" y="88" fill="#9a9a9a" font-size="12" text-anchor="middle" font-family="JetBrains Mono">0</text>
+                <text x="90" y="113" fill="#e8e6e3" font-size="12" text-anchor="middle" font-family="JetBrains Mono">1</text>
+                <text x="220" y="113" fill="#9a9a9a" font-size="12" text-anchor="middle" font-family="JetBrains Mono">1</text>
+                <text x="90" y="138" fill="#e8e6e3" font-size="12" text-anchor="middle" font-family="JetBrains Mono">2</text>
+                <text x="220" y="138" fill="#9a9a9a" font-size="12" text-anchor="middle" font-family="JetBrains Mono">10</text>
+                <text x="90" y="163" fill="#e8e6e3" font-size="12" text-anchor="middle" font-family="JetBrains Mono">3</text>
+                <text x="220" y="163" fill="#9a9a9a" font-size="12" text-anchor="middle" font-family="JetBrains Mono">11</text>
+                <text x="90" y="188" fill="#e8e6e3" font-size="12" text-anchor="middle" font-family="JetBrains Mono">7</text>
+                <text x="220" y="188" fill="#9a9a9a" font-size="12" text-anchor="middle" font-family="JetBrains Mono">111</text>
+                <text x="90" y="213" fill="#e8e6e3" font-size="12" text-anchor="middle" font-family="JetBrains Mono">10</text>
+                <text x="220" y="213" fill="#9a9a9a" font-size="12" text-anchor="middle" font-family="JetBrains Mono">1010</text>
+                <text x="90" y="238" fill="#e8e6e3" font-size="12" text-anchor="middle" font-family="JetBrains Mono">42</text>
+                <text x="220" y="238" fill="#9a9a9a" font-size="12" text-anchor="middle" font-family="JetBrains Mono">101010</text>
+                <text x="90" y="260" fill="#e8e6e3" font-size="12" text-anchor="middle" font-family="JetBrains Mono">255</text>
+                <text x="220" y="260" fill="#9a9a9a" font-size="12" text-anchor="middle" font-family="JetBrains Mono">11111111</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: Binary Deeper Dive -->
+<section>
+    <span class="section-number">07 &mdash; CALCULATING MACHINES</span>
+    <h2>Mechanical Calculation</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Leibniz designed and built the <strong class="accent">Stepped Reckoner</strong> (1694), a mechanical calculator that could add, subtract, multiply, and divide.</p>
+            <ul>
+                <li>Improved on Pascal's <em>Pascaline</em> (which could only add and subtract)</li>
+                <li>Used a novel <strong>"Leibniz wheel"</strong> &mdash; a cylinder with teeth of varying lengths</li>
+                <li>The Leibniz wheel mechanism was used in calculating machines for the next 300 years, until electronic computers replaced them</li>
+                <li>Leibniz's dream: combine binary arithmetic with mechanical calculation to automate <em>reasoning itself</em></li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent-green">The Calculus Ratiocinator</h4>
+                <p>Leibniz envisioned a "calculus of reasoning" (calculus ratiocinator) combined with a universal symbolic language (characteristica universalis) that would reduce all human disputes to calculation: "Let us calculate, gentlemen!"</p>
+            </div>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-purple">Anticipating Computer Science</h4>
+                <p>Binary arithmetic + mechanical calculation + formal logic + universal notation = the conceptual foundation of modern computing. Leibniz saw 300 years into the future, even if the technology of his time couldn't realize the vision.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 — Determinants & Logic -->
+<section>
+    <span class="section-number">08 &mdash; LOGIC</span>
+    <h2>Determinants, Logic &amp; Combinatorics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Determinants (1693)</h4>
+            <p>Leibniz discovered determinants while studying systems of linear equations, 50 years before Cramer. He showed that a system of three linear equations in two unknowns has a solution only if a certain expression (the determinant) vanishes.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Formal Logic</h4>
+            <p>Attempted to reduce logical reasoning to symbolic manipulation. His work on syllogisms, combinations, and the algebra of concepts anticipated Boole's mathematical logic by 150 years.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">The Leibniz Series</h4>
+            <p>&pi;/4 = 1 - 1/3 + 1/5 - 1/7 + ... Discovered independently by James Gregory and Leibniz. This beautiful infinite series connects &pi; to odd numbers, though it converges extremely slowly.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Topology (Analysis Situs)</h4>
+            <p>Leibniz coined the term "analysis situs" for what we now call topology &mdash; the study of properties preserved under continuous deformation. He envisioned this as a qualitative geometry, though he didn't develop it far.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>Leibniz's Philosophical Method</h2>
+    <div class="separator"></div>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Symbolize</h4>
+            <p>Create notation that captures the essence of the concept</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-amber">Formalize</h4>
+            <p>Reduce reasoning to rule-governed manipulation of symbols</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Calculate</h4>
+            <p>Let the notation do the thinking; follow the rules mechanically</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Interpret</h4>
+            <p>Read the result back as a meaningful statement about the world</p>
+        </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.5em;">
+        <div class="card">
+            <h4 class="accent-blue">Notation as Thought</h4>
+            <p>"In symbols one observes an advantage in discovery which is greatest when they express the exact nature of a thing briefly... then indeed the labor of thought is wonderfully diminished." &mdash; Leibniz understood that good notation doesn't just record mathematics; it <em>enables</em> it.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">The Principle of Sufficient Reason</h4>
+            <p>Leibniz believed nothing happens without a reason. In mathematics, this led him to seek the most general, most elegant formulation of every result. His notation reflects this: dy/dx is more general than Newton's y&#x0307; because it works for any variables.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 11: Connections -->
+<section>
+    <span class="section-number">10 &mdash; NETWORK</span>
+    <h2>Connections &amp; Influence</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 650 280" style="width:100%;">
+            <circle cx="325" cy="140" r="40" fill="none" stroke="#3ec9b0" stroke-width="2"/>
+            <text x="325" y="136" fill="#3ec9b0" font-size="11" font-family="Playfair Display" text-anchor="middle" font-weight="700">Leibniz</text>
+            <text x="325" y="152" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">1646-1716</text>
+            <!-- Left -->
+            <circle cx="80" cy="80" r="28" fill="none" stroke="#d4a053" stroke-width="1.2"/>
+            <text x="80" y="78" fill="#d4a053" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Huygens</text>
+            <text x="80" y="90" fill="#6a6a7a" font-size="7" text-anchor="middle">mentor</text>
+            <line x1="108" y1="86" x2="287" y2="130" stroke="#d4a053" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="80" cy="200" r="28" fill="none" stroke="#d4a053" stroke-width="1.2"/>
+            <text x="80" y="198" fill="#d4a053" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Pascal</text>
+            <line x1="108" y1="195" x2="290" y2="150" stroke="#d4a053" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- Rival -->
+            <circle cx="325" cy="25" r="28" fill="none" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="325" y="23" fill="#cf7272" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Newton</text>
+            <text x="325" y="35" fill="#6a6a7a" font-size="7" text-anchor="middle">rival</text>
+            <line x1="325" y1="53" x2="325" y2="100" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <!-- Right -->
+            <circle cx="560" cy="50" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="45" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="DM Sans" font-weight="700">Bernoullis</text>
+            <text x="560" y="58" fill="#6a6a7a" font-size="7" text-anchor="middle">students</text>
+            <line x1="363" y1="120" x2="532" y2="55" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="140" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="138" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Euler</text>
+            <line x1="365" y1="140" x2="532" y2="140" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="220" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="218" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Boole</text>
+            <text x="560" y="230" fill="#6a6a7a" font-size="7" text-anchor="middle">logic heir</text>
+            <line x1="360" y1="158" x2="532" y2="215" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 12: Rivalry -->
+<section>
+    <span class="section-number">11 &mdash; CONTROVERSY</span>
+    <h2>The Priority War &amp; Lonely Death</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The calculus priority dispute dominated Leibniz's final years and overshadowed his immense contributions.</p>
+            <ul>
+                <li><strong>1699:</strong> Fatio de Duillier publicly accused Leibniz of plagiarising Newton's calculus</li>
+                <li><strong>1711:</strong> The Royal Society convened a commission &mdash; chaired by Newton himself &mdash; which ruled in Newton's favour</li>
+                <li>Modern historians agree both <strong>independently discovered the calculus</strong>, with different approaches and notation</li>
+                <li>Leibniz's notation proved <em>far more practical</em> and was universally adopted on the Continent</li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent-rose">A Lonely End</h4>
+                <p>Leibniz died on November 14, 1716, in Hanover. His employer, Elector George (by then King George I of Britain), did not attend the funeral. Neither did any member of the Royal Society. Only his secretary was present. His grave went unmarked for 50 years.</p>
+            </div>
+            <div class="quote-box" style="margin-top:0.4em;">
+                <p>"It is unworthy of excellent men to lose hours like slaves in the labour of calculation which could safely be relegated to anyone else if machines were used."</p>
+                <span class="attribution">&mdash; Leibniz, on the Stepped Reckoner</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Legacy -->
+<section>
+    <span class="section-number">12 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Standard Calculus Notation</h4>
+            <p>Every calculus textbook in the world uses Leibniz's notation: dy/dx, &int;, d&sup2;y/dx&sup2;. Newton's fluxions are a historical curiosity. Leibniz's notation remains the language of analysis.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Foundations of Computing</h4>
+            <p>Binary arithmetic, formal logic, and the vision of mechanical reasoning are the conceptual DNA of computer science. Leibniz anticipated Boole, Turing, and von Neumann.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Linear Algebra</h4>
+            <p>His discovery of determinants and work on systems of equations anticipated a field that didn't fully develop until the 19th century.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Mathematical Logic</h4>
+            <p>His characteristica universalis inspired Frege, Russell, and G&ouml;del. The dream of formalizing all reasoning continues in automated theorem proving and AI.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Applications -->
+<section>
+    <span class="section-number">13 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Digital Computing</h4>
+            <p>Every digital device uses Leibniz's binary system. Every bit is a Leibnizian 0 or 1.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Differential Equations</h4>
+            <p>Leibniz's notation makes differential equations writable, readable, and solvable. Every physics model uses them.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">AI &amp; Logic</h4>
+            <p>Automated reasoning systems descend from Leibniz's dream of mechanizing thought via symbolic calculus.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Cryptography</h4>
+            <p>Boolean logic (Leibniz's symbolic successor) underpins all modern encryption algorithms.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Information Theory</h4>
+            <p>Shannon's information theory measures information in bits &mdash; the base-2 units Leibniz introduced.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Database Systems</h4>
+            <p>Relational databases and SQL are grounded in formal logic whose lineage traces to Leibniz's combinatorial calculus.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15: Timeline -->
+<section>
+    <span class="section-number">14 &mdash; TIMELINE</span>
+    <h2>Life Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container" style="max-width:90%;">
+        <svg viewBox="0 0 700 110" style="width:100%;">
+            <line x1="20" y1="55" x2="680" y2="55" stroke="#2a2a3a" stroke-width="2"/>
+            <circle cx="50" cy="55" r="4" fill="#3ec9b0"/>
+            <text x="50" y="40" fill="#3ec9b0" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1646</text>
+            <text x="50" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Born Leipzig</text>
+
+            <circle cx="150" cy="55" r="4" fill="#d4a053"/>
+            <text x="150" y="40" fill="#d4a053" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1672</text>
+            <text x="150" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Paris; meets</text>
+            <text x="150" y="82" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Huygens</text>
+
+            <circle cx="250" cy="55" r="5" fill="#3ec9b0"/>
+            <text x="250" y="40" fill="#3ec9b0" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1675</text>
+            <text x="250" y="72" fill="#3ec9b0" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">Invents</text>
+            <text x="250" y="82" fill="#3ec9b0" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">calculus</text>
+
+            <circle cx="350" cy="55" r="5" fill="#d4a053"/>
+            <text x="350" y="40" fill="#d4a053" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1684</text>
+            <text x="350" y="72" fill="#d4a053" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">Nova Methodus</text>
+            <text x="350" y="82" fill="#d4a053" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">published</text>
+
+            <circle cx="450" cy="55" r="4" fill="#9b72cf"/>
+            <text x="450" y="40" fill="#9b72cf" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1694</text>
+            <text x="450" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Stepped</text>
+            <text x="450" y="82" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Reckoner</text>
+
+            <circle cx="550" cy="55" r="4" fill="#cf7272"/>
+            <text x="550" y="40" fill="#cf7272" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1711</text>
+            <text x="550" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Priority</text>
+            <text x="550" y="82" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">dispute</text>
+
+            <circle cx="640" cy="55" r="4" fill="#3ec9b0"/>
+            <text x="640" y="40" fill="#3ec9b0" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1716</text>
+            <text x="640" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Death</text>
+        </svg>
+    </div>
+    <div style="max-width:85%; margin:0.3em auto;">
+        <div class="timeline-item">
+            <span class="year">1679</span>
+            <div class="event"><strong>Binary Arithmetic</strong>Develops the binary number system, writing "1 and 0 suffice for all numbers"</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1703</span>
+            <div class="event"><strong>Binary Published</strong>Publishes binary arithmetic with connections to Chinese I Ching hexagrams</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1710</span>
+            <div class="event"><strong>Th&eacute;odic&eacute;e</strong>Publishes his philosophical masterwork defending God's creation as the "best of all possible worlds"</div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">15 &mdash; FURTHER READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Leibniz: An Intellectual Biography</h4>
+            <p><em>Maria Rosa Antognazza</em> (2009). The definitive modern biography, covering all aspects of Leibniz's extraordinary intellectual life.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Calculus Gallery</h4>
+            <p><em>William Dunham</em> (2005). Masterpieces from Newton to Lebesgue, with Leibniz's contributions beautifully contextualized.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Leibniz in Paris 1672&ndash;1676</h4>
+            <p><em>Joseph Hofmann</em> (1974). Detailed study of the crucial years when Leibniz developed the calculus.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">The Early Mathematical Manuscripts of Leibniz</h4>
+            <p><em>J.M. Child</em>, trans. (1920). Primary sources showing Leibniz's calculus taking shape in real time.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Discourse on Metaphysics &amp; Monadology</h4>
+            <p><em>G.W. Leibniz</em>, various translations. Essential philosophical texts that reveal the worldview driving his mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">The Best of All Possible Worlds</h4>
+            <p><em>Steven Nadler</em> (2008). The mathematics and philosophy of Leibniz and his contemporaries, accessibly presented.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="margin-top:3em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <path d="M80,30 C60,60 60,140 80,170" fill="none" stroke="#3ec9b0" stroke-width="1.5" opacity="0.4"/>
+            <path d="M120,30 C100,60 100,140 120,170" fill="none" stroke="#3ec9b0" stroke-width="1" opacity="0.3"/>
+            <text x="100" y="110" fill="#3ec9b0" font-size="22" font-family="JetBrains Mono" text-anchor="middle" opacity="0.3">&int;</text>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%; margin:1em auto;">
+        <p>"It is unworthy of excellent men to lose hours like slaves in the labour of calculation which could safely be relegated to anyone else if machines were used."</p>
+        <span class="attribution">&mdash; Gottfried Wilhelm Leibniz, 1685</span>
+    </div>
+    <div class="separator"></div>
+    <p style="text-align:center; color:var(--text-muted); font-size:0.45em !important;">Gottfried Wilhelm Leibniz &middot; 1646&ndash;1716 &middot; The Notation of Calculus</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

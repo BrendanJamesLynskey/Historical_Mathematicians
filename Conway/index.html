@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Horton Conway — The Magical Mathematician</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #5b8cd4;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+            <!-- Game of Life glider -->
+            <rect x="50" y="50" width="10" height="10" fill="#5b8cd4" opacity="0.6"/>
+            <rect x="60" y="60" width="10" height="10" fill="#5b8cd4" opacity="0.6"/>
+            <rect x="40" y="70" width="10" height="10" fill="#5b8cd4" opacity="0.6"/>
+            <rect x="50" y="70" width="10" height="10" fill="#5b8cd4" opacity="0.6"/>
+            <rect x="60" y="70" width="10" height="10" fill="#5b8cd4" opacity="0.6"/>
+            <!-- Grid hint -->
+            <rect x="30" y="40" width="80" height="50" fill="none" stroke="#5b8cd4" stroke-width="0.3" opacity="0.2"/>
+        </svg>
+    </div>
+    <h1>John Horton Conway</h1>
+    <p class="subtitle">1937 &ndash; 2020 &bull; The Magical Mathematician</p>
+    <div class="separator"></div>
+    <p style="max-width:600px;margin:0.5em auto;text-align:center;">The most creative and playful mathematician of his era, who invented the Game of Life, surreal numbers, and made profound contributions to group theory, knot theory, and combinatorial game theory.</p>
+</section>
+
+<section>
+    <span class="section-number">01</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>John Horton Conway was born on <span class="accent">December 26, 1937</span> in Liverpool, England. His father Cyril was a chemistry laboratory assistant. From an early age, Conway was fascinated by mathematics and was able to recite powers of two as a child.</p>
+            <p>He entered Gonville and Caius College, Cambridge in 1956, initially interested in number theory. He described himself as a lazy student who "wanted to read interesting things," but his talent was obvious.</p>
+        </div>
+        <div>
+            <p>His PhD thesis (1964) was on number theory (Waring's problem for fifth powers). But he was already gravitating toward the combinatorial and recreational mathematics that would define his career.</p>
+            <p>He became a Fellow of Sidney Sussex College and then, from 1986 until his death, the <span class="accent">John von Neumann Professor</span> at Princeton &mdash; a fitting title for a polymath of extraordinary range.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">02</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">1968 &mdash; Conway Groups</h4>
+            <p>Discovered three new sporadic simple groups (Co1, Co2, Co3) while studying the symmetries of the Leech lattice in 24 dimensions. This was deep, serious group theory that established his reputation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">1970 &mdash; Game of Life</h4>
+            <p>Invented the cellular automaton "Life" with simple rules that produce astonishing complexity. Popularized by Martin Gardner's Scientific American column, it became the most famous cellular automaton and inspired decades of research.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">1976 &mdash; Surreal Numbers</h4>
+            <p>Discovered the surreal numbers: a number system containing both the reals and the ordinals, arising naturally from combinatorial game theory. Donald Knuth wrote a novella about them: "Surreal Numbers."</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">1985 &mdash; Monstrous Moonshine</h4>
+            <p>With Norton, elaborated the "Monstrous Moonshine" conjectures connecting the Monster group to modular functions. Borcherds proved these conjectures (Fields Medal, 1998), opening deep connections between algebra and string theory.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">03</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Recreational &amp; Serious Mathematics</h3>
+            <p>Conway worked at the boundary between "recreational" and "serious" mathematics, showing that games, puzzles, and play can lead to deep theory. His work vindicated the tradition of Euler, Gauss, and Hilbert, who all valued mathematical play.</p>
+            <p>Martin Gardner's Scientific American column provided a unique platform for Conway's ideas, reaching millions of readers and inspiring a generation of mathematicians and computer scientists.</p>
+        </div>
+        <div>
+            <h3>The Classification of Finite Simple Groups</h3>
+            <p>The 20th century's greatest collaborative project in pure mathematics was the classification of all finite simple groups, completed around 1981. Conway's discovery of three sporadic groups and his analysis of the Leech lattice were major contributions.</p>
+            <p>The <span class="accent">Monster group</span>, the largest sporadic simple group, has about 8 x 10^53 elements. Its mysterious connections to number theory (Moonshine) remain an active area of research.</p>
+            <p><span class="tag blue">Group Theory</span> <span class="tag amber">Recreational Mathematics</span> <span class="tag green">Cellular Automata</span></p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Game of Life + SVG -->
+<section>
+    <span class="section-number">04</span>
+    <h2>The Game of Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The <span class="accent">Game of Life</span> (1970) is a cellular automaton on an infinite grid. Each cell is alive or dead. At each step:</p>
+            <ul>
+                <li>A live cell with 2 or 3 live neighbors survives</li>
+                <li>A dead cell with exactly 3 live neighbors becomes alive</li>
+                <li>All other live cells die</li>
+            </ul>
+            <p>These simple rules produce <span class="accent">universal computation</span>: Life can simulate any Turing machine. It generates gliders, oscillators, spaceships, and self-replicating patterns of extraordinary complexity.</p>
+            <p>Conway proved Life is Turing complete, meaning it can in principle compute anything computable.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg">
+                    <text x="160" y="18" fill="#5b8cd4" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">Game of Life Patterns</text>
+                    <!-- Grid background -->
+                    <defs>
+                        <pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse">
+                            <rect width="15" height="15" fill="none" stroke="#1a1a2a" stroke-width="0.5"/>
+                        </pattern>
+                    </defs>
+                    <rect x="10" y="25" width="300" height="260" fill="url(#grid)"/>
+                    <!-- Glider (top left) -->
+                    <text x="25" y="45" fill="#5b8cd4" font-size="9" font-family="DM Sans" font-weight="700">Glider</text>
+                    <rect x="40" y="55" width="13" height="13" fill="#5b8cd4" opacity="0.7" rx="1"/>
+                    <rect x="55" y="70" width="13" height="13" fill="#5b8cd4" opacity="0.7" rx="1"/>
+                    <rect x="25" y="85" width="13" height="13" fill="#5b8cd4" opacity="0.7" rx="1"/>
+                    <rect x="40" y="85" width="13" height="13" fill="#5b8cd4" opacity="0.7" rx="1"/>
+                    <rect x="55" y="85" width="13" height="13" fill="#5b8cd4" opacity="0.7" rx="1"/>
+                    <!-- Blinker (top right) -->
+                    <text x="200" y="45" fill="#4ecca3" font-size="9" font-family="DM Sans" font-weight="700">Blinker (oscillator)</text>
+                    <rect x="220" y="55" width="13" height="13" fill="#4ecca3" opacity="0.7" rx="1"/>
+                    <rect x="235" y="55" width="13" height="13" fill="#4ecca3" opacity="0.7" rx="1"/>
+                    <rect x="250" y="55" width="13" height="13" fill="#4ecca3" opacity="0.7" rx="1"/>
+                    <text x="240" y="88" fill="#6a6a7a" font-size="7" font-family="DM Sans">period 2</text>
+                    <!-- Block (still life, middle) -->
+                    <text x="25" y="140" fill="#e8b84b" font-size="9" font-family="DM Sans" font-weight="700">Block (still life)</text>
+                    <rect x="25" y="150" width="13" height="13" fill="#e8b84b" opacity="0.7" rx="1"/>
+                    <rect x="40" y="150" width="13" height="13" fill="#e8b84b" opacity="0.7" rx="1"/>
+                    <rect x="25" y="165" width="13" height="13" fill="#e8b84b" opacity="0.7" rx="1"/>
+                    <rect x="40" y="165" width="13" height="13" fill="#e8b84b" opacity="0.7" rx="1"/>
+                    <!-- Lightweight spaceship (bottom) -->
+                    <text x="25" y="210" fill="#9b72cf" font-size="9" font-family="DM Sans" font-weight="700">Lightweight Spaceship</text>
+                    <rect x="40" y="220" width="13" height="13" fill="#9b72cf" opacity="0.7" rx="1"/>
+                    <rect x="85" y="220" width="13" height="13" fill="#9b72cf" opacity="0.7" rx="1"/>
+                    <rect x="25" y="235" width="13" height="13" fill="#9b72cf" opacity="0.7" rx="1"/>
+                    <rect x="25" y="250" width="13" height="13" fill="#9b72cf" opacity="0.7" rx="1"/>
+                    <rect x="85" y="250" width="13" height="13" fill="#9b72cf" opacity="0.7" rx="1"/>
+                    <rect x="25" y="265" width="13" height="13" fill="#9b72cf" opacity="0.7" rx="1"/>
+                    <rect x="40" y="265" width="13" height="13" fill="#9b72cf" opacity="0.7" rx="1"/>
+                    <rect x="55" y="265" width="13" height="13" fill="#9b72cf" opacity="0.7" rx="1"/>
+                    <rect x="70" y="265" width="13" height="13" fill="#9b72cf" opacity="0.7" rx="1"/>
+                    <!-- Rules summary -->
+                    <text x="200" y="140" fill="#6a6a7a" font-size="8" font-family="DM Sans">Rules:</text>
+                    <text x="200" y="155" fill="#4ecca3" font-size="7" font-family="DM Sans">Birth: 3 neighbors</text>
+                    <text x="200" y="168" fill="#5b8cd4" font-size="7" font-family="DM Sans">Survive: 2 or 3</text>
+                    <text x="200" y="181" fill="#cf7272" font-size="7" font-family="DM Sans">Death: otherwise</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">05</span>
+    <h2>Game of Life: Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Turing Completeness</h4>
+            <p>Conway proved Life can simulate a universal Turing machine. Glider guns (discovered by Gosper, 1970) emit streams of gliders that carry information. Logic gates, memory, and programs can all be built from gliders, making Life a general-purpose computer.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Self-Replication</h4>
+            <p>In 2010, a self-replicating pattern ("Gemini") was constructed in Life, vindicating von Neumann's theoretical framework for self-reproducing automata. Conway's simple rules support the full complexity of universal construction.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">The $50 Prize</h4>
+            <p>Conway offered $50 for a pattern that grows without bound. Bill Gosper won by discovering the "glider gun" (1970), which fires a new glider every 30 generations. This was the first known infinite-growth pattern.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Impact on Computer Science</h4>
+            <p>Life inspired research in cellular automata, artificial life, complex systems, and emergence. Wolfram's "A New Kind of Science" and the study of self-organization both trace partly to Conway's invention.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">06</span>
+    <h2>Surreal Numbers</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Conway's <span class="accent">surreal numbers</span> form the largest ordered field: they contain all real numbers, all ordinal numbers (including transfinite ones), and infinitesimal quantities.</p>
+            <p>A surreal number is defined recursively as a pair {L | R} where L and R are sets of previously constructed surreals, with every element of L less than every element of R.</p>
+            <p>Starting from {|} = 0, one gets {0|} = 1, {|0} = -1, {0|1} = 1/2, and so on, eventually generating all reals, all ordinals, and numbers like omega - 1 and 1/omega (an infinitesimal).</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg">
+                    <text x="160" y="18" fill="#5b8cd4" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">Surreal Number Construction</text>
+                    <!-- Day 0 -->
+                    <circle cx="160" cy="50" r="14" fill="rgba(91,140,212,0.15)" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <text x="160" y="54" fill="#5b8cd4" font-size="10" text-anchor="middle" font-family="JetBrains Mono">0</text>
+                    <text x="230" y="54" fill="#6a6a7a" font-size="7" font-family="DM Sans">Day 0: { | }</text>
+                    <!-- Day 1 -->
+                    <circle cx="100" cy="110" r="14" fill="rgba(207,114,114,0.15)" stroke="#cf7272" stroke-width="1.2"/>
+                    <text x="100" y="114" fill="#cf7272" font-size="10" text-anchor="middle" font-family="JetBrains Mono">-1</text>
+                    <circle cx="220" cy="110" r="14" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1.2"/>
+                    <text x="220" y="114" fill="#4ecca3" font-size="10" text-anchor="middle" font-family="JetBrains Mono">1</text>
+                    <line x1="150" y1="60" x2="110" y2="98" stroke="#6a6a7a" stroke-width="0.5"/>
+                    <line x1="170" y1="60" x2="210" y2="98" stroke="#6a6a7a" stroke-width="0.5"/>
+                    <text x="270" y="114" fill="#6a6a7a" font-size="7" font-family="DM Sans">Day 1</text>
+                    <!-- Day 2 -->
+                    <circle cx="60" cy="170" r="12" fill="rgba(155,114,207,0.12)" stroke="#9b72cf" stroke-width="1"/>
+                    <text x="60" y="174" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="JetBrains Mono">-2</text>
+                    <circle cx="130" cy="170" r="12" fill="rgba(232,184,75,0.12)" stroke="#e8b84b" stroke-width="1"/>
+                    <text x="130" y="174" fill="#e8b84b" font-size="9" text-anchor="middle" font-family="JetBrains Mono">-1/2</text>
+                    <circle cx="190" cy="170" r="12" fill="rgba(232,184,75,0.12)" stroke="#e8b84b" stroke-width="1"/>
+                    <text x="190" y="174" fill="#e8b84b" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1/2</text>
+                    <circle cx="260" cy="170" r="12" fill="rgba(155,114,207,0.12)" stroke="#9b72cf" stroke-width="1"/>
+                    <text x="260" y="174" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="JetBrains Mono">2</text>
+                    <text x="290" y="174" fill="#6a6a7a" font-size="7" font-family="DM Sans">Day 2</text>
+                    <!-- Continuation -->
+                    <text x="160" y="210" fill="#6a6a7a" font-size="10" text-anchor="middle">...</text>
+                    <text x="160" y="232" fill="#5b8cd4" font-size="8" text-anchor="middle" font-family="DM Sans">Eventually: all reals, all ordinals, infinitesimals</text>
+                    <text x="160" y="245" fill="#6a6a7a" font-size="7" text-anchor="middle" font-family="DM Sans">The largest ordered field: No(On)</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">07</span>
+    <h2>Surreal Numbers: Deeper Dive</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Combinatorial Game Theory</h4>
+            <p>Surreal numbers arose from analyzing combinatorial games (Go, Nim, Hackenbush). Conway showed that every two-player perfect-information game has a "value" that is a surreal number (or a generalization called a "game"). This created an entire field.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">On Numbers and Games</h4>
+            <p>Conway's book ONAG (1976) develops both the surreal numbers and combinatorial game theory in a characteristically playful style. "Winning Ways" (with Berlekamp and Guy) extends this to a comprehensive treatment.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Knuth's Novella</h4>
+            <p>Donald Knuth was so enchanted by surreal numbers that he wrote "Surreal Numbers: How Two Ex-Students Turned On to Pure Mathematics and Found Total Happiness" (1974), the first mathematical research published as a work of fiction.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Mathematical Significance</h4>
+            <p>Surreal numbers provide the simplest construction of the reals, a natural framework for infinitesimal analysis (without non-standard model theory), and connections to algebra, set theory, and theoretical computer science.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">08</span>
+    <h2>Conway Groups &amp; Monstrous Moonshine</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>The Leech Lattice &amp; Conway Groups</h3>
+            <p>The <span class="accent">Leech lattice</span> in 24 dimensions is the densest sphere packing known. Conway determined its full symmetry group (1968), discovering three new sporadic simple groups: <span class="accent">Co1, Co2, Co3</span>.</p>
+            <p>This work placed Conway at the center of the classification of finite simple groups, one of the 20th century's greatest achievements.</p>
+        </div>
+        <div>
+            <h3>Monstrous Moonshine</h3>
+            <p>McKay (1978) noticed that 196884 = 196883 + 1: the coefficient of the j-function (number theory) is one more than the smallest dimension of the Monster group (algebra). Conway and Norton systematized this as the <span class="accent">Monstrous Moonshine</span> conjectures.</p>
+            <p>Borcherds proved the conjectures (Fields Medal, 1998) using vertex algebras from string theory, revealing a deep and unexpected connection between finite groups, modular forms, and physics.</p>
+            <p><span class="tag blue">Sporadic Groups</span> <span class="tag amber">Leech Lattice</span> <span class="tag">Moonshine</span></p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">09</span>
+    <h2>The Method</h2>
+    <div class="separator"></div>
+    <p style="max-width:85%;margin:0 auto 0.5em auto;">Conway's method was play: he explored mathematical structures with the joy and curiosity of a child, following whatever fascinated him.</p>
+    <div class="process-flow">
+        <div class="process-step"><h4 class="accent">Play</h4><p>Explore games, patterns, structures</p></div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step"><h4 class="accent-green">Notice</h4><p>Spot unexpected connections</p></div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step"><h4 class="accent-purple">Name</h4><p>Give memorable names to new concepts</p></div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step"><h4 class="accent-blue">Prove</h4><p>Develop rigorous theory from playful origins</p></div>
+    </div>
+    <div class="quote-box">
+        <p>He was legendary for his ability to explain deep mathematics while playing games, doing card tricks, or tying knots in the Princeton common room. His charisma drew students and colleagues into collaborative mathematical adventures.</p>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">10</span>
+    <h2>Connections &amp; Collaborations</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="300" cy="140" r="30" fill="rgba(91,140,212,0.15)" stroke="#5b8cd4" stroke-width="2"/>
+            <text x="300" y="137" fill="#5b8cd4" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">John</text>
+            <text x="300" y="149" fill="#5b8cd4" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">Conway</text>
+            <circle cx="120" cy="70" r="24" fill="rgba(232,184,75,0.1)" stroke="#e8b84b" stroke-width="1.5"/>
+            <text x="120" y="67" fill="#e8b84b" font-size="8" text-anchor="middle" font-family="DM Sans">Martin</text>
+            <text x="120" y="78" fill="#e8b84b" font-size="8" text-anchor="middle" font-family="DM Sans">Gardner</text>
+            <line x1="145" y1="82" x2="272" y2="128" stroke="#e8b84b" stroke-width="1" opacity="0.5"/>
+            <text x="180" y="88" fill="#6a6a7a" font-size="7" font-family="DM Sans">Popularizer</text>
+            <circle cx="480" cy="70" r="24" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="480" y="67" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="DM Sans">Richard</text>
+            <text x="480" y="78" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="DM Sans">Borcherds</text>
+            <line x1="456" y1="82" x2="328" y2="128" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+            <text x="405" y="88" fill="#6a6a7a" font-size="7" font-family="DM Sans">Proved Moonshine</text>
+            <circle cx="120" cy="210" r="24" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1.5"/>
+            <text x="120" y="207" fill="#9b72cf" font-size="8" text-anchor="middle" font-family="DM Sans">Elwyn</text>
+            <text x="120" y="218" fill="#9b72cf" font-size="8" text-anchor="middle" font-family="DM Sans">Berlekamp</text>
+            <line x1="145" y1="200" x2="272" y2="152" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+            <text x="180" y="195" fill="#6a6a7a" font-size="7" font-family="DM Sans">Winning Ways co-author</text>
+            <circle cx="480" cy="210" r="24" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="480" y="207" fill="#cf7272" font-size="8" text-anchor="middle" font-family="DM Sans">Simon</text>
+            <text x="480" y="218" fill="#cf7272" font-size="8" text-anchor="middle" font-family="DM Sans">Norton</text>
+            <line x1="456" y1="200" x2="328" y2="152" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+            <text x="400" y="195" fill="#6a6a7a" font-size="7" font-family="DM Sans">Moonshine co-author</text>
+        </svg>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">11</span>
+    <h2>Controversies &amp; Struggles</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent-rose">Depression</h4>
+            <p>Conway suffered from periods of severe depression throughout his life. He attempted suicide in the 1990s. He was open about this, hoping to reduce stigma around mental health in academia.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Life Overshadows All</h4>
+            <p>Conway was ambivalent about the Game of Life's fame. He once said he hated it because it overshadowed his serious mathematical work. People who knew nothing about the Conway groups knew about the glider.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">The Free Will Theorem</h4>
+            <p>With Simon Kochen (2006), Conway proved the "Free Will Theorem": if experimenters have free will to choose measurement settings, then so do elementary particles. This controversial result in quantum foundations generated heated debate among physicists.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Death During COVID-19</h4>
+            <p>Conway died on April 11, 2020, at age 82, from COVID-19 during the early days of the pandemic. The mathematical community mourned the loss of one of its most brilliant and beloved figures.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">12</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div><ul>
+            <li>The <span class="accent">Game of Life</span> inspired cellular automata theory, artificial life, and complex systems research</li>
+            <li><span class="accent">Surreal numbers</span> created combinatorial game theory and provided new foundations for analysis</li>
+            <li>The <span class="accent">Conway groups</span> are essential to the classification of finite simple groups</li>
+            <li><span class="accent">Monstrous Moonshine</span> opened unexpected connections between algebra, number theory, and physics</li>
+        </ul></div>
+        <div><ul>
+            <li>The <span class="accent">Conway knot</span> (1970) remained unknotted-vs-slice unsettled until Lisa Piccirillo's proof (2018)</li>
+            <li><span class="accent">Conway notation</span> for knots is the standard compact notation in knot theory</li>
+            <li>His books (<span class="accent">ONAG, Winning Ways, ATLAS</span>) remain definitive references</li>
+            <li>He showed that mathematics at its best is <span class="accent">playful, creative, and deeply human</span></li>
+        </ul></div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">13</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card"><h4 class="accent">Artificial Life</h4><p>The Game of Life launched the field of artificial life and inspired research in self-organization, emergence, and complex adaptive systems from biology to economics.</p></div>
+        <div class="card"><h4 class="accent-green">Coding Theory</h4><p>The Leech lattice and Conway groups have applications in error-correcting codes. The Leech lattice provides the densest lattice packing in 24 dimensions, relevant to communication systems.</p></div>
+        <div class="card"><h4 class="accent-purple">String Theory</h4><p>Monstrous Moonshine connects the Monster group to conformal field theory and string theory. Understanding "why" Moonshine works remains a driving question in mathematical physics.</p></div>
+        <div class="card"><h4 class="accent-blue">Game AI</h4><p>Combinatorial game theory provides algorithms for analyzing positions in Go, Chess endgames, and other games. Conway's framework is used in computer game-playing programs.</p></div>
+        <div class="card"><h4 class="accent-rose">Topology</h4><p>The Conway polynomial for knots is used in knot classification, with applications to DNA topology (how enzymes unknot DNA strands) and materials science (polymer entanglement).</p></div>
+        <div class="card"><h4 class="accent-amber">Sphere Packing</h4><p>Conway's work on the Leech lattice contributed to the proof of optimal sphere packing in dimensions 8 and 24 (Viazovska et al., Fields Medal 2022).</p></div>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">14</span>
+    <h2>Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50" y1="160" x2="650" y2="160" stroke="#2a2a3a" stroke-width="2"/>
+            <circle cx="80" cy="160" r="5" fill="#5b8cd4"/>
+            <text x="80" y="145" fill="#5b8cd4" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1937</text>
+            <text x="80" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Born in</text>
+            <text x="80" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Liverpool</text>
+            <circle cx="190" cy="160" r="5" fill="#e8b84b"/>
+            <text x="190" y="145" fill="#e8b84b" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1968</text>
+            <text x="190" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Conway groups</text>
+            <circle cx="290" cy="160" r="5" fill="#4ecca3"/>
+            <text x="290" y="145" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1970</text>
+            <text x="290" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Game of Life</text>
+            <circle cx="390" cy="160" r="5" fill="#9b72cf"/>
+            <text x="390" y="145" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1976</text>
+            <text x="390" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Surreal numbers</text>
+            <text x="390" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">(ONAG)</text>
+            <circle cx="490" cy="160" r="5" fill="#cf7272"/>
+            <text x="490" y="145" fill="#cf7272" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1985</text>
+            <text x="490" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Monstrous</text>
+            <text x="490" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Moonshine</text>
+            <circle cx="590" cy="160" r="5" fill="#6a6a7a"/>
+            <text x="590" y="145" fill="#6a6a7a" font-size="9" text-anchor="middle" font-family="JetBrains Mono">2020</text>
+            <text x="590" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Dies of</text>
+            <text x="590" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">COVID-19</text>
+        </svg>
+    </div>
+</section>
+
+<section>
+    <span class="section-number">15</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card"><h4 class="accent">Genius at Play: The Curious Mind of John Horton Conway</h4><p>Siobhan Roberts (2015). The definitive biography, capturing Conway's personality, mathematics, and the joy he brought to everyone around him.</p></div>
+        <div class="card"><h4 class="accent-green">On Numbers and Games</h4><p>John H. Conway (1976, 2nd ed. 2001). His masterpiece on surreal numbers and combinatorial game theory. Playful, deep, and utterly original.</p></div>
+        <div class="card"><h4 class="accent-purple">Winning Ways for Your Mathematical Plays</h4><p>Berlekamp, Conway & Guy (1982, 4 vols). An encyclopedic treatment of combinatorial games, full of wit and mathematical beauty.</p></div>
+        <div class="card"><h4 class="accent-blue">The ATLAS of Finite Groups</h4><p>Conway et al. (1985). The definitive reference for finite simple groups and their properties. An indispensable tool for group theorists.</p></div>
+    </div>
+</section>
+
+<section>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;">
+        <div class="mandala-container">
+            <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                <rect x="55" y="55" width="10" height="10" fill="#5b8cd4" opacity="0.3"/>
+                <rect x="65" y="65" width="10" height="10" fill="#5b8cd4" opacity="0.3"/>
+                <rect x="45" y="75" width="10" height="10" fill="#5b8cd4" opacity="0.3"/>
+                <rect x="55" y="75" width="10" height="10" fill="#5b8cd4" opacity="0.3"/>
+                <rect x="65" y="75" width="10" height="10" fill="#5b8cd4" opacity="0.3"/>
+            </svg>
+        </div>
+        <div class="quote-box" style="max-width:70%;">
+            <p>"You know, people think mathematics is complicated. Mathematics is the simple bit. It's the stuff we can understand. It's cats that are complicated."</p>
+            <span class="attribution">&mdash; John Horton Conway</span>
+        </div>
+        <div class="separator" style="margin-top:1em;"></div>
+        <p style="color:var(--text-muted);font-size:0.38em;margin-top:0.5em;">1937 &ndash; 2020</p>
+    </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

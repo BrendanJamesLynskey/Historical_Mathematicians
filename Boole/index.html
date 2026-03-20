@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Boole — The Laws of Thought &amp; the Algebra of Logic</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #4ecca3;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 200 200">
+  <!-- Logic gates pattern -->
+  <rect x="60" y="40" width="80" height="40" rx="4" fill="none" stroke="#4ecca3" stroke-width="1.5" opacity="0.6"/>
+  <text x="100" y="65" fill="#4ecca3" font-size="14" font-family="JetBrains Mono" text-anchor="middle">AND</text>
+  <rect x="30" y="100" width="60" height="35" rx="4" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.4"/>
+  <text x="60" y="122" fill="#d4a053" font-size="11" font-family="JetBrains Mono" text-anchor="middle">OR</text>
+  <rect x="110" y="100" width="60" height="35" rx="4" fill="none" stroke="#cf7272" stroke-width="1" opacity="0.4"/>
+  <text x="140" y="122" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">NOT</text>
+  <line x1="100" y1="80" x2="60" y2="100" stroke="#4ecca3" stroke-width="0.8" opacity="0.3"/>
+  <line x1="100" y1="80" x2="140" y2="100" stroke="#4ecca3" stroke-width="0.8" opacity="0.3"/>
+  <circle cx="100" cy="155" r="20" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.3"/>
+  <text x="100" y="160" fill="#4ecca3" font-size="10" font-family="JetBrains Mono" text-anchor="middle">0 | 1</text>
+</svg>
+</div>
+<h1>George Boole</h1>
+<p class="subtitle">1815 &ndash; 1864 &bull; The Laws of Thought &amp; the Algebra of Logic</p>
+<div class="separator"></div>
+<p style="max-width:60%;margin:0.5em auto;text-align:center;">The self-taught son of a cobbler who gave logic the language of algebra &mdash; and unknowingly laid the mathematical foundation for the digital age.</p>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+<span class="section-number">01 &mdash; ORIGINS</span>
+<h2>Self-Taught in Lincoln</h2>
+<div class="two-col">
+<div>
+<p>Born on <strong class="accent">November 2, 1815</strong> in Lincoln, England, George Boole came from humble origins. His father John was a cobbler and amateur lens-grinder with a passion for science and mathematics but limited means.</p>
+<p>Boole received only elementary schooling. He taught himself Latin, Greek, French, German, and Italian from borrowed books. By 16, he was teaching at village schools to support his family. By 19, he had opened his own school in Lincoln.</p>
+<p>His mathematical education was entirely self-directed. He worked through Lacroix's <em>Differential and Integral Calculus</em> and the works of Lagrange and Laplace without any formal instruction or guidance.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Working Class Roots</h4>
+<p>Unlike most mathematicians of his era, Boole had no university education, no wealthy patron, and no access to the academic establishment. His entire career was built on raw talent and relentless self-study.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">The Mystical Moment</h4>
+<p>At age 17, Boole reportedly had a sudden insight while walking across a field: the laws of human thought could be expressed in symbolic, algebraic form. This conviction guided the rest of his intellectual life.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 3: Career -->
+<section>
+<span class="section-number">02 &mdash; CAREER</span>
+<h2>From Provincial Teacher to Professor</h2>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Early Publications (1840s)</h4>
+<p>Boole's first paper, on linear transformations and analytical methods, appeared in 1841 in the Cambridge Mathematical Journal. His work on differential equations and the calculus of operators earned recognition from De Morgan and others.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Royal Medal (1844)</h4>
+<p>At 29, Boole received the Royal Medal of the Royal Society for his paper on general methods in analysis. This was extraordinary for someone with no university degree and no institutional affiliation.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Queen's College Cork (1849&ndash;1864)</h4>
+<p>Appointed as the first Professor of Mathematics at Queen's College Cork (now University College Cork), Ireland, despite lacking any formal qualification. He spent the rest of his career there, producing his two masterworks on logic.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Untimely Death (1864)</h4>
+<p>Boole died at 49 after walking two miles to the college in the rain and then lecturing in wet clothes. He developed pneumonia. His wife Mary, a believer in homeopathy, reportedly treated him by pouring water over him &mdash; the same element that had caused the illness.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>Logic Before Boole</h2>
+<div class="two-col">
+<div>
+<p>For over two thousand years, logic was studied as a branch of <strong>philosophy</strong>, not mathematics. Aristotle's syllogistic logic (circa 350 BC) remained essentially unchanged through the medieval period and into the 19th century.</p>
+<p>Leibniz (17th century) had dreamed of a "calculus of reasoning" but never realized it. By Boole's time, the relationship between logic and mathematics was unclear: were they the same thing? Independent? Could mathematical methods illuminate logical reasoning?</p>
+<p><strong class="accent">Augustus De Morgan</strong>, Boole's contemporary, was also working on formalizing logic. But where De Morgan extended Aristotelian logic, Boole <em>replaced</em> it entirely with algebra.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-amber">Victorian Britain</h4>
+<p>Boole worked during the height of the Industrial Revolution, when the power of systematic, mechanical processes was becoming evident. His algebraization of thought can be seen as an intellectual counterpart to the mechanization of production.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">The Key Insight</h4>
+<p>Boole realized that logical propositions could be treated as algebraic equations over the values {0, 1}, with AND as multiplication, OR as addition (modified), and NOT as 1 - x. This single insight created mathematical logic.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Boolean Algebra + SVG -->
+<section>
+<span class="section-number">04 &mdash; BOOLEAN ALGEBRA</span>
+<h2>Boolean Algebra &amp; Logic Gates</h2>
+<div class="two-col">
+<div>
+<p>Boole's algebra operates on values <code>0</code> (false) and <code>1</code> (true) with three operations:</p>
+<ul>
+<li><strong class="accent">AND</strong> (conjunction): <code>x &middot; y</code></li>
+<li><strong class="accent-amber">OR</strong> (disjunction): <code>x + y</code></li>
+<li><strong class="accent-rose">NOT</strong> (negation): <code>1 - x</code> (or <code>x'</code>)</li>
+</ul>
+<p>The crucial property is the <strong>idempotent law</strong>: <code>x &middot; x = x</code> (equivalently, <code>x^2 = x</code>). This means the only solutions are 0 and 1, connecting algebra to binary logic.</p>
+<p>Key laws include De Morgan's: <code>(xy)' = x' + y'</code> and <code>(x+y)' = x'y'</code></p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
+  <text x="150" y="18" fill="#4ecca3" font-size="12" font-family="Playfair Display" font-weight="700" text-anchor="middle">Logic Gates &amp; Boolean Algebra</text>
+
+  <!-- AND gate -->
+  <rect x="20" y="35" width="120" height="75" rx="4" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="80" y="55" fill="#4ecca3" font-size="11" font-family="JetBrains Mono" text-anchor="middle">AND Gate</text>
+  <!-- AND gate symbol -->
+  <path d="M50,70 L50,95 L70,95 A15,15 0 0,0 70,70 Z" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
+  <line x1="35" y1="75" x2="50" y2="75" stroke="#4ecca3" stroke-width="1"/>
+  <line x1="35" y1="90" x2="50" y2="90" stroke="#4ecca3" stroke-width="1"/>
+  <line x1="85" y1="82" x2="100" y2="82" stroke="#4ecca3" stroke-width="1"/>
+  <text x="105" y="86" fill="#9a9a9a" font-size="9" font-family="JetBrains Mono">x&middot;y</text>
+
+  <!-- OR gate -->
+  <rect x="160" y="35" width="120" height="75" rx="4" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="220" y="55" fill="#d4a053" font-size="11" font-family="JetBrains Mono" text-anchor="middle">OR Gate</text>
+  <path d="M190,70 Q195,82 190,95 Q210,82 230,95 Q225,82 230,70 Q210,82 190,70 Z" fill="none" stroke="#d4a053" stroke-width="1.5"/>
+  <line x1="175" y1="75" x2="195" y2="75" stroke="#d4a053" stroke-width="1"/>
+  <line x1="175" y1="90" x2="195" y2="90" stroke="#d4a053" stroke-width="1"/>
+  <line x1="230" y1="82" x2="245" y2="82" stroke="#d4a053" stroke-width="1"/>
+  <text x="248" y="86" fill="#9a9a9a" font-size="9" font-family="JetBrains Mono">x+y</text>
+
+  <!-- NOT gate -->
+  <rect x="20" y="125" width="120" height="75" rx="4" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
+  <text x="80" y="145" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">NOT Gate</text>
+  <polygon points="50,160 50,185 80,172" fill="none" stroke="#cf7272" stroke-width="1.5"/>
+  <circle cx="83" cy="172" r="3" fill="none" stroke="#cf7272" stroke-width="1.5"/>
+  <line x1="35" y1="172" x2="50" y2="172" stroke="#cf7272" stroke-width="1"/>
+  <line x1="86" y1="172" x2="100" y2="172" stroke="#cf7272" stroke-width="1"/>
+  <text x="105" y="176" fill="#9a9a9a" font-size="9" font-family="JetBrains Mono">x'</text>
+
+  <!-- Truth table -->
+  <rect x="160" y="125" width="120" height="75" rx="4" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
+  <text x="220" y="145" fill="#9b72cf" font-size="11" font-family="JetBrains Mono" text-anchor="middle">Truth Table (AND)</text>
+  <text x="180" y="162" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono">x  y  x&middot;y</text>
+  <text x="180" y="174" fill="#e8e6e3" font-size="9" font-family="JetBrains Mono">0  0   0</text>
+  <text x="180" y="184" fill="#e8e6e3" font-size="9" font-family="JetBrains Mono">0  1   0</text>
+  <text x="180" y="194" fill="#e8e6e3" font-size="9" font-family="JetBrains Mono">1  0   0</text>
+  <text x="180" y="204" fill="#4ecca3" font-size="9" font-family="JetBrains Mono">1  1   1</text>
+
+  <!-- Key laws -->
+  <rect x="20" y="220" width="260" height="85" rx="6" fill="#161622" stroke="#4ecca3" stroke-width="1"/>
+  <text x="150" y="240" fill="#e8e6e3" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Boolean Laws</text>
+  <text x="40" y="258" fill="#4ecca3" font-size="9" font-family="JetBrains Mono">x&middot;x = x</text>
+  <text x="130" y="258" fill="#d4a053" font-size="9" font-family="JetBrains Mono">x+x = x</text>
+  <text x="220" y="258" fill="#cf7272" font-size="9" font-family="JetBrains Mono">x&middot;x' = 0</text>
+  <text x="40" y="275" fill="#4ecca3" font-size="9" font-family="JetBrains Mono">x&middot;0 = 0</text>
+  <text x="130" y="275" fill="#d4a053" font-size="9" font-family="JetBrains Mono">x+1 = 1</text>
+  <text x="220" y="275" fill="#cf7272" font-size="9" font-family="JetBrains Mono">x+x' = 1</text>
+  <text x="150" y="295" fill="#9b72cf" font-size="9" font-family="JetBrains Mono" text-anchor="middle">De Morgan: (x&middot;y)' = x'+y'</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 6: Boolean Algebra Deeper Dive -->
+<section>
+<span class="section-number">04 &mdash; DEEPER DIVE</span>
+<h2>From Algebra to Digital Circuits</h2>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Shannon's Bridge (1937)</h4>
+<p>In his legendary master's thesis, Claude Shannon showed that Boolean algebra describes the behavior of switching circuits. This single insight &mdash; connecting Boole's 1854 algebra to electrical engineering &mdash; launched the digital revolution. Every electronic computer implements Boolean operations in hardware.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Boolean Lattices</h4>
+<p>Boolean algebras form lattices under the partial order defined by x &le; y iff x&middot;y = x. This lattice structure connects Boole's work to order theory, topology, and the foundations of set theory (every power set is a Boolean algebra).</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Completeness</h4>
+<p>Any Boolean function can be expressed using only AND, OR, and NOT. Even more remarkably, NAND alone (or NOR alone) is functionally complete: every Boolean function can be built from a single gate type. Modern chips exploit this.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Boolean Satisfiability</h4>
+<p>The SAT problem (given a Boolean formula, can it be made true?) was the first problem proven NP-complete (Cook, 1971). It sits at the heart of computational complexity theory and is the foundation of modern SAT solvers used in hardware verification.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Laws of Thought + SVG -->
+<section>
+<span class="section-number">05 &mdash; LAWS OF THOUGHT</span>
+<h2>An Investigation of the Laws of Thought (1854)</h2>
+<div class="two-col">
+<div>
+<p>Boole's masterwork, <em>An Investigation of the Laws of Thought</em>, presented a complete algebraic system for logical reasoning. Its full title continued: <em>"on which are founded the mathematical theories of logic and probabilities."</em></p>
+<p>The book had two revolutionary aspects:</p>
+<ul>
+<li><strong class="accent">Logic as algebra</strong>: Propositions become equations, logical inference becomes algebraic manipulation</li>
+<li><strong class="accent-amber">Probability as logic</strong>: Boole connected Boolean algebra to probability theory, deriving probability bounds that are now called Boole's inequality</li>
+</ul>
+<p>He showed that Aristotle's syllogisms were special cases of algebraic identities, and that algebra could express logical forms far beyond Aristotle's reach.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg">
+  <text x="140" y="18" fill="#4ecca3" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Syllogism as Algebra</text>
+  <!-- Aristotelian form -->
+  <rect x="20" y="30" width="240" height="100" rx="6" fill="#161622" stroke="#d4a053" stroke-width="1"/>
+  <text x="140" y="50" fill="#d4a053" font-size="10" font-family="DM Sans" text-anchor="middle">Classical Syllogism</text>
+  <text x="40" y="70" fill="#e8e6e3" font-size="10" font-family="DM Sans">All men are mortal</text>
+  <text x="40" y="85" fill="#e8e6e3" font-size="10" font-family="DM Sans">Socrates is a man</text>
+  <line x1="40" y1="92" x2="200" y2="92" stroke="#d4a053" stroke-width="0.5"/>
+  <text x="40" y="108" fill="#d4a053" font-size="10" font-family="DM Sans" font-weight="700">Therefore: Socrates is mortal</text>
+
+  <!-- Arrow -->
+  <text x="140" y="148" fill="#4ecca3" font-size="14" text-anchor="middle">&darr;</text>
+  <text x="175" y="148" fill="#6a6a7a" font-size="9" font-family="DM Sans">Boole's translation</text>
+
+  <!-- Boolean form -->
+  <rect x="20" y="158" width="240" height="120" rx="6" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="140" y="178" fill="#4ecca3" font-size="10" font-family="DM Sans" text-anchor="middle">Boolean Algebra Form</text>
+  <text x="40" y="198" fill="#4ecca3" font-size="10" font-family="JetBrains Mono">Let M = "man", R = "mortal"</text>
+  <text x="40" y="215" fill="#4ecca3" font-size="10" font-family="JetBrains Mono">M &middot; (1-R) = 0</text>
+  <text x="170" y="215" fill="#6a6a7a" font-size="8" font-family="DM Sans">(no man is not-mortal)</text>
+  <text x="40" y="232" fill="#4ecca3" font-size="10" font-family="JetBrains Mono">s &middot; (1-M) = 0</text>
+  <text x="170" y="232" fill="#6a6a7a" font-size="8" font-family="DM Sans">(Socrates is man)</text>
+  <line x1="40" y1="240" x2="230" y2="240" stroke="#4ecca3" stroke-width="0.5"/>
+  <text x="40" y="258" fill="#4ecca3" font-size="10" font-family="JetBrains Mono" font-weight="700">s &middot; (1-R) = 0</text>
+  <text x="170" y="258" fill="#6a6a7a" font-size="8" font-family="DM Sans">(Socrates is mortal)</text>
+
+  <text x="140" y="295" fill="#9a9a9a" font-size="9" font-family="DM Sans" text-anchor="middle">Logic becomes mechanical algebra</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 8: Laws of Thought Deeper Dive -->
+<section>
+<span class="section-number">05 &mdash; DEEPER DIVE</span>
+<h2>Boole's Probability Theory &amp; Beyond</h2>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Boole's Inequality</h4>
+<p>For any events A1, ..., An: P(A1 or ... or An) &le; P(A1) + ... + P(An). This fundamental probability bound, derived from Boolean algebra, is used constantly in statistics, machine learning, and theoretical computer science (union bounds).</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Inclusion-Exclusion</h4>
+<p>Boole's algebraic approach to probability naturally leads to the inclusion-exclusion principle, which computes exact probabilities of unions by alternately adding and subtracting intersection probabilities.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Mathematical Analysis of Logic (1847)</h4>
+<p>Boole's first book on logic, a slimmer work than the 1854 masterpiece, already contained the core ideas. It was published at his own expense and received praise from De Morgan, who recognized its revolutionary character.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Differential Equations</h4>
+<p>Before his logical work, Boole made significant contributions to differential equations, including the method of operators. He treated d/dx as an algebraic symbol that could be manipulated formally &mdash; the same algebraization instinct he brought to logic.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 -->
+<section>
+<span class="section-number">06 &mdash; OPERATOR METHODS</span>
+<h2>Operator Methods &amp; Differential Equations</h2>
+<div class="two-col">
+<div>
+<p>Before creating mathematical logic, Boole revolutionized the <strong class="accent">calculus of operators</strong>. He treated the differentiation operator <code>D = d/dx</code> as a symbol that could be manipulated algebraically, factoring differential equations as if they were polynomials in D.</p>
+<p>For example, the equation <code>y'' - 3y' + 2y = 0</code> becomes <code>(D^2 - 3D + 2)y = 0</code>, which factors as <code>(D-1)(D-2)y = 0</code>, immediately giving solutions <code>e^x</code> and <code>e^{2x}</code>.</p>
+<p>This <strong>"symbolic method"</strong> anticipated modern functional analysis and the theory of linear operators. It exemplified Boole's characteristic approach: turning procedural calculations into algebraic structure.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">Boole's Equation</h4>
+<p>The Boole equation x(x-1)(x-2)...(x-n)y^(n+1) = 0 is a class of ODEs that Boole studied extensively. Its solution theory connects to hypergeometric functions and special function theory.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-purple">Invariant Theory</h4>
+<p>Boole made early contributions to invariant theory &mdash; the study of algebraic expressions unchanged by coordinate transformations. This work influenced Cayley and Sylvester and connects to modern physics through gauge invariance.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Finite Differences</h4>
+<p>Boole wrote an influential textbook on finite differences, connecting discrete and continuous mathematics. The forward difference operator &Delta; behaves algebraically like the differential operator D, a duality Boole exploited systematically.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+<span class="section-number">07 &mdash; METHOD</span>
+<h2>Boole's Mathematical Method</h2>
+<div class="quote-box">
+<p>"No general method for the solution of questions in the theory of probabilities can be established which does not explicitly recognise, not only the special numerical bases of the science, but also those universal laws of thought which are the basis of all reasoning."</p>
+<span class="attribution">&mdash; George Boole, The Laws of Thought (1854)</span>
+</div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Algebraization</h4>
+<p>Boole's signature move was to encode non-algebraic structures (logic, probability, differential equations) into algebraic form. Once encoded, the powerful machinery of algebra could be brought to bear, yielding results inaccessible to direct reasoning.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Symbolic Manipulation</h4>
+<p>He treated symbols formally, manipulating them according to algebraic rules regardless of their "meaning." This formalist approach anticipated Hilbert's program and the modern axiomatic method: the symbols need not represent anything specific to be valid.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Unification</h4>
+<p>Boole sought to unify disparate mathematical fields under common algebraic frameworks. His operators, his logic, and his probability theory all reflected the same underlying algebraic sensibility.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Philosophical Ambition</h4>
+<p>Unlike purely technical mathematicians, Boole was driven by philosophical questions about the nature of thought itself. He believed he was uncovering the actual laws by which the human mind reasons, not just building a convenient notation.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 11: Connections -->
+<section>
+<span class="section-number">08 &mdash; CONNECTIONS</span>
+<h2>Connections &amp; Collaborations</h2>
+<div class="diagram-container">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="350" cy="140" r="35" fill="#4ecca3" fill-opacity="0.15" stroke="#4ecca3" stroke-width="2"/>
+  <text x="350" y="145" fill="#4ecca3" font-size="14" font-family="Playfair Display" font-weight="700" text-anchor="middle">Boole</text>
+
+  <circle cx="120" cy="70" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="120" y="66" fill="#d4a053" font-size="10" font-family="DM Sans" text-anchor="middle">De</text>
+  <text x="120" y="78" fill="#d4a053" font-size="10" font-family="DM Sans" text-anchor="middle">Morgan</text>
+  <line x1="148" y1="80" x2="315" y2="130" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+
+  <circle cx="120" cy="210" r="28" fill="#161622" stroke="#5b8cd4" stroke-width="1.5"/>
+  <text x="120" y="214" fill="#5b8cd4" font-size="11" font-family="DM Sans" text-anchor="middle">Cayley</text>
+  <line x1="148" y1="200" x2="315" y2="150" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+
+  <circle cx="580" cy="55" r="28" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
+  <text x="580" y="59" fill="#9b72cf" font-size="11" font-family="DM Sans" text-anchor="middle">Jevons</text>
+  <line x1="552" y1="65" x2="385" y2="130" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+
+  <circle cx="580" cy="140" r="28" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
+  <text x="580" y="144" fill="#cf7272" font-size="11" font-family="DM Sans" text-anchor="middle">Peirce</text>
+  <line x1="552" y1="140" x2="385" y2="140" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+
+  <circle cx="580" cy="225" r="28" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="580" y="229" fill="#4ecca3" font-size="11" font-family="DM Sans" text-anchor="middle">Shannon</text>
+  <line x1="552" y1="215" x2="385" y2="150" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+  <text x="490" y="200" fill="#6a6a7a" font-size="8" font-family="DM Sans">1937: circuits</text>
+
+  <circle cx="350" cy="260" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="350" y="264" fill="#d4a053" font-size="11" font-family="DM Sans" text-anchor="middle">Frege</text>
+  <line x1="350" y1="232" x2="350" y2="175" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+
+  <circle cx="250" cy="40" r="28" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
+  <text x="250" y="44" fill="#cf7272" font-size="11" font-family="DM Sans" text-anchor="middle">Hamilton</text>
+  <line x1="268" y1="62" x2="330" y2="110" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+</svg>
+</div>
+<p style="text-align:center;">Boole's closest mathematical relationship was with <strong class="accent-amber">Augustus De Morgan</strong>, who encouraged his work on logic. The line from Boole through Peirce, Frege, Russell, and Shannon traces the entire history of mathematical logic and computation.</p>
+</section>
+
+<!-- Slide 12: Controversy -->
+<section>
+<span class="section-number">09 &mdash; CONTROVERSY</span>
+<h2>Reception, Resistance &amp; Rivalry</h2>
+<div class="two-col">
+<div>
+<p>Boole's algebraic logic met significant <strong class="accent-rose">resistance from philosophers</strong> who considered formal logic their domain. Many felt that reducing thought to algebra was reductive and missed the essential nature of reasoning.</p>
+<p><strong>William Stanley Jevons</strong>, who built on Boole's work, was also a sharp critic. He argued that Boole's use of subtraction and division in logical expressions was unnecessarily complex and sometimes produced meaningless results. Jevons simplified the system, replacing Boole's "exclusive or" interpretation of + with inclusive or.</p>
+<p>Boole was also in an implicit rivalry with <strong class="accent-amber">De Morgan</strong>, who was developing his own logical system simultaneously. Though they maintained a cordial correspondence, priority questions were sensitive.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-purple">Class &amp; Education</h4>
+<p>Boole's lack of formal education was both an asset (freedom from convention) and a liability (social barriers). He was never offered a position at a major English university, despite his Royal Medal. Queen's College Cork, while respectable, was a provincial appointment.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">Delayed Recognition</h4>
+<p>Boolean algebra was considered a mathematical curiosity for 80 years after Boole's death. Only Shannon's 1937 thesis revealed its enormous practical importance, transforming Boole from a philosophical footnote into the godfather of the digital age.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Mary Everest Boole</h4>
+<p>Boole's wife Mary (niece of George Everest, after whom the mountain is named) was a mathematician in her own right. She wrote extensively on mathematical education and philosophy, helping to spread her husband's ideas after his death.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 13: Legacy -->
+<section>
+<span class="section-number">10 &mdash; LEGACY</span>
+<h2>Legacy in Modern Mathematics</h2>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Computer Science</h4>
+<p>Boolean algebra is the mathematical foundation of all digital computing. Every CPU performs billions of Boolean operations per second. The entire digital world rests on Boole's algebra.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Mathematical Logic</h4>
+<p>Boole created the field of mathematical logic. His work was extended by Peirce, Frege, Russell, Godel, and Turing into the modern foundations of mathematics and computability theory.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Set Theory</h4>
+<p>Boolean operations on sets (union, intersection, complement) mirror Boole's logical operations exactly. Every Boolean algebra is isomorphic to a field of sets, connecting logic to the foundations of mathematics.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Database Theory</h4>
+<p>SQL queries use Boolean logic: WHERE clauses combine conditions with AND, OR, and NOT. Relational algebra, the mathematical foundation of databases, is deeply Boolean in character.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Information Theory</h4>
+<p>Shannon's information theory, built on his Boolean circuit work, defines information in terms of binary choices &mdash; directly descended from Boole's {0, 1} algebra.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">AI &amp; Machine Learning</h4>
+<p>Boolean satisfiability solvers, decision trees, and logical inference engines all implement Boole's algebra. The ongoing integration of logical and statistical AI traces back to his dual treatment of logic and probability.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 14: Applications -->
+<section>
+<span class="section-number">11 &mdash; APPLICATIONS</span>
+<h2>Applications in Science &amp; Engineering</h2>
+<div class="two-col">
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Digital Circuit Design</h4>
+<p>Every microprocessor is designed using Boolean algebra. Logic minimization (Karnaugh maps, Quine-McCluskey algorithm) reduces Boolean expressions to minimize the number of gates needed, directly affecting chip size, cost, and power consumption.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">Search Engines</h4>
+<p>Google and other search engines use Boolean operators (AND, OR, NOT) to combine search terms. The entire architecture of information retrieval is built on Boolean matching and ranking.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Hardware Verification</h4>
+<p>Modern CPU designs contain billions of transistors. Boolean satisfiability (SAT) solvers verify that chip designs correctly implement their specifications, preventing costly errors before manufacturing.</p>
+</div>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-amber">Programming Languages</h4>
+<p>Every programming language has Boolean types, if-then-else conditionals, and logical operators. The Boolean data type, with values true and false, is the most fundamental type in computing.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-rose">Cryptography</h4>
+<p>Modern symmetric ciphers (AES, DES) are built from Boolean operations: XOR, AND, bit shifts. The security of these systems depends on the algebraic complexity of their Boolean structure.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Medical Diagnostics</h4>
+<p>Expert systems for medical diagnosis use Boolean logic to combine symptoms, test results, and patient history into diagnostic conclusions. Boole's union of logic and probability powers clinical decision support.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 15: Timeline -->
+<section>
+<span class="section-number">12 &mdash; TIMELINE</span>
+<h2>Life &amp; Works</h2>
+<div class="diagram-container">
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg">
+  <line x1="50" y1="170" x2="750" y2="170" stroke="#2a2a3a" stroke-width="2"/>
+
+  <circle cx="70" cy="170" r="5" fill="#4ecca3"/>
+  <text x="70" y="200" fill="#4ecca3" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1815</text>
+  <text x="70" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Born in</text>
+  <text x="70" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Lincoln</text>
+
+  <circle cx="180" cy="170" r="5" fill="#d4a053"/>
+  <text x="180" y="200" fill="#d4a053" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1834</text>
+  <text x="180" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Opens own</text>
+  <text x="180" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">school</text>
+
+  <circle cx="290" cy="170" r="5" fill="#9b72cf"/>
+  <text x="290" y="200" fill="#9b72cf" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1844</text>
+  <text x="290" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Royal</text>
+  <text x="290" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Medal</text>
+
+  <circle cx="370" cy="170" r="5" fill="#5b8cd4"/>
+  <text x="370" y="200" fill="#5b8cd4" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1847</text>
+  <text x="370" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Mathematical</text>
+  <text x="370" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Analysis of Logic</text>
+
+  <circle cx="450" cy="170" r="5" fill="#4ecca3"/>
+  <text x="450" y="200" fill="#4ecca3" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1849</text>
+  <text x="450" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Cork</text>
+  <text x="450" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">professor</text>
+
+  <circle cx="560" cy="170" r="7" fill="#4ecca3"/>
+  <text x="560" y="200" fill="#4ecca3" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1854</text>
+  <text x="560" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Laws of</text>
+  <text x="560" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Thought</text>
+
+  <circle cx="700" cy="170" r="5" fill="#cf7272"/>
+  <text x="700" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1864</text>
+  <text x="700" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Dies of</text>
+  <text x="700" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">pneumonia</text>
+
+  <rect x="450" y="230" width="250" height="6" rx="3" fill="#4ecca3" opacity="0.3"/>
+  <text x="575" y="255" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Cork years (1849&ndash;1864)</text>
+</svg>
+</div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+<span class="section-number">13 &mdash; READING</span>
+<h2>Recommended Reading</h2>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">An Investigation of the Laws of Thought</h4>
+<p><strong>George Boole (1854)</strong> &mdash; The foundational text of mathematical logic. Available free online. Dense but historically fascinating, showing logic being born as a mathematical discipline.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">The Genius of George Boole</h4>
+<p><strong>Desmond MacHale (2014)</strong> &mdash; A comprehensive biography covering Boole's life, mathematics, and legacy, written for the bicentenary of his birth.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Boolean Algebra and Its Applications</h4>
+<p><strong>J. Eldon Whitesitt (1961)</strong> &mdash; An accessible introduction to Boolean algebra with applications to logic, set theory, and switching circuits.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">The Mathematical Analysis of Logic</h4>
+<p><strong>George Boole (1847)</strong> &mdash; Boole's first work on logic, shorter and more accessible than the 1854 work. A good entry point for understanding his original vision.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">A Symbolic Analysis of Relay and Switching Circuits</h4>
+<p><strong>Claude Shannon (1937)</strong> &mdash; The master's thesis that connected Boole's abstract algebra to physical circuits, launching the digital revolution. Available online.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;">
+<div class="mandala-container">
+<svg viewBox="0 0 200 200">
+  <rect x="50" y="50" width="100" height="100" rx="4" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.3"/>
+  <line x1="100" y1="50" x2="100" y2="150" stroke="#4ecca3" stroke-width="0.5" opacity="0.3"/>
+  <line x1="50" y1="100" x2="150" y2="100" stroke="#4ecca3" stroke-width="0.5" opacity="0.3"/>
+  <text x="75" y="80" fill="#4ecca3" font-size="16" font-family="JetBrains Mono" text-anchor="middle" opacity="0.5">0</text>
+  <text x="125" y="80" fill="#4ecca3" font-size="16" font-family="JetBrains Mono" text-anchor="middle" opacity="0.5">1</text>
+  <text x="75" y="130" fill="#4ecca3" font-size="16" font-family="JetBrains Mono" text-anchor="middle" opacity="0.5">1</text>
+  <text x="125" y="130" fill="#4ecca3" font-size="16" font-family="JetBrains Mono" text-anchor="middle" opacity="0.5">0</text>
+  <circle cx="100" cy="100" r="4" fill="#4ecca3"/>
+</svg>
+</div>
+<div class="quote-box" style="max-width:70%;">
+<p>"It is not of the essence of mathematics to be conversant with the ideas of number and quantity. Whether as a general habit of mind it would be desirable to apply symbolic processes to moral argument, is another question."</p>
+<span class="attribution">&mdash; George Boole, The Mathematical Analysis of Logic (1847)</span>
+</div>
+<div class="separator"></div>
+<p style="text-align:center;color:var(--text-muted);font-size:0.42em;">x(1 - x) = 0 &mdash; The law of thought in a single equation</p>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

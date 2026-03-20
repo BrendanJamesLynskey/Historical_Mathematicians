@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poncelet — Projective Geometry Revived</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #9b72cf;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#9b72cf" stroke-width="1" opacity="0.3"/>
+            <circle cx="100" cy="100" r="60" fill="none" stroke="#9b72cf" stroke-width="1" opacity="0.4"/>
+            <circle cx="100" cy="100" r="40" fill="none" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+            <line x1="20" y1="100" x2="180" y2="100" stroke="#9b72cf" stroke-width="0.5" opacity="0.3"/>
+            <line x1="100" y1="20" x2="100" y2="180" stroke="#9b72cf" stroke-width="0.5" opacity="0.3"/>
+            <line x1="40" y1="40" x2="160" y2="160" stroke="#9b72cf" stroke-width="0.5" opacity="0.3"/>
+            <line x1="160" y1="40" x2="40" y2="160" stroke="#9b72cf" stroke-width="0.5" opacity="0.3"/>
+            <polygon points="100,20 180,100 100,180 20,100" fill="none" stroke="#9b72cf" stroke-width="1.5" opacity="0.6"/>
+            <polygon points="100,40 160,100 100,160 40,100" fill="none" stroke="#9b72cf" stroke-width="1" opacity="0.4"/>
+        </svg>
+    </div>
+    <h1>Jean-Victor Poncelet</h1>
+    <p class="subtitle">1788 &ndash; 1867 &bull; Projective Geometry Revived</p>
+    <div class="separator"></div>
+    <p style="max-width:70%;margin:0.5em auto;text-align:center;">The soldier-mathematician who rebuilt geometry from a Russian prison cell, pioneering projective methods that would reshape the foundations of modern mathematics.</p>
+    <div style="margin-top:0.6em;">
+        <span class="tag">Projective Geometry</span>
+        <span class="tag amber">Principle of Continuity</span>
+        <span class="tag green">Duality</span>
+        <span class="tag rose">Closure Theorem</span>
+    </div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; ORIGINS</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Born on <strong class="accent">July 1, 1788</strong> in Metz, France, Jean-Victor Poncelet was the illegitimate son of a wealthy landowner. He was raised by a foster family in the countryside until age fifteen.</p>
+            <p>Poncelet entered the <strong>Ecole Polytechnique</strong> in Paris in 1807, where he studied under the great Gaspard Monge, the father of descriptive geometry. Monge's emphasis on geometric intuition would deeply influence Poncelet's later work.</p>
+            <p>He graduated in 1810 and joined the military as a lieutenant of engineers, serving in Napoleon's campaigns across Europe. His mathematical education would prove crucial during the darkest chapter of his life.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Metz</h4>
+                <p>A military city in northeastern France, gateway to the Germanic lands. Its engineering traditions influenced Poncelet's practical approach to mathematics.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-amber">Ecole Polytechnique</h4>
+                <p>Founded in 1794 during the Revolution, it became the world's premier engineering school. Monge, Lagrange, and Laplace all taught there during Poncelet's years.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 &mdash; CAREER</span>
+    <h2>From Prisoner of War to Professor</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>During Napoleon's disastrous <strong class="accent">1812 Russian campaign</strong>, Poncelet was left for dead at the Battle of Krasnoi. Captured by Russian forces, he was marched hundreds of miles to the prison camp at Saratov on the Volga River.</p>
+            <p>With no books and no instruments, Poncelet reconstructed from memory the geometry he had learned from Monge. Over <strong>two years of captivity</strong> (1813-1814), he filled seven notebooks with original results that would become the foundation of modern projective geometry.</p>
+            <p>After his release and return to France, he published <em class="accent">Traite des proprietes projectives des figures</em> in 1822, a landmark work. He later became professor at the Ecole d'Application in Metz and eventually commandant of the Ecole Polytechnique (1848-1850).</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-rose">The Saratov Notebooks</h4>
+                <p>Seven notebooks totaling over 200 pages, containing the seeds of projective geometry, the principle of continuity, and the closure theorem. Among the most remarkable works ever produced under captivity.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-green">Later Career</h4>
+                <p>Poncelet also made significant contributions to applied mechanics, studying the efficiency of water wheels and turbines. He was elected to the Academie des Sciences in 1834.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <p style="max-width:80%;margin:0.3em auto;text-align:center;">Poncelet worked at the intersection of Napoleonic warfare, revolutionary education reform, and a renaissance in geometric thinking.</p>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Napoleonic Era</h4>
+            <p>The wars of 1803-1815 disrupted European intellectual life but also spread French scientific culture. Military engineering drove mathematical applications.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Monge's Legacy</h4>
+            <p>Gaspard Monge revived geometric methods against the algebraic dominance of Lagrange and Laplace. Poncelet extended this geometric revolution into projective territory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Analytic vs. Synthetic</h4>
+            <p>A fierce debate raged between proponents of coordinate (analytic) geometry and pure (synthetic) geometry. Poncelet championed the synthetic approach.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Desargues Rediscovered</h4>
+            <p>Girard Desargues (1591-1661) had pioneered projective ideas in the 17th century but was largely forgotten. Poncelet built on and vastly extended his vision.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">German Contributions</h4>
+            <p>Steiner, Plucker, and von Staudt would soon develop projective geometry further, often building directly on Poncelet's foundations.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Industrial Revolution</h4>
+            <p>Poncelet's later work on turbines and water wheels reflected the era's demand for practical engineering mathematics alongside pure theory.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Projective Geometry + SVG -->
+<section>
+    <span class="section-number">04 &mdash; PROJECTIVE GEOMETRY</span>
+    <h2>Projective Geometry Revived</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Poncelet's greatest achievement was establishing <strong class="accent">projective geometry</strong> as a systematic discipline. Unlike Euclidean geometry, projective geometry studies properties invariant under projection &mdash; stretching, rotating, and projecting figures from one plane to another.</p>
+            <p>Key insight: parallel lines meet at a <strong>"point at infinity"</strong>. Every pair of lines in the projective plane intersects in exactly one point, eliminating the special case of parallel lines.</p>
+            <p>This framework unifies many seemingly different geometric theorems and reveals deep structural connections between conics, poles, polars, and cross-ratios.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 350 300" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Central projection diagram -->
+                    <text x="175" y="20" fill="#6a6a7a" font-family="JetBrains Mono" font-size="10" text-anchor="middle">CENTRAL PROJECTION</text>
+                    <!-- Eye/projection center -->
+                    <circle cx="175" cy="55" r="5" fill="#9b72cf"/>
+                    <text x="195" y="58" fill="#9b72cf" font-family="DM Sans" font-size="10">O (center)</text>
+                    <!-- Upper plane with triangle -->
+                    <line x1="50" y1="130" x2="300" y2="130" stroke="#2a2a3a" stroke-width="1"/>
+                    <text x="310" y="133" fill="#6a6a7a" font-family="DM Sans" font-size="9">plane 1</text>
+                    <polygon points="120,110 230,110 175,80" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
+                    <circle cx="120" cy="110" r="3" fill="#4ecca3"/>
+                    <circle cx="230" cy="110" r="3" fill="#4ecca3"/>
+                    <circle cx="175" cy="80" r="3" fill="#4ecca3"/>
+                    <!-- Projection rays -->
+                    <line x1="175" y1="55" x2="90" y2="220" stroke="#9b72cf" stroke-width="0.7" opacity="0.5" stroke-dasharray="4,3"/>
+                    <line x1="175" y1="55" x2="260" y2="220" stroke="#9b72cf" stroke-width="0.7" opacity="0.5" stroke-dasharray="4,3"/>
+                    <line x1="175" y1="55" x2="175" y2="190" stroke="#9b72cf" stroke-width="0.7" opacity="0.5" stroke-dasharray="4,3"/>
+                    <!-- Lower plane with projected triangle -->
+                    <line x1="30" y1="240" x2="320" y2="240" stroke="#2a2a3a" stroke-width="1"/>
+                    <text x="325" y="243" fill="#6a6a7a" font-family="DM Sans" font-size="9">plane 2</text>
+                    <polygon points="90,220 260,220 175,190" fill="none" stroke="#d4a053" stroke-width="1.5"/>
+                    <circle cx="90" cy="220" r="3" fill="#d4a053"/>
+                    <circle cx="260" cy="220" r="3" fill="#d4a053"/>
+                    <circle cx="175" cy="190" r="3" fill="#d4a053"/>
+                    <!-- Labels -->
+                    <text x="175" y="275" fill="#9a9a9a" font-family="DM Sans" font-size="9" text-anchor="middle">Projective properties (cross-ratio, collinearity)</text>
+                    <text x="175" y="290" fill="#9a9a9a" font-family="DM Sans" font-size="9" text-anchor="middle">are preserved under central projection</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: Core Contribution #1 Deeper Dive -->
+<section>
+    <span class="section-number">04b &mdash; DEEPER DIVE</span>
+    <h2>The Projective Plane</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Points at Infinity</h3>
+            <p>In projective geometry, each family of parallel lines is assigned a common <strong class="accent">point at infinity</strong>. All points at infinity form the <strong>line at infinity</strong>, completing the Euclidean plane into a projective plane.</p>
+            <p>This elegant completion eliminates exceptions: every two distinct lines meet in exactly one point, and every two distinct points determine exactly one line.</p>
+            <h3>Homogeneous Coordinates</h3>
+            <p>A point is represented as <code>[x : y : z]</code> where proportional triples are identified. The line at infinity is <code>z = 0</code>. This algebraic framework, developed later by Mobius and Plucker, gave Poncelet's synthetic insights an analytic foundation.</p>
+        </div>
+        <div>
+            <h3>Cross-Ratio</h3>
+            <p>The fundamental projective invariant. For four collinear points A, B, C, D:</p>
+            <p style="text-align:center;font-size:0.7em;color:var(--accent);">(A,B;C,D) = (AC/BC) / (AD/BD)</p>
+            <p>This ratio is preserved under any projective transformation, making it the key measurement tool of projective geometry.</p>
+            <div class="card" style="margin-top:0.5em;">
+                <h4 class="accent-green">Why It Matters</h4>
+                <p>Projective geometry became the "mother geometry" &mdash; Euclidean, affine, and hyperbolic geometry are all special cases obtained by fixing additional structure (a metric, a line at infinity, etc.).</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Principle of Continuity + SVG -->
+<section>
+    <span class="section-number">05 &mdash; CONTINUITY</span>
+    <h2>The Principle of Continuity</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Poncelet's <strong class="accent">principle of continuity</strong> (also called the principle of permanence) was a bold heuristic: geometric properties established for one configuration should persist as the figure is continuously deformed, even when elements become imaginary.</p>
+            <p>For example, a line cutting a circle in two real points can be moved until it no longer intersects the circle. The principle asserts that the two intersection points still "exist" as <strong>imaginary points</strong>, preserving algebraic relationships.</p>
+            <p>Though controversial and lacking rigor by modern standards, this principle anticipated key ideas in algebraic geometry, such as working over algebraically closed fields and the importance of complex points.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+                    <text x="160" y="18" fill="#6a6a7a" font-family="JetBrains Mono" font-size="10" text-anchor="middle">PRINCIPLE OF CONTINUITY</text>
+                    <!-- Circle -->
+                    <circle cx="160" cy="150" r="70" fill="none" stroke="#9b72cf" stroke-width="1.5" opacity="0.7"/>
+                    <!-- Secant line (two real intersections) -->
+                    <line x1="50" y1="120" x2="270" y2="120" stroke="#4ecca3" stroke-width="1.5"/>
+                    <circle cx="96" cy="120" r="4" fill="#4ecca3"/>
+                    <circle cx="224" cy="120" r="4" fill="#4ecca3"/>
+                    <text x="88" y="110" fill="#4ecca3" font-family="DM Sans" font-size="9">P</text>
+                    <text x="228" y="110" fill="#4ecca3" font-family="DM Sans" font-size="9">Q</text>
+                    <text x="275" y="118" fill="#4ecca3" font-family="DM Sans" font-size="9">secant</text>
+                    <!-- Tangent line -->
+                    <line x1="50" y1="80" x2="270" y2="80" stroke="#d4a053" stroke-width="1.5"/>
+                    <circle cx="160" cy="80" r="4" fill="#d4a053"/>
+                    <text x="165" y="73" fill="#d4a053" font-family="DM Sans" font-size="9">T (tangent)</text>
+                    <!-- External line (imaginary intersections) -->
+                    <line x1="50" y1="50" x2="270" y2="50" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="6,3"/>
+                    <circle cx="130" cy="50" r="4" fill="none" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="2,2"/>
+                    <circle cx="190" cy="50" r="4" fill="none" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="2,2"/>
+                    <text x="200" y="45" fill="#cf7272" font-family="DM Sans" font-size="9">imaginary points</text>
+                    <!-- Arrow showing continuous deformation -->
+                    <path d="M 30,120 Q 25,100 30,80 Q 35,60 30,50" fill="none" stroke="#6a6a7a" stroke-width="1" marker-end="url(#arrowP)"/>
+                    <defs><marker id="arrowP" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#6a6a7a"/></marker></defs>
+                    <text x="15" y="90" fill="#6a6a7a" font-family="DM Sans" font-size="8" transform="rotate(-90,15,90)">deform</text>
+                    <!-- Labels -->
+                    <text x="160" y="250" fill="#9a9a9a" font-family="DM Sans" font-size="9" text-anchor="middle">As the line moves from secant to external,</text>
+                    <text x="160" y="265" fill="#9a9a9a" font-family="DM Sans" font-size="9" text-anchor="middle">intersection points become imaginary but "persist"</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: Core Contribution #2 Deeper Dive -->
+<section>
+    <span class="section-number">05b &mdash; DEEPER DIVE</span>
+    <h2>Continuity and Controversy</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Cauchy's Objection</h3>
+            <p>Augustin-Louis Cauchy, champion of rigor, strongly criticized the principle of continuity as lacking logical foundation. He argued that one cannot simply extend geometric results beyond their domain of validity without proof.</p>
+            <p>This dispute exemplified a fundamental tension in 19th-century mathematics: <strong class="accent-rose">geometric intuition vs. algebraic rigor</strong>.</p>
+            <h3>Vindication</h3>
+            <p>Later developments in algebraic geometry showed that working over the <strong>complex projective plane</strong> naturally accommodates Poncelet's intuitions. The Zariski topology and scheme theory provide a rigorous framework for "continuity" of geometric properties.</p>
+        </div>
+        <div>
+            <h3>Modern Interpretation</h3>
+            <p>The principle of continuity can be understood as a precursor to several modern ideas:</p>
+            <ul>
+                <li>Working over <strong class="accent">algebraically closed fields</strong> (complex numbers instead of reals)</li>
+                <li>The concept of <strong class="accent-amber">generic points</strong> in algebraic geometry</li>
+                <li><strong class="accent-green">Analytic continuation</strong> in complex analysis</li>
+                <li>The idea that geometric identities are fundamentally <strong class="accent-blue">algebraic</strong> and hold wherever the algebra is valid</li>
+            </ul>
+            <div class="quote-box" style="margin-top:0.5em;">
+                <p>"Let no one say that I have employed imaginary quantities... I have only indicated a general method."</p>
+                <span class="attribution">&mdash; Poncelet, defending the principle of continuity</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 — Duality -->
+<section>
+    <span class="section-number">06 &mdash; DUALITY</span>
+    <h2>Projective Duality</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Poncelet recognized a stunning <strong class="accent">duality principle</strong> in projective geometry: any true statement remains true when the words "point" and "line" are interchanged (in the plane).</p>
+            <p>For example, "two distinct points determine a unique line" dualizes to "two distinct lines determine a unique point." This is trivially true in the projective plane where parallel lines meet at infinity.</p>
+            <p>More profoundly, the dual of <strong>Pascal's theorem</strong> (about six points on a conic) is <strong>Brianchon's theorem</strong> (about six tangent lines to a conic) &mdash; obtained for free by duality!</p>
+        </div>
+        <div>
+            <h3>Pole-Polar Duality</h3>
+            <p>Given a conic, each point (the <em>pole</em>) has a corresponding line (the <em>polar</em>) and vice versa. This sets up a concrete duality transformation:</p>
+            <div class="card" style="margin-top:0.3em;">
+                <h4 class="accent">Duality Dictionary</h4>
+                <p><strong>Point</strong> &harr; Line<br/>
+                <strong>Collinear</strong> &harr; Concurrent<br/>
+                <strong>Conic (point locus)</strong> &harr; Conic (tangent envelope)<br/>
+                <strong>Inscribed polygon</strong> &harr; Circumscribed polygon<br/>
+                <strong>Pascal's theorem</strong> &harr; Brianchon's theorem</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">07 &mdash; METHOD</span>
+    <h2>Poncelet's Method</h2>
+    <div class="separator"></div>
+    <p style="max-width:80%;margin:0.3em auto;text-align:center;">Poncelet's approach combined bold geometric intuition with a willingness to push beyond the boundaries of established mathematics.</p>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Visualize</h4>
+            <p>Begin with a concrete geometric configuration</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-amber">Project</h4>
+            <p>Apply projection to simplify the figure</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-green">Deform</h4>
+            <p>Continuously vary the configuration</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-rose">Dualize</h4>
+            <p>Apply duality for free theorems</p>
+        </div>
+    </div>
+    <div class="two-col" style="margin-top:0.5em;">
+        <div>
+            <h3>Synthetic Over Analytic</h3>
+            <p>Poncelet insisted on <strong class="accent">synthetic</strong> (purely geometric) proofs rather than coordinate computations. He believed that coordinates obscure the true geometric content and that synthetic methods yield deeper understanding.</p>
+            <p>This put him at odds with the analytic school led by Gergonne and later Plucker, who favored algebraic methods.</p>
+        </div>
+        <div>
+            <h3>Working from Memory</h3>
+            <p>Perhaps most remarkably, Poncelet's methods were born of necessity. Without access to books in his prison cell, he was forced to <strong class="accent-amber">reconstruct geometry from first principles</strong>, which led him to focus on the most fundamental and general properties.</p>
+            <p>This constraint paradoxically freed him from the accumulated assumptions of the existing literature and allowed truly original insights.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 11: Connections & Collaborations + SVG -->
+<section>
+    <span class="section-number">08 &mdash; CONNECTIONS</span>
+    <h2>Connections & Collaborations</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 350 320" xmlns="http://www.w3.org/2000/svg">
+                    <text x="175" y="18" fill="#6a6a7a" font-family="JetBrains Mono" font-size="10" text-anchor="middle">INFLUENCE NETWORK</text>
+                    <!-- Poncelet center -->
+                    <circle cx="175" cy="160" r="30" fill="none" stroke="#9b72cf" stroke-width="2"/>
+                    <text x="175" y="163" fill="#9b72cf" font-family="Playfair Display" font-size="11" text-anchor="middle" font-weight="700">Poncelet</text>
+                    <!-- Monge -->
+                    <circle cx="80" cy="70" r="22" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
+                    <text x="80" y="73" fill="#4ecca3" font-family="DM Sans" font-size="9" text-anchor="middle">Monge</text>
+                    <line x1="98" y1="87" x2="155" y2="138" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+                    <!-- Carnot -->
+                    <circle cx="270" cy="70" r="22" fill="none" stroke="#d4a053" stroke-width="1.5"/>
+                    <text x="270" y="73" fill="#d4a053" font-family="DM Sans" font-size="9" text-anchor="middle">Carnot</text>
+                    <line x1="253" y1="87" x2="195" y2="138" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+                    <!-- Steiner -->
+                    <circle cx="310" cy="180" r="22" fill="none" stroke="#cf7272" stroke-width="1.5"/>
+                    <text x="310" y="183" fill="#cf7272" font-family="DM Sans" font-size="9" text-anchor="middle">Steiner</text>
+                    <line x1="290" y1="175" x2="205" y2="163" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+                    <!-- Gergonne -->
+                    <circle cx="50" cy="200" r="22" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <text x="50" y="203" fill="#5b8cd4" font-family="DM Sans" font-size="9" text-anchor="middle">Gergonne</text>
+                    <line x1="70" y1="193" x2="145" y2="165" stroke="#5b8cd4" stroke-width="1" opacity="0.5" stroke-dasharray="4,3"/>
+                    <!-- Plucker -->
+                    <circle cx="100" cy="280" r="22" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <text x="100" y="283" fill="#5b8cd4" font-family="DM Sans" font-size="9" text-anchor="middle">Plucker</text>
+                    <line x1="115" y1="263" x2="165" y2="188" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+                    <!-- von Staudt -->
+                    <circle cx="250" cy="275" r="22" fill="none" stroke="#d4a053" stroke-width="1.5"/>
+                    <text x="250" y="270" fill="#d4a053" font-family="DM Sans" font-size="9" text-anchor="middle">von</text>
+                    <text x="250" y="283" fill="#d4a053" font-family="DM Sans" font-size="9" text-anchor="middle">Staudt</text>
+                    <line x1="235" y1="258" x2="185" y2="188" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+                    <!-- Legend -->
+                    <line x1="20" y1="310" x2="40" y2="310" stroke="#9a9a9a" stroke-width="1"/>
+                    <text x="45" y="313" fill="#6a6a7a" font-family="DM Sans" font-size="8">influence</text>
+                    <line x1="100" y1="310" x2="120" y2="310" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4,3"/>
+                    <text x="125" y="313" fill="#6a6a7a" font-family="DM Sans" font-size="8">rivalry</text>
+                </svg>
+            </div>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.35em;">
+                <h4 class="accent-green">Gaspard Monge (teacher)</h4>
+                <p>Poncelet's mentor at the Ecole Polytechnique. Monge's descriptive geometry and emphasis on spatial intuition laid the groundwork for Poncelet's projective methods.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.35em;">
+                <h4 class="accent-rose">Jakob Steiner (parallel developer)</h4>
+                <p>The Swiss geometer independently developed synthetic projective geometry with extraordinary virtuosity, often arriving at similar results by different paths.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.35em;">
+                <h4 class="accent-blue">Joseph Gergonne (rival)</h4>
+                <p>Claimed priority for the duality principle. The Poncelet-Gergonne priority dispute over duality became one of the era's bitterest mathematical controversies.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-amber">Karl von Staudt (successor)</h4>
+                <p>Put projective geometry on rigorous algebraic foundations, completing the program Poncelet had begun with intuitive methods.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 12: Rivalry/Controversy -->
+<section>
+    <span class="section-number">09 &mdash; CONTROVERSY</span>
+    <h2>The Duality Dispute</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The most heated controversy of Poncelet's career was the <strong class="accent-rose">priority dispute with Joseph Gergonne</strong> over the principle of duality in projective geometry.</p>
+            <p>Gergonne, editor of the influential <em>Annales de Mathematiques</em>, claimed that he had discovered and published the duality principle independently and before Poncelet's systematic treatment. He even annotated Poncelet's submitted papers with his own remarks, infuriating Poncelet.</p>
+            <p>Poncelet argued that his <strong class="accent">pole-polar duality</strong> with respect to conics, developed in his 1822 treatise, was the natural and concrete basis for duality, while Gergonne's version was abstract and derivative.</p>
+        </div>
+        <div>
+            <h3>The Broader Battle</h3>
+            <p>This personal dispute reflected the larger <strong class="accent-amber">analytic vs. synthetic</strong> war in geometry:</p>
+            <ul>
+                <li><strong class="accent">Synthetic school</strong>: Poncelet, Steiner &mdash; pure geometric reasoning, no coordinates</li>
+                <li><strong class="accent-blue">Analytic school</strong>: Gergonne, Plucker &mdash; algebraic methods with coordinates</li>
+            </ul>
+            <p>Cauchy's criticism of the principle of continuity added another front. Cauchy demanded proofs that met the new standards of rigor he was establishing in analysis, while Poncelet valued geometric insight over formal proof.</p>
+            <div class="quote-box" style="margin-top:0.4em;">
+                <p>"The abuse of algebra in geometry is pernicious and leads to methods that are mechanical and devoid of elegance."</p>
+                <span class="attribution">&mdash; Poncelet, on the analytic approach</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Legacy in Modern Math -->
+<section>
+    <span class="section-number">10 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Algebraic Geometry</h4>
+            <p>Poncelet's vision of geometry over the complex numbers became foundational. Modern algebraic geometry works in projective spaces over algebraically closed fields, exactly as the principle of continuity suggested.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Category Theory & Duality</h4>
+            <p>Projective duality is now understood as a functorial equivalence between a projective space and its dual. This is a key early example of the duality concepts pervasive in modern mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Klein's Erlangen Program</h4>
+            <p>Felix Klein's 1872 program classified geometries by their symmetry groups. Projective geometry, with its large transformation group, emerged as the most general classical geometry &mdash; vindicating Poncelet's approach.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Computer Vision</h4>
+            <p>Projective geometry is the mathematical backbone of computer vision. Camera projections, image rectification, and 3D reconstruction all rely on the projective framework Poncelet helped establish.</p>
+        </div>
+    </div>
+    <p style="text-align:center;margin-top:0.5em;">Poncelet's work demonstrated that <strong class="accent">geometric intuition</strong>, even when initially lacking rigor, can point the way to deep mathematical truths that later generations formalize.</p>
+</section>
+
+<!-- Slide 14: Applications -->
+<section>
+    <span class="section-number">11 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science & Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Computer Graphics</h4>
+            <p>Perspective rendering in 3D graphics uses projective transformations. The homogeneous coordinates Poncelet inspired are standard in GPU pipelines and shader programming.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Robotics</h4>
+            <p>Visual servoing and robotic navigation rely on projective geometry to interpret camera images and plan movements in 3D space from 2D observations.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Cryptography</h4>
+            <p>Elliptic curve cryptography operates in the projective plane. Points at infinity play a crucial role as the identity element of the elliptic curve group.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Turbine Design</h4>
+            <p>Poncelet himself applied mathematics to hydraulic engineering. The "Poncelet water wheel" was a major advance in turbine efficiency, used throughout the 19th century.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Photogrammetry</h4>
+            <p>Reconstructing 3D structures from photographs (satellite imagery, architectural surveys) relies directly on projective geometry and cross-ratio invariants.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Quantum Information</h4>
+            <p>Projective spaces over finite fields appear in quantum error correction codes and the study of mutually unbiased bases in quantum mechanics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15: Timeline + SVG -->
+<section>
+    <span class="section-number">12 &mdash; TIMELINE</span>
+    <h2>Life & Works Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 900 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- Timeline axis -->
+            <line x1="30" y1="60" x2="870" y2="60" stroke="#2a2a3a" stroke-width="2"/>
+            <!-- Tick marks and events -->
+            <line x1="60" y1="50" x2="60" y2="70" stroke="#9b72cf" stroke-width="2"/>
+            <text x="60" y="90" fill="#9b72cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1788</text>
+            <text x="60" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Born</text>
+
+            <line x1="170" y1="50" x2="170" y2="70" stroke="#4ecca3" stroke-width="2"/>
+            <text x="170" y="90" fill="#4ecca3" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1807</text>
+            <text x="170" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Polytechnique</text>
+
+            <line x1="300" y1="50" x2="300" y2="70" stroke="#cf7272" stroke-width="2"/>
+            <text x="300" y="90" fill="#cf7272" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1812</text>
+            <text x="300" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Captured</text>
+
+            <rect x="300" y="55" width="50" height="10" fill="#cf7272" opacity="0.2" rx="2"/>
+            <line x1="350" y1="50" x2="350" y2="70" stroke="#d4a053" stroke-width="2"/>
+            <text x="350" y="90" fill="#d4a053" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1814</text>
+            <text x="350" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Released</text>
+
+            <line x1="470" y1="50" x2="470" y2="70" stroke="#9b72cf" stroke-width="2"/>
+            <text x="470" y="90" fill="#9b72cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1822</text>
+            <text x="470" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Traite</text>
+
+            <line x1="590" y1="50" x2="590" y2="70" stroke="#5b8cd4" stroke-width="2"/>
+            <text x="590" y="90" fill="#5b8cd4" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1834</text>
+            <text x="590" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Academie</text>
+
+            <line x1="710" y1="50" x2="710" y2="70" stroke="#d4a053" stroke-width="2"/>
+            <text x="710" y="90" fill="#d4a053" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1848</text>
+            <text x="710" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Commandant</text>
+
+            <line x1="840" y1="50" x2="840" y2="70" stroke="#6a6a7a" stroke-width="2"/>
+            <text x="840" y="90" fill="#6a6a7a" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1867</text>
+            <text x="840" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Died</text>
+        </svg>
+    </div>
+    <div style="max-width:85%;margin:0 auto;">
+        <div class="timeline-item">
+            <span class="year">1788</span>
+            <div class="event"><strong>Born in Metz, France</strong>Illegitimate son of a landowner; raised by foster family</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1807</span>
+            <div class="event"><strong>Enters Ecole Polytechnique</strong>Studies under Monge and other leading mathematicians</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1812</span>
+            <div class="event"><strong>Captured at Battle of Krasnoi</strong>Left for dead during Napoleon's Russian campaign; imprisoned at Saratov</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1822</span>
+            <div class="event"><strong>Publishes Traite des proprietes projectives</strong>The foundational text of modern projective geometry</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1834</span>
+            <div class="event"><strong>Elected to Academie des Sciences</strong>Recognition of his contributions to geometry and mechanics</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1867</span>
+            <div class="event"><strong>Dies in Paris</strong>Leaving a transformed geometric landscape</div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">13 &mdash; READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Traite des proprietes projectives des figures</h4>
+            <p><strong>Jean-Victor Poncelet (1822)</strong> &mdash; The foundational treatise itself. Dense but rewarding, containing the principle of continuity, duality, and the closure theorem in their original formulations.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Geometry of Algebraic Curves, Vol. I</h4>
+            <p><strong>Arbarello, Cornalba, Griffiths, Harris (1985)</strong> &mdash; A modern treatment showing how Poncelet's projective ideas evolved into contemporary algebraic geometry.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Projective Geometry</h4>
+            <p><strong>H.S.M. Coxeter (1974)</strong> &mdash; An elegant, accessible introduction to projective geometry that builds on the tradition Poncelet initiated, with beautiful synthetic proofs.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Poncelet's Closure Theorem</h4>
+            <p><strong>Vladimir Dragovic & Milena Radnovic (2011)</strong> &mdash; A modern monograph devoted to the closure theorem and its deep connections to elliptic curves, integrable systems, and billiards.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">A History of Non-Euclidean Geometry</h4>
+            <p><strong>Boris Rosenfeld (1988)</strong> &mdash; Places Poncelet's projective geometry in the broader context of 19th-century geometry, including connections to non-Euclidean developments.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">The Real Projective Plane</h4>
+            <p><strong>H.S.M. Coxeter (1955)</strong> &mdash; A focused treatment of the real projective plane with coordinates, dualities, and conics, bringing Poncelet's ideas into modern form.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="margin-top:2em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.3"/>
+            <circle cx="100" cy="100" r="60" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.4"/>
+            <ellipse cx="100" cy="100" rx="80" ry="40" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.3" transform="rotate(45,100,100)"/>
+            <ellipse cx="100" cy="100" rx="80" ry="40" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.3" transform="rotate(-45,100,100)"/>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%;margin:1em auto;">
+        <p>"The properties of figures discovered by means of projection are in general more simple and more elegant than those discovered by other methods, because they embrace a greater number of particular cases in a single theorem."</p>
+        <span class="attribution">&mdash; Jean-Victor Poncelet</span>
+    </div>
+    <div class="separator"></div>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.5em;">Jean-Victor Poncelet (1788&ndash;1867)</p>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.42em;">From a prison cell on the Volga to the foundations of modern geometry</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fibonacci — The Man Who Counted Europe into the Modern Age</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #161622;
+    --accent: #e8b84b;
+    --accent-amber: #d4a053;
+    --accent-green: #4ecca3;
+    --accent-purple: #9b72cf;
+    --accent-rose: #cf7272;
+    --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3;
+    --text-secondary: #9a9a9a;
+    --text-muted: #6a6a7a;
+    --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <!-- Fibonacci spiral motif -->
+            <path d="M 100,100 A 1,1 0 0,1 101,100" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.5"/>
+            <path d="M 101,100 A 1,1 0 0,1 101,99" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.5"/>
+            <path d="M 101,99 A 2,2 0 0,1 99,99" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.5"/>
+            <path d="M 99,99 A 3,3 0 0,1 99,102" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.48"/>
+            <path d="M 99,102 A 5,5 0 0,1 104,102" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.45"/>
+            <path d="M 104,102 A 8,8 0 0,1 104,94" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.42"/>
+            <path d="M 104,94 A 13,13 0 0,1 91,94" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.38"/>
+            <path d="M 91,94 A 21,21 0 0,1 91,115" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.34"/>
+            <path d="M 91,115 A 34,34 0 0,1 125,115" fill="none" stroke="#e8b84b" stroke-width="1.4" opacity="0.30"/>
+            <path d="M 125,115 A 55,55 0 0,1 125,60" fill="none" stroke="#e8b84b" stroke-width="1.2" opacity="0.25"/>
+            <path d="M 125,60 A 89,89 0 0,1 36,60" fill="none" stroke="#e8b84b" stroke-width="1" opacity="0.20"/>
+            <!-- Golden ratio rectangles -->
+            <rect x="60" y="60" width="80" height="80" fill="none" stroke="#e8b84b" stroke-width="0.4" opacity="0.15"/>
+        </svg>
+    </div>
+    <h1>Fibonacci</h1>
+    <p class="subtitle">c. 1170 &ndash; c. 1250 CE &nbsp;|&nbsp; The Man Who Counted Europe into the Modern Age</p>
+    <div class="separator"></div>
+    <p style="text-align:center; color: var(--text-muted); font-size: 0.44em;">Leonardo of Pisa &bull; Mathematician &bull; Merchant's Son &bull; Republic of Pisa</p>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; BIOGRAPHY</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p><strong class="accent">Leonardo Pisano Bigollo</strong>, known to us as Fibonacci ("son of Bonacci"), was born around 1170 in <strong>Pisa</strong>, one of the four great maritime republics of medieval Italy. His father, Guglielmo Bonacci, was a wealthy merchant and customs official.</p>
+            <p>Around 1192, Guglielmo was appointed to direct a Pisan trading post in <strong class="accent">Bugia</strong> (modern Bejaia, Algeria). The young Leonardo accompanied him and was educated by an Arab master in the <span class="accent-green">Hindu-Arabic numeral system</span>.</p>
+            <p>This was a revelation. Leonardo saw immediately that the positional decimal system was vastly superior to Roman numerals for commerce and calculation. He then travelled extensively across the Mediterranean &mdash; to Egypt, Syria, Sicily, Provence, and Constantinople &mdash; studying with the finest mathematicians of each region.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Pisa, c. 1180</h4>
+                <p>A powerful maritime republic rivaling Venice and Genoa. Pisan merchants traded across the Mediterranean, giving Fibonacci access to the intellectual traditions of North Africa and the Near East.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">Bugia (Bejaia)</h4>
+                <p>A thriving North African port city with a strong tradition of Arabic learning. Here Leonardo first encountered the Hindu-Arabic numerals that would transform European mathematics.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-amber">Mediterranean Education</h4>
+                <p>Fibonacci's travels gave him a unique cross-cultural mathematical education: Arabic algebra, Indian arithmetic, Greek geometry, and the practical methods of Mediterranean merchants.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 &mdash; BIOGRAPHY</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>In <strong class="accent">1202</strong>, Fibonacci published the <em>Liber Abaci</em> ("Book of Calculation"), the most important mathematical book of the European Middle Ages. A revised edition followed in <strong>1228</strong>. The book introduced Hindu-Arabic numerals and algebraic methods to a European audience, with extensive practical applications.</p>
+            <p>His fame reached the court of Holy Roman Emperor <strong class="accent-amber">Frederick II</strong>, the most intellectually curious monarch of the age. Around 1225, Fibonacci was presented to Frederick's court in Pisa, where the court mathematician <strong>Johannes of Palermo</strong> posed him a series of challenging problems. Fibonacci solved them all, publishing the results in <em>Flos</em> (1225).</p>
+            <p>The Republic of Pisa granted him an annual salary in recognition of his contributions to the city's commercial life. He continued writing mathematical treatises until his death around <strong class="accent-rose">1250</strong>.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Liber Abaci (1202/1228)</h4>
+                <p>15 chapters covering Hindu-Arabic numerals, commercial arithmetic, algebra, and number theory. The most influential European math book for 300 years.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">Practica Geometriae (1220)</h4>
+                <p>A treatise on practical geometry: surveying, mensuration, and geometric proofs drawing on Euclid and Arabic sources.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-purple">Flos (1225)</h4>
+                <p>Solutions to problems posed by Frederick II's court, including a cubic equation and Diophantine problems.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-blue">Liber Quadratorum (1225)</h4>
+                <p>"Book of Squares" &mdash; a masterpiece of number theory on Pythagorean triples and sums of squares. His most original work.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:80%; margin:0 auto 0.5em;">Fibonacci lived during the <strong class="accent">Commercial Revolution</strong>, when Mediterranean trade was transforming Europe.</p>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Italian Maritime Republics</h4>
+            <p>Pisa, Venice, Genoa, and Amalfi dominated Mediterranean commerce. Their merchants needed efficient arithmetic for exchange rates, interest, profit calculations, and bookkeeping.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Crusades</h4>
+            <p>The Crusades (1096&ndash;1291) opened cultural channels between Europe and the Islamic world. Military failure brought intellectual gain as European scholars encountered Arabic science.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Roman Numeral Europe</h4>
+            <p>In 1200, most Europeans still used Roman numerals and the abacus. Multiplication and division were specialist skills. The Hindu-Arabic system would democratize arithmetic.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Frederick II</h4>
+            <p>"Stupor Mundi" (Wonder of the World) &mdash; the Holy Roman Emperor was a polyglot patron of science, philosophy, and mathematics. His court in Sicily was a meeting point for Latin, Arabic, and Greek cultures.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Translation Movement</h4>
+            <p>The 12th-century renaissance saw mass translation of Arabic scientific texts into Latin, mainly in Toledo and Sicily. Al-Khwarizmi's al-Jabr had been translated in 1145.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Resistance to Change</h4>
+            <p>Florence banned Hindu-Arabic numerals in official documents in 1299, fearing fraud (it is easier to alter 0 into 6 or 9 than to forge Roman numerals). Adoption took over two centuries.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Liber Abaci & Hindu-Arabic Numerals -->
+<section>
+    <span class="section-number">04 &mdash; CONTRIBUTION</span>
+    <h2>Liber Abaci &amp; the Numeral Revolution</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The <em>Liber Abaci</em> was the <strong class="accent">most important transmission event in European mathematical history</strong>. It introduced:</p>
+            <ul>
+                <li>The <strong class="accent-green">Hindu-Arabic decimal system</strong> (0&ndash;9) with place value</li>
+                <li>Algorithms for arithmetic: addition, subtraction, multiplication, division</li>
+                <li>Fractions and mixed numbers</li>
+                <li>Methods for commercial problems: currency exchange, profit/loss, alloys, barter</li>
+                <li>Linear and quadratic equations from Arabic algebra</li>
+                <li>The famous <strong class="accent-purple">rabbit problem</strong> that produces the Fibonacci sequence</li>
+            </ul>
+            <p>Fibonacci wrote explicitly for <strong>merchants and accountants</strong>. The book's genius was in showing practical men that the new notation was not merely elegant but <em>profitable</em>: it made calculations faster, more reliable, and less dependent on specialists.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 360 370" xmlns="http://www.w3.org/2000/svg">
+                    <text x="180" y="22" text-anchor="middle" fill="#e8b84b" font-family="'DM Sans'" font-size="13" font-weight="600">The Fibonacci Spiral</text>
+                    <!-- Grid squares representing Fibonacci numbers -->
+                    <!-- 1x1 -->
+                    <rect x="170" y="140" width="20" height="20" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.7"/>
+                    <text x="180" y="154" text-anchor="middle" fill="#e8b84b" font-family="'JetBrains Mono'" font-size="8">1</text>
+                    <!-- 1x1 -->
+                    <rect x="190" y="140" width="20" height="20" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.7"/>
+                    <text x="200" y="154" text-anchor="middle" fill="#e8b84b" font-family="'JetBrains Mono'" font-size="8">1</text>
+                    <!-- 2x2 -->
+                    <rect x="170" y="100" width="40" height="40" fill="none" stroke="#d4a053" stroke-width="1.5" opacity="0.6"/>
+                    <text x="190" y="124" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono'" font-size="10">2</text>
+                    <!-- 3x3 -->
+                    <rect x="110" y="100" width="60" height="60" fill="none" stroke="#4ecca3" stroke-width="1.5" opacity="0.5"/>
+                    <text x="140" y="134" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono'" font-size="12">3</text>
+                    <!-- 5x5 -->
+                    <rect x="110" y="40" width="100" height="100" fill="none" stroke="#9b72cf" stroke-width="1.5" opacity="0.4"/>
+                    <text x="160" y="94" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono'" font-size="14">5</text>
+                    <!-- 8x8 -->
+                    <rect x="50" y="40" width="160" height="160" fill="none" stroke="#5b8cd4" stroke-width="1.5" opacity="0.3"/>
+                    <text x="90" y="140" text-anchor="middle" fill="#5b8cd4" font-family="'JetBrains Mono'" font-size="16">8</text>
+                    <!-- Spiral arc through the squares -->
+                    <path d="M 190,160 A 10,10 0 0,0 170,150
+                             A 20,20 0 0,0 190,130
+                             A 30,30 0 0,0 160,100
+                             A 50,50 0 0,0 210,100
+                             A 50,50 0 0,0 160,40
+                             A 80,80 0 0,0 50,120"
+                          fill="none" stroke="#e8b84b" stroke-width="2" opacity="0.8"/>
+                    <!-- Sequence -->
+                    <text x="180" y="235" text-anchor="middle" fill="#e8b84b" font-family="'JetBrains Mono'" font-size="14">1, 1, 2, 3, 5, 8, 13, 21, 34, ...</text>
+                    <text x="180" y="260" text-anchor="middle" fill="#9a9a9a" font-family="'JetBrains Mono'" font-size="11">F(n) = F(n-1) + F(n-2)</text>
+                    <!-- Golden ratio -->
+                    <text x="180" y="290" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono'" font-size="12">F(n+1)/F(n) &rarr; &phi; = (1+&radic;5)/2</text>
+                    <text x="180" y="310" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono'" font-size="12">&phi; &asymp; 1.6180339887...</text>
+                    <text x="180" y="345" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans'" font-size="10">Each square side = sum of two preceding sides</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: Liber Abaci — Deeper Dive -->
+<section>
+    <span class="section-number">05 &mdash; DEEPER DIVE</span>
+    <h2>Inside the Liber Abaci</h2>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:80%; margin:0 auto 0.4em;">The 15 chapters systematically build from basic notation to advanced algebraic problem-solving.</p>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Chapters 1&ndash;7: Arithmetic</h4>
+            <p>The Hindu-Arabic numerals and place-value system. Algorithms for the four operations. Extensive treatment of fractions, including Egyptian, unit, and common fractions. Each method illustrated with dozens of worked examples.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Chapters 8&ndash;11: Commerce</h4>
+            <p>Practical commercial problems: pricing, profit, currency exchange, alloys and mixtures, barter. These chapters made the book indispensable to Italian merchants and banks. The methods anticipate modern financial mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Chapter 12: Recreational Math</h4>
+            <p>The famous rabbit problem appears here, along with other recreational puzzles. Fibonacci used these to demonstrate the power of the new methods and to entertain sophisticated readers.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Chapters 13&ndash;15: Algebra</h4>
+            <p>Quadratic equations, systems of linear equations, and advanced number theory problems. Drawing on al-Khwarizmi and Abu Kamil. These chapters showed that Hindu-Arabic notation enabled algebraic reasoning impossible with Roman numerals.</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"The nine Indian figures are: 9 8 7 6 5 4 3 2 1. With these nine figures, and with the sign 0 which the Arabs call zephir, any number whatsoever is written."</p>
+        <span class="attribution">&mdash; Fibonacci, Liber Abaci, Chapter 1 (1202)</span>
+    </div>
+</section>
+
+<!-- Slide 7: The Fibonacci Sequence -->
+<section>
+    <span class="section-number">06 &mdash; CONTRIBUTION</span>
+    <h2>The Rabbit Problem &amp; the Fibonacci Sequence</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>In Chapter 12, Fibonacci posed this problem: <em>"A certain man put a pair of rabbits in a place surrounded on all sides by a wall. How many pairs of rabbits can be produced from that pair in a year if it is supposed that every month each pair begets a new pair which from the second month on becomes productive?"</em></p>
+            <p>The answer produces the sequence <strong class="accent">1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233</strong>... where each term is the sum of the two preceding terms.</p>
+            <p>This sequence, named after Fibonacci by Edouard Lucas in the 19th century, turns out to appear everywhere in nature and mathematics:</p>
+            <ul>
+                <li>Phyllotaxis: leaf and petal arrangements in plants</li>
+                <li>Shell spirals and hurricane patterns</li>
+                <li>Stock market analysis (Fibonacci retracements)</li>
+                <li>The <span class="accent-amber">golden ratio</span> <code>phi = (1+sqrt(5))/2</code></li>
+            </ul>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 360 400" xmlns="http://www.w3.org/2000/svg">
+                    <text x="180" y="22" text-anchor="middle" fill="#e8b84b" font-family="'DM Sans'" font-size="12" font-weight="600">The Rabbit Problem</text>
+                    <!-- Month labels -->
+                    <text x="25" y="60" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="10">Month</text>
+                    <text x="130" y="60" fill="#6a6a7a" font-family="'DM Sans'" font-size="10">Rabbit Pairs</text>
+                    <text x="310" y="60" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="10">Total</text>
+                    <!-- Month 1 -->
+                    <text x="30" y="85" fill="#e8b84b" font-family="'JetBrains Mono'" font-size="11">1</text>
+                    <circle cx="120" cy="80" r="6" fill="rgba(232,184,75,0.2)" stroke="#e8b84b" stroke-width="1.5"/>
+                    <text x="120" y="84" text-anchor="middle" fill="#e8b84b" font-family="'DM Sans'" font-size="7">baby</text>
+                    <text x="310" y="85" text-anchor="middle" fill="#e8e6e3" font-family="'JetBrains Mono'" font-size="12" font-weight="500">1</text>
+                    <!-- Month 2 -->
+                    <text x="30" y="115" fill="#e8b84b" font-family="'JetBrains Mono'" font-size="11">2</text>
+                    <circle cx="120" cy="110" r="6" fill="rgba(78,204,163,0.2)" stroke="#4ecca3" stroke-width="1.5"/>
+                    <text x="120" y="114" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="7">adult</text>
+                    <text x="310" y="115" text-anchor="middle" fill="#e8e6e3" font-family="'JetBrains Mono'" font-size="12" font-weight="500">1</text>
+                    <!-- Month 3 -->
+                    <text x="30" y="148" fill="#e8b84b" font-family="'JetBrains Mono'" font-size="11">3</text>
+                    <circle cx="110" cy="143" r="6" fill="rgba(78,204,163,0.2)" stroke="#4ecca3" stroke-width="1.5"/>
+                    <circle cx="140" cy="143" r="6" fill="rgba(232,184,75,0.2)" stroke="#e8b84b" stroke-width="1.5"/>
+                    <text x="310" y="148" text-anchor="middle" fill="#e8e6e3" font-family="'JetBrains Mono'" font-size="12" font-weight="500">2</text>
+                    <!-- Month 4 -->
+                    <text x="30" y="181" fill="#e8b84b" font-family="'JetBrains Mono'" font-size="11">4</text>
+                    <circle cx="100" cy="176" r="6" fill="rgba(78,204,163,0.2)" stroke="#4ecca3" stroke-width="1.5"/>
+                    <circle cx="125" cy="176" r="6" fill="rgba(78,204,163,0.2)" stroke="#4ecca3" stroke-width="1.5"/>
+                    <circle cx="150" cy="176" r="6" fill="rgba(232,184,75,0.2)" stroke="#e8b84b" stroke-width="1.5"/>
+                    <text x="310" y="181" text-anchor="middle" fill="#e8e6e3" font-family="'JetBrains Mono'" font-size="12" font-weight="500">3</text>
+                    <!-- Month 5 -->
+                    <text x="30" y="214" fill="#e8b84b" font-family="'JetBrains Mono'" font-size="11">5</text>
+                    <circle cx="90" cy="209" r="6" fill="rgba(78,204,163,0.2)" stroke="#4ecca3" stroke-width="1.5"/>
+                    <circle cx="112" cy="209" r="6" fill="rgba(78,204,163,0.2)" stroke="#4ecca3" stroke-width="1.5"/>
+                    <circle cx="134" cy="209" r="6" fill="rgba(78,204,163,0.2)" stroke="#4ecca3" stroke-width="1.5"/>
+                    <circle cx="156" cy="209" r="6" fill="rgba(232,184,75,0.2)" stroke="#e8b84b" stroke-width="1.5"/>
+                    <circle cx="178" cy="209" r="6" fill="rgba(232,184,75,0.2)" stroke="#e8b84b" stroke-width="1.5"/>
+                    <text x="310" y="214" text-anchor="middle" fill="#e8e6e3" font-family="'JetBrains Mono'" font-size="12" font-weight="500">5</text>
+                    <!-- Month 6 -->
+                    <text x="30" y="247" fill="#e8b84b" font-family="'JetBrains Mono'" font-size="11">6</text>
+                    <g>
+                        <circle cx="82" cy="242" r="5" fill="rgba(78,204,163,0.2)" stroke="#4ecca3" stroke-width="1"/>
+                        <circle cx="99" cy="242" r="5" fill="rgba(78,204,163,0.2)" stroke="#4ecca3" stroke-width="1"/>
+                        <circle cx="116" cy="242" r="5" fill="rgba(78,204,163,0.2)" stroke="#4ecca3" stroke-width="1"/>
+                        <circle cx="133" cy="242" r="5" fill="rgba(78,204,163,0.2)" stroke="#4ecca3" stroke-width="1"/>
+                        <circle cx="150" cy="242" r="5" fill="rgba(78,204,163,0.2)" stroke="#4ecca3" stroke-width="1"/>
+                        <circle cx="167" cy="242" r="5" fill="rgba(232,184,75,0.2)" stroke="#e8b84b" stroke-width="1"/>
+                        <circle cx="184" cy="242" r="5" fill="rgba(232,184,75,0.2)" stroke="#e8b84b" stroke-width="1"/>
+                        <circle cx="201" cy="242" r="5" fill="rgba(232,184,75,0.2)" stroke="#e8b84b" stroke-width="1"/>
+                    </g>
+                    <text x="310" y="247" text-anchor="middle" fill="#e8e6e3" font-family="'JetBrains Mono'" font-size="12" font-weight="500">8</text>
+                    <!-- Legend -->
+                    <circle cx="90" cy="290" r="6" fill="rgba(78,204,163,0.2)" stroke="#4ecca3" stroke-width="1.5"/>
+                    <text x="105" y="294" fill="#9a9a9a" font-family="'DM Sans'" font-size="10">= Adult (reproducing)</text>
+                    <circle cx="90" cy="312" r="6" fill="rgba(232,184,75,0.2)" stroke="#e8b84b" stroke-width="1.5"/>
+                    <text x="105" y="316" fill="#9a9a9a" font-family="'DM Sans'" font-size="10">= Baby (not yet reproducing)</text>
+                    <!-- Pattern -->
+                    <text x="180" y="355" text-anchor="middle" fill="#e8b84b" font-family="'JetBrains Mono'" font-size="12">1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144...</text>
+                    <text x="180" y="380" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans'" font-size="10">After 12 months: 144 pairs of rabbits</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: Fibonacci Sequence — Deeper Dive -->
+<section>
+    <span class="section-number">07 &mdash; DEEPER DIVE</span>
+    <h2>The Fibonacci Sequence in Nature &amp; Math</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Golden Ratio</h4>
+            <p>The ratio F(n+1)/F(n) converges to phi = (1+sqrt(5))/2 = 1.61803... This "divine proportion" appears in the Parthenon's proportions, Renaissance paintings, and is connected to continued fractions, Penrose tilings, and quasicrystals.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Phyllotaxis</h4>
+            <p>Sunflower seeds, pine cone scales, and pineapple rinds display spiral counts that are consecutive Fibonacci numbers (e.g., 34 and 55 spirals). This arises from an optimal packing algorithm that plants "discovered" through evolution.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Binet's Formula</h4>
+            <p>F(n) = (phi^n - psi^n) / sqrt(5), where psi = (1-sqrt(5))/2. This closed-form expression shows the Fibonacci sequence is fundamentally connected to the golden ratio and its algebraic conjugate.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Zeckendorf's Theorem</h4>
+            <p>Every positive integer can be uniquely represented as a sum of non-consecutive Fibonacci numbers. This "Fibonacci numeral system" has applications in data compression and coding theory.</p>
+        </div>
+    </div>
+    <p style="text-align:center; margin-top:0.4em; font-size:0.48em; color:var(--text-muted);">The Fibonacci Quarterly, a journal entirely devoted to the sequence and its generalizations, has been published continuously since 1963.</p>
+</section>
+
+<!-- Slide 9: Liber Quadratorum -->
+<section>
+    <span class="section-number">08 &mdash; CONTRIBUTION</span>
+    <h2>Liber Quadratorum: The Book of Squares</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-left">
+        <div>
+            <p>The <em>Liber Quadratorum</em> (1225) is Fibonacci's most original and mathematically sophisticated work. It is a treatise on <strong class="accent">number theory</strong>, specifically on the properties of square numbers and the sums of squares.</p>
+            <p>Key results include:</p>
+            <ul>
+                <li>Every odd number is the difference of two consecutive squares: <code>2n+1 = (n+1)&sup2; - n&sup2;</code></li>
+                <li>Methods for finding <strong class="accent-green">Pythagorean triples</strong>: all triples (a,b,c) with a&sup2; + b&sup2; = c&sup2;</li>
+                <li>The identity <code>(a&sup2;+b&sup2;)(c&sup2;+d&sup2;) = (ac+bd)&sup2; + (ad-bc)&sup2;</code> &mdash; the <strong class="accent-purple">Brahmagupta-Fibonacci identity</strong></li>
+                <li>Solutions to the problem: find a rational number x such that both <code>x&sup2; + 5</code> and <code>x&sup2; - 5</code> are perfect squares. Fibonacci found <code>x = 41/12</code>.</li>
+            </ul>
+            <p>This work places Fibonacci among the great number theorists, alongside Diophantus and Brahmagupta. It would not be surpassed in Europe until Fermat's work 400 years later.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Congruum Problem</h4>
+                <p>Find n such that x&sup2;+n and x&sup2;-n are both perfect squares. Fibonacci proved that n must be divisible by 24 and gave a complete characterization. This is advanced Diophantine analysis.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">Sum of Squares Identity</h4>
+                <p>The Brahmagupta-Fibonacci identity shows the product of two sums of two squares is itself a sum of two squares. This is now understood as the multiplicativity of the norm in Z[i].</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Frederick II's Challenge</h4>
+                <p>The emperor's mathematician posed: find a perfect square that, when 5 is added or subtracted, gives perfect squares. Fibonacci's solution (x = 41/12) showed his mastery of Diophantine equations.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>The Method</h2>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:80%; margin:0 auto 0.5em;">Fibonacci's genius was in <strong class="accent">translation and synthesis</strong> &mdash; making the best of Eastern mathematics accessible and useful to Western Europe.</p>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Travel</h4>
+            <p>Learn directly from the masters of each tradition</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-amber">Synthesize</h4>
+            <p>Combine Indian, Arabic, and Greek methods</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Demonstrate</h4>
+            <p>Show practical value through worked examples</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Teach</h4>
+            <p>Write for merchants, not just scholars</p>
+        </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.5em;">
+        <div class="card">
+            <h4 class="accent-blue">Practical Motivation</h4>
+            <p>Unlike many medieval scholars, Fibonacci was driven by practical need. He grew up in a merchant family and understood that mathematics must serve commerce. The Liber Abaci is structured as a <em>training manual</em>, not a philosophical treatise.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Exhaustive Examples</h4>
+            <p>Fibonacci's books contain hundreds of worked examples. He understood that learning mathematics requires practice, not just theory. This pedagogical approach &mdash; teach by example &mdash; influenced the "abacus school" tradition that trained generations of Italian merchants.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 11: Connections & Influence -->
+<section>
+    <span class="section-number">10 &mdash; CONNECTIONS</span>
+    <h2>Connections &amp; Influence</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
+            <!-- Central node -->
+            <circle cx="350" cy="170" r="42" fill="rgba(232,184,75,0.15)" stroke="#e8b84b" stroke-width="2"/>
+            <text x="350" y="168" text-anchor="middle" fill="#e8b84b" font-family="'Playfair Display'" font-size="14" font-weight="700">Fibonacci</text>
+            <text x="350" y="184" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="9">Leonardo of Pisa</text>
+            <!-- Sources -->
+            <circle cx="90" cy="70" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="90" y="66" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="10" font-weight="600">Al-</text>
+            <text x="90" y="78" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="10" font-weight="600">Khwarizmi</text>
+            <line x1="122" y1="84" x2="310" y2="155" stroke="#5b8cd4" stroke-width="1" opacity="0.4"/>
+
+            <circle cx="90" cy="170" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="90" y="164" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="10" font-weight="600">Abu Kamil</text>
+            <text x="90" y="176" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="8">c. 850&ndash;930</text>
+            <line x1="122" y1="170" x2="308" y2="170" stroke="#5b8cd4" stroke-width="1" opacity="0.4"/>
+
+            <circle cx="90" cy="270" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="90" y="266" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="10" font-weight="600">Brahma-</text>
+            <text x="90" y="278" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="10" font-weight="600">gupta</text>
+            <line x1="122" y1="258" x2="315" y2="192" stroke="#5b8cd4" stroke-width="1" opacity="0.4"/>
+
+            <!-- Successors -->
+            <circle cx="610" cy="55" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="610" y="49" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Abacus</text>
+            <text x="610" y="61" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Schools</text>
+            <text x="610" y="73" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="8">13th&ndash;15th c.</text>
+            <line x1="390" y1="150" x2="578" y2="60" stroke="#4ecca3" stroke-width="1" opacity="0.4"/>
+
+            <circle cx="610" cy="140" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="610" y="136" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Luca Pacioli</text>
+            <text x="610" y="148" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="8">1447&ndash;1517</text>
+            <line x1="392" y1="160" x2="578" y2="142" stroke="#4ecca3" stroke-width="1" opacity="0.4"/>
+
+            <circle cx="610" cy="220" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="610" y="218" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Fermat</text>
+            <text x="610" y="230" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="8">1601&ndash;1665</text>
+            <line x1="390" y1="185" x2="578" y2="218" stroke="#4ecca3" stroke-width="1" opacity="0.4"/>
+
+            <circle cx="610" cy="300" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="610" y="296" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Edouard</text>
+            <text x="610" y="308" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Lucas</text>
+            <line x1="385" y1="198" x2="578" y2="292" stroke="#4ecca3" stroke-width="1" opacity="0.3"/>
+
+            <text x="90" y="25" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="11" font-weight="600">Sources</text>
+            <text x="610" y="25" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="11" font-weight="600">Successors</text>
+        </svg>
+    </div>
+    <p style="text-align:center; font-size:0.48em; color:var(--text-muted);">The Italian "abacus schools" (scuole d'abaco), inspired by Fibonacci, trained merchants in Hindu-Arabic arithmetic for 300 years, creating the numerate culture that enabled the Renaissance.</p>
+</section>
+
+<!-- Slide 12: Controversy -->
+<section>
+    <span class="section-number">11 &mdash; CONTROVERSY</span>
+    <h2>Resistance &amp; Controversy</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3 style="font-size:0.85em;">The Numeral Wars</h3>
+            <p>The adoption of Hindu-Arabic numerals in Europe was <strong class="accent-rose">fiercely resisted</strong>. In 1299, the city of Florence banned the new numerals in official documents, fearing that the digits were too easy to forge (a 0 can become 6 or 9; a 1 can become 7). Bankers and civic authorities preferred the "safer" Roman numerals.</p>
+            <p>The battle between "algorists" (who used the new system) and "abacists" (who used the counting board with Roman numerals) raged for two centuries before the algorists won decisively.</p>
+            <h3 style="font-size:0.85em; margin-top:0.5em;">Originality Questions</h3>
+            <p>Modern historians note that virtually all of Fibonacci's content came from Arabic and Indian sources. He was a transmitter, not an inventor. However, the Liber Quadratorum contains genuinely original number theory, and the act of synthesis itself was creative and transformative.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-rose">Florence Ban (1299)</h4>
+                <p>"No banker or money-changer shall use the symbols of the infidels in their account books." The distrust of Arabic numerals had both practical and cultural dimensions.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-purple">Naming Controversy</h4>
+                <p>The name "Fibonacci" (filio Bonacci, son of Bonacci) was coined by the historian Guillaume Libri in 1838. Leonardo called himself "Leonardo Pisano" or "Leonardo Bigollo" (traveler).</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-blue">Lost in History</h4>
+                <p>Despite his enormous influence, Fibonacci was largely forgotten for centuries after his death. His works survived in only a few manuscripts. It was not until the 19th century that his contributions were fully recognized.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Modern Mathematics Legacy -->
+<section>
+    <span class="section-number">12 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Recurrence Relations</h4>
+            <p>The Fibonacci sequence is the archetypal recurrence relation: F(n) = F(n-1) + F(n-2). The study of recurrence relations is now fundamental to combinatorics, computer science, and dynamical systems.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Number Theory</h4>
+            <p>Fibonacci numbers have deep connections to prime numbers, divisibility, GCD algorithms, continued fractions, and Diophantine equations. The Liber Quadratorum's results foreshadow Fermat and Euler.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Algebraic Number Theory</h4>
+            <p>The Brahmagupta-Fibonacci identity is the multiplicativity of the norm in Gaussian integers Z[i]. This is a foundational fact in algebraic number theory and connects to quadratic forms.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Coding Theory</h4>
+            <p>Fibonacci representations (Zeckendorf) are used in data compression and error-correcting codes. Fibonacci heaps are an important data structure in computer science.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Financial Mathematics</h4>
+            <p>Fibonacci retracement levels (23.6%, 38.2%, 61.8%) are widely used in technical analysis of financial markets. His commercial arithmetic directly launched European financial mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Mathematical Biology</h4>
+            <p>Fibonacci patterns in phyllotaxis led to deep mathematical models of plant growth, connecting number theory to developmental biology and morphogenesis.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Science & Engineering -->
+<section>
+    <span class="section-number">13 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Computer Science</h4>
+            <p>Fibonacci heaps provide optimal amortized time for priority queue operations and are used in Dijkstra's shortest path algorithm. Fibonacci search is used for searching sorted arrays. The Fibonacci sequence is the canonical example in teaching recursion and dynamic programming.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Architecture &amp; Design</h4>
+            <p>The golden ratio, intimately connected to Fibonacci numbers, is used in architecture (Le Corbusier's Modulor), graphic design (golden spiral composition), and product design. Whether the ancients deliberately used it is debated, but modern designers do.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Signal Processing</h4>
+            <p>Fibonacci-based sampling and quasi-random sequences are used in signal processing, numerical integration (quasi-Monte Carlo methods), and antenna array design for uniform angular coverage.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Accounting &amp; Finance</h4>
+            <p>Double-entry bookkeeping, which Luca Pacioli codified in 1494, grew directly from the commercial arithmetic tradition Fibonacci launched. Every modern accounting system descends from his Liber Abaci.</p>
+        </div>
+    </div>
+    <p style="text-align:center; margin-top:0.4em;">
+        <span class="tag amber">golden ratio</span>
+        <span class="tag green">algorithms</span>
+        <span class="tag">recurrences</span>
+        <span class="tag rose">finance</span>
+        <span class="tag blue">phyllotaxis</span>
+    </p>
+</section>
+
+<!-- Slide 15: Timeline -->
+<section>
+    <span class="section-number">14 &mdash; TIMELINE</span>
+    <h2>Key Events</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 750 330" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50" y1="165" x2="710" y2="165" stroke="#e8b84b" stroke-width="2" opacity="0.5"/>
+            <!-- c. 1170: Birth -->
+            <circle cx="75" cy="165" r="6" fill="#e8b84b"/>
+            <text x="75" y="145" text-anchor="middle" fill="#e8b84b" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.1170</text>
+            <text x="75" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Born</text>
+            <text x="75" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Pisa, Italy</text>
+            <!-- c. 1192: Bugia -->
+            <circle cx="175" cy="165" r="6" fill="#5b8cd4"/>
+            <text x="175" y="145" text-anchor="middle" fill="#5b8cd4" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.1192</text>
+            <text x="175" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Bugia</text>
+            <text x="175" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Learns Arabic math</text>
+            <!-- 1202: Liber Abaci -->
+            <circle cx="300" cy="165" r="8" fill="#e8b84b" stroke="#e8b84b" stroke-width="2"/>
+            <text x="300" y="145" text-anchor="middle" fill="#e8b84b" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1202</text>
+            <text x="300" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Liber Abaci</text>
+            <text x="300" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Hindu-Arabic numerals</text>
+            <!-- 1220: Practica Geometriae -->
+            <circle cx="405" cy="165" r="6" fill="#4ecca3"/>
+            <text x="405" y="145" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1220</text>
+            <text x="405" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Practica</text>
+            <text x="405" y="208" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Geometriae</text>
+            <!-- 1225: Liber Quadratorum / Flos -->
+            <circle cx="510" cy="165" r="6" fill="#9b72cf"/>
+            <text x="510" y="145" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1225</text>
+            <text x="510" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Liber Quadratorum</text>
+            <text x="510" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">+ Flos, for Frederick II</text>
+            <!-- 1228: Revised Liber Abaci -->
+            <circle cx="590" cy="165" r="5" fill="#d4a053"/>
+            <text x="590" y="145" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1228</text>
+            <text x="590" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Revised</text>
+            <text x="590" y="208" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Liber Abaci</text>
+            <!-- c. 1250: Death -->
+            <circle cx="670" cy="165" r="6" fill="#cf7272"/>
+            <text x="670" y="145" text-anchor="middle" fill="#cf7272" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.1250</text>
+            <text x="670" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Death</text>
+            <text x="670" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Pisa</text>
+            <!-- Era bar -->
+            <rect x="50" y="270" width="660" height="24" rx="4" fill="rgba(232,184,75,0.08)" stroke="#2a2a3a" stroke-width="1"/>
+            <text x="380" y="286" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans'" font-size="10">Crusades &bull; Italian Maritime Republics &bull; Frederick II &bull; Commercial Revolution</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">15 &mdash; READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Fibonacci's Liber Abaci (Translation)</h4>
+            <p><strong>Laurence Sigler</strong> (2002). The first complete English translation of the 1228 edition, with extensive mathematical commentary. A landmark scholarly achievement.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Man of Numbers</h4>
+            <p><strong>Keith Devlin</strong> (2011). An accessible biography of Fibonacci and the story of how he introduced Hindu-Arabic numerals to Europe, told for a general audience.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Finding Fibonacci</h4>
+            <p><strong>Keith Devlin</strong> (2017). A companion volume chronicling Devlin's own detective work in uncovering the historical Fibonacci from the fragmentary evidence.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Leonardo Pisano (Fibonacci)</h4>
+            <p><strong>L. E. Sigler</strong> (1987). Translation of Liber Quadratorum with mathematical analysis. Shows Fibonacci as a number theorist of the first rank.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">A History of Mathematics</h4>
+            <p><strong>Victor Katz</strong> (3rd ed., 2008). Excellent context for understanding Fibonacci's role in the transmission of Eastern mathematics to Western Europe.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">The Fibonacci Quarterly</h4>
+            <p><strong>Various authors</strong> (1963&ndash;present). The dedicated journal for Fibonacci numbers and related topics. A living testament to the ongoing relevance of his work.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:60vh;">
+        <div class="mandala-container" style="width:100px; height:100px;">
+            <svg viewBox="0 0 200 200">
+                <path d="M 100,100 A 5,5 0 0,1 105,100 A 8,8 0 0,1 105,92 A 13,13 0 0,1 92,92 A 21,21 0 0,1 92,113 A 34,34 0 0,1 126,113" fill="none" stroke="#e8b84b" stroke-width="1.2" opacity="0.4"/>
+                <rect x="55" y="55" width="90" height="90" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.15"/>
+            </svg>
+        </div>
+        <div class="quote-box" style="max-width:70%;">
+            <p>"The nine Indian figures are: 9 8 7 6 5 4 3 2 1. With these nine figures, and with the sign 0 which the Arabs call zephir, any number whatsoever is written, as is demonstrated below. A number is a sum of units, and through the expression of units alone the numbers proceed to infinity."</p>
+            <span class="attribution">&mdash; Fibonacci, Liber Abaci, Chapter 1 (1202)</span>
+        </div>
+        <div class="separator" style="margin-top:1em;"></div>
+        <p style="text-align:center; color:var(--text-muted); font-size:0.40em; margin-top:0.5em;">Fibonacci (Leonardo of Pisa) &bull; c. 1170&ndash;1250 CE &bull; The Man Who Counted Europe into the Modern Age</p>
+    </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });
+</script>
+<script>
+(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();
+</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joseph-Louis Lagrange — Analytical Mechanics</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #4ecca3;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <!-- Variational path motif -->
+            <path d="M30,150 Q60,40 100,100 Q140,160 170,50" fill="none" stroke="#4ecca3" stroke-width="1.5" opacity="0.6"/>
+            <path d="M30,150 Q70,60 100,110 Q130,160 170,50" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.3" stroke-dasharray="4,3"/>
+            <path d="M30,150 Q50,20 100,90 Q150,160 170,50" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.3" stroke-dasharray="4,3"/>
+            <circle cx="30" cy="150" r="3" fill="#4ecca3"/>
+            <circle cx="170" cy="50" r="3" fill="#4ecca3"/>
+            <text x="100" y="185" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="JetBrains Mono" opacity="0.5">&delta;S = 0</text>
+        </svg>
+    </div>
+    <h1>Joseph-Louis Lagrange</h1>
+    <p class="subtitle">1736 &ndash; 1813</p>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:600px; margin:0.5em auto;">Master of analysis who reformulated mechanics without a single diagram, founded the calculus of variations, and proved the four-square theorem</p>
+    <div style="margin-top:0.8em;">
+        <span class="tag green">Analytical Mechanics</span>
+        <span class="tag amber">Calculus of Variations</span>
+        <span class="tag">Number Theory</span>
+        <span class="tag rose">Algebra</span>
+    </div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; ORIGINS</span>
+    <h2>Early Life &amp; Education</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <ul>
+                <li>Born <strong>Giuseppe Luigi Lagrangia</strong> on January 25, 1736, in <strong class="accent">Turin</strong>, capital of the Kingdom of Sardinia</li>
+                <li>Of mixed Italian-French ancestry; his family had French roots but had lived in Italy for generations</li>
+                <li>Initially studied law at the University of Turin, but after reading Halley's work on optics, became passionate about mathematics</li>
+                <li>Self-taught, he mastered the latest analysis by reading Euler's works</li>
+                <li>At age 19, wrote to <strong>Euler</strong> with a new approach to the calculus of variations that greatly impressed the master</li>
+                <li>Appointed professor at the Royal Artillery School of Turin at age 19</li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent">Euler's Generosity</h4>
+                <p>When the young Lagrange sent Euler his variational method, Euler recognized it as superior to his own approach. Rather than publishing his own version first, Euler delayed his paper so that Lagrange would receive full credit. This act of intellectual generosity deeply shaped Lagrange's career.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career -->
+<section>
+    <span class="section-number">02 &mdash; CAREER</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Berlin Academy (1766&ndash;87)</h4>
+            <p>Succeeded Euler as director of mathematics at the Berlin Academy under Frederick the Great. His most productive period: number theory, algebra, celestial mechanics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">M&eacute;canique Analytique (1788)</h4>
+            <p>His magnum opus reformulated all of mechanics using pure analysis &mdash; no diagrams. He boasted it contained "not a single figure." Reduced mechanics to the calculus of variations.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Paris &amp; the Revolution (1787&ndash;1813)</h4>
+            <p>Moved to Paris, survived the Revolution (unlike Lavoisier and Condorcet). Chaired the commission that created the metric system. Taught at the &Eacute;cole Polytechnique and &Eacute;cole Normale.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Honours Under Napoleon</h4>
+            <p>Napoleon made Lagrange a Count of the Empire, a Senator, and a Grand Officer of the L&eacute;gion d'Honneur. Napoleon called him "the lofty pyramid of the mathematical sciences."</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Mathematics c. 1760</h3>
+            <ul>
+                <li><strong>Euler</strong> dominated mathematics, producing a torrent of results in analysis, number theory, and mechanics</li>
+                <li>The calculus of Leibniz and Newton was mature but lacked rigorous foundations</li>
+                <li>Mechanics was formulated using forces and geometry (Newtonian style); a more analytical approach was needed</li>
+                <li>The Bernoullis had posed the <strong>brachistochrone problem</strong>, launching the calculus of variations</li>
+                <li>Number theory was advancing through Euler's work on primes, quadratic reciprocity hints, and partition functions</li>
+            </ul>
+        </div>
+        <div>
+            <h3>The Enlightenment</h3>
+            <ul>
+                <li>The Age of Reason: Frederick the Great and Catherine the Great competed for the best mathematicians</li>
+                <li>Scientific academies (Berlin, Paris, St. Petersburg) were the primary institutions for research</li>
+                <li>The French Revolution (1789) upended European intellectual life</li>
+                <li>The metric system, decimal time, and rational governance reflected the era's faith in mathematical order</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Calculus of Variations -->
+<section>
+    <span class="section-number">04 &mdash; VARIATIONS</span>
+    <h2>The Calculus of Variations</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>Lagrange transformed the calculus of variations from a collection of tricks into a <strong class="accent">systematic theory</strong>.</p>
+            <ul>
+                <li>Problem: find the function y(x) that extremizes a functional J[y] = &int;L(x, y, y')dx</li>
+                <li>Lagrange derived the <strong>Euler-Lagrange equation</strong>: &part;L/&part;y &minus; d/dx(&part;L/&part;y') = 0</li>
+                <li>This single equation encodes the <strong>principle of least action</strong> &mdash; the most powerful principle in physics</li>
+                <li>Applies to classical mechanics, optics, general relativity, quantum field theory</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 380 300" style="width:100%;">
+                <text x="190" y="20" fill="#4ecca3" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">Principle of Least Action</text>
+                <!-- Axes -->
+                <line x1="40" y1="260" x2="350" y2="260" stroke="#6a6a7a" stroke-width="1"/>
+                <line x1="40" y1="260" x2="40" y2="40" stroke="#6a6a7a" stroke-width="1"/>
+                <text x="355" y="265" fill="#6a6a7a" font-size="10" font-family="DM Sans">t</text>
+                <text x="30" y="38" fill="#6a6a7a" font-size="10" font-family="DM Sans">q</text>
+                <!-- Start and end points -->
+                <circle cx="70" cy="220" r="5" fill="#4ecca3"/>
+                <text x="55" y="235" fill="#4ecca3" font-size="9" font-family="DM Sans">A</text>
+                <circle cx="320" cy="80" r="5" fill="#4ecca3"/>
+                <text x="328" y="78" fill="#4ecca3" font-size="9" font-family="DM Sans">B</text>
+                <!-- Multiple paths -->
+                <path d="M70,220 Q120,60 200,150 Q260,220 320,80" fill="none" stroke="#6a6a7a" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+                <path d="M70,220 Q150,200 220,100 Q280,40 320,80" fill="none" stroke="#6a6a7a" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+                <path d="M70,220 Q100,180 180,120 Q260,60 320,80" fill="none" stroke="#6a6a7a" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+                <!-- True path (bold) -->
+                <path d="M70,220 Q130,140 200,110 Q270,80 320,80" fill="none" stroke="#4ecca3" stroke-width="2.5"/>
+                <text x="210" y="95" fill="#4ecca3" font-size="10" font-family="DM Sans" font-weight="700">actual path: &delta;S = 0</text>
+                <!-- Action formula -->
+                <rect x="80" y="268" width="220" height="25" rx="4" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+                <text x="190" y="285" fill="#e8e6e3" font-size="10" text-anchor="middle" font-family="JetBrains Mono">S = &int;L(q, q&#x0307;, t) dt</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: Variations Deeper Dive -->
+<section>
+    <span class="section-number">05 &mdash; EULER-LAGRANGE</span>
+    <h2>The Euler-Lagrange Equation</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The condition for a function y(x) to extremize J[y] = &int;L dx yields:</p>
+            <div class="card" style="margin:0.3em 0;">
+                <p style="font-family:'JetBrains Mono'; font-size:0.52em !important; color:var(--accent); text-align:center;">&part;L/&part;y &minus; d/dx(&part;L/&part;y') = 0</p>
+            </div>
+            <ul>
+                <li><strong>Brachistochrone:</strong> L = &radic;((1+y'&sup2;)/(2gy)) gives the cycloid &mdash; the curve of fastest descent</li>
+                <li><strong>Geodesics:</strong> L = &radic;(g<sub>ij</sub> dx<sup>i</sup>dx<sup>j</sup>) gives shortest paths on curved surfaces</li>
+                <li><strong>Catenary:</strong> The hanging chain shape minimizes potential energy subject to fixed length</li>
+                <li>In mechanics, L = T &minus; V (kinetic minus potential energy) gives Newton's equations as a consequence</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Lagrange Multipliers</h3>
+            <p>To handle constrained optimization, Lagrange invented the method of <strong class="accent">Lagrange multipliers</strong>.</p>
+            <div class="card" style="margin:0.3em 0;">
+                <h4 class="accent-amber">The Idea</h4>
+                <p>Maximize f(x,y) subject to g(x,y)=0: introduce &lambda; and solve &nabla;f = &lambda;&nabla;g. At the optimum, the gradient of the objective is proportional to the gradient of the constraint.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-green">Impact</h4>
+                <p>Used throughout physics, economics, machine learning, and engineering optimization. Support vector machines, portfolio optimization, and control theory all rely on Lagrange multipliers.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Analytical Mechanics -->
+<section>
+    <span class="section-number">06 &mdash; MECHANICS</span>
+    <h2>M&eacute;canique Analytique</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>Lagrange reformulated all of Newtonian mechanics using <strong class="accent">generalized coordinates</strong> and the principle of virtual work, eliminating forces and diagrams entirely.</p>
+            <ul>
+                <li>Any mechanical system described by coordinates q<sub>1</sub>,...,q<sub>n</sub></li>
+                <li>The <strong>Lagrangian</strong> L = T &minus; V encodes all dynamics</li>
+                <li>Equations of motion: d/dt(&part;L/&part;q&#x0307;<sub>i</sub>) &minus; &part;L/&part;q<sub>i</sub> = 0</li>
+                <li>Works for any coordinate system &mdash; Cartesian, polar, spherical, or any generalized coordinates</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 380 280" style="width:100%;">
+                <text x="190" y="20" fill="#4ecca3" font-size="11" text-anchor="middle" font-family="Playfair Display" font-weight="700">Lagrangian vs. Newtonian Mechanics</text>
+                <!-- Newton side -->
+                <rect x="20" y="40" width="160" height="220" rx="8" fill="#161622" stroke="#d4a053" stroke-width="1"/>
+                <text x="100" y="62" fill="#d4a053" font-size="11" text-anchor="middle" font-family="DM Sans" font-weight="700">Newton</text>
+                <text x="100" y="90" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">Forces &amp; vectors</text>
+                <text x="100" y="115" fill="#e8e6e3" font-size="12" text-anchor="middle" font-family="JetBrains Mono">F = ma</text>
+                <text x="100" y="145" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">Free-body diagrams</text>
+                <text x="100" y="170" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">Cartesian coords</text>
+                <text x="100" y="200" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">Constraints as</text>
+                <text x="100" y="215" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">reaction forces</text>
+                <text x="100" y="245" fill="#cf7272" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Hard for complex systems</text>
+
+                <!-- Lagrange side -->
+                <rect x="200" y="40" width="160" height="220" rx="8" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+                <text x="280" y="62" fill="#4ecca3" font-size="11" text-anchor="middle" font-family="DM Sans" font-weight="700">Lagrange</text>
+                <text x="280" y="90" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">Energies &amp; scalars</text>
+                <text x="280" y="115" fill="#e8e6e3" font-size="11" text-anchor="middle" font-family="JetBrains Mono">d/dt(&part;L/&part;q&#x0307;)=&part;L/&part;q</text>
+                <text x="280" y="145" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">No diagrams needed</text>
+                <text x="280" y="170" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">Any coordinates</text>
+                <text x="280" y="200" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">Constraints built</text>
+                <text x="280" y="215" fill="#9a9a9a" font-size="9" text-anchor="middle" font-family="DM Sans">into coordinates</text>
+                <text x="280" y="245" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Scales to any system</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: Mechanics Deeper Dive -->
+<section>
+    <span class="section-number">07 &mdash; EXAMPLE</span>
+    <h2>The Double Pendulum &mdash; Lagrangian in Action</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Consider a double pendulum &mdash; two masses on hinged rods. In Newtonian mechanics, the free-body diagram requires tracking tensions and accelerations in both rods. In Lagrangian mechanics:</p>
+            <ul>
+                <li>Generalized coordinates: &theta;<sub>1</sub>, &theta;<sub>2</sub> (the two angles)</li>
+                <li>Write T (kinetic energy) and V (potential energy) in terms of &theta;<sub>1</sub>, &theta;<sub>2</sub>, &theta;&#x0307;<sub>1</sub>, &theta;&#x0307;<sub>2</sub></li>
+                <li>Form L = T &minus; V</li>
+                <li>Apply Euler-Lagrange equations for each coordinate</li>
+                <li>The constraint forces (rod tensions) are <em>automatically eliminated</em></li>
+            </ul>
+            <p>The resulting system is chaotic &mdash; one of the simplest systems exhibiting deterministic chaos.</p>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 300 280" style="width:100%;">
+                <!-- Pivot -->
+                <rect x="130" y="20" width="40" height="8" rx="2" fill="#6a6a7a"/>
+                <circle cx="150" cy="28" r="4" fill="#e8e6e3"/>
+                <!-- First rod -->
+                <line x1="150" y1="28" x2="110" y2="120" stroke="#4ecca3" stroke-width="2"/>
+                <circle cx="110" cy="120" r="8" fill="#4ecca3" opacity="0.8"/>
+                <text x="85" y="118" fill="#4ecca3" font-size="10" font-family="DM Sans">m1</text>
+                <!-- Second rod -->
+                <line x1="110" y1="120" x2="140" y2="210" stroke="#d4a053" stroke-width="2"/>
+                <circle cx="140" cy="210" r="8" fill="#d4a053" opacity="0.8"/>
+                <text x="155" y="215" fill="#d4a053" font-size="10" font-family="DM Sans">m2</text>
+                <!-- Angles -->
+                <line x1="150" y1="28" x2="150" y2="80" stroke="#6a6a7a" stroke-width="0.8" stroke-dasharray="3,3"/>
+                <path d="M150,55 Q140,50 138,60" fill="none" stroke="#e8e6e3" stroke-width="1"/>
+                <text x="128" y="55" fill="#e8e6e3" font-size="10" font-family="JetBrains Mono">&theta;1</text>
+                <line x1="110" y1="120" x2="110" y2="170" stroke="#6a6a7a" stroke-width="0.8" stroke-dasharray="3,3"/>
+                <path d="M110,148 Q118,145 120,155" fill="none" stroke="#e8e6e3" stroke-width="1"/>
+                <text x="123" y="152" fill="#e8e6e3" font-size="10" font-family="JetBrains Mono">&theta;2</text>
+                <!-- Ghost trail (chaos) -->
+                <path d="M140,210 Q180,230 160,250 Q120,260 90,240 Q70,210 100,190" fill="none" stroke="#cf7272" stroke-width="1" stroke-dasharray="3,3" opacity="0.4"/>
+                <text x="180" y="252" fill="#cf7272" font-size="9" font-family="DM Sans" opacity="0.6">chaotic trajectory</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 — Number Theory -->
+<section>
+    <span class="section-number">08 &mdash; NUMBER THEORY</span>
+    <h2>Number Theory &amp; Algebra</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Four-Square Theorem (1770)</h4>
+            <p>Proved that every positive integer can be expressed as the sum of four squares. Fermat had conjectured this; Euler had worked on it; Lagrange completed the proof using descent and the Euler identity for products of sums of four squares.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Wilson's Theorem</h4>
+            <p>Provided the first proof that (p&minus;1)! &equiv; &minus;1 (mod p) for every prime p. This elegant result connects factorials to primality.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Continued Fractions</h4>
+            <p>Developed the theory of continued fractions systematically, proving that quadratic irrationals have eventually periodic continued fraction expansions.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Lagrange's Theorem on Groups</h4>
+            <p>In his study of polynomial equations (R&eacute;flexions, 1770), Lagrange showed that the order of a subgroup divides the order of the group &mdash; a foundational result of abstract algebra, though he stated it in terms of permutations.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>Lagrange's Mathematical Method</h2>
+    <div class="separator"></div>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Generalize</h4>
+            <p>Replace specific coordinates with abstract variables</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-amber">Algebraize</h4>
+            <p>Express everything as formulas, not diagrams or constructions</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Vary</h4>
+            <p>Apply variational principles to find extrema</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Unify</h4>
+            <p>Show diverse phenomena as instances of one principle</p>
+        </div>
+    </div>
+    <div class="quote-box" style="max-width:80%; margin-top:0.5em;">
+        <p>"One will not find figures in this work. The methods which I set forth do not require either constructions or geometrical or mechanical reasonings, but only algebraic operations."</p>
+        <span class="attribution">&mdash; Lagrange, Preface to M&eacute;canique Analytique</span>
+    </div>
+</section>
+
+<!-- Slide 11: Connections -->
+<section>
+    <span class="section-number">10 &mdash; NETWORK</span>
+    <h2>Connections &amp; Influence</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 650 260" style="width:100%;">
+            <circle cx="325" cy="130" r="38" fill="none" stroke="#4ecca3" stroke-width="2"/>
+            <text x="325" y="126" fill="#4ecca3" font-size="11" font-family="Playfair Display" text-anchor="middle" font-weight="700">Lagrange</text>
+            <text x="325" y="142" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">1736-1813</text>
+            <circle cx="90" cy="70" r="28" fill="none" stroke="#d4a053" stroke-width="1.2"/>
+            <text x="90" y="68" fill="#d4a053" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Euler</text>
+            <text x="90" y="80" fill="#6a6a7a" font-size="7" text-anchor="middle">mentor</text>
+            <line x1="118" y1="76" x2="289" y2="120" stroke="#d4a053" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="90" cy="190" r="28" fill="none" stroke="#d4a053" stroke-width="1.2"/>
+            <text x="90" y="188" fill="#d4a053" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">d'Alembert</text>
+            <line x1="118" y1="185" x2="290" y2="140" stroke="#d4a053" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="50" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="48" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Laplace</text>
+            <line x1="362" y1="118" x2="532" y2="55" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="130" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="128" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Fourier</text>
+            <line x1="363" y1="130" x2="532" y2="130" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="210" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="208" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Hamilton</text>
+            <text x="560" y="220" fill="#6a6a7a" font-size="7" text-anchor="middle">reformulator</text>
+            <line x1="358" y1="145" x2="532" y2="205" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 12: Struggle -->
+<section>
+    <span class="section-number">11 &mdash; STRUGGLE</span>
+    <h2>Depression &amp; the French Revolution</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Lagrange suffered from profound periods of depression and mathematical exhaustion throughout his life.</p>
+            <ul>
+                <li>After publishing the <em>M&eacute;canique Analytique</em>, he declared he was "disgusted with mathematics" and did no research for two years</li>
+                <li>During the <strong>Reign of Terror</strong>, his friend Lavoisier was guillotined (1794). Lagrange said: "It took them only an instant to cut off his head, and a hundred years may not suffice to produce one like it."</li>
+                <li>As a foreigner in Paris, he was nearly expelled by a decree banishing aliens from France; Lavoisier had arranged an exemption</li>
+                <li>Eventually revived by love: at age 56, he married a much younger woman, Ren&eacute;e-Fran&ccedil;oise-Ad&eacute;la&iuml;de Le Monnier, who brought joy back to his life</li>
+            </ul>
+        </div>
+        <div>
+            <div class="quote-box">
+                <p>"It took them only an instant to cut off his head, and one hundred years might not suffice to produce its like."</p>
+                <span class="attribution">&mdash; Lagrange, on the execution of Lavoisier (1794)</span>
+            </div>
+            <div class="card" style="margin-top:0.5em;">
+                <h4 class="accent-blue">The Metric System</h4>
+                <p>Lagrange chaired the revolutionary commission that designed the metric system, arguing successfully for base-10 over base-12. He also advocated for decimal time (10-hour days, 100-minute hours), though this was quickly abandoned.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Legacy -->
+<section>
+    <span class="section-number">12 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Lagrangian Mechanics</h4>
+            <p>The standard formulation of classical mechanics used in physics worldwide. Extended by Hamilton, Jacobi, and eventually Feynman's path integral formulation of quantum mechanics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Optimization Theory</h4>
+            <p>Lagrange multipliers are fundamental to constrained optimization in economics, engineering, machine learning, and operations research.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Abstract Algebra</h4>
+            <p>Lagrange's theorem (order of subgroup divides order of group) and his analysis of permutation groups directly inspired Galois, Abel, and the birth of group theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Numerical Analysis</h4>
+            <p>Lagrange interpolation provides a fundamental method for polynomial interpolation, used in computer graphics, signal processing, and numerical methods.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Applications -->
+<section>
+    <span class="section-number">13 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Robotics</h4>
+            <p>Robot arm dynamics are formulated using Lagrangian mechanics with joint angles as generalized coordinates.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Quantum Field Theory</h4>
+            <p>The Standard Model of particle physics is defined by its Lagrangian density. Every fundamental interaction is encoded this way.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Machine Learning</h4>
+            <p>Support vector machines use Lagrange multipliers to find optimal separating hyperplanes in classification problems.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Spacecraft Navigation</h4>
+            <p>The five Lagrange points where gravitational and centrifugal forces balance are used for satellite placement (e.g., JWST at L2).</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Economics</h4>
+            <p>Constrained utility maximization and cost minimization use Lagrange multipliers as the core mathematical tool.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Computer Graphics</h4>
+            <p>Lagrange interpolation smooths curves and surfaces in animation, font rendering, and 3D modeling.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15: Timeline -->
+<section>
+    <span class="section-number">14 &mdash; TIMELINE</span>
+    <h2>Life Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container" style="max-width:90%;">
+        <svg viewBox="0 0 700 110" style="width:100%;">
+            <line x1="20" y1="55" x2="680" y2="55" stroke="#2a2a3a" stroke-width="2"/>
+            <circle cx="50" cy="55" r="4" fill="#4ecca3"/>
+            <text x="50" y="40" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1736</text>
+            <text x="50" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Born Turin</text>
+
+            <circle cx="140" cy="55" r="4" fill="#d4a053"/>
+            <text x="140" y="40" fill="#d4a053" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1755</text>
+            <text x="140" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Letter to Euler</text>
+
+            <circle cx="240" cy="55" r="4" fill="#9b72cf"/>
+            <text x="240" y="40" fill="#9b72cf" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1766</text>
+            <text x="240" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Berlin Academy</text>
+
+            <circle cx="340" cy="55" r="4" fill="#4ecca3"/>
+            <text x="340" y="40" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1770</text>
+            <text x="340" y="72" fill="#4ecca3" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">Four-Square Thm</text>
+
+            <circle cx="440" cy="55" r="5" fill="#4ecca3"/>
+            <text x="440" y="40" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1788</text>
+            <text x="440" y="72" fill="#4ecca3" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">M&eacute;canique</text>
+            <text x="440" y="82" fill="#4ecca3" font-size="7" text-anchor="middle" font-family="DM Sans" font-weight="700">Analytique</text>
+
+            <circle cx="540" cy="55" r="4" fill="#cf7272"/>
+            <text x="540" y="40" fill="#cf7272" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1793</text>
+            <text x="540" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Metric system</text>
+
+            <circle cx="640" cy="55" r="4" fill="#4ecca3"/>
+            <text x="640" y="40" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="JetBrains Mono">1813</text>
+            <text x="640" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle" font-family="DM Sans">Death, Paris</text>
+        </svg>
+    </div>
+    <div style="max-width:85%; margin:0.3em auto;">
+        <div class="timeline-item">
+            <span class="year">1787</span>
+            <div class="event"><strong>Move to Paris</strong>Left Berlin for Paris at the invitation of Louis XVI; remained through the Revolution</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1797</span>
+            <div class="event"><strong>Th&eacute;orie des fonctions analytiques</strong>Attempted to base calculus on Taylor series, avoiding infinitesimals entirely</div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">15 &mdash; FURTHER READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Analytical Mechanics</h4>
+            <p><em>J.-L. Lagrange</em>, trans. A. Boissonnade &amp; V. Vagliente (1997). The foundational text itself, in English translation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Joseph Louis Lagrange: From Turin to Paris</h4>
+            <p><em>Craig Fraser</em>, in <em>Mathematics and the Historian's Craft</em> (2005). Scholarly analysis of Lagrange's mathematical development.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">The Variational Principles of Mechanics</h4>
+            <p><em>Cornelius Lanczos</em> (1949). A beautifully written exposition of Lagrangian and Hamiltonian mechanics for mathematicians.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">A History of Mechanics</h4>
+            <p><em>Ren&eacute; Dugas</em> (1955). Places Lagrange's contributions in the full arc from Aristotle to quantum mechanics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="margin-top:3em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <path d="M30,150 Q60,40 100,100 Q140,160 170,50" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.3"/>
+            <path d="M30,150 Q70,60 100,110 Q130,160 170,50" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.2" stroke-dasharray="4,3"/>
+            <circle cx="30" cy="150" r="2" fill="#4ecca3" opacity="0.4"/>
+            <circle cx="170" cy="50" r="2" fill="#4ecca3" opacity="0.4"/>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%; margin:1em auto;">
+        <p>"One will not find figures in this work. The methods which I set forth do not require either constructions or geometrical or mechanical reasonings, but only algebraic operations, subject to a regular and uniform procedure."</p>
+        <span class="attribution">&mdash; Joseph-Louis Lagrange, Preface to M&eacute;canique Analytique (1788)</span>
+    </div>
+    <div class="separator"></div>
+    <p style="text-align:center; color:var(--text-muted); font-size:0.45em !important;">Joseph-Louis Lagrange &middot; 1736&ndash;1813 &middot; Analytical Mechanics</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

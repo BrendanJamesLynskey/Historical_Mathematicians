@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charles Hermite — Transcendence, Polynomials &amp; the Beauty of Form</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #9b72cf;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 200 200">
+  <!-- Hermite polynomial wave pattern -->
+  <path d="M20,100 Q50,40 80,100 Q110,160 140,100 Q170,40 190,100" fill="none" stroke="#9b72cf" stroke-width="1.5" opacity="0.6"/>
+  <path d="M20,100 Q40,60 60,100 Q80,140 100,100 Q120,60 140,100 Q160,140 180,100" fill="none" stroke="#9b72cf" stroke-width="1" opacity="0.3"/>
+  <circle cx="100" cy="100" r="50" fill="none" stroke="#9b72cf" stroke-width="0.5" opacity="0.2"/>
+  <circle cx="100" cy="100" r="4" fill="#9b72cf"/>
+</svg>
+</div>
+<h1>Charles Hermite</h1>
+<p class="subtitle">1822 &ndash; 1901 &bull; Transcendence, Polynomials &amp; the Beauty of Form</p>
+<div class="separator"></div>
+<p style="max-width:60%;margin:0.5em auto;text-align:center;">The mathematician who proved e transcendental, solved the quintic via elliptic functions, and gave his name to matrices, polynomials, and operators across all of mathematics.</p>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+<span class="section-number">01 &mdash; ORIGINS</span>
+<h2>From Dieuze to the Ecole Polytechnique</h2>
+<div class="two-col">
+<div>
+<p>Born on <strong class="accent">December 24, 1822</strong> in Dieuze, Lorraine, Charles Hermite was the sixth of seven children. He was born with a deformity in his right leg that required a cane throughout his life, exempting him from military service but also causing him social difficulties.</p>
+<p>Hermite studied at the College de Nancy and then at the College Henri IV and Lycee Louis-le-Grand in Paris. Even as a student, he began corresponding with Jacobi about elliptic functions &mdash; at age 18, he sent Jacobi original results that impressed the master.</p>
+<p>He entered the Ecole Polytechnique in 1842 but was nearly expelled due to his disability and his neglect of non-mathematical subjects. He passed the examinations only on the second attempt.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Youthful Genius</h4>
+<p>Hermite's letters to Jacobi (1843) contained a proof that the general quintic can be solved using elliptic modular functions &mdash; a result published only later. Jacobi was deeply impressed by the unknown student.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">The Disability</h4>
+<p>Hermite walked with a limp his entire life. Far from limiting him, this may have deepened his focus on intellectual pursuits. His physical disability contrasted with extraordinary mathematical agility.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 3: Career -->
+<section>
+<span class="section-number">02 &mdash; CAREER</span>
+<h2>The Grand Old Man of French Mathematics</h2>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Early Appointments (1848&ndash;1869)</h4>
+<p>Hermite served as repetiteur and examinateur at the Ecole Polytechnique. His early work on quadratic forms, abelian functions, and the transformation theory of elliptic functions established him as a leading analyst. He was elected to the Academie des Sciences in 1856.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Sorbonne Professor (1869&ndash;1897)</h4>
+<p>Appointed to the Sorbonne in 1869, Hermite became the dominant figure in French mathematics for three decades. His lecture courses, meticulously prepared, influenced an entire generation including Poincare, Picard, Appell, and Borel.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Transcendence of e (1873)</h4>
+<p>Hermite's proof that e is transcendental was a landmark achievement. It showed that e satisfies no polynomial equation with rational coefficients, settling a question that had been open since Euler and establishing a new method that Lindemann extended to prove pi transcendental.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Elder Statesman</h4>
+<p>In his later years, Hermite was revered as the patriarch of French mathematics. His 70th birthday in 1892 was celebrated with tributes from mathematicians worldwide. He corresponded with virtually every leading mathematician of his era.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>French Mathematics in the Second Empire</h2>
+<div class="two-col">
+<div>
+<p>Hermite worked during France's recovery from the mathematical dominance of the early 19th century (Cauchy, Fourier, Laplace). The Franco-Prussian War of 1870 was a national trauma that also affected mathematics: Germany, especially Berlin and Gottingen, had surged ahead.</p>
+<p>Hermite was determined to maintain France's mathematical tradition. He translated and promoted the work of German mathematicians (especially Riemann), while developing French expertise in analysis, number theory, and algebra.</p>
+<p>The key mathematical questions of his era involved the <strong class="accent">nature of numbers</strong> (algebraic vs. transcendental), the structure of <strong>quadratic forms</strong>, and the deep connections between <strong>elliptic functions and number theory</strong>.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-amber">The Transcendence Problem</h4>
+<p>Liouville (1844) had shown that transcendental numbers exist but only through artificial constructions. Proving that specific important constants (e, pi) are transcendental required entirely new methods that Hermite pioneered.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Conservative Temperament</h4>
+<p>Hermite was politically conservative, deeply Catholic, and temperamentally opposed to excessive abstraction. He once wrote: "I turn away with fear and horror from this lamentable plague of continuous functions which do not have derivatives." Yet his own work opened doors to abstraction.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Transcendence of e + SVG -->
+<section>
+<span class="section-number">04 &mdash; TRANSCENDENCE</span>
+<h2>The Transcendence of e</h2>
+<div class="two-col">
+<div>
+<p>In 1873, Hermite proved that <strong class="accent">e is transcendental</strong>: it is not a root of any polynomial with integer coefficients. This was the first proof that a "naturally occurring" mathematical constant is transcendental.</p>
+<p>The proof works by assuming e satisfies a polynomial equation and deriving a contradiction. Hermite constructed clever auxiliary polynomials that, combined with the Taylor expansion of e^x, produce an integer that is simultaneously between 0 and 1 &mdash; an impossibility.</p>
+<p>Hermite himself refused to tackle pi, saying the task was too difficult. But nine years later, <strong class="accent-green">Lindemann</strong> adapted Hermite's method to prove pi transcendental, resolving the ancient problem of squaring the circle.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg">
+  <text x="140" y="18" fill="#9b72cf" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Number Classification</text>
+  <!-- Nested sets -->
+  <ellipse cx="140" cy="170" rx="125" ry="110" fill="none" stroke="#cf7272" stroke-width="1.5"/>
+  <text x="250" y="80" fill="#cf7272" font-size="10" font-family="DM Sans">Transcendental</text>
+
+  <ellipse cx="120" cy="170" rx="90" ry="80" fill="none" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="40" y="105" fill="#d4a053" font-size="10" font-family="DM Sans">Algebraic</text>
+
+  <ellipse cx="110" cy="170" rx="60" ry="55" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="75" y="135" fill="#4ecca3" font-size="10" font-family="DM Sans">Rational</text>
+
+  <ellipse cx="105" cy="170" rx="35" ry="30" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
+  <text x="90" y="165" fill="#5b8cd4" font-size="10" font-family="DM Sans">Z</text>
+
+  <!-- Examples -->
+  <text x="105" y="178" fill="#5b8cd4" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1, 2, -3</text>
+  <text x="135" y="210" fill="#4ecca3" font-size="9" font-family="JetBrains Mono">1/2, 3/7</text>
+  <text x="60" y="230" fill="#d4a053" font-size="9" font-family="JetBrains Mono">&radic;2, &radic;5</text>
+  <text x="30" y="250" fill="#d4a053" font-size="9" font-family="JetBrains Mono">i</text>
+
+  <!-- Transcendental examples - highlighted -->
+  <circle cx="230" cy="140" r="15" fill="#9b72cf" fill-opacity="0.15" stroke="#9b72cf" stroke-width="1.5"/>
+  <text x="230" y="144" fill="#9b72cf" font-size="12" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">e</text>
+  <text x="230" y="165" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">Hermite, 1873</text>
+
+  <circle cx="230" cy="210" r="15" fill="#cf7272" fill-opacity="0.15" stroke="#cf7272" stroke-width="1.5"/>
+  <text x="230" y="214" fill="#cf7272" font-size="12" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">&pi;</text>
+  <text x="230" y="235" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">Lindemann, 1882</text>
+
+  <text x="230" y="260" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">e^&pi;, 2^&radic;2</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 6: Transcendence Deeper Dive -->
+<section>
+<span class="section-number">04 &mdash; DEEPER DIVE</span>
+<h2>Consequences of Transcendence</h2>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Squaring the Circle</h4>
+<p>Lindemann's extension of Hermite's method to pi proved that squaring the circle with compass and straightedge is impossible. This resolved a problem that had been open for over 2,000 years, since the ancient Greeks.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">The Hermite-Lindemann-Weierstrass Theorem</h4>
+<p>If a1,...,an are algebraic numbers linearly independent over Q, then e^{a1},...,e^{an} are algebraically independent. This vast generalization of Hermite's result is central to transcendental number theory.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Method of Pade Approximations</h4>
+<p>Hermite's proof technique involved constructing rational approximations to e^x with precisely controlled error. This approach &mdash; Pade approximation &mdash; became a major tool in approximation theory and numerical analysis.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Open Questions</h4>
+<p>Despite Hermite's breakthrough, many basic transcendence questions remain open. We still do not know whether e + pi, e * pi, or e^e are transcendental. Schanuel's conjecture, if proven, would resolve all such questions.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Hermite Polynomials + SVG -->
+<section>
+<span class="section-number">05 &mdash; HERMITE POLYNOMIALS</span>
+<h2>Hermite Polynomials &amp; Orthogonal Systems</h2>
+<div class="two-col">
+<div>
+<p>The <strong class="accent">Hermite polynomials</strong> H_n(x) are a classical family of orthogonal polynomials defined by:</p>
+<div class="card">
+<p style="font-family:'JetBrains Mono';font-size:0.45em !important;color:#9b72cf;">H_n(x) = (-1)^n e^{x^2} (d^n/dx^n) e^{-x^2}</p>
+</div>
+<p>They satisfy the orthogonality relation:</p>
+<p style="text-align:center;"><code>&int; H_m(x) H_n(x) e^{-x^2} dx = sqrt(pi) 2^n n! &delta;_{mn}</code></p>
+<p>Hermite polynomials are the eigenfunctions of the <strong class="accent-green">quantum harmonic oscillator</strong>, making them fundamental in quantum mechanics. The wave functions of the oscillator are Hermite polynomials times a Gaussian.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+  <text x="150" y="18" fill="#9b72cf" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Hermite Polynomials H_n(x)</text>
+  <!-- Axes -->
+  <line x1="30" y1="140" x2="280" y2="140" stroke="#2a2a3a" stroke-width="1"/>
+  <line x1="150" y1="25" x2="150" y2="255" stroke="#2a2a3a" stroke-width="1"/>
+  <text x="275" y="155" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono">x</text>
+  <!-- H_0 = 1 (constant) -->
+  <line x1="40" y1="120" x2="260" y2="120" stroke="#4ecca3" stroke-width="1.5" opacity="0.7"/>
+  <text x="265" y="118" fill="#4ecca3" font-size="9" font-family="JetBrains Mono">H0</text>
+  <!-- H_1 = 2x (linear) -->
+  <line x1="80" y1="200" x2="220" y2="80" stroke="#d4a053" stroke-width="1.5" opacity="0.7"/>
+  <text x="225" y="78" fill="#d4a053" font-size="9" font-family="JetBrains Mono">H1</text>
+  <!-- H_2 = 4x^2 - 2 (parabola) -->
+  <path d="M50,60 Q100,220 150,175 Q200,220 250,60" fill="none" stroke="#cf7272" stroke-width="1.5" opacity="0.7"/>
+  <text x="255" y="58" fill="#cf7272" font-size="9" font-family="JetBrains Mono">H2</text>
+  <!-- H_3 = 8x^3 - 12x (cubic) -->
+  <path d="M60,100 Q90,220 120,155 Q135,120 150,140 Q165,160 180,125 Q210,30 240,180" fill="none" stroke="#5b8cd4" stroke-width="1.5" opacity="0.7"/>
+  <text x="245" y="182" fill="#5b8cd4" font-size="9" font-family="JetBrains Mono">H3</text>
+  <!-- Gaussian envelope (dashed) -->
+  <path d="M40,140 Q60,138 80,130 Q100,110 120,80 Q140,45 150,40 Q160,45 180,80 Q200,110 220,130 Q240,138 260,140" fill="none" stroke="#9b72cf" stroke-width="1" stroke-dasharray="4,3" opacity="0.3"/>
+  <text x="170" y="38" fill="#9b72cf" font-size="8" font-family="DM Sans" opacity="0.5">Gaussian weight</text>
+  <!-- Annotation -->
+  <text x="150" y="275" fill="#9a9a9a" font-size="9" font-family="DM Sans" text-anchor="middle">Orthogonal with respect to weight e^{-x^2}</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 8: Hermite Polynomials Deeper Dive -->
+<section>
+<span class="section-number">05 &mdash; DEEPER DIVE</span>
+<h2>Hermitian Matrices &amp; Operators</h2>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Hermitian Matrices</h4>
+<p>A matrix A is Hermitian if A = A* (equal to its conjugate transpose). Hermite proved that all eigenvalues of such matrices are real. This property is the foundation of quantum mechanics, where observable quantities correspond to Hermitian operators.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Spectral Theorem</h4>
+<p>Every Hermitian matrix can be diagonalized by a unitary matrix. This spectral theorem, rooted in Hermite's work, is the basis of principal component analysis (PCA), quantum measurement theory, and vibration analysis.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Hermite Interpolation</h4>
+<p>Hermite interpolation matches not just function values but also derivatives at given points. This gives smoother approximations than Lagrange interpolation and is used in computer graphics (Hermite splines), robotics, and CAD.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Hermite Normal Form</h4>
+<p>Every integer matrix can be put into Hermite normal form (upper triangular with specific properties). This is fundamental in computational number theory, lattice reduction, and integer programming.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 -->
+<section>
+<span class="section-number">06 &mdash; QUINTIC &amp; ELLIPTIC FUNCTIONS</span>
+<h2>Solving the Quintic via Elliptic Functions</h2>
+<div class="two-col">
+<div>
+<p>Abel and Galois proved the general quintic cannot be solved by radicals. But Hermite showed it <em>can</em> be solved using <strong class="accent">elliptic modular functions</strong> &mdash; a higher class of functions beyond radicals.</p>
+<p>Just as the cubic can be solved by trigonometric functions (Vieta's substitution), the quintic can be solved by Jacobi's elliptic functions. Hermite reduced the general quintic to <strong>Bring-Jerrard form</strong> x^5 + x + a = 0, then expressed the roots using values of elliptic modular functions.</p>
+<p>This result was a triumph of the 19th-century program connecting algebra, analysis, and number theory through elliptic functions.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">Quadratic Forms</h4>
+<p>Hermite made fundamental contributions to the theory of quadratic forms, proving that every positive-definite quadratic form in n variables has a basis where all basis vectors have length at most a constant times the n-th root of the determinant. This "Hermite bound" is central to lattice theory.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-purple">Reciprocity Laws</h4>
+<p>Hermite contributed to the theory of algebraic number fields, working on generalizations of quadratic reciprocity that Eisenstein and others had initiated.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Continuous Fractions</h4>
+<p>Hermite developed the theory of continued fractions for complex numbers and used them to study approximation of irrational numbers &mdash; work that anticipated the modern theory of Diophantine approximation.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+<span class="section-number">07 &mdash; METHOD</span>
+<h2>Hermite's Mathematical Method</h2>
+<div class="quote-box">
+<p>"I turn away with fear and horror from this lamentable plague of continuous functions which do not have derivatives."</p>
+<span class="attribution">&mdash; Charles Hermite, letter to Stieltjes (1893)</span>
+</div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Analytic Elegance</h4>
+<p>Hermite prized beauty and elegance above all in mathematics. He sought "the simple idea" behind a proof and would rework arguments repeatedly until they achieved what he considered the right form. His published proofs are models of clarity.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Concrete Constructions</h4>
+<p>Unlike later abstractionists, Hermite worked with explicit formulas, specific functions, and concrete calculations. He believed the path to truth lay through computation and that excessive abstraction obscured rather than revealed.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Cross-Domain Connections</h4>
+<p>Hermite's strength was connecting disparate areas: using elliptic functions to solve algebraic equations, applying number theory to analysis, and finding algebraic structure in analytic objects. These connections often revealed deep mathematical unity.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Teaching as Discovery</h4>
+<p>Hermite's Sorbonne lectures were legendary. He presented mathematics as a living, developing subject rather than a finished body of knowledge, often incorporating recent discoveries and open questions into his courses.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 11: Connections -->
+<section>
+<span class="section-number">08 &mdash; CONNECTIONS</span>
+<h2>Connections &amp; Collaborations</h2>
+<div class="diagram-container">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="350" cy="140" r="35" fill="#9b72cf" fill-opacity="0.15" stroke="#9b72cf" stroke-width="2"/>
+  <text x="350" y="145" fill="#9b72cf" font-size="14" font-family="Playfair Display" font-weight="700" text-anchor="middle">Hermite</text>
+
+  <circle cx="120" cy="60" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="120" y="64" fill="#d4a053" font-size="11" font-family="DM Sans" text-anchor="middle">Jacobi</text>
+  <line x1="148" y1="72" x2="315" y2="130" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+
+  <circle cx="120" cy="220" r="28" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="120" y="224" fill="#4ecca3" font-size="11" font-family="DM Sans" text-anchor="middle">Cauchy</text>
+  <line x1="148" y1="210" x2="315" y2="150" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+
+  <circle cx="580" cy="55" r="28" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
+  <text x="580" y="59" fill="#cf7272" font-size="11" font-family="DM Sans" text-anchor="middle">Poincare</text>
+  <line x1="552" y1="68" x2="385" y2="130" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+
+  <circle cx="580" cy="140" r="28" fill="#161622" stroke="#5b8cd4" stroke-width="1.5"/>
+  <text x="580" y="144" fill="#5b8cd4" font-size="11" font-family="DM Sans" text-anchor="middle">Picard</text>
+  <line x1="552" y1="140" x2="385" y2="140" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+
+  <circle cx="580" cy="225" r="28" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="580" y="229" fill="#4ecca3" font-size="11" font-family="DM Sans" text-anchor="middle">Stieltjes</text>
+  <line x1="552" y1="215" x2="385" y2="150" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+
+  <circle cx="350" cy="260" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="350" y="264" fill="#d4a053" font-size="11" font-family="DM Sans" text-anchor="middle">Lindemann</text>
+  <line x1="350" y1="232" x2="350" y2="175" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+
+  <circle cx="250" cy="45" r="28" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
+  <text x="250" y="41" fill="#9b72cf" font-size="10" font-family="DM Sans" text-anchor="middle">Weier-</text>
+  <text x="250" y="53" fill="#9b72cf" font-size="10" font-family="DM Sans" text-anchor="middle">strass</text>
+  <line x1="268" y1="66" x2="330" y2="112" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+</svg>
+</div>
+<p style="text-align:center;">Hermite's enormous correspondence (over 2,000 letters to Stieltjes alone) reveals a mathematician deeply connected to his community. His students Poincare and Picard became the next generation's leaders.</p>
+</section>
+
+<!-- Slide 12: Controversy -->
+<section>
+<span class="section-number">09 &mdash; CONTROVERSY</span>
+<h2>Conservatism, Kronecker &amp; the Limits of Form</h2>
+<div class="two-col">
+<div>
+<p>Hermite's famous remark about functions without derivatives reveals his <strong class="accent-rose">deep conservatism</strong> about the direction of mathematics. He shared Kronecker's unease about Cantor's set theory and Weierstrass' pathological examples, though he never engaged in personal attacks.</p>
+<p>His relationship with <strong class="accent">Kronecker</strong> was complex: they shared constructivist sympathies and a love of explicit computation, but Hermite was more willing to accept results that went beyond finite methods. His proof of e's transcendence used infinite processes that a strict constructivist might reject.</p>
+<p>Hermite's refusal to tackle pi's transcendence, despite having all the necessary tools, remains puzzling. Was it modesty, fear of failure, or genuine belief that the problem was beyond reach?</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-purple">Religious Devotion</h4>
+<p>Hermite was a devout Catholic who saw mathematics as revealing divine truth. He believed that mathematical objects existed independently of human minds and that mathematicians discovered rather than invented. This Platonic view influenced his aesthetic preferences.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">Franco-German Relations</h4>
+<p>Despite the Franco-Prussian War, Hermite maintained warm relations with German mathematicians. He translated and promoted Riemann's work in France and corresponded extensively with Weierstrass and Kronecker, earning respect on both sides of the divide.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">The Poincare Connection</h4>
+<p>Hermite recognized Poincare's genius early. When asked about his most gifted student, he reportedly said: "The one I can teach the least." Poincare went on to transform mathematics far beyond Hermite's conservative vision.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 13: Legacy -->
+<section>
+<span class="section-number">10 &mdash; LEGACY</span>
+<h2>Legacy in Modern Mathematics</h2>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Quantum Mechanics</h4>
+<p>Hermitian operators represent physical observables. Hermite polynomials give the energy eigenstates of the harmonic oscillator. The spectral theorem for Hermitian matrices is the mathematical core of quantum measurement.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Transcendental Number Theory</h4>
+<p>Hermite created the methods that proved e and pi transcendental. Modern transcendence theory (Baker's theorem, the Gelfond-Schneider theorem) descends directly from his techniques.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Lattice Theory</h4>
+<p>Hermite's constant and Hermite normal form are fundamental in the geometry of numbers and lattice-based cryptography (NTRU, lattice-based post-quantum crypto).</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Approximation Theory</h4>
+<p>Hermite interpolation, Hermite-Gauss quadrature, and Hermite functions are standard tools in numerical analysis, spectral methods, and scientific computing.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Signal Processing</h4>
+<p>Hermite functions (Hermite polynomials times Gaussian) are eigenfunctions of the Fourier transform, making them natural for time-frequency analysis and wavelet theory.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Computer Graphics</h4>
+<p>Hermite splines, which interpolate both positions and tangent vectors, are used throughout computer animation, CAD, and font rendering for smooth curve generation.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 14: Applications -->
+<section>
+<span class="section-number">11 &mdash; APPLICATIONS</span>
+<h2>Applications in Science &amp; Engineering</h2>
+<div class="two-col">
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Quantum Chemistry</h4>
+<p>Gaussian-type orbital basis sets used in quantum chemistry computations are based on Hermite functions. The integrals that arise in molecular calculations are evaluated using Hermite polynomial recurrence relations.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">Machine Learning</h4>
+<p>Hermite polynomial features appear in kernel methods and in the analysis of neural networks. The Hermite expansion of functions provides a natural basis for studying functions of Gaussian random variables.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Post-Quantum Cryptography</h4>
+<p>Lattice-based cryptography (leading candidate for post-quantum security) relies on the hardness of finding short vectors in lattices. Hermite's constant bounds the shortest vector in terms of lattice volume.</p>
+</div>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-amber">Fiber Optics</h4>
+<p>Hermite-Gaussian modes describe the transverse intensity patterns of laser beams in optical cavities. These modes are fundamental to fiber optic communication and laser design.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-rose">Robotics &amp; Animation</h4>
+<p>Hermite spline interpolation is used for smooth trajectory planning in robotics and for keyframe interpolation in computer animation, ensuring both position and velocity continuity.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Financial Modeling</h4>
+<p>Hermite polynomial expansions (Gram-Charlier and Edgeworth expansions) adjust the Gaussian distribution to model skewness and kurtosis in financial returns, improving option pricing models.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 15: Timeline -->
+<section>
+<span class="section-number">12 &mdash; TIMELINE</span>
+<h2>Life &amp; Works</h2>
+<div class="diagram-container">
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg">
+  <line x1="50" y1="170" x2="750" y2="170" stroke="#2a2a3a" stroke-width="2"/>
+
+  <circle cx="70" cy="170" r="5" fill="#9b72cf"/>
+  <text x="70" y="200" fill="#9b72cf" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1822</text>
+  <text x="70" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Born in</text>
+  <text x="70" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Dieuze</text>
+
+  <circle cx="180" cy="170" r="5" fill="#d4a053"/>
+  <text x="180" y="200" fill="#d4a053" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1842</text>
+  <text x="180" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Ecole</text>
+  <text x="180" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Polytechnique</text>
+
+  <circle cx="290" cy="170" r="5" fill="#4ecca3"/>
+  <text x="290" y="200" fill="#4ecca3" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1856</text>
+  <text x="290" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Academie</text>
+  <text x="290" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">elected</text>
+
+  <circle cx="400" cy="170" r="5" fill="#5b8cd4"/>
+  <text x="400" y="200" fill="#5b8cd4" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1869</text>
+  <text x="400" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Sorbonne</text>
+  <text x="400" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">professor</text>
+
+  <circle cx="490" cy="170" r="7" fill="#9b72cf"/>
+  <text x="490" y="200" fill="#9b72cf" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1873</text>
+  <text x="490" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">e is</text>
+  <text x="490" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">transcendental</text>
+
+  <circle cx="600" cy="170" r="5" fill="#d4a053"/>
+  <text x="600" y="200" fill="#d4a053" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1892</text>
+  <text x="600" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">70th birthday</text>
+  <text x="600" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">celebration</text>
+
+  <circle cx="710" cy="170" r="5" fill="#cf7272"/>
+  <text x="710" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1901</text>
+  <text x="710" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Dies in</text>
+  <text x="710" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Paris</text>
+
+  <rect x="400" y="230" width="310" height="6" rx="3" fill="#9b72cf" opacity="0.3"/>
+  <text x="555" y="255" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Sorbonne era (1869&ndash;1897)</text>
+</svg>
+</div>
+</section>
+
+<!-- Slide 16: Reading -->
+<section>
+<span class="section-number">13 &mdash; READING</span>
+<h2>Recommended Reading</h2>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Oeuvres de Charles Hermite</h4>
+<p><strong>Hermite / ed. Picard (1905&ndash;1917)</strong> &mdash; Four volumes of collected works. The primary source for all of Hermite's mathematics.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Making Transcendence Transparent</h4>
+<p><strong>Burger &amp; Tubbs (2004)</strong> &mdash; An accessible introduction to transcendental number theory, starting from Hermite's proof and building toward modern results.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Correspondance d'Hermite et de Stieltjes</h4>
+<p><strong>Baillaud &amp; Bourget, eds. (1905)</strong> &mdash; The extraordinary correspondence between Hermite and Stieltjes, revealing the day-to-day development of 19th-century analysis.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Special Functions</h4>
+<p><strong>Andrews, Askey &amp; Roy (1999)</strong> &mdash; The definitive modern reference on special functions, with thorough coverage of Hermite polynomials and their properties.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;">
+<div class="mandala-container">
+<svg viewBox="0 0 200 200">
+  <path d="M30,100 Q65,30 100,100 Q135,170 170,100" fill="none" stroke="#9b72cf" stroke-width="1" opacity="0.4"/>
+  <path d="M40,100 Q55,60 70,100 Q85,140 100,100 Q115,60 130,100 Q145,140 160,100" fill="none" stroke="#9b72cf" stroke-width="1" opacity="0.3"/>
+  <circle cx="100" cy="100" r="4" fill="#9b72cf"/>
+</svg>
+</div>
+<div class="quote-box" style="max-width:70%;">
+<p>"There exists, if I am not mistaken, an entire world which is the totality of mathematical truths, to which we have access only with our minds, just as a world of physical reality exists, the one like the other independent of ourselves, both of divine creation."</p>
+<span class="attribution">&mdash; Charles Hermite</span>
+</div>
+<div class="separator"></div>
+<p style="text-align:center;color:var(--text-muted);font-size:0.42em;">e = 2.71828... is transcendental &mdash; Hermite, 1873</p>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

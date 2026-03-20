@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Felix Klein — The Erlangen Programme &amp; the Unity of Geometry</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #c97b4b;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport{background:var(--bg-primary)}.reveal{font-family:'DM Sans',sans-serif;color:var(--text-primary)}.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'Playfair Display',serif;color:var(--text-primary);text-transform:none;letter-spacing:-.01em;line-height:1.15}.reveal h1{font-size:2.2em;font-weight:900;color:var(--accent)}.reveal h2{font-size:1.6em;font-weight:700;color:var(--accent)}.reveal h3{font-size:1.15em;font-weight:700}.reveal p,.reveal li{font-size:.62em;line-height:1.65;color:var(--text-secondary)}.reveal code{font-family:'JetBrains Mono',monospace;font-size:.65em;color:var(--accent-green)}.reveal .slide-number{color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:.48em}.reveal .controls{color:var(--accent)}.reveal .progress span{background:var(--accent)}.accent{color:var(--accent)}.accent-amber{color:var(--accent-amber)}.accent-green{color:var(--accent-green)}.accent-purple{color:var(--accent-purple)}.accent-rose{color:var(--accent-rose)}.accent-blue{color:var(--accent-blue)}.subtitle{font-family:'DM Sans',sans-serif;font-size:.42em!important;font-weight:400;color:var(--text-muted);letter-spacing:.15em;text-transform:uppercase;margin-top:.4em}.quote-box{border-left:3px solid var(--accent);padding:.45em 1em;margin:.8em auto;max-width:80%;text-align:left;background:rgba(255,255,255,.02);border-radius:0 6px 6px 0}.quote-box p{font-family:'Playfair Display',serif;font-style:italic;font-size:.44em!important;color:var(--text-primary);margin:0;line-height:1.6}.quote-box .attribution{font-family:'DM Sans',sans-serif;font-style:normal;font-size:.42em!important;color:var(--text-muted);margin-top:.4em;display:block}.card-grid{display:grid;gap:.45em;margin:.6em auto;max-width:90%}.card-grid.cols-2{grid-template-columns:1fr 1fr}.card-grid.cols-3{grid-template-columns:1fr 1fr 1fr}.card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;padding:.55em .7em;text-align:left}.card:hover{border-color:var(--accent)}.card h4{font-family:'DM Sans',sans-serif;font-size:.60em;font-weight:700;margin:0 0 .3em 0}.card p{font-size:.44em!important;color:var(--text-secondary);margin:0;line-height:1.55}.diagram-container{margin:.6em auto;max-width:85%}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5em;align-items:start;text-align:left;max-width:90%;margin:.6em auto}.section-number{font-family:'JetBrains Mono',monospace;font-size:.35em;color:var(--text-muted);letter-spacing:.2em;display:block;margin-bottom:.3em}.separator{width:40px;height:2px;background:var(--accent);margin:.5em auto;border-radius:1px}.mandala-container{position:relative;width:140px;height:140px;margin:0 auto .6em auto}.mandala-container svg{width:100%;height:100%;animation:mandala-rotate 60s linear infinite}@keyframes mandala-rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.process-flow{display:flex;align-items:center;justify-content:center;gap:.4em;margin:.6em auto;flex-wrap:wrap}.process-step{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;padding:.5em .7em;text-align:center;min-width:100px}.process-step h4{font-family:'DM Sans',sans-serif;font-size:.50em;margin:0 0 .15em 0}.process-step p{font-size:.40em!important;margin:0}.process-arrow{color:var(--accent);font-size:1.0em}.reveal ul{list-style:none;padding-left:0}.reveal ul li{padding-left:.5em;position:relative;margin-bottom:.3em}.reveal ul li::before{content:'\203A';color:var(--accent);font-weight:bold;position:absolute;left:-.3em}.reveal .slides>section{overflow-y:auto!important;align-items:flex-start!important;justify-content:flex-start!important}.fullscreen-btn{position:fixed;top:14px;right:14px;z-index:100;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:6px;padding:6px 8px;cursor:pointer;color:var(--text-muted);transition:border-color .3s,color .3s;display:flex;align-items:center;justify-content:center}.fullscreen-btn:hover{border-color:var(--accent);color:var(--text-primary)}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 200 200">
+  <!-- Klein bottle hint - Mobius-like shape -->
+  <path d="M60,60 Q100,30 140,60 Q160,80 140,100 Q120,110 100,100 Q80,90 80,110 Q80,140 100,160 Q130,180 140,140" fill="none" stroke="#c97b4b" stroke-width="1.5" opacity="0.6"/>
+  <circle cx="100" cy="100" r="50" fill="none" stroke="#c97b4b" stroke-width="0.5" opacity="0.2"/>
+  <circle cx="100" cy="100" r="4" fill="#c97b4b" opacity="0.8"/>
+</svg>
+</div>
+<h1>Felix Klein</h1>
+<p class="subtitle">1849 &ndash; 1925 &bull; The Erlangen Programme &amp; the Unity of Geometry</p>
+<div class="separator"></div>
+<p style="max-width:60%;margin:0.5em auto;text-align:center;">The visionary organizer who unified all geometries under group theory, gave his name to bottles and four-groups, and built Gottingen into the world's mathematical capital.</p>
+</section>
+
+<section>
+<span class="section-number">01 &mdash; ORIGINS</span>
+<h2>Young Prodigy in Dusseldorf</h2>
+<div class="two-col">
+<div>
+<p>Born on <strong class="accent">April 25, 1849</strong> in Dusseldorf, Prussia, Felix Klein was a precocious student who entered the University of Bonn at age 16. There he became assistant to <strong class="accent-blue">Julius Plucker</strong>, the geometer and physicist, at age 17.</p>
+<p>When Plucker died in 1868, the 19-year-old Klein completed and published his mentor's unfinished work on line geometry. His doctoral thesis (1868) and Habilitation (1871) both dealt with line geometry and its connections to other geometric systems.</p>
+<p>Klein's formative experience was his 1869-70 visit to Paris and Berlin, where he met <strong class="accent-green">Sophus Lie</strong>. Their intense collaboration forged ideas about transformation groups that would reshape mathematics.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Extraordinary Speed</h4>
+<p>Klein completed his PhD at 19, his Habilitation at 22, became a full professor at Erlangen at 23, and published the Erlangen programme at 23. His early career was a blaze of original work, physical energy, and organizational talent.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Health Crisis</h4>
+<p>In 1882, Klein suffered a severe physical and mental breakdown from overwork, competing with Poincare on automorphic functions. He never fully recovered his creative mathematical power, but redirected his enormous energy toward organization and education.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">02 &mdash; CAREER</span>
+<h2>From Erlangen to Gottingen</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4 class="accent">Erlangen (1872&ndash;1875)</h4><p>At 23, Klein was appointed professor at Erlangen. His inaugural address, the "Erlangen programme," proposed that each geometry is defined by a group of transformations. This single idea unified Euclidean, affine, projective, and hyperbolic geometry into a coherent hierarchy.</p></div>
+<div class="card"><h4 class="accent-blue">Munich &amp; Leipzig (1875&ndash;1886)</h4><p>At Munich and then Leipzig, Klein did his deepest mathematical work: automorphic functions, the icosahedron and the quintic, Riemann surfaces, and the connections between algebra, geometry, and analysis.</p></div>
+<div class="card"><h4 class="accent-green">Gottingen (1886&ndash;1925)</h4><p>Klein spent his last 39 years building Gottingen into the world's leading mathematical center. He recruited Hilbert, Minkowski, and later Noether, Courant, and Weyl. He created the mathematical institute model that universities worldwide adopted.</p></div>
+<div class="card"><h4 class="accent-purple">Science Organizer</h4><p>Klein founded the Encyclopadie der mathematischen Wissenschaften, reformed German mathematics education, promoted applied mathematics and engineering, and was instrumental in establishing the International Mathematical Union.</p></div>
+</div>
+</section>
+
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>The Geometry Wars of the 19th Century</h2>
+<div class="two-col">
+<div>
+<p>By 1870, geometry was in crisis. Multiple incompatible "geometries" existed: Euclidean, hyperbolic (Lobachevsky/Bolyai), projective (Poncelet/von Staudt), affine, inversive, and more. Each had its own axioms, theorems, and methods. How were they related?</p>
+<p>Klein's answer was revolutionary: <strong class="accent">geometry is the study of properties invariant under a group of transformations</strong>. Different geometries correspond to different groups. The hierarchy of geometries mirrors the hierarchy of subgroup inclusions.</p>
+<p>This idea, influenced directly by Lie's work on transformation groups, transformed geometry from a collection of separate subjects into a unified discipline organized by group theory.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-purple">The Power of the Idea</h4><p>Klein's programme explained WHY certain properties belong to certain geometries: a property is "projective" if it is invariant under projective transformations, "Euclidean" if invariant under rigid motions, etc. The classification became automatic.</p></div>
+<div class="card"><h4 class="accent-amber">Beyond Classical Geometry</h4><p>Klein's framework extended naturally to topology (invariant under homeomorphisms) and to Riemannian geometry (invariant under local diffeomorphisms), unifying even the newest geometric theories under the group-theoretic umbrella.</p></div>
+</div>
+</div>
+</section>
+
+<!-- Slide 5: Erlangen Programme + SVG -->
+<section>
+<span class="section-number">04 &mdash; ERLANGEN PROGRAMME</span>
+<h2>The Erlangen Hierarchy of Geometries</h2>
+<div class="two-col">
+<div>
+<p>Klein's key insight: as the transformation group grows larger (more symmetries), fewer properties are preserved, and the geometry becomes "coarser." The hierarchy from most to least structure:</p>
+<ul>
+<li><strong class="accent">Euclidean</strong>: rigid motions preserve distances, angles</li>
+<li><strong class="accent-blue">Similarity</strong>: adds scaling; preserves angles but not distances</li>
+<li><strong class="accent-green">Affine</strong>: adds shearing; preserves parallelism, ratios</li>
+<li><strong class="accent-purple">Projective</strong>: adds perspective; preserves collinearity, cross-ratio</li>
+<li><strong class="accent-rose">Topology</strong>: homeomorphisms; preserves connectedness, genus</li>
+</ul>
+<p>Each geometry is a subgroup relationship: Euclidean &sub; Similarity &sub; Affine &sub; Projective &sub; Topology.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 280 310" xmlns="http://www.w3.org/2000/svg">
+  <text x="140" y="18" fill="#c97b4b" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Erlangen Hierarchy</text>
+  <!-- Nested boxes -->
+  <rect x="15" y="25" width="250" height="270" rx="8" fill="none" stroke="#cf7272" stroke-width="1.5" opacity="0.7"/>
+  <text x="140" y="45" fill="#cf7272" font-size="10" font-family="JetBrains Mono" text-anchor="middle">Topology (homeomorphisms)</text>
+
+  <rect x="30" y="55" width="220" height="225" rx="7" fill="none" stroke="#9b72cf" stroke-width="1.5" opacity="0.7"/>
+  <text x="140" y="73" fill="#9b72cf" font-size="10" font-family="JetBrains Mono" text-anchor="middle">Projective (PGL)</text>
+
+  <rect x="45" y="83" width="190" height="180" rx="6" fill="none" stroke="#4ecca3" stroke-width="1.5" opacity="0.7"/>
+  <text x="140" y="100" fill="#4ecca3" font-size="10" font-family="JetBrains Mono" text-anchor="middle">Affine (Aff)</text>
+
+  <rect x="60" y="110" width="160" height="135" rx="5" fill="none" stroke="#5b8cd4" stroke-width="1.5" opacity="0.7"/>
+  <text x="140" y="127" fill="#5b8cd4" font-size="10" font-family="JetBrains Mono" text-anchor="middle">Similarity (Sim)</text>
+
+  <rect x="75" y="137" width="130" height="90" rx="4" fill="#c97b4b" fill-opacity="0.08" stroke="#c97b4b" stroke-width="2"/>
+  <text x="140" y="155" fill="#c97b4b" font-size="10" font-family="JetBrains Mono" text-anchor="middle" font-weight="bold">Euclidean (E(n))</text>
+
+  <!-- Properties preserved at each level -->
+  <text x="140" y="175" fill="#c97b4b" font-size="8" font-family="DM Sans" text-anchor="middle">distance, angle, area</text>
+  <text x="140" y="195" fill="#5b8cd4" font-size="8" font-family="DM Sans" text-anchor="middle">+ ratio of distances</text>
+  <text x="140" y="215" fill="#4ecca3" font-size="8" font-family="DM Sans" text-anchor="middle">+ parallelism</text>
+
+  <!-- Arrow showing "more symmetry = less structure" -->
+  <text x="140" y="260" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">Larger group &rarr; fewer invariants</text>
+  <text x="140" y="275" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">More symmetry &rarr; coarser geometry</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">04 &mdash; DEEPER DIVE</span>
+<h2>Why the Erlangen Programme Changed Everything</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4 class="accent">Automatic Classification</h4><p>Before Klein, deciding whether a property was "geometric" required intuition. After Klein, it became mechanical: a property is geometric for geometry G if and only if it is invariant under the transformation group of G. The definition IS the classification.</p></div>
+<div class="card"><h4 class="accent-green">New Geometries for Free</h4><p>Any group of transformations defines a geometry. This meant that new geometries could be generated systematically: take a group, study its invariants, and you have a geometry. The Erlangen programme was a geometry-generating machine.</p></div>
+<div class="card"><h4 class="accent-purple">Limitations</h4><p>Riemannian geometry does not fit neatly into the Erlangen framework because curved spaces lack global symmetry groups. Cartan resolved this with his generalization (moving frames, connections on fiber bundles), extending Klein's vision.</p></div>
+<div class="card"><h4 class="accent-rose">Modern Echoes</h4><p>The Erlangen philosophy persists in physics: a physical theory is defined by its symmetry group. General relativity has diffeomorphism invariance; gauge theories have local gauge invariance; string theory seeks the ultimate symmetry group.</p></div>
+</div>
+</section>
+
+<section>
+<span class="section-number">05 &mdash; KLEIN BOTTLE &amp; ICOSAHEDRON</span>
+<h2>The Klein Bottle &amp; the Icosahedron</h2>
+<div class="two-col">
+<div>
+<p>The <strong class="accent">Klein bottle</strong> (1882) is a non-orientable surface that cannot be embedded in 3D without self-intersection. It is formed by gluing two Mobius bands along their boundaries. In 4D, the Klein bottle exists without self-intersection.</p>
+<p>The <strong class="accent-green">Klein four-group</strong> V4 = Z2 &times; Z2 is the smallest non-cyclic group, with four elements. It appears as a symmetry group throughout mathematics: the symmetries of a rectangle, the Galois group of x^4-1, and in many classification theorems.</p>
+</div>
+<div>
+<p>Klein's book <em>Lectures on the Icosahedron</em> (1884) showed that the symmetry group of the icosahedron (A5, the alternating group on 5 letters) is the key to solving the quintic equation. He connected:</p>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-purple">Icosahedron &rarr; Quintic</h4><p>The 60 rotational symmetries of the icosahedron correspond to the Galois group A5 of the general quintic. Klein showed how the quintic could be solved using icosahedral functions &mdash; automorphic functions invariant under A5.</p></div>
+<div class="card"><h4 class="accent-amber">Modular Functions</h4><p>Klein made fundamental contributions to the theory of modular functions and the modular group PSL(2,Z). The j-invariant, Klein's absolute invariant, classifies elliptic curves up to isomorphism.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">05 &mdash; DEEPER DIVE</span>
+<h2>Automorphic Functions &amp; the Race with Poincare</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4 class="accent">The Competition</h4><p>In 1881-82, Klein and Poincare independently developed the theory of automorphic functions (functions invariant under discrete groups of Mobius transformations). The competition was intense, with rapid exchange of letters. Klein called his functions Kleinian; Poincare called his own Fuchsian.</p></div>
+<div class="card"><h4 class="accent-green">Klein's Breakdown</h4><p>The strain of competing with Poincare's seemingly inexhaustible creativity led to Klein's collapse in late 1882. He recognized Poincare as the greater creative mathematician and redirected his energies toward organization and exposition.</p></div>
+<div class="card"><h4 class="accent-purple">Uniformization</h4><p>Klein and Poincare's work led to the uniformization theorem: every simply connected Riemann surface is conformally equivalent to the sphere, plane, or disk. This result, fully proved by Koebe and Poincare (1907), is one of the deepest in complex analysis.</p></div>
+<div class="card"><h4 class="accent-rose">Klein Quartic</h4><p>Klein's quartic curve (genus 3) has the maximal symmetry group for its genus: 168 automorphisms. It connects to the simple group PSL(2,7) and has beautiful combinatorial properties that continue to fascinate.</p></div>
+</div>
+</section>
+
+<section>
+<span class="section-number">06 &mdash; GOTTINGEN</span>
+<h2>Building the Gottingen Empire</h2>
+<div class="two-col">
+<div>
+<p>Klein's greatest achievement may have been <strong class="accent">institutional</strong>. He transformed Gottingen from a respected but secondary university into the undisputed world capital of mathematics (1886-1925).</p>
+<p>His recruits included Hilbert, Minkowski, Zermelo, Runge, Prandtl, and later Noether, Courant, Weyl, and von Neumann. The Gottingen mathematics community he built was destroyed by the Nazi purges of 1933, dispersing its talent to Britain and America.</p>
+<p>Klein also pioneered the integration of mathematics with physics and engineering, founding the first applied mathematics institute in Germany and bridging the gap between pure and applied research.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-green">Mathematics Education</h4><p>Klein led major reforms of mathematics education in German secondary schools, insisting on the inclusion of calculus and function concepts. His educational works influenced teaching worldwide.</p></div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-purple">The Encyclopadie</h4><p>Klein directed the massive Encyclopadie der mathematischen Wissenschaften, a multi-volume survey of all mathematical knowledge. This project, lasting decades, organized and systematized mathematical research at an unprecedented scale.</p></div>
+<div class="card"><h4 class="accent-amber">Women in Mathematics</h4><p>Klein supported women entering mathematics, helping Sofia Kovalevskaya and later Emmy Noether gain positions. His advocacy was progressive for the era, though limited by the institutional barriers of the time.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">07 &mdash; METHOD</span>
+<h2>Klein's Mathematical Method</h2>
+<div class="quote-box"><p>"Everyone knows what a curve is, until he has studied enough mathematics to become confused through the countless number of possible exceptions."</p><span class="attribution">&mdash; Felix Klein</span></div>
+<div class="card-grid cols-2">
+<div class="card"><h4 class="accent">Synthesis &amp; Unification</h4><p>Klein's supreme talent was seeing connections between disparate areas. The Erlangen programme unified geometry; the icosahedron book unified algebra, geometry, and analysis; his organizational work unified pure and applied mathematics.</p></div>
+<div class="card"><h4 class="accent-green">Geometric Intuition</h4><p>Klein thought visually and geometrically. He used physical models, paper constructions, and geometric arguments where others used formulas. His approach complemented the algebraic methods of Weierstrass and Kronecker.</p></div>
+<div class="card"><h4 class="accent-purple">Exposition</h4><p>After his 1882 breakdown, Klein became perhaps the greatest mathematical expositor of his era. His lecture notes, books, and historical surveys made deep mathematics accessible without sacrificing substance.</p></div>
+<div class="card"><h4 class="accent-rose">Institution Building</h4><p>Klein understood that great mathematics requires great institutions: libraries, seminars, laboratories, collaborative spaces, and funding. He was a mathematical entrepreneur who created the infrastructure for a golden age.</p></div>
+</div>
+</section>
+
+<section>
+<span class="section-number">08 &mdash; CONNECTIONS</span>
+<h2>Connections &amp; Collaborations</h2>
+<div class="diagram-container">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="350" cy="140" r="35" fill="#c97b4b" fill-opacity="0.15" stroke="#c97b4b" stroke-width="2"/>
+  <text x="350" y="145" fill="#c97b4b" font-size="14" font-family="Playfair Display" font-weight="700" text-anchor="middle">Klein</text>
+  <circle cx="120" cy="70" r="28" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="120" y="74" fill="#4ecca3" font-size="11" font-family="DM Sans" text-anchor="middle">Lie</text>
+  <line x1="148" y1="80" x2="315" y2="130" stroke="#4ecca3" stroke-width="1.5" opacity="0.6"/>
+  <circle cx="120" cy="210" r="28" fill="#161622" stroke="#5b8cd4" stroke-width="1.5"/>
+  <text x="120" y="214" fill="#5b8cd4" font-size="11" font-family="DM Sans" text-anchor="middle">Plucker</text>
+  <line x1="148" y1="200" x2="315" y2="150" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="55" r="28" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
+  <text x="580" y="59" fill="#cf7272" font-size="11" font-family="DM Sans" text-anchor="middle">Poincare</text>
+  <line x1="552" y1="68" x2="385" y2="130" stroke="#cf7272" stroke-width="1" opacity="0.4" stroke-dasharray="5,3"/>
+  <circle cx="580" cy="140" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="580" y="144" fill="#d4a053" font-size="11" font-family="DM Sans" text-anchor="middle">Hilbert</text>
+  <line x1="552" y1="140" x2="385" y2="140" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="225" r="28" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
+  <text x="580" y="229" fill="#9b72cf" font-size="11" font-family="DM Sans" text-anchor="middle">Noether</text>
+  <line x1="552" y1="215" x2="385" y2="150" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+  <circle cx="350" cy="260" r="28" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="350" y="264" fill="#4ecca3" font-size="11" font-family="DM Sans" text-anchor="middle">Hurwitz</text>
+  <line x1="350" y1="232" x2="350" y2="175" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+  <circle cx="250" cy="40" r="28" fill="#161622" stroke="#c97b4b" stroke-width="1.5"/>
+  <text x="250" y="44" fill="#c97b4b" font-size="11" font-family="DM Sans" text-anchor="middle">Riemann</text>
+  <line x1="268" y1="60" x2="330" y2="112" stroke="#c97b4b" stroke-width="1" opacity="0.5"/>
+  <text x="268" y="56" fill="#6a6a7a" font-size="7" font-family="DM Sans">(inspiration)</text>
+</svg>
+</div>
+<p style="text-align:center;">Klein was the great connector of 19th-century mathematics. His early partnership with Lie, rivalry with Poincare, and mentorship of Hilbert shaped the mathematical landscape for half a century.</p>
+</section>
+
+<section>
+<span class="section-number">09 &mdash; CONTROVERSY</span>
+<h2>The Break with Lie &amp; the Poincare Defeat</h2>
+<div class="two-col">
+<div>
+<p>Klein's two most painful episodes were his <strong class="accent-rose">rupture with Lie</strong> and his <strong class="accent-blue">defeat by Poincare</strong>. Lie publicly accused Klein of taking credit for the transformation group ideas that underlay the Erlangen programme. The accusation was partly justified: Klein was better at synthesis and promotion, while Lie did more of the deep technical work.</p>
+<p>The competition with Poincare over automorphic functions pushed Klein beyond his limits. Poincare's creativity seemed inexhaustible; Klein's breakdown was a recognition that he could not keep pace. But his subsequent career as organizer and expositor may have had more lasting impact.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-purple">The Naming Dispute</h4><p>Poincare named his automorphic functions "Fuchsian" (after Lazarus Fuchs) and "Kleinian" &mdash; but applied "Kleinian" to a different set of functions than Klein studied. Klein was furious at this nomenclature, which he felt was deliberate provocation.</p></div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-green">Academic Politics</h4><p>Klein was a masterful academic politician, sometimes to his detriment. His control of Gottingen's appointments and his influence over journal editorial boards earned him both allies and enemies throughout German mathematics.</p></div>
+<div class="card"><h4 class="accent-amber">Legacy of the Break</h4><p>After Lie's death (1899), Klein was generous in honoring his former friend's contributions. The Lie-Klein relationship shows how mathematical collaboration can be both immensely productive and personally destructive.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">10 &mdash; LEGACY</span>
+<h2>Legacy in Modern Mathematics</h2>
+<div class="card-grid cols-3">
+<div class="card"><h4 class="accent">Geometric Group Theory</h4><p>The Erlangen viewpoint &mdash; understanding spaces through their symmetry groups &mdash; evolved into modern geometric group theory, where groups themselves are studied as geometric objects.</p></div>
+<div class="card"><h4 class="accent-green">Gauge Theory</h4><p>Klein's idea that geometry = invariance under a group is the philosophical ancestor of gauge invariance in physics. Yang-Mills theory defines forces through symmetry groups, exactly in Klein's spirit.</p></div>
+<div class="card"><h4 class="accent-purple">Category Theory</h4><p>The Erlangen programme anticipated category theory: geometry is functorial, with groups acting on spaces via functors. The modern notion of "mathematical structure preserved by morphisms" generalizes Klein's invariance idea.</p></div>
+<div class="card"><h4 class="accent-blue">Modular Forms</h4><p>Klein's work on the modular group and j-invariant is foundational for the theory of modular forms, which connects to the Langlands program, the proof of Fermat's Last Theorem, and string theory.</p></div>
+<div class="card"><h4 class="accent-amber">Math Education</h4><p>Klein's reforms of mathematical education, especially his advocacy for teaching calculus in secondary school and using geometric intuition, continue to influence curriculum design worldwide.</p></div>
+<div class="card"><h4 class="accent-rose">Topology</h4><p>The Klein bottle is a fundamental example in topology, illustrating non-orientability, non-embeddability, and the distinction between abstract manifolds and their realizations in Euclidean space.</p></div>
+</div>
+</section>
+
+<section>
+<span class="section-number">11 &mdash; APPLICATIONS</span>
+<h2>Applications in Science &amp; Engineering</h2>
+<div class="two-col">
+<div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent">Computer Graphics</h4><p>The hierarchy of geometric transformations (Erlangen) is implemented in every graphics pipeline: modeling (affine), viewing (projective), rendering. Understanding which properties are preserved at each stage is pure Klein.</p></div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-green">Crystallography</h4><p>The classification of crystal symmetries uses the group-theoretic framework Klein championed. The 230 space groups are transformation groups in Klein's sense, with crystallographic properties as their invariants.</p></div>
+<div class="card"><h4 class="accent-purple">Quantum Field Theory</h4><p>The classification of elementary particles by representations of the Poincare group (Wigner, 1939) is a direct application of the Erlangen philosophy: particles ARE representations of the symmetry group of spacetime.</p></div>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-amber">Computer Vision</h4><p>Projective geometry (one level of the Erlangen hierarchy) is the mathematics of cameras and perspective. Homography estimation, epipolar geometry, and multi-view reconstruction all use projective invariants.</p></div>
+<div class="card" style="margin-bottom:0.4em;"><h4 class="accent-rose">Geometric Deep Learning</h4><p>The recent revolution of geometric deep learning (equivariant neural networks, graph neural networks) is explicitly based on the Erlangen philosophy: network architectures should respect the symmetry group of the problem.</p></div>
+<div class="card"><h4 class="accent-blue">Aerodynamics</h4><p>Klein's applied mathematics vision at Gottingen directly influenced Prandtl's development of boundary layer theory and the NACA/NASA research tradition, connecting pure geometry to practical engineering.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<span class="section-number">12 &mdash; TIMELINE</span>
+<h2>Life &amp; Works</h2>
+<div class="diagram-container">
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg">
+  <line x1="50" y1="170" x2="750" y2="170" stroke="#2a2a3a" stroke-width="2"/>
+  <circle cx="70" cy="170" r="5" fill="#c97b4b"/><text x="70" y="200" fill="#c97b4b" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1849</text><text x="70" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Born</text>
+  <circle cx="170" cy="170" r="5" fill="#4ecca3"/><text x="170" y="200" fill="#4ecca3" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1868</text><text x="170" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">PhD at 19</text>
+  <circle cx="260" cy="170" r="7" fill="#c97b4b"/><text x="260" y="200" fill="#c97b4b" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1872</text><text x="260" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Erlangen</text><text x="260" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">programme</text>
+  <circle cx="350" cy="170" r="5" fill="#cf7272"/><text x="350" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1882</text><text x="350" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Breakdown;</text><text x="350" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">automorphic fn.</text>
+  <circle cx="430" cy="170" r="5" fill="#9b72cf"/><text x="430" y="200" fill="#9b72cf" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1884</text><text x="430" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Icosahedron</text><text x="430" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">book</text>
+  <circle cx="510" cy="170" r="5" fill="#5b8cd4"/><text x="510" y="200" fill="#5b8cd4" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1886</text><text x="510" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Gottingen</text>
+  <circle cx="620" cy="170" r="5" fill="#d4a053"/><text x="620" y="200" fill="#d4a053" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1895</text><text x="620" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Recruits</text><text x="620" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Hilbert</text>
+  <circle cx="720" cy="170" r="5" fill="#cf7272"/><text x="720" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1925</text><text x="720" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Dies at 76</text>
+  <rect x="510" y="230" width="210" height="6" rx="3" fill="#c97b4b" opacity="0.3"/>
+  <text x="615" y="255" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Gottingen empire (1886&ndash;1925)</text>
+</svg>
+</div>
+</section>
+
+<section>
+<span class="section-number">13 &mdash; READING</span>
+<h2>Recommended Reading</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4 class="accent">Lectures on the Icosahedron</h4><p><strong>Felix Klein (1884 / Dover reprint)</strong> &mdash; Klein's most beautiful mathematical work, showing how the icosahedron connects geometry, algebra, and analysis. A masterpiece of mathematical exposition.</p></div>
+<div class="card"><h4 class="accent-green">Elementary Mathematics from an Advanced Standpoint</h4><p><strong>Felix Klein (1908 / Dover reprint)</strong> &mdash; Klein's influential work on mathematics education, showing how advanced mathematics illuminates elementary topics.</p></div>
+<div class="card"><h4 class="accent-purple">Development of Mathematics in the 19th Century</h4><p><strong>Felix Klein (1926 / Math Sci Press)</strong> &mdash; Klein's magisterial historical survey, providing first-hand perspective on the mathematical developments he witnessed and shaped.</p></div>
+<div class="card"><h4 class="accent-amber">Geometry and the Imagination</h4><p><strong>Hilbert &amp; Cohn-Vossen (1932)</strong> &mdash; Written by Klein's greatest recruit, this book embodies the Gottingen tradition of geometric intuition that Klein championed.</p></div>
+</div>
+</section>
+
+<section>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;">
+<div class="mandala-container">
+<svg viewBox="0 0 200 200">
+  <rect x="40" y="40" width="120" height="120" rx="4" fill="none" stroke="#c97b4b" stroke-width="0.8" opacity="0.2"/>
+  <circle cx="100" cy="100" r="55" fill="none" stroke="#c97b4b" stroke-width="0.8" opacity="0.3"/>
+  <polygon points="100,50 145,125 55,125" fill="none" stroke="#c97b4b" stroke-width="1" opacity="0.4"/>
+  <circle cx="100" cy="100" r="4" fill="#c97b4b"/>
+</svg>
+</div>
+<div class="quote-box" style="max-width:70%;"><p>"Everyone knows what a curve is, until he has studied enough mathematics to become confused through the countless number of possible exceptions."</p><span class="attribution">&mdash; Felix Klein</span></div>
+<div class="separator"></div>
+<p style="text-align:center;color:var(--text-muted);font-size:0.42em;">Geometry is the study of invariants under a group of transformations</p>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

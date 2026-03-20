@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pythagoras — Numbers, Harmony & the Birth of Proof</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #161622;
+    --accent: #d4a053;
+    --accent-amber: #d4a053;
+    --accent-green: #4ecca3;
+    --accent-purple: #9b72cf;
+    --accent-rose: #cf7272;
+    --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3;
+    --text-secondary: #9a9a9a;
+    --text-muted: #6a6a7a;
+    --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Pythagorean pentagram motif -->
+            <polygon points="100,10 123,72 190,72 135,112 155,175 100,140 45,175 65,112 10,72 77,72" fill="none" stroke="#d4a053" stroke-width="1.5" opacity="0.7"/>
+            <polygon points="100,35 115,80 170,80 125,108 140,158 100,130 60,158 75,108 30,80 85,80" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.4"/>
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.3"/>
+            <circle cx="100" cy="100" r="60" fill="none" stroke="#d4a053" stroke-width="0.6" opacity="0.2"/>
+        </svg>
+    </div>
+    <h1>Pythagoras</h1>
+    <p class="subtitle">c. 570 -- 495 BC &nbsp;|&nbsp; Numbers, Harmony & the Birth of Proof</p>
+    <div class="separator"></div>
+    <p style="max-width:60%;margin:0.4em auto;text-align:center;font-size:0.48em;color:var(--text-muted);">The philosopher-mathematician who believed <span class="accent">all is number</span> and founded the first mathematical brotherhood</p>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; BIOGRAPHY</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Born on the island of <strong class="accent">Samos</strong> in the eastern Aegean Sea around 570 BC, Pythagoras grew up in one of the most prosperous Greek trading colonies of the Archaic period.</p>
+            <p>Ancient sources credit him with studying under <strong>Thales of Miletus</strong> and his pupil Anaximander. Thales reportedly encouraged the young Pythagoras to travel to Egypt to deepen his knowledge.</p>
+            <p>He spent years in <strong class="accent-amber">Egypt</strong> studying with the priests, learning geometry and religious rites. After the Persian conquest of Egypt (525 BC), he was reportedly taken to <strong>Babylon</strong>, where he absorbed arithmetic, music theory, and astronomical knowledge.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Samos</h4>
+                <p>Birthplace; a wealthy island ruled by the tyrant Polycrates. Pythagoras left due to political disagreements.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">Egypt</h4>
+                <p>Studied geometry and temple mathematics with Egyptian priests for up to 22 years.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Babylon</h4>
+                <p>Exposure to Babylonian arithmetic, including knowledge of what we now call Pythagorean triples.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 &mdash; BIOGRAPHY</span>
+    <h2>Career & Key Moments</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Around <strong class="accent">530 BC</strong>, Pythagoras settled in Croton, a Greek colony in southern Italy. There he founded the <strong>Pythagorean Brotherhood</strong> -- a secretive philosophical and mathematical community bound by strict rules, communal living, and vows of secrecy.</p>
+            <p>Members were divided into <span class="accent-amber">mathematikoi</span> (learners who studied mathematics and philosophy) and <span class="accent-green">akousmatikoi</span> (listeners who focused on rules and rituals).</p>
+            <p>The school wielded significant political influence in Croton and neighboring cities, which eventually provoked a violent backlash. Around <strong class="accent-rose">509 BC</strong>, anti-Pythagorean uprisings destroyed their meeting places. Pythagoras fled to <strong>Metapontum</strong>, where he died around 495 BC.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">The Brotherhood's Rules</h4>
+                <p>Vegetarianism (debated), communal property, silence for new initiates (5 years), prohibition against eating beans, and secrecy about mathematical discoveries.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-rose">The Attribution Problem</h4>
+                <p>Because discoveries were attributed to the school collectively (or to Pythagoras himself), it is nearly impossible to separate his personal work from that of his followers.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <p style="max-width:80%;margin:0 auto 0.5em;text-align:center;">Pythagoras lived during the intellectual explosion of the <strong class="accent">Greek Archaic Period</strong>, when philosophy, science, and mathematics were emerging from mythological thinking.</p>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Pre-Greek Mathematics</h4>
+            <p>Egypt and Babylon had practical computational knowledge -- algorithms for area, volume, and astronomical prediction -- but lacked the concept of deductive proof.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Milesian Revolution</h4>
+            <p>Thales, Anaximander, and Anaximenes in nearby Miletus began explaining nature through reason rather than myth -- setting the stage for mathematical philosophy.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Magna Graecia</h4>
+            <p>The Greek colonies of southern Italy and Sicily became an intellectual hotbed: Parmenides and Zeno in Elea, Empedocles in Sicily, Pythagoreans in Croton.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Number as Archē</h4>
+            <p>While the Milesians sought a physical element (water, air, apeiron) as the principle of all things, Pythagoras proposed an abstract one: number itself.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Music & Mathematics</h4>
+            <p>The discovery that musical harmony is governed by simple ratios (octave = 2:1, fifth = 3:2) was revolutionary -- it demonstrated that nature obeys mathematical law.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Political Upheaval</h4>
+            <p>The transition from aristocracy to democracy in many Greek cities made secretive elite societies like the Pythagoreans politically suspect.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 5: Pythagorean Theorem with SVG Proof -->
+<section>
+    <span class="section-number">04 &mdash; CORE CONTRIBUTION</span>
+    <h2>The Pythagorean Theorem</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The theorem states: in a right triangle with legs <em>a</em> and <em>b</em> and hypotenuse <em>c</em>,</p>
+            <p style="text-align:center;font-size:0.75em;color:var(--accent);font-family:'Playfair Display',serif;"><em>a</em><sup>2</sup> + <em>b</em><sup>2</sup> = <em>c</em><sup>2</sup></p>
+            <p>While the Babylonians knew specific cases (e.g., the tablet Plimpton 322, c. 1800 BC), the Pythagoreans are credited with the first <strong class="accent">general proof</strong>.</p>
+            <p>The diagram shows a <strong>proof by rearrangement</strong>: the large square has side (<em>a</em> + <em>b</em>). Four identical right triangles are arranged two ways. The remaining area equals <em>c</em><sup>2</sup> in one arrangement and <em>a</em><sup>2</sup> + <em>b</em><sup>2</sup> in the other.</p>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Large square outline -->
+                <rect x="20" y="20" width="360" height="360" fill="none" stroke="#d4a053" stroke-width="2"/>
+                <!-- Four right triangles -->
+                <polygon points="20,20 260,20 20,140" fill="rgba(212,160,83,0.15)" stroke="#d4a053" stroke-width="1.5"/>
+                <polygon points="260,20 380,20 380,260" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1.5"/>
+                <polygon points="380,260 380,380 140,380" fill="rgba(212,160,83,0.15)" stroke="#d4a053" stroke-width="1.5"/>
+                <polygon points="140,380 20,380 20,140" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1.5"/>
+                <!-- Inner square (c^2) -->
+                <polygon points="260,20 380,260 140,380 20,140" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="2"/>
+                <!-- Labels -->
+                <text x="130" y="15" fill="#d4a053" font-family="'Playfair Display',serif" font-size="16" font-style="italic">a</text>
+                <text x="325" y="15" fill="#4ecca3" font-family="'Playfair Display',serif" font-size="16" font-style="italic">b</text>
+                <text x="387" y="130" fill="#d4a053" font-family="'Playfair Display',serif" font-size="16" font-style="italic">a</text>
+                <text x="387" y="330" fill="#4ecca3" font-family="'Playfair Display',serif" font-size="16" font-style="italic">b</text>
+                <text x="270" y="398" fill="#d4a053" font-family="'Playfair Display',serif" font-size="16" font-style="italic">a</text>
+                <text x="70" y="398" fill="#4ecca3" font-family="'Playfair Display',serif" font-size="16" font-style="italic">b</text>
+                <text x="4" y="270" fill="#d4a053" font-family="'Playfair Display',serif" font-size="16" font-style="italic">a</text>
+                <text x="4" y="80" fill="#4ecca3" font-family="'Playfair Display',serif" font-size="16" font-style="italic">b</text>
+                <!-- c label on hypotenuse -->
+                <text x="185" y="185" fill="#9b72cf" font-family="'Playfair Display',serif" font-size="22" font-weight="bold" font-style="italic">c&sup2;</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 6: Pythagorean Theorem Deeper Dive -->
+<section>
+    <span class="section-number">05 &mdash; DEEPER DIVE</span>
+    <h2>The Theorem's Reach</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Pythagorean Triples</h4>
+            <p>Integer solutions to a&sup2; + b&sup2; = c&sup2;. The simplest is (3, 4, 5). All primitive triples can be generated by m&sup2; - n&sup2;, 2mn, m&sup2; + n&sup2; for coprime m &gt; n. Examples: (5,12,13), (8,15,17), (7,24,25).</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Distance Formula</h4>
+            <p>The Pythagorean theorem is the foundation of the Euclidean distance formula: d = &radic;((x&sub2;-x&sub1;)&sup2; + (y&sub2;-y&sub1;)&sup2;). This extends to n dimensions and underlies all of metric geometry.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Over 400 Proofs</h4>
+            <p>Elisha Loomis catalogued 367 proofs in 1927. Notable proofs include those by Euclid (I.47), a 12-year-old Einstein, U.S. President James Garfield, and recent (2023) trigonometric proofs by high school students.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Non-Euclidean Failure</h4>
+            <p>The theorem fails in curved geometry. On a sphere, the sum a&sup2; + b&sup2; &lt; c&sup2; for a right triangle. This failure is fundamental to general relativity and the geometry of spacetime.</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"The Pythagorean theorem is the most important single theorem in the whole of mathematics."</p>
+        <span class="attribution">-- Jacob Bronowski, The Ascent of Man</span>
+    </div>
+</section>
+
+<!-- SLIDE 7: Number Mysticism with SVG -->
+<section>
+    <span class="section-number">06 &mdash; CORE CONTRIBUTION</span>
+    <h2>Number Mysticism & Figurate Numbers</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The Pythagoreans believed that <strong class="accent">numbers are the essence of all things</strong>. They classified numbers by shape, arranging pebbles into geometric patterns:</p>
+            <ul>
+                <li><strong class="accent">Triangular numbers:</strong> 1, 3, 6, 10, 15... (T<sub>n</sub> = n(n+1)/2)</li>
+                <li><strong class="accent-blue">Square numbers:</strong> 1, 4, 9, 16, 25...</li>
+                <li><strong class="accent-green">Oblong numbers:</strong> 2, 6, 12, 20...</li>
+            </ul>
+            <p>The <strong class="accent">Tetractys</strong> (triangular 10) was sacred: it represented the sum 1+2+3+4 = 10 and encoded the musical ratios (4:3, 3:2, 2:1).</p>
+            <p>They also discovered that consecutive odd numbers sum to perfect squares: 1+3 = 4, 1+3+5 = 9, 1+3+5+7 = 16.</p>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 350 400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Tetractys -->
+                <text x="125" y="20" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="13" font-weight="700">THE TETRACTYS</text>
+                <!-- Row 1: 1 dot -->
+                <circle cx="175" cy="50" r="10" fill="#d4a053" opacity="0.9"/>
+                <!-- Row 2: 2 dots -->
+                <circle cx="155" cy="85" r="10" fill="#d4a053" opacity="0.9"/>
+                <circle cx="195" cy="85" r="10" fill="#d4a053" opacity="0.9"/>
+                <!-- Row 3: 3 dots -->
+                <circle cx="135" cy="120" r="10" fill="#d4a053" opacity="0.9"/>
+                <circle cx="175" cy="120" r="10" fill="#d4a053" opacity="0.9"/>
+                <circle cx="215" cy="120" r="10" fill="#d4a053" opacity="0.9"/>
+                <!-- Row 4: 4 dots -->
+                <circle cx="115" cy="155" r="10" fill="#d4a053" opacity="0.9"/>
+                <circle cx="155" cy="155" r="10" fill="#d4a053" opacity="0.9"/>
+                <circle cx="195" cy="155" r="10" fill="#d4a053" opacity="0.9"/>
+                <circle cx="235" cy="155" r="10" fill="#d4a053" opacity="0.9"/>
+                <!-- Labels -->
+                <text x="260" y="55" fill="#9a9a9a" font-family="'JetBrains Mono',monospace" font-size="11">1</text>
+                <text x="260" y="90" fill="#9a9a9a" font-family="'JetBrains Mono',monospace" font-size="11">1+2 = 3</text>
+                <text x="260" y="125" fill="#9a9a9a" font-family="'JetBrains Mono',monospace" font-size="11">1+2+3 = 6</text>
+                <text x="260" y="160" fill="#9a9a9a" font-family="'JetBrains Mono',monospace" font-size="11">1+2+3+4 = 10</text>
+
+                <!-- Square numbers -->
+                <text x="30" y="210" fill="#5b8cd4" font-family="'DM Sans',sans-serif" font-size="13" font-weight="700">SQUARE NUMBERS (GNOMONS)</text>
+                <!-- 4x4 grid with L-shaped gnomons highlighted -->
+                <rect x="30" y="230" width="30" height="30" fill="rgba(212,160,83,0.4)" stroke="#d4a053" stroke-width="1"/>
+                <!-- 2x2 -->
+                <rect x="80" y="230" width="30" height="30" fill="rgba(212,160,83,0.4)" stroke="#d4a053" stroke-width="1"/>
+                <rect x="110" y="230" width="30" height="30" fill="rgba(78,204,163,0.3)" stroke="#4ecca3" stroke-width="1"/>
+                <rect x="80" y="260" width="30" height="30" fill="rgba(78,204,163,0.3)" stroke="#4ecca3" stroke-width="1"/>
+                <rect x="110" y="260" width="30" height="30" fill="rgba(78,204,163,0.3)" stroke="#4ecca3" stroke-width="1"/>
+                <!-- 3x3 -->
+                <rect x="165" y="230" width="25" height="25" fill="rgba(212,160,83,0.4)" stroke="#d4a053" stroke-width="1"/>
+                <rect x="190" y="230" width="25" height="25" fill="rgba(78,204,163,0.3)" stroke="#4ecca3" stroke-width="1"/>
+                <rect x="215" y="230" width="25" height="25" fill="rgba(155,114,207,0.3)" stroke="#9b72cf" stroke-width="1"/>
+                <rect x="165" y="255" width="25" height="25" fill="rgba(78,204,163,0.3)" stroke="#4ecca3" stroke-width="1"/>
+                <rect x="190" y="255" width="25" height="25" fill="rgba(78,204,163,0.3)" stroke="#4ecca3" stroke-width="1"/>
+                <rect x="215" y="255" width="25" height="25" fill="rgba(155,114,207,0.3)" stroke="#9b72cf" stroke-width="1"/>
+                <rect x="165" y="280" width="25" height="25" fill="rgba(155,114,207,0.3)" stroke="#9b72cf" stroke-width="1"/>
+                <rect x="190" y="280" width="25" height="25" fill="rgba(155,114,207,0.3)" stroke="#9b72cf" stroke-width="1"/>
+                <rect x="215" y="280" width="25" height="25" fill="rgba(155,114,207,0.3)" stroke="#9b72cf" stroke-width="1"/>
+                <!-- Labels below -->
+                <text x="35" y="280" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="11">1</text>
+                <text x="95" y="310" fill="#9a9a9a" font-family="'JetBrains Mono',monospace" font-size="11">1+3=4</text>
+                <text x="180" y="325" fill="#9a9a9a" font-family="'JetBrains Mono',monospace" font-size="11">1+3+5=9</text>
+
+                <text x="30" y="370" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="11" font-style="italic">Each gnomon (L-shape) adds the next odd number</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 8: Number Mysticism Deeper Dive -->
+<section>
+    <span class="section-number">07 &mdash; DEEPER DIVE</span>
+    <h2>The Mysticism of Number</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Perfect Numbers</h4>
+            <p>Numbers equal to the sum of their proper divisors: 6 = 1+2+3, 28 = 1+2+4+7+14. The Pythagoreans considered these divine. Euclid later proved that 2^(p-1)(2^p - 1) generates even perfect numbers when 2^p - 1 is prime.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Amicable Numbers</h4>
+            <p>Pairs where each equals the sum of the other's proper divisors: (220, 284). The Pythagoreans knew this pair and considered it a symbol of friendship. The next pair (17296, 18416) was not found until the 9th century by Th&#257;bit ibn Qurra.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Music of the Spheres</h4>
+            <p>From musical ratios, Pythagoras extrapolated that celestial bodies produce harmonious sounds as they move -- the "harmony of the spheres." This idea influenced Kepler, who sought musical ratios in planetary orbits 2000 years later.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Cosmological Numbers</h4>
+            <p>One = point, Two = line, Three = surface, Four = solid. The Tetractys (1+2+3+4=10) was the "source of all things." Pythagoreans swore oaths by it and considered 10 the number of the universe.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 9: Discovery of Irrationals -->
+<section>
+    <span class="section-number">08 &mdash; CORE CONTRIBUTION</span>
+    <h2>The Crisis of the Irrational</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The Pythagorean worldview demanded that <strong class="accent">all quantities be expressible as ratios of whole numbers</strong>. The diagonal of a unit square shattered this belief.</p>
+            <p>If the side is 1, the diagonal is &radic;2. The proof that &radic;2 is irrational (attributed to Hippasus of Metapontum, c. 5th century BC) proceeds by contradiction:</p>
+            <ul>
+                <li>Assume &radic;2 = p/q in lowest terms</li>
+                <li>Then 2q&sup2; = p&sup2;, so p&sup2; is even, so p is even</li>
+                <li>Write p = 2k; then 2q&sup2; = 4k&sup2;, so q&sup2; = 2k&sup2;</li>
+                <li>Thus q is also even -- <strong class="accent-rose">contradiction</strong></li>
+            </ul>
+            <p>Legend holds that <strong>Hippasus was drowned</strong> at sea for revealing this secret, though the story is likely apocryphal. The crisis forced Greek mathematics to shift from arithmetic to geometry as the foundation of magnitude.</p>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
+                <!-- Unit square -->
+                <rect x="50" y="50" width="180" height="180" fill="rgba(212,160,83,0.08)" stroke="#d4a053" stroke-width="2"/>
+                <!-- Diagonal -->
+                <line x1="50" y1="230" x2="230" y2="50" stroke="#cf7272" stroke-width="2.5" stroke-dasharray="6,3"/>
+                <!-- Side labels -->
+                <text x="130" y="250" fill="#d4a053" font-family="'Playfair Display',serif" font-size="16" font-style="italic">1</text>
+                <text x="238" y="145" fill="#d4a053" font-family="'Playfair Display',serif" font-size="16" font-style="italic">1</text>
+                <!-- Diagonal label -->
+                <text x="105" y="125" fill="#cf7272" font-family="'Playfair Display',serif" font-size="18" font-style="italic" transform="rotate(-45,130,130)">&radic;2 &ne; p/q</text>
+                <!-- Right angle marker -->
+                <polyline points="230,215 215,215 215,230" fill="none" stroke="#d4a053" stroke-width="1.5"/>
+                <!-- Question marks representing the crisis -->
+                <text x="80" y="300" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="12" font-style="italic">The diagonal is incommensurable with the side</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 10: The Method -->
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>The Pythagorean Method</h2>
+    <div class="separator"></div>
+    <p style="max-width:80%;margin:0 auto 0.5em;text-align:center;">The Pythagoreans pioneered a distinctive approach that combined <strong class="accent">empirical observation</strong> with <strong class="accent-purple">abstract reasoning</strong>.</p>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Observe</h4>
+            <p>Discover patterns in nature, music, geometry</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-amber">Abstract</h4>
+            <p>Express patterns as numerical relationships</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-green">Generalize</h4>
+            <p>Seek universal laws governing all instances</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-purple">Prove</h4>
+            <p>Establish truth through deductive argument</p>
+        </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.5em;">
+        <div class="card">
+            <h4 class="accent">From Hammers to Harmony</h4>
+            <p>According to legend, Pythagoras heard consonant and dissonant sounds from a blacksmith's hammers and found that the pleasing intervals corresponded to simple weight ratios: 12:8:6 for octave, fifth, and fourth. He then verified this with a monochord.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Geometric Arithmetic</h4>
+            <p>By arranging pebbles (psephoi) into shapes, the Pythagoreans created a visual, tangible mathematics. This method of "proving by display" preceded formal axiomatic proof but planted its seeds.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 11: Connections & Influence -->
+<section>
+    <span class="section-number">10 &mdash; CONNECTIONS</span>
+    <h2>Connections & Influence</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg">
+            <!-- Central node -->
+            <circle cx="400" cy="190" r="45" fill="rgba(212,160,83,0.15)" stroke="#d4a053" stroke-width="2"/>
+            <text x="400" y="185" text-anchor="middle" fill="#d4a053" font-family="'Playfair Display',serif" font-size="14" font-weight="700">Pythagoras</text>
+            <text x="400" y="202" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="9">c. 570-495 BC</text>
+            <!-- Teachers -->
+            <line x1="250" y1="80" x2="360" y2="165" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+            <circle cx="210" cy="60" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="210" y="57" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Thales</text>
+            <text x="210" y="72" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Teacher</text>
+            <line x1="150" y1="155" x2="355" y2="185" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+            <circle cx="110" cy="150" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="110" y="147" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Anaximander</text>
+            <text x="110" y="162" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Teacher</text>
+            <!-- Students/Followers -->
+            <line x1="445" y1="170" x2="560" y2="70" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+            <circle cx="600" cy="55" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="600" y="52" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Philolaus</text>
+            <text x="600" y="67" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Cosmology</text>
+            <line x1="445" y1="190" x2="580" y2="155" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+            <circle cx="620" cy="150" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="620" y="147" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Archytas</text>
+            <text x="620" y="162" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Doubling cube</text>
+            <line x1="430" y1="225" x2="560" y2="260" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+            <circle cx="600" cy="270" r="32" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1.5"/>
+            <text x="600" y="267" text-anchor="middle" fill="#9b72cf" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Plato</text>
+            <text x="600" y="282" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Philosophy</text>
+            <!-- Hippasus -->
+            <line x1="370" y1="230" x2="300" y2="310" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+            <circle cx="275" cy="330" r="32" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="275" y="327" text-anchor="middle" fill="#cf7272" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Hippasus</text>
+            <text x="275" y="342" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Irrationals</text>
+            <!-- Later influence -->
+            <line x1="440" y1="210" x2="560" y2="350" stroke="#d4a053" stroke-width="1" opacity="0.3" stroke-dasharray="4,3"/>
+            <circle cx="590" cy="360" r="28" fill="rgba(212,160,83,0.08)" stroke="#d4a053" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="590" y="357" text-anchor="middle" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Kepler</text>
+            <text x="590" y="372" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">2000 yrs later</text>
+        </svg>
+    </div>
+</section>
+
+<!-- SLIDE 12: Rivalry & Controversy -->
+<section>
+    <span class="section-number">11 &mdash; CONTROVERSY</span>
+    <h2>Secrecy, Betrayal & the Irrational Crisis</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The Pythagorean Brotherhood was bound by <strong class="accent-rose">strict secrecy</strong>. Mathematical discoveries were communal property, never to be shared with outsiders. This created a powder keg.</p>
+            <p><strong class="accent">Hippasus of Metapontum</strong> is the central figure of the crisis. According to various accounts, he either:</p>
+            <ul>
+                <li>Proved &radic;2 is irrational and made it public</li>
+                <li>Constructed a dodecahedron and claimed credit</li>
+                <li>Revealed Pythagorean secrets to non-initiates</li>
+            </ul>
+            <p>The traditional story holds he was <strong class="accent-rose">set adrift at sea</strong> (or drowned by the gods) as punishment. While likely legendary, the story captures a real intellectual crisis: the discovery of incommensurability undermined the Pythagorean metaphysics of integer ratios.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-rose">Political Persecution</h4>
+                <p>The Pythagorean political influence in Croton led to anti-Pythagorean revolts led by Cylon. Meeting houses were burned, members killed. The surviving Pythagoreans scattered across the Greek world.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">Attribution Wars</h4>
+                <p>How much did Pythagoras himself discover? The theorem was known to Babylonians. The musical ratios may have been discovered collectively. Later Pythagoreans attributed everything to the master.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Beans & Taboos</h4>
+                <p>The prohibition against eating beans -- whether dietary, symbolic, or related to their use in voting -- became fodder for ridicule by later writers, obscuring the school's genuine mathematical achievements.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 13: Legacy in Modern Mathematics -->
+<section>
+    <span class="section-number">12 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Number Theory</h4>
+            <p>Perfect numbers, amicable numbers, figurate numbers, and Pythagorean triples remain active research areas. Fermat's Last Theorem -- that a^n + b^n = c^n has no integer solutions for n &gt; 2 -- directly generalizes the Pythagorean equation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Mathematical Proof</h4>
+            <p>The Pythagorean insistence on demonstration over mere calculation planted the seed of the deductive method that flowered in Euclid's Elements and remains the bedrock of all mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Irrational Numbers</h4>
+            <p>The discovery of irrationals led eventually to Eudoxus' theory of proportions, Dedekind cuts, and the rigorous construction of the real number line -- completing a journey begun by Pythagorean crisis.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Metric Spaces</h4>
+            <p>The Pythagorean theorem defines the Euclidean metric. Generalizing to other metrics (Manhattan, Chebyshev, Minkowski) is foundational to topology, functional analysis, and machine learning.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Mathematical Music Theory</h4>
+            <p>The connection between mathematics and music -- ratios, frequencies, wave interference -- continues in Fourier analysis, digital signal processing, and computational musicology.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Mathematical Philosophy</h4>
+            <p>The idea that the universe is fundamentally mathematical -- from Plato through Galileo to Wigner's "unreasonable effectiveness of mathematics" -- traces directly to Pythagorean metaphysics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 14: Applications in Science & Engineering -->
+<section>
+    <span class="section-number">13 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science & Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Navigation & GPS</h4>
+            <p>Every GPS calculation uses the Pythagorean theorem (extended to 3D) to compute distances between satellites and receivers. The theorem underpins all surveying, cartography, and triangulation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Signal Processing</h4>
+            <p>The Pythagorean relationship between sine and cosine (sin&sup2; + cos&sup2; = 1) is fundamental to Fourier analysis, which decomposes signals into frequency components -- enabling everything from MP3s to MRIs.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Computer Graphics</h4>
+            <p>Distance calculations, collision detection, vector normalization, and lighting calculations in every 3D game and CAD system rely continuously on the Pythagorean theorem.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Structural Engineering</h4>
+            <p>The 3-4-5 triangle is still used by builders to verify right angles. Load calculations, truss design, and structural analysis use Pythagorean relationships throughout.</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"The laws of nature are but the mathematical thoughts of God."</p>
+        <span class="attribution">-- Attributed to Euclid, echoing Pythagorean philosophy</span>
+    </div>
+</section>
+
+<!-- SLIDE 15: Timeline -->
+<section>
+    <span class="section-number">14 &mdash; TIMELINE</span>
+    <h2>Key Events</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg">
+            <!-- Timeline line -->
+            <line x1="50" y1="170" x2="850" y2="170" stroke="#2a2a3a" stroke-width="2"/>
+            <!-- Events -->
+            <circle cx="100" cy="170" r="6" fill="#d4a053"/>
+            <text x="100" y="155" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="11">~570 BC</text>
+            <text x="100" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Born on</text>
+            <text x="100" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">Samos</text>
+
+            <circle cx="230" cy="170" r="6" fill="#5b8cd4"/>
+            <text x="230" y="155" text-anchor="middle" fill="#5b8cd4" font-family="'JetBrains Mono',monospace" font-size="11">~550 BC</text>
+            <text x="230" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Studies in</text>
+            <text x="230" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">Egypt</text>
+
+            <circle cx="360" cy="170" r="6" fill="#9b72cf"/>
+            <text x="360" y="155" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono',monospace" font-size="11">~535 BC</text>
+            <text x="360" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Captive in</text>
+            <text x="360" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">Babylon</text>
+
+            <circle cx="490" cy="170" r="8" fill="#d4a053"/>
+            <text x="490" y="155" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="11">~530 BC</text>
+            <text x="490" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Founds School</text>
+            <text x="490" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">in Croton</text>
+
+            <circle cx="620" cy="170" r="6" fill="#4ecca3"/>
+            <text x="620" y="155" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono',monospace" font-size="11">~520 BC</text>
+            <text x="620" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Musical ratios</text>
+            <text x="620" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">& theorem</text>
+
+            <circle cx="730" cy="170" r="6" fill="#cf7272"/>
+            <text x="730" y="155" text-anchor="middle" fill="#cf7272" font-family="'JetBrains Mono',monospace" font-size="11">~509 BC</text>
+            <text x="730" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Anti-Pythagorean</text>
+            <text x="730" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">revolt</text>
+
+            <circle cx="830" cy="170" r="6" fill="#6a6a7a"/>
+            <text x="830" y="155" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono',monospace" font-size="11">~495 BC</text>
+            <text x="830" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Dies at</text>
+            <text x="830" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">Metapontum</text>
+        </svg>
+    </div>
+    <div style="max-width:80%;margin:0.3em auto;">
+        <div class="timeline-item">
+            <span class="year">~5th C</span>
+            <div class="event"><strong>Hippasus discovers irrationals</strong>The crisis of incommensurability shakes Pythagorean foundations and reshapes Greek mathematics.</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">~4th C</span>
+            <div class="event"><strong>Archytas continues the tradition</strong>As the last major Pythagorean, Archytas integrates the school's ideas into mainstream Greek thought and influences Plato.</div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 16: Recommended Reading -->
+<section>
+    <span class="section-number">15 &mdash; READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Pythagorean Theorem</h4>
+            <p><strong>Eli Maor</strong> (2007). A 4000-year history tracing the theorem from Babylon through modern mathematics, with proofs, anecdotes, and applications.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Pythagoras: His Life, Teaching, and Influence</h4>
+            <p><strong>Christoph Riedweg</strong> (2005). The definitive modern scholarly biography, carefully separating legend from evidence.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">A History of Greek Mathematics, Vol. I</h4>
+            <p><strong>Thomas Heath</strong> (1921). The classic reference, with detailed treatment of Pythagorean mathematics, proofs, and their context within Greek thought.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">The Music of Pythagoras</h4>
+            <p><strong>Kitty Ferguson</strong> (2008). How the Pythagorean idea that the universe follows mathematical patterns shaped science from antiquity to string theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Early Greek Philosophy</h4>
+            <p><strong>Jonathan Barnes</strong> (1987). Places Pythagoras in context with the other Pre-Socratics, examining the philosophical underpinnings of early Greek mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Mathematics in Ancient Iraq</h4>
+            <p><strong>Eleanor Robson</strong> (2008). Essential context on Babylonian mathematics, including Plimpton 322 and the pre-Pythagorean knowledge of the theorem.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 17: Closing Quote -->
+<section>
+    <div style="margin-top:2em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="100,10 123,72 190,72 135,112 155,175 100,140 45,175 65,112 10,72 77,72" fill="none" stroke="#d4a053" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="100" cy="100" r="85" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.25"/>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%;">
+        <p>"Number is the ruler of forms and ideas, and the cause of gods and daemons."</p>
+        <span class="attribution">-- Pythagoras, as recorded by Iamblichus</span>
+    </div>
+    <div class="separator" style="margin:1em auto;"></div>
+    <p style="text-align:center;font-size:0.48em;color:var(--text-muted);margin-top:0.5em;">All is number. The harmony of the cosmos awaits those who listen.</p>
+    <p style="text-align:center;font-size:0.38em;color:var(--text-muted);margin-top:1em;">Pythagoras &middot; c. 570--495 BC &middot; Samos &middot; Croton &middot; Metapontum</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });
+</script>
+<script>
+(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();
+</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

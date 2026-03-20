@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eudoxus of Cnidus — Exhaustion, Proportion & the Cosmos</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #161622;
+    --accent: #3ec9b0;
+    --accent-amber: #d4a053;
+    --accent-green: #4ecca3;
+    --accent-purple: #9b72cf;
+    --accent-rose: #cf7272;
+    --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3;
+    --text-secondary: #9a9a9a;
+    --text-muted: #6a6a7a;
+    --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Concentric circles representing method of exhaustion -->
+            <circle cx="100" cy="100" r="85" fill="none" stroke="#3ec9b0" stroke-width="1" opacity="0.3"/>
+            <polygon points="100,18 168,55 168,145 100,182 32,145 32,55" fill="none" stroke="#3ec9b0" stroke-width="1" opacity="0.5"/>
+            <polygon points="100,30 155,60 155,140 100,170 45,140 45,60" fill="none" stroke="#3ec9b0" stroke-width="0.8" opacity="0.4"/>
+            <circle cx="100" cy="100" r="58" fill="none" stroke="#3ec9b0" stroke-width="0.8" opacity="0.6"/>
+            <polygon points="100,48 138,72 138,128 100,152 62,128 62,72" fill="none" stroke="#3ec9b0" stroke-width="0.6" opacity="0.5"/>
+        </svg>
+    </div>
+    <h1>Eudoxus of Cnidus</h1>
+    <p class="subtitle">c. 408 -- 355 BC &nbsp;|&nbsp; Exhaustion, Proportion & the Cosmos</p>
+    <div class="separator"></div>
+    <p style="max-width:60%;margin:0.4em auto;text-align:center;font-size:0.48em;color:var(--text-muted);">The mathematician who <span class="accent">tamed the infinite</span>, saved Greek geometry from the irrational crisis, and built the first scientific model of the heavens</p>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; BIOGRAPHY</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Eudoxus was born around <strong class="accent">408 BC</strong> in <strong>Cnidus</strong>, a prosperous Greek city on the coast of Asia Minor (modern Turkey), renowned for its medical school and astronomical observatory.</p>
+            <p>Despite coming from <strong class="accent-amber">modest means</strong>, his brilliance was recognized early. He studied geometry with <strong>Archytas of Tarentum</strong>, the Pythagorean mathematician who had solved the problem of doubling the cube.</p>
+            <p>Around age 23, Eudoxus traveled to <strong class="accent-purple">Athens</strong> to study at Plato's Academy. He was so poor that he lived in the Piraeus (the port) and walked the 10 km to the Academy daily. He remained there for several months, absorbing philosophy and mathematics.</p>
+            <p>He then traveled to <strong>Egypt</strong>, where he studied astronomy with the priests at Heliopolis for over a year, observing and cataloguing stars.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">Cnidus</h4>
+                <p>A Dorian colony with a famous temple of Aphrodite and a distinguished school of medicine associated with Hippocrates' followers. Its observatory was among the finest in the Greek world.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-amber">Archytas of Tarentum</h4>
+                <p>A Pythagorean who applied geometry to mechanics and music. His influence on Eudoxus connected Pythagorean number theory with the new geometric methods.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Plato's Academy</h4>
+                <p>The inscription "Let no one ignorant of geometry enter" reflected Plato's belief that mathematics was the path to philosophical truth. Eudoxus became the Academy's greatest mathematician.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 &mdash; BIOGRAPHY</span>
+    <h2>Career & Key Moments</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>After Egypt, Eudoxus founded his own school in <strong class="accent">Cyzicus</strong> (on the Sea of Marmara), attracting many students. His reputation grew so great that he eventually returned to Athens with his followers, becoming a <strong>leading figure at the Academy</strong>.</p>
+            <p>His relationship with Plato was complex. They admired each other's intellect but disagreed on fundamentals: Eudoxus rejected Plato's Theory of Forms, arguing that abstract Forms cannot explain the properties of physical things.</p>
+            <p>In mathematics, Eudoxus produced two revolutionary contributions that shaped all subsequent Greek geometry:</p>
+            <ul>
+                <li>The <strong class="accent">theory of proportions</strong> (Euclid's Book V)</li>
+                <li>The <strong class="accent-green">method of exhaustion</strong> (Euclid's Book XII)</li>
+            </ul>
+            <p>He eventually returned to Cnidus, where he served as a <strong>lawgiver</strong> and continued astronomical observations until his death around <strong>355 BC</strong>.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-green">A Universal Intellect</h4>
+                <p>Beyond mathematics, Eudoxus made major contributions to astronomy, geography, medicine, and philosophy. Ancient sources describe him as one of the most universally accomplished scholars of antiquity.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-rose">The Lost Works</h4>
+                <p>None of Eudoxus' writings survive. We know his work through Euclid (who incorporated it into the Elements), Archimedes (who refined it), and later commentators like Simplicius and Proclus.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-blue">Astronomical Observer</h4>
+                <p>Eudoxus built an observatory in Cnidus and wrote two works on the constellations: Phaenomena and Enoptron (Mirror). Aratus later versified the Phaenomena into a famous poem.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <p style="max-width:80%;margin:0 auto 0.5em;text-align:center;">Eudoxus worked during the golden age of Greek mathematics, bridging the <strong class="accent">crisis of the irrationals</strong> and the <strong class="accent-blue">systematic rigor of Euclid</strong>.</p>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent-rose">The Irrational Crisis</h4>
+            <p>The Pythagorean discovery that &radic;2 is irrational shattered the assumption that all magnitudes are commensurable. Proofs relying on ratios of whole numbers became suspect. Mathematics needed a new foundation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent">Eudoxus' Solution</h4>
+            <p>His theory of proportions handled both rational and irrational ratios with equal rigor. It was so powerful that Dedekind explicitly modeled his construction of real numbers (1872) on Eudoxus' approach.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Zeno's Challenge</h4>
+            <p>Zeno's paradoxes had shown the dangers of reasoning about the infinite. The method of exhaustion was partly a response: it used the infinite implicitly, through reductio ad absurdum, without ever taking an infinite limit.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Plato's Academy</h4>
+            <p>The Academy fostered pure mathematics as a philosophical pursuit. Plato's demand for "saving the phenomena" (explaining celestial motions using only uniform circular motion) directly motivated Eudoxus' planetary model.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Classical Athens</h4>
+            <p>The 4th century BC saw Athens as the intellectual center of the Greek world, despite its political decline after the Peloponnesian War. The Academy, Lyceum, and other schools attracted scholars from across the Mediterranean.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Pre-Euclidean Geometry</h4>
+            <p>Before Euclid's Elements (c. 300 BC), mathematical knowledge was scattered across various schools. Eudoxus provided the theoretical foundations that Euclid later systematized into Books V and XII.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 5: Method of Exhaustion with SVG -->
+<section>
+    <span class="section-number">04 &mdash; CORE CONTRIBUTION</span>
+    <h2>The Method of Exhaustion</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>To find the area of a circle, Eudoxus inscribed regular polygons with increasing numbers of sides. Each polygon <strong class="accent">exhausts</strong> more of the circle's area.</p>
+            <p>The key insight: at each step, the inscribed polygon captures <strong>more than half</strong> the remaining difference between itself and the circle. Therefore the remaining gap can be made <em>smaller than any given quantity</em>.</p>
+            <p>The proof proceeds by <strong class="accent-rose">double reductio</strong>:</p>
+            <ul>
+                <li>Assume the circle's area is <strong>greater</strong> than the claimed value &rarr; contradiction</li>
+                <li>Assume it is <strong>less</strong> &rarr; contradiction</li>
+                <li>Therefore it equals the claimed value</li>
+            </ul>
+            <p>Result: the areas of two circles are in the ratio of the <strong class="accent-green">squares of their diameters</strong>. This is Euclid XII.2.</p>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 360 400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Circle -->
+                <circle cx="180" cy="100" r="80" fill="rgba(62,201,176,0.08)" stroke="#3ec9b0" stroke-width="2"/>
+                <!-- Inscribed square (4 sides) -->
+                <polygon points="180,20 260,100 180,180 100,100" fill="rgba(62,201,176,0.12)" stroke="#3ec9b0" stroke-width="1.5" opacity="0.5"/>
+                <text x="305" y="105" fill="#6a6a7a" font-family="'JetBrains Mono',monospace" font-size="10">n=4</text>
+
+                <!-- Circle 2 -->
+                <circle cx="180" cy="280" r="80" fill="rgba(62,201,176,0.08)" stroke="#3ec9b0" stroke-width="2"/>
+                <!-- Inscribed octagon (8 sides) -->
+                <polygon points="180,200 211,207 240,235 247,266 240,297 211,325 180,332 149,325 120,297 113,266 120,235 149,207"
+                    fill="rgba(62,201,176,0.15)" stroke="#d4a053" stroke-width="1.5"/>
+                <text x="305" y="285" fill="#6a6a7a" font-family="'JetBrains Mono',monospace" font-size="10">n=8</text>
+
+                <!-- Annotations -->
+                <text x="180" y="105" text-anchor="middle" fill="#3ec9b0" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">gap</text>
+                <text x="180" y="282" text-anchor="middle" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">smaller gap</text>
+
+                <!-- Arrow -->
+                <line x1="180" y1="185" x2="180" y2="195" stroke="#9a9a9a" stroke-width="1"/>
+                <polygon points="176,194 180,202 184,194" fill="#9a9a9a"/>
+
+                <!-- Caption -->
+                <text x="180" y="380" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="11">Each doubling of sides removes &gt; half the gap</text>
+                <text x="180" y="396" text-anchor="middle" fill="#3ec9b0" font-family="'JetBrains Mono',monospace" font-size="10">A(circle) = &pi;r&sup2;</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 6: Exhaustion Deeper Dive -->
+<section>
+    <span class="section-number">05 &mdash; DEEPER DIVE</span>
+    <h2>Exhaustion in Detail</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Archimedean Axiom</h4>
+            <p>Eudoxus formulated the principle (later named for Archimedes): given any two magnitudes, a sufficient multiple of the smaller exceeds the larger. This excludes infinitesimals and is the foundation of the exhaustion method.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Results Proved</h4>
+            <p>Using exhaustion, Eudoxus proved: the volume of a cone is 1/3 the cylinder with the same base and height; the volume of a pyramid is 1/3 the prism; areas of circles are as squares of diameters.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Why Not Calculus?</h4>
+            <p>The method of exhaustion avoids actual limits. Each proof is a finite reductio. This rigorous but laborious approach meant each result required a custom proof -- there was no general integration technique.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Dedekind's Tribute</h4>
+            <p>In 1872, Dedekind wrote that his construction of real numbers via "cuts" was directly inspired by Eudoxus: "I find the origin of the notion of irrational number in Eudoxus' theory (Euclid V, Def. 5)."</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"The method of exhaustion is really integration in thin disguise."</p>
+        <span class="attribution">-- Carl Boyer, A History of Mathematics</span>
+    </div>
+</section>
+
+<!-- SLIDE 7: Theory of Proportions with SVG -->
+<section>
+    <span class="section-number">06 &mdash; CORE CONTRIBUTION</span>
+    <h2>Theory of Proportions</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Before Eudoxus, a "ratio" required commensurable magnitudes (a common measuring unit). The discovery of irrationals left ratios like <em>diagonal : side</em> = &radic;2 : 1 without rigorous meaning.</p>
+            <p><strong class="accent">Eudoxus' Definition</strong> (Euclid V, Def. 5): Magnitudes <em>a</em>, <em>b</em> are in the same ratio as <em>c</em>, <em>d</em> if and only if, for <em>all</em> positive integers <em>m</em> and <em>n</em>:</p>
+            <ul>
+                <li>If <em>ma</em> &gt; <em>nb</em>, then <em>mc</em> &gt; <em>nd</em></li>
+                <li>If <em>ma</em> = <em>nb</em>, then <em>mc</em> = <em>nd</em></li>
+                <li>If <em>ma</em> &lt; <em>nb</em>, then <em>mc</em> &lt; <em>nd</em></li>
+            </ul>
+            <p>This definition works for <strong>all</strong> magnitudes -- rational or irrational. It is essentially a <strong class="accent-green">Dedekind cut</strong> avant la lettre: two ratios are equal if they partition the rationals the same way.</p>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 360 350" xmlns="http://www.w3.org/2000/svg">
+                <text x="180" y="20" text-anchor="middle" fill="#3ec9b0" font-family="'DM Sans',sans-serif" font-size="13" font-weight="700">Testing a:b = c:d</text>
+                <!-- Number line for rationals n/m -->
+                <line x1="30" y1="70" x2="330" y2="70" stroke="#2a2a3a" stroke-width="1.5"/>
+                <text x="180" y="55" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="10">Rational numbers n/m</text>
+                <!-- Tick marks -->
+                <line x1="60" y1="65" x2="60" y2="75" stroke="#6a6a7a" stroke-width="1"/>
+                <text x="60" y="88" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono',monospace" font-size="8">1/3</text>
+                <line x1="120" y1="65" x2="120" y2="75" stroke="#6a6a7a" stroke-width="1"/>
+                <text x="120" y="88" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono',monospace" font-size="8">1/2</text>
+                <line x1="180" y1="65" x2="180" y2="75" stroke="#6a6a7a" stroke-width="1"/>
+                <text x="180" y="88" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono',monospace" font-size="8">1/1</text>
+                <line x1="240" y1="65" x2="240" y2="75" stroke="#6a6a7a" stroke-width="1"/>
+                <text x="240" y="88" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono',monospace" font-size="8">3/2</text>
+                <line x1="300" y1="65" x2="300" y2="75" stroke="#6a6a7a" stroke-width="1"/>
+                <text x="300" y="88" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono',monospace" font-size="8">2/1</text>
+
+                <!-- Ratio a:b cuts the line -->
+                <line x1="200" y1="50" x2="200" y2="90" stroke="#3ec9b0" stroke-width="2"/>
+                <text x="200" y="105" text-anchor="middle" fill="#3ec9b0" font-family="'Playfair Display',serif" font-size="12" font-style="italic">a/b</text>
+
+                <!-- Left region -->
+                <rect x="30" y="62" width="170" height="16" fill="rgba(207,114,114,0.1)" rx="2"/>
+                <text x="100" y="130" text-anchor="middle" fill="#cf7272" font-family="'DM Sans',sans-serif" font-size="10">ma &lt; nb</text>
+                <!-- Right region -->
+                <rect x="200" y="62" width="130" height="16" fill="rgba(78,204,163,0.1)" rx="2"/>
+                <text x="265" y="130" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans',sans-serif" font-size="10">ma &gt; nb</text>
+
+                <!-- Separator -->
+                <line x1="30" y1="155" x2="330" y2="155" stroke="#2a2a3a" stroke-width="0.5"/>
+
+                <!-- Same for c:d -->
+                <text x="180" y="175" text-anchor="middle" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="12" font-weight="700">If c:d makes the SAME partition...</text>
+
+                <line x1="30" y1="210" x2="330" y2="210" stroke="#2a2a3a" stroke-width="1.5"/>
+                <line x1="200" y1="195" x2="200" y2="225" stroke="#d4a053" stroke-width="2"/>
+                <text x="200" y="242" text-anchor="middle" fill="#d4a053" font-family="'Playfair Display',serif" font-size="12" font-style="italic">c/d</text>
+                <rect x="30" y="202" width="170" height="16" fill="rgba(207,114,114,0.1)" rx="2"/>
+                <rect x="200" y="202" width="130" height="16" fill="rgba(78,204,163,0.1)" rx="2"/>
+
+                <!-- Conclusion -->
+                <text x="180" y="280" text-anchor="middle" fill="#e8e6e3" font-family="'Playfair Display',serif" font-size="16" font-weight="700">...then a : b = c : d</text>
+                <text x="180" y="310" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="11" font-style="italic">Works for all magnitudes -- rational or irrational</text>
+                <text x="180" y="335" text-anchor="middle" fill="#9b72cf" font-family="'DM Sans',sans-serif" font-size="10">Anticipates Dedekind cuts by 2200 years</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 8: Proportions Deeper Dive -->
+<section>
+    <span class="section-number">07 &mdash; DEEPER DIVE</span>
+    <h2>Proportions & the Real Numbers</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Dedekind Connection</h4>
+            <p>A Dedekind cut partitions the rationals into two sets: those less than an irrational number and those greater. Eudoxus' definition identifies a ratio with exactly such a partition. The parallel is exact and acknowledged by Dedekind himself.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Completeness of Ratios</h4>
+            <p>Eudoxus' definition implies that ratios of magnitudes form a complete ordered field -- what we now call the real numbers. He could not have stated this explicitly, but his definition is logically equivalent.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Solving the Crisis</h4>
+            <p>After Hippasus revealed &radic;2's irrationality, Greek geometry was in crisis: the Pythagorean theory of proportion failed for incommensurables. Eudoxus restored rigor by creating a proportion theory that works universally.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Impact on Euclid</h4>
+            <p>Euclid's Elements Book V presents Eudoxus' theory virtually unchanged. It is considered the most sophisticated and abstract book of the Elements -- closer in spirit to 19th-century analysis than to typical Greek geometry.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 9: Planetary Model -->
+<section>
+    <span class="section-number">08 &mdash; CORE CONTRIBUTION</span>
+    <h2>The Homocentric Spheres</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Plato challenged astronomers to "save the phenomena" -- explain the irregular motions of the planets using only <strong class="accent">uniform circular motion</strong>. Eudoxus answered with the first mathematical model of the cosmos.</p>
+            <p>Each planet was carried by a system of <strong class="accent-amber">nested concentric spheres</strong>, each rotating uniformly about a different axis:</p>
+            <ul>
+                <li><strong>Sun:</strong> 3 spheres (daily rotation, annual motion, solstices)</li>
+                <li><strong>Moon:</strong> 3 spheres (daily, monthly, nodal regression)</li>
+                <li><strong>Each planet:</strong> 4 spheres (daily, zodiacal, retrograde motion)</li>
+                <li><strong>Stars:</strong> 1 sphere</li>
+            </ul>
+            <p>Total: <strong class="accent-green">27 spheres</strong>. The combined rotation of the inner two spheres for each planet produces a figure-eight curve called the <strong>hippopede</strong>, which qualitatively reproduces retrograde motion.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent">The Hippopede</h4>
+                <p>Two spheres rotating at equal speeds about inclined axes produce a figure-eight on the celestial sphere. This elegant curve was the first mathematical explanation of planetary retrograde motion -- when planets appear to move backward.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-rose">Limitations</h4>
+                <p>The model could not account for varying brightness (distance changes) or accurately predict planetary positions. Callippus added 7 more spheres; Aristotle added "unwinding" spheres, reaching 55 total.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-blue">Legacy</h4>
+                <p>Despite its inaccuracies, the model established the principle that celestial phenomena should be explained by mathematical models -- the foundation of mathematical astronomy through Ptolemy, Copernicus, and Kepler.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 10: The Method -->
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>Eudoxus' Mathematical Method</h2>
+    <div class="separator"></div>
+    <p style="max-width:80%;margin:0 auto 0.5em;text-align:center;">Eudoxus pioneered a method that avoids the infinite directly but harnesses it through <strong class="accent">rigorous finite reasoning</strong>.</p>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Bound</h4>
+            <p>Inscribe & circumscribe known shapes</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-amber">Squeeze</h4>
+            <p>Show gap shrinks by &gt; half each step</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-rose">Assume</h4>
+            <p>Suppose answer differs from claim</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-green">Contradict</h4>
+            <p>Find a polygon violating the assumption</p>
+        </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.5em;">
+        <div class="card">
+            <h4 class="accent-blue">Avoiding the Infinite</h4>
+            <p>The genius of Eudoxus is that no actual limit is taken. The proof works entirely with finite polygons. The infinite process is implicit, hidden inside the double reductio. This satisfied Greek philosophical scruples about the actual infinite (after Zeno).</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">The Cost of Rigor</h4>
+            <p>Each new result required a complete new exhaustion proof. There was no general method like integration. It took Archimedes' genius to push this technique further, and 2000 years before calculus provided the general framework.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 11: Connections & Influence -->
+<section>
+    <span class="section-number">10 &mdash; CONNECTIONS</span>
+    <h2>Connections & Influence</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 800 370" xmlns="http://www.w3.org/2000/svg">
+            <!-- Central node -->
+            <circle cx="400" cy="185" r="45" fill="rgba(62,201,176,0.15)" stroke="#3ec9b0" stroke-width="2"/>
+            <text x="400" y="180" text-anchor="middle" fill="#3ec9b0" font-family="'Playfair Display',serif" font-size="13" font-weight="700">Eudoxus</text>
+            <text x="400" y="197" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="9">c. 408-355 BC</text>
+            <!-- Teachers -->
+            <line x1="290" y1="80" x2="365" y2="155" stroke="#d4a053" stroke-width="1.2" opacity="0.5"/>
+            <circle cx="250" cy="55" r="35" fill="rgba(212,160,83,0.1)" stroke="#d4a053" stroke-width="1.5"/>
+            <text x="250" y="52" text-anchor="middle" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Archytas</text>
+            <text x="250" y="67" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Teacher</text>
+
+            <line x1="160" y1="160" x2="355" y2="178" stroke="#9b72cf" stroke-width="1.2" opacity="0.5"/>
+            <circle cx="120" cy="155" r="32" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1.5"/>
+            <text x="120" y="152" text-anchor="middle" fill="#9b72cf" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Plato</text>
+            <text x="120" y="167" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Colleague &amp; rival</text>
+
+            <!-- Successors -->
+            <line x1="445" y1="170" x2="570" y2="75" stroke="#5b8cd4" stroke-width="1.2" opacity="0.5"/>
+            <circle cx="610" cy="55" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="610" y="52" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Euclid</text>
+            <text x="610" y="67" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Books V &amp; XII</text>
+
+            <line x1="445" y1="195" x2="580" y2="170" stroke="#4ecca3" stroke-width="1.2" opacity="0.5"/>
+            <circle cx="620" cy="165" r="35" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="620" y="162" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Archimedes</text>
+            <text x="620" y="177" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Extends exhaustion</text>
+
+            <line x1="425" y1="225" x2="520" y2="290" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+            <circle cx="550" cy="310" r="32" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="550" y="307" text-anchor="middle" fill="#cf7272" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Callippus</text>
+            <text x="550" y="322" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Refines spheres</text>
+
+            <line x1="375" y1="225" x2="280" y2="300" stroke="#d4a053" stroke-width="1" opacity="0.3" stroke-dasharray="4,3"/>
+            <circle cx="250" cy="320" r="32" fill="rgba(212,160,83,0.08)" stroke="#d4a053" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="250" y="317" text-anchor="middle" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Dedekind</text>
+            <text x="250" y="332" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">2200 years later</text>
+        </svg>
+    </div>
+</section>
+
+<!-- SLIDE 12: Rivalry & Controversy -->
+<section>
+    <span class="section-number">11 &mdash; CONTROVERSY</span>
+    <h2>Eudoxus vs. Plato</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The intellectual relationship between Eudoxus and Plato is one of the most fascinating in ancient thought. They were <strong class="accent">colleagues at the Academy</strong>, but their philosophical commitments diverged sharply.</p>
+            <p><strong class="accent-amber">Plato</strong> held that abstract Forms (Ideas) exist independently and that physical objects merely "participate" in them. <strong class="accent">Eudoxus</strong> proposed instead that Forms are "mixed into" physical things -- a more materialist position that Aristotle tells us Plato rejected.</p>
+            <p>On pleasure, the disagreement was equally stark. Eudoxus argued that <strong class="accent-green">pleasure is the highest good</strong>, citing that all creatures seek it. Plato's <em>Philebus</em> is partly a response, arguing that the good life requires intelligence mixed with pleasure.</p>
+            <p>Despite these disagreements, Plato reportedly respected Eudoxus so much that he may have left him in charge of the Academy during one of his trips to Syracuse.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-rose">The Attribution Problem</h4>
+                <p>Since none of Eudoxus' works survive, reconstructing his exact contributions requires detective work through Euclid, Archimedes, Aristotle, and later commentators. Some attributions remain contested among historians.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em;">
+                <h4 class="accent-purple">The Hedonism Debate</h4>
+                <p>Eudoxus' argument for pleasure as the good was taken seriously despite -- or because of -- his austere personal character. Aristotle noted that people believed him not because the argument was strong, but because of his reputation for temperance.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-blue">Underappreciated Genius</h4>
+                <p>Because his work was absorbed into Euclid's Elements, Eudoxus is far less famous than his achievements warrant. He solved two of the deepest problems in Greek mathematics and created the first scientific cosmology.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 13: Legacy in Modern Mathematics -->
+<section>
+    <span class="section-number">12 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Real Analysis</h4>
+            <p>The Eudoxus-Dedekind construction of real numbers remains the standard rigorous foundation. His theory of proportions IS the theory of real numbers, cast in geometric language.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Integration Theory</h4>
+            <p>The method of exhaustion is the direct ancestor of Riemann integration (partitioning into finer and finer pieces) and Lebesgue measure theory. The "squeeze" idea persists in every epsilon-delta proof.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Archimedean Property</h4>
+            <p>Eudoxus' axiom -- that any magnitude can be exceeded by a multiple of any smaller magnitude -- defines "Archimedean" ordered fields. Non-Archimedean fields (like hyperreals with infinitesimals) violate it.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Mathematical Modeling</h4>
+            <p>His planetary model established the principle that natural phenomena should be represented by mathematical models -- predictive, falsifiable, and refinable. This is the foundation of mathematical physics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Completeness</h4>
+            <p>The completeness of the real numbers (every bounded sequence has a limit) is implicit in Eudoxus' proportion theory. This property distinguishes the reals from the rationals and is essential for analysis.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Rigor in Mathematics</h4>
+            <p>Eudoxus set the standard for mathematical rigor that Greek mathematics would follow. His influence through Euclid's Elements shaped the axiomatic method that remains the gold standard today.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 14: Applications in Science & Engineering -->
+<section>
+    <span class="section-number">13 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science & Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Numerical Integration</h4>
+            <p>Every numerical integration algorithm (trapezoidal rule, Simpson's rule, Monte Carlo) descends from Eudoxus' method: approximate a curved region with simpler shapes and refine until the error is acceptable.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Computer-Aided Design</h4>
+            <p>CAD systems approximate curves using polygonal meshes -- exactly the exhaustion approach. Increasing mesh density "exhausts" the true surface, with error bounds guaranteed by the same logic.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Celestial Mechanics</h4>
+            <p>The idea of decomposing complex motions into combinations of simple circular motions evolved through Ptolemy's epicycles to Fourier's decomposition of any periodic function into sines and cosines.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Floating-Point Arithmetic</h4>
+            <p>Computer number systems are essentially rational approximations to reals, with comparison operations that mirror Eudoxus' definition: test whether ma > nb by comparing floating-point representations.</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"The concept of proportion elaborated by Eudoxus is one of the finest achievements of Greek mathematics, and it is in some ways the kernel of the whole of Book V of Euclid."</p>
+        <span class="attribution">-- Wilbur Knorr, The Evolution of the Euclidean Elements</span>
+    </div>
+</section>
+
+<!-- SLIDE 15: Timeline -->
+<section>
+    <span class="section-number">14 &mdash; TIMELINE</span>
+    <h2>Key Events</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50" y1="110" x2="850" y2="110" stroke="#2a2a3a" stroke-width="2"/>
+            <circle cx="100" cy="110" r="6" fill="#3ec9b0"/>
+            <text x="100" y="95" text-anchor="middle" fill="#3ec9b0" font-family="'JetBrains Mono',monospace" font-size="11">~408 BC</text>
+            <text x="100" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Born in Cnidus</text>
+
+            <circle cx="230" cy="110" r="6" fill="#d4a053"/>
+            <text x="230" y="95" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="11">~385 BC</text>
+            <text x="230" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Studies with</text>
+            <text x="230" y="148" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">Archytas &amp; Plato</text>
+
+            <circle cx="380" cy="110" r="6" fill="#9b72cf"/>
+            <text x="380" y="95" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono',monospace" font-size="11">~381 BC</text>
+            <text x="380" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Studies in Egypt</text>
+            <text x="380" y="148" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">Heliopolis</text>
+
+            <circle cx="520" cy="110" r="7" fill="#3ec9b0"/>
+            <text x="520" y="95" text-anchor="middle" fill="#3ec9b0" font-family="'JetBrains Mono',monospace" font-size="11">~370 BC</text>
+            <text x="520" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">School in Cyzicus</text>
+            <text x="520" y="148" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">Major works</text>
+
+            <circle cx="660" cy="110" r="7" fill="#5b8cd4"/>
+            <text x="660" y="95" text-anchor="middle" fill="#5b8cd4" font-family="'JetBrains Mono',monospace" font-size="11">~365 BC</text>
+            <text x="660" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Returns to Athens</text>
+            <text x="660" y="148" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">Leads at Academy</text>
+
+            <circle cx="800" cy="110" r="6" fill="#6a6a7a"/>
+            <text x="800" y="95" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono',monospace" font-size="11">~355 BC</text>
+            <text x="800" y="135" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Dies in Cnidus</text>
+            <text x="800" y="148" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">Lawgiver</text>
+        </svg>
+    </div>
+    <div style="max-width:80%;margin:0.3em auto;">
+        <div class="timeline-item">
+            <span class="year">~300</span>
+            <div class="event"><strong>Euclid's Elements</strong>Books V (proportions) and XII (exhaustion) codify Eudoxus' theories for posterity.</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">~250</span>
+            <div class="event"><strong>Archimedes extends exhaustion</strong>Uses Eudoxus' method to find areas of parabolic segments, surface areas and volumes of spheres, and approximate &pi;.</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1872</span>
+            <div class="event"><strong>Dedekind publishes "Continuity and Irrational Numbers"</strong>Explicitly models his construction of real numbers on Eudoxus' theory of proportions.</div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 16: Recommended Reading -->
+<section>
+    <span class="section-number">15 &mdash; READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">A History of Greek Mathematics, Vol. I</h4>
+            <p><strong>Thomas Heath</strong> (1921). The authoritative treatment of Eudoxus' contributions, with detailed analysis of his proportion theory and method of exhaustion.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Evolution of the Euclidean Elements</h4>
+            <p><strong>Wilbur Knorr</strong> (1975). Meticulous reconstruction of pre-Euclidean mathematics, tracing how Eudoxus' work was incorporated into the Elements.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Greek Mathematical Thought and the Origin of Algebra</h4>
+            <p><strong>Jacob Klein</strong> (1968). Philosophical analysis of how Greek mathematical concepts (especially proportion) differ from modern algebraic thinking.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Continuity and Irrational Numbers</h4>
+            <p><strong>Richard Dedekind</strong> (1872). The foundational paper where Dedekind acknowledges his debt to Eudoxus while constructing the real numbers rigorously.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Astronomy and Mathematics in Ancient China</h4>
+            <p><strong>Christopher Cullen</strong> (1996). Comparative perspective showing how Chinese astronomers solved similar problems to Eudoxus with different mathematical tools.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">The Exact Sciences in Antiquity</h4>
+            <p><strong>Otto Neugebauer</strong> (1957). Places Greek astronomy (including Eudoxus' model) in the broader context of Babylonian and Egyptian astronomical traditions.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 17: Closing Quote -->
+<section>
+    <div style="margin-top:2em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="85" fill="none" stroke="#3ec9b0" stroke-width="0.8" opacity="0.3"/>
+            <polygon points="100,20 165,55 165,145 100,180 35,145 35,55" fill="none" stroke="#3ec9b0" stroke-width="1" opacity="0.5"/>
+            <circle cx="100" cy="100" r="55" fill="none" stroke="#3ec9b0" stroke-width="0.8" opacity="0.4"/>
+            <polygon points="100,50 140,70 140,130 100,150 60,130 60,70" fill="none" stroke="#3ec9b0" stroke-width="0.6" opacity="0.3"/>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%;">
+        <p>"Eudoxus would rather be able to explain the cause of the stars than be a king."</p>
+        <span class="attribution">-- Attributed to Eudoxus, recorded by Plutarch</span>
+    </div>
+    <div class="separator" style="margin:1em auto;"></div>
+    <p style="text-align:center;font-size:0.48em;color:var(--text-muted);margin-top:0.5em;">He measured the immeasurable and gave proportion to the cosmos.</p>
+    <p style="text-align:center;font-size:0.38em;color:var(--text-muted);margin-top:1em;">Eudoxus of Cnidus &middot; c. 408--355 BC &middot; Cnidus &middot; Athens &middot; Cyzicus</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });
+</script>
+<script>
+(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();
+</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

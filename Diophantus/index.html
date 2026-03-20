@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diophantus of Alexandria — Father of Algebra</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #e8b84b;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <!-- Grid/lattice motif for Diophantine equations -->
+            <g stroke="#e8b84b" stroke-width="0.5" opacity="0.3">
+                <line x1="20" y1="20" x2="20" y2="180"/><line x1="50" y1="20" x2="50" y2="180"/>
+                <line x1="80" y1="20" x2="80" y2="180"/><line x1="110" y1="20" x2="110" y2="180"/>
+                <line x1="140" y1="20" x2="140" y2="180"/><line x1="170" y1="20" x2="170" y2="180"/>
+                <line x1="20" y1="20" x2="180" y2="20"/><line x1="20" y1="50" x2="180" y2="50"/>
+                <line x1="20" y1="80" x2="180" y2="80"/><line x1="20" y1="110" x2="180" y2="110"/>
+                <line x1="20" y1="140" x2="180" y2="140"/><line x1="20" y1="170" x2="180" y2="170"/>
+            </g>
+            <!-- Integer solutions highlighted -->
+            <circle cx="50" cy="50" r="4" fill="#e8b84b" opacity="0.8"/>
+            <circle cx="110" cy="80" r="4" fill="#e8b84b" opacity="0.8"/>
+            <circle cx="80" cy="140" r="4" fill="#e8b84b" opacity="0.8"/>
+            <circle cx="140" cy="110" r="4" fill="#e8b84b" opacity="0.8"/>
+            <circle cx="170" cy="50" r="4" fill="#e8b84b" opacity="0.8"/>
+            <circle cx="50" cy="170" r="4" fill="#e8b84b" opacity="0.8"/>
+            <!-- Curve passing through some -->
+            <path d="M30,170 Q100,30 180,40" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.6"/>
+        </svg>
+    </div>
+    <h1>Diophantus of Alexandria</h1>
+    <p class="subtitle">c. 200 &ndash; 284 AD</p>
+    <div class="separator"></div>
+    <p style="text-align:center; max-width:600px; margin:0.5em auto;">The Father of Algebra &mdash; whose <em>Arithmetica</em> launched the study of integer and rational solutions to polynomial equations, inspiring Fermat's Last Theorem</p>
+    <div style="margin-top:0.8em;">
+        <span class="tag amber">Diophantine Equations</span>
+        <span class="tag green">Arithmetica</span>
+        <span class="tag rose">Syncopated Algebra</span>
+    </div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; ORIGINS</span>
+    <h2>Early Life &amp; Mystery</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <ul>
+                <li>Almost nothing certain is known about Diophantus's personal life &mdash; even his dates are debated (estimates range from 150 AD to 350 AD)</li>
+                <li>Lived and worked in <strong class="accent">Alexandria</strong>, the intellectual capital of the ancient world</li>
+                <li>Wrote in Greek but his name may suggest <strong>Hellenised Egyptian</strong> or Greek heritage</li>
+                <li>The <em>Greek Anthology</em> contains a famous riddle-epitaph that encodes his lifespan as an algebraic problem</li>
+                <li>Most scholars now place him around <strong>250 AD</strong>, in the late Roman Imperial period</li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent">The Epitaph Riddle</h4>
+                <p>"His boyhood lasted 1/6 of his life; his beard grew after 1/12 more; after 1/7 more he married; 5 years later a son was born; the son lived half the father's life and died 4 years before him."</p>
+                <p style="margin-top:0.3em;"><strong class="accent-green">Solution:</strong> Let x = lifespan. x/6 + x/12 + x/7 + 5 + x/2 + 4 = x. Solving: x = <strong>84 years</strong>.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 &mdash; CAREER</span>
+    <h2>Career &amp; Key Works</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Arithmetica (13 Books)</h4>
+            <p>His masterwork, originally 13 books. Six survived in Greek; four more were rediscovered in Arabic translation in 1968. Contains 189 problems seeking rational or integer solutions to equations.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">On Polygonal Numbers</h4>
+            <p>A partially surviving treatise investigating numbers expressible as sums of figurate numbers, connecting to the Pythagorean tradition of number shapes.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Porisms (Lost)</h4>
+            <p>Diophantus refers to a separate collection of "Porisms" (corollaries) in the Arithmetica, but this work has not survived. Some results can be inferred from his references.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Syncopated Notation</h4>
+            <p>Introduced abbreviations for unknowns and powers: &varsigma; for the unknown, &Delta;&upsilon; for x&sup2;, K&upsilon; for x&sup3;. This was a revolutionary step between rhetorical and symbolic algebra.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Mathematics c. 250 AD</h3>
+            <ul>
+                <li>Greek geometry had peaked with Euclid, Archimedes, and Apollonius 400+ years earlier</li>
+                <li>The Babylonians had long solved quadratic equations numerically, but never abstractly</li>
+                <li>Diophantus stood between traditions: Greek geometric rigor and Babylonian computational skill</li>
+                <li>His focus on <em>numbers themselves</em> (not geometric magnitudes) was radical for the Greek tradition</li>
+                <li>No prior Greek mathematician had systematically studied equations seeking specific numerical solutions</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Late Roman Alexandria</h3>
+            <ul>
+                <li>Alexandria remained a center of learning under Roman rule, though scholarship was shifting</li>
+                <li>The Mouseion still functioned, but with less imperial patronage than under the Ptolemies</li>
+                <li>This era produced late great mathematicians: Diophantus, Pappus, Hypatia</li>
+                <li>Trade routes brought contact with Indian and Babylonian mathematical traditions</li>
+                <li>Rising Christianity would eventually close pagan philosophical schools</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Diophantine Equations -->
+<section>
+    <span class="section-number">04 &mdash; DIOPHANTINE EQUATIONS</span>
+    <h2>Diophantine Equations</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>A <strong class="accent">Diophantine equation</strong> is a polynomial equation where only integer (or rational) solutions are sought. This transforms algebra from a continuous to a <em>discrete</em> problem.</p>
+            <ul>
+                <li><strong>Linear:</strong> ax + by = c has integer solutions iff gcd(a,b) | c</li>
+                <li><strong>Quadratic:</strong> x&sup2; + y&sup2; = z&sup2; (Pythagorean triples)</li>
+                <li><strong>Higher degree:</strong> x&#x207F; + y&#x207F; = z&#x207F; (Fermat's Last Theorem)</li>
+                <li>Diophantus typically sought <em>positive rational</em> solutions, considering negative numbers "absurd"</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 350 300" style="width:100%;">
+                <text x="175" y="20" fill="#e8b84b" font-size="12" text-anchor="middle" font-family="DM Sans" font-weight="700">Lattice Points on x&sup2; + y&sup2; = 25</text>
+                <!-- Axes -->
+                <line x1="175" y1="30" x2="175" y2="280" stroke="#2a2a3a" stroke-width="1"/>
+                <line x1="30" y1="155" x2="320" y2="155" stroke="#2a2a3a" stroke-width="1"/>
+                <!-- Grid -->
+                <g stroke="#2a2a3a" stroke-width="0.3" opacity="0.5">
+                    <line x1="55" y1="30" x2="55" y2="280"/><line x1="85" y1="30" x2="85" y2="280"/>
+                    <line x1="115" y1="30" x2="115" y2="280"/><line x1="145" y1="30" x2="145" y2="280"/>
+                    <line x1="205" y1="30" x2="205" y2="280"/><line x1="235" y1="30" x2="235" y2="280"/>
+                    <line x1="265" y1="30" x2="265" y2="280"/><line x1="295" y1="30" x2="295" y2="280"/>
+                    <line x1="30" y1="35" x2="320" y2="35"/><line x1="30" y1="65" x2="320" y2="65"/>
+                    <line x1="30" y1="95" x2="320" y2="95"/><line x1="30" y1="125" x2="320" y2="125"/>
+                    <line x1="30" y1="185" x2="320" y2="185"/><line x1="30" y1="215" x2="320" y2="215"/>
+                    <line x1="30" y1="245" x2="320" y2="245"/><line x1="30" y1="275" x2="320" y2="275"/>
+                </g>
+                <!-- Circle x^2+y^2=25 (radius 5 units, scale: 1 unit = 24px, center at 175,155) -->
+                <circle cx="175" cy="155" r="120" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.5"/>
+                <!-- Integer solutions (3,4),(4,3),(5,0),(0,5) and reflections -->
+                <!-- Scale: each grid unit = 24px -->
+                <circle cx="247" cy="59" r="6" fill="#e8b84b" opacity="0.9"/><!-- (3,4) -->
+                <text x="257" y="55" fill="#e8b84b" font-size="9" font-family="JetBrains Mono">(3,4)</text>
+                <circle cx="271" cy="83" r="6" fill="#e8b84b" opacity="0.9"/><!-- (4,3) -->
+                <text x="281" y="80" fill="#e8b84b" font-size="9" font-family="JetBrains Mono">(4,3)</text>
+                <circle cx="295" cy="155" r="6" fill="#e8b84b" opacity="0.9"/><!-- (5,0) -->
+                <text x="300" y="150" fill="#e8b84b" font-size="9" font-family="JetBrains Mono">(5,0)</text>
+                <circle cx="175" cy="35" r="6" fill="#e8b84b" opacity="0.9"/><!-- (0,5) -->
+                <text x="183" y="32" fill="#e8b84b" font-size="9" font-family="JetBrains Mono">(0,5)</text>
+                <circle cx="103" cy="59" r="6" fill="#4ecca3" opacity="0.9"/><!-- (-3,4) -->
+                <circle cx="79" cy="83" r="6" fill="#4ecca3" opacity="0.9"/><!-- (-4,3) -->
+                <circle cx="55" cy="155" r="6" fill="#4ecca3" opacity="0.9"/><!-- (-5,0) -->
+                <circle cx="175" cy="275" r="6" fill="#4ecca3" opacity="0.9"/><!-- (0,-5) -->
+                <circle cx="247" cy="251" r="6" fill="#9b72cf" opacity="0.9"/><!-- (3,-4) -->
+                <circle cx="271" cy="227" r="6" fill="#9b72cf" opacity="0.9"/><!-- (4,-3) -->
+                <circle cx="103" cy="251" r="6" fill="#cf7272" opacity="0.9"/><!-- (-3,-4) -->
+                <circle cx="79" cy="227" r="6" fill="#cf7272" opacity="0.9"/><!-- (-4,-3) -->
+                <!-- Labels -->
+                <text x="310" y="160" fill="#6a6a7a" font-size="9" font-family="DM Sans">x</text>
+                <text x="178" y="32" fill="#6a6a7a" font-size="9" font-family="DM Sans">y</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: Diophantine Deeper Dive -->
+<section>
+    <span class="section-number">05 &mdash; WORKED EXAMPLE</span>
+    <h2>Arithmetica II.8 &mdash; A Worked Problem</h2>
+    <div class="separator"></div>
+    <div class="quote-box" style="max-width:85%;">
+        <p>"To divide a given square into two squares." &mdash; i.e., given a&sup2;, find rational x, y such that x&sup2; + y&sup2; = a&sup2;.</p>
+    </div>
+    <div class="two-col" style="margin-top:0.3em;">
+        <div>
+            <h3>Diophantus's Method (a = 4)</h3>
+            <ul>
+                <li>Seek x&sup2; + y&sup2; = 16</li>
+                <li>Let x = t, y = 2 &minus; kt for some ratio k. Try k = 2: y = 2t &minus; 2... no, Diophantus sets y = 2 &minus; 2t (a clever linear substitution)</li>
+                <li>Then t&sup2; + (2 &minus; 2t)&sup2; = 16</li>
+                <li>t&sup2; + 4 &minus; 8t + 4t&sup2; = 16</li>
+                <li>5t&sup2; &minus; 8t &minus; 12 = 0</li>
+                <li>t = 16/5, so x = 16/5, y = 2 &minus; 32/5 = &minus;22/5 &rarr; |y| = 12/5... Actually: y = (12/5)</li>
+                <li>Check: (16/5)&sup2; + (12/5)&sup2; = 256/25 + 144/25 = 400/25 = 16 &check;</li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="accent-rose">Why This Matters</h3>
+            <p>This exact problem &mdash; "Arithmetica II.8" &mdash; is the one beside which <strong>Pierre de Fermat</strong> wrote his famous marginal note in 1637:</p>
+            <div class="quote-box">
+                <p>"It is impossible to separate a cube into two cubes, or a fourth power into two fourth powers... I have discovered a truly marvellous proof of this, which this margin is too narrow to contain."</p>
+                <span class="attribution">&mdash; Fermat, marginal note on Arithmetica II.8</span>
+            </div>
+            <p style="margin-top:0.3em;">This launched <strong>Fermat's Last Theorem</strong>, unsolved for 358 years until Andrew Wiles proved it in 1995.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Syncopated Algebra -->
+<section>
+    <span class="section-number">06 &mdash; NOTATION</span>
+    <h2>Syncopated Algebra</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>Before Diophantus, algebraic problems were stated entirely in words (<em>rhetorical algebra</em>). He introduced a <strong class="accent">syncopated notation</strong> &mdash; abbreviations for the unknown and its powers.</p>
+            <ul>
+                <li><strong class="accent">&varsigma;</strong> (stigma) = unknown quantity (our x)</li>
+                <li><strong class="accent">&Delta;&upsilon;</strong> = "dynamis" = x&sup2;</li>
+                <li><strong class="accent">K&upsilon;</strong> = "kubos" = x&sup3;</li>
+                <li><strong class="accent">&Delta;&upsilon;K&upsilon;</strong> = x&#x2075;</li>
+                <li><strong class="accent">K&upsilon;K&upsilon;</strong> = x&#x2076;</li>
+                <li>Used a special symbol for subtraction (like an inverted &psi;)</li>
+            </ul>
+        </div>
+        <div class="diagram-container">
+            <svg viewBox="0 0 380 280" style="width:100%;">
+                <text x="190" y="25" fill="#e8b84b" font-size="13" text-anchor="middle" font-family="Playfair Display" font-weight="700">Evolution of Algebraic Notation</text>
+                <!-- Three stages -->
+                <rect x="20" y="45" width="340" height="60" rx="6" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+                <text x="35" y="65" fill="#cf7272" font-size="11" font-family="DM Sans" font-weight="700">Rhetorical (Babylonian/Egyptian)</text>
+                <text x="35" y="85" fill="#9a9a9a" font-size="10" font-family="DM Sans">"The thing plus three of the thing multiplied by itself equals 28"</text>
+
+                <rect x="20" y="120" width="340" height="60" rx="6" fill="#161622" stroke="#e8b84b" stroke-width="1.5"/>
+                <text x="35" y="140" fill="#e8b84b" font-size="11" font-family="DM Sans" font-weight="700">Syncopated (Diophantus, c. 250 AD)</text>
+                <text x="35" y="160" fill="#9a9a9a" font-size="10" font-family="JetBrains Mono">&varsigma; a  &Delta;&upsilon; &gamma;  isa  K&eta;  (meaning: x + 3x&sup2; = 28)</text>
+
+                <rect x="20" y="195" width="340" height="60" rx="6" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+                <text x="35" y="215" fill="#4ecca3" font-size="11" font-family="DM Sans" font-weight="700">Symbolic (Vi&egrave;te/Descartes, c. 1600)</text>
+                <text x="35" y="235" fill="#9a9a9a" font-size="10" font-family="JetBrains Mono">x + 3x&sup2; = 28</text>
+
+                <!-- Arrows -->
+                <line x1="190" y1="107" x2="190" y2="118" stroke="#e8b84b" stroke-width="1.5"/>
+                <polygon points="190,120 186,114 194,114" fill="#e8b84b"/>
+                <line x1="190" y1="182" x2="190" y2="193" stroke="#4ecca3" stroke-width="1.5"/>
+                <polygon points="190,195 186,189 194,189" fill="#4ecca3"/>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: Syncopated Deeper Dive -->
+<section>
+    <span class="section-number">07 &mdash; TECHNIQUE</span>
+    <h2>The Method of False Position &amp; Back-Substitution</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Diophantus developed systematic techniques for finding rational solutions, including:</p>
+            <ul>
+                <li><strong class="accent">Single False Position:</strong> Assume a solution form with one free parameter, then determine the parameter</li>
+                <li><strong class="accent-amber">Double Equations:</strong> When two conditions must hold simultaneously, equate them via clever substitution</li>
+                <li><strong class="accent-green">The "Method of Adequality":</strong> Choose the form of the solution to make terms cancel conveniently</li>
+                <li>Often introduced an auxiliary unknown to reduce the problem to a simpler one already solved</li>
+            </ul>
+            <p>For example, to solve x&sup2; + y&sup2; = a&sup2;, set y = mx &minus; a, reducing to a linear equation in x.</p>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent">Example: Arithmetica II.10</h4>
+                <p>"Find two square numbers whose difference is a given number" (say 60).</p>
+                <p style="margin-top:0.3em;">Let the numbers be (x+3)&sup2; and (x&minus;3)&sup2;. Then (x+3)&sup2; &minus; (x&minus;3)&sup2; = 12x = 60, so x = 5.</p>
+                <p style="margin-top:0.2em;">Answer: 64 and 4 &check;</p>
+            </div>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-green">Key Insight</h4>
+                <p>Diophantus's genius was choosing the right parametrization. By writing unknowns as (x+a) and (x&minus;a), he forced the desired structure to emerge. This anticipates modern algebraic techniques by over a millennium.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 — Number Theory -->
+<section>
+    <span class="section-number">08 &mdash; NUMBER THEORY</span>
+    <h2>Foundations of Number Theory</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Sums of Squares</h4>
+            <p>Diophantus observed that no integer of the form 4n + 3 can be expressed as a sum of two squares. This result, properly proved by Euler 1500 years later, opened the theory of quadratic forms.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Identity of Diophantus</h4>
+            <p>(a&sup2;+b&sup2;)(c&sup2;+d&sup2;) = (ac+bd)&sup2; + (ad&minus;bc)&sup2;. The product of two sums of squares is itself a sum of squares. This is a precursor to Gaussian integers and the Brahmagupta-Fibonacci identity.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Pythagorean Triples</h4>
+            <p>Effectively parametrized all Pythagorean triples: a = m&sup2;&minus;n&sup2;, b = 2mn, c = m&sup2;+n&sup2;. Though this was known to the Babylonians, Diophantus gave it a systematic algebraic treatment.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Impossibility Results</h4>
+            <p>Noted conditions under which problems have no solutions &mdash; e.g., that no sum of two cubes can be a cube (a special case of Fermat's Last Theorem, not proved until modern times).</p>
+        </div>
+    </div>
+    <div class="diagram-container" style="max-width:60%; margin-top:0.4em;">
+        <svg viewBox="0 0 350 100" style="width:100%;">
+            <text x="175" y="20" fill="#e8b84b" font-size="11" text-anchor="middle" font-family="DM Sans" font-weight="700">Diophantus Identity</text>
+            <text x="175" y="55" fill="#e8e6e3" font-size="14" text-anchor="middle" font-family="JetBrains Mono">(a&sup2;+b&sup2;)(c&sup2;+d&sup2;) = (ac+bd)&sup2; + (ad-bc)&sup2;</text>
+            <text x="175" y="85" fill="#9a9a9a" font-size="10" text-anchor="middle" font-family="DM Sans">Example: (1+4)(4+9) = (2+6)&sup2; + (3-2)&sup2; = 64+1 = 65 = 5 &times; 13</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">09 &mdash; METHOD</span>
+    <h2>Diophantus's Mathematical Method</h2>
+    <div class="separator"></div>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">State</h4>
+            <p>Pose the problem in terms of finding numbers with given properties</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-amber">Parametrize</h4>
+            <p>Choose a clever form for the unknowns with one free parameter</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Reduce</h4>
+            <p>Substitute to get a single equation in one unknown</p>
+        </div>
+        <div class="process-arrow">&rarr;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Solve</h4>
+            <p>Find the rational solution and verify</p>
+        </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.5em;">
+        <div class="card">
+            <h4 class="accent-blue">Idiosyncratic by Modern Standards</h4>
+            <p>Diophantus typically found <em>one</em> solution, not all solutions. He didn't develop a general theory of solvability, but rather showed extraordinary ingenuity problem-by-problem. Each problem in the Arithmetica has a unique trick.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Only Positive Rationals</h4>
+            <p>He rejected negative numbers entirely, calling equations with negative solutions "absurd." He also worked with rationals, not just integers &mdash; the restriction to integers is a modern convention named after him.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 11: Connections & Influence -->
+<section>
+    <span class="section-number">10 &mdash; INFLUENCE</span>
+    <h2>Connections &amp; Influence</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 650 280" style="width:100%;">
+            <!-- Central node -->
+            <circle cx="325" cy="140" r="38" fill="none" stroke="#e8b84b" stroke-width="2"/>
+            <text x="325" y="135" fill="#e8b84b" font-size="11" font-family="Playfair Display" text-anchor="middle" font-weight="700">Diophantus</text>
+            <text x="325" y="150" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">c.200-284 AD</text>
+            <!-- Left: Predecessors -->
+            <circle cx="90" cy="70" r="30" fill="none" stroke="#d4a053" stroke-width="1.2"/>
+            <text x="90" y="68" fill="#d4a053" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Babylonians</text>
+            <text x="90" y="80" fill="#6a6a7a" font-size="7" text-anchor="middle" font-family="DM Sans">numeric methods</text>
+            <line x1="120" y1="78" x2="287" y2="130" stroke="#d4a053" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="90" cy="200" r="30" fill="none" stroke="#d4a053" stroke-width="1.2"/>
+            <text x="90" y="198" fill="#d4a053" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Euclid</text>
+            <text x="90" y="210" fill="#6a6a7a" font-size="7" text-anchor="middle" font-family="DM Sans">number theory</text>
+            <line x1="120" y1="195" x2="290" y2="150" stroke="#d4a053" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- Right: Successors -->
+            <circle cx="560" cy="40" r="30" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="35" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Al-Khwarizmi</text>
+            <text x="560" y="48" fill="#6a6a7a" font-size="7" text-anchor="middle" font-family="DM Sans">c.820 AD</text>
+            <line x1="363" y1="125" x2="530" y2="48" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="120" r="30" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="118" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Fermat</text>
+            <text x="560" y="130" fill="#6a6a7a" font-size="7" text-anchor="middle" font-family="DM Sans">1607-1665</text>
+            <line x1="363" y1="138" x2="530" y2="120" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="195" r="30" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="193" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Euler</text>
+            <text x="560" y="205" fill="#6a6a7a" font-size="7" text-anchor="middle" font-family="DM Sans">1707-1783</text>
+            <line x1="363" y1="148" x2="530" y2="192" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <circle cx="560" cy="260" r="30" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+            <text x="560" y="258" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="700">Wiles</text>
+            <text x="560" y="270" fill="#6a6a7a" font-size="7" text-anchor="middle" font-family="DM Sans">1953-present</text>
+            <line x1="363" y1="155" x2="530" y2="255" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 12: Rivalry / Controversy -->
+<section>
+    <span class="section-number">11 &mdash; MYSTERY</span>
+    <h2>The Great Unknown</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>The central mystery of Diophantus is <em>himself</em>. He is the most influential mathematician of late antiquity, yet we know almost nothing about his life.</p>
+            <ul>
+                <li><strong class="accent">Dating controversy:</strong> Scholars have placed him anywhere from 150 AD to 350 AD. The most widely accepted range is c. 200&ndash;284 AD</li>
+                <li><strong class="accent-amber">Influence gap:</strong> No Greek mathematician in the 1000 years after him built systematically on the Arithmetica &mdash; the work was rediscovered by Arabic and later European scholars</li>
+                <li><strong class="accent-green">Was he Greek?</strong> His mathematical style differs markedly from the geometric tradition. Some have speculated Babylonian or Egyptian intellectual roots</li>
+                <li><strong class="accent-purple">The lost books:</strong> Of 13 original books, the missing ones may have contained even more advanced results &mdash; we may never know</li>
+            </ul>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent-rose">Fermat's Obsession</h4>
+                <p>When Claude-Gaspard Bachet published a new Latin translation of Arithmetica in 1621, Pierre de Fermat obtained a copy and filled its margins with 48 observations. These marginal notes launched modern number theory. The most famous &mdash; Fermat's Last Theorem &mdash; took 358 years to resolve.</p>
+            </div>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-blue">Hypatia's Commentary</h4>
+                <p>Hypatia of Alexandria (c. 360&ndash;415 AD) wrote a commentary on the Arithmetica, now lost. She may have been the last ancient scholar to work seriously with Diophantus's ideas before the Arabic revival.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Legacy -->
+<section>
+    <span class="section-number">12 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Algebraic Number Theory</h4>
+            <p>The entire field of algebraic number theory &mdash; studying integer solutions to polynomial equations &mdash; descends directly from Diophantus. Fermat, Euler, Gauss, Kummer, and Wiles all worked in this tradition.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Arithmetic Geometry</h4>
+            <p>Modern arithmetic geometry studies rational points on algebraic varieties &mdash; the natural generalization of Diophantine problems to higher dimensions. The Birch and Swinnerton-Dyer conjecture (a Millennium Prize problem) is Diophantine in spirit.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Hilbert's Tenth Problem</h4>
+            <p>In 1900, Hilbert asked: "Is there a general algorithm to decide solvability of Diophantine equations?" In 1970, Matiyasevich proved the answer is NO &mdash; the problem is undecidable.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Cryptography</h4>
+            <p>Modern public-key cryptography (RSA, elliptic curve cryptography) relies fundamentally on the difficulty of certain Diophantine problems &mdash; finding integer solutions to specific equations.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Applications -->
+<section>
+    <span class="section-number">13 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">RSA Encryption</h4>
+            <p>RSA security rests on the difficulty of factoring large numbers &mdash; a Diophantine problem at its core.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Error-Correcting Codes</h4>
+            <p>Reed-Solomon codes used in CDs, DVDs, and deep-space communication are built on polynomial arithmetic over finite fields.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Integer Programming</h4>
+            <p>Operations research uses integer linear programming &mdash; finding integer solutions to systems of linear inequalities &mdash; for logistics, scheduling, and resource allocation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Crystallography</h4>
+            <p>Lattice point geometry underlies X-ray crystallography, where discrete Bragg reflections correspond to integer solutions of diffraction conditions.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Blockchain</h4>
+            <p>Elliptic curve cryptography &mdash; finding rational points on elliptic curves &mdash; secures Bitcoin and most modern digital currencies.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Music Theory</h4>
+            <p>Pythagorean tuning and just intonation require finding rational approximations to irrational frequency ratios &mdash; a Diophantine approximation problem.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15: Timeline -->
+<section>
+    <span class="section-number">14 &mdash; TIMELINE</span>
+    <h2>Historical Timeline</h2>
+    <div class="separator"></div>
+    <div class="diagram-container" style="max-width:90%;">
+        <svg viewBox="0 0 700 120" style="width:100%;">
+            <line x1="30" y1="60" x2="670" y2="60" stroke="#2a2a3a" stroke-width="2"/>
+            <circle cx="70" cy="60" r="5" fill="#e8b84b"/>
+            <text x="70" y="45" fill="#e8b84b" font-size="9" text-anchor="middle" font-family="JetBrains Mono">c.200</text>
+            <text x="70" y="80" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Born</text>
+
+            <circle cx="190" cy="60" r="5" fill="#d4a053"/>
+            <text x="190" y="45" fill="#d4a053" font-size="9" text-anchor="middle" font-family="JetBrains Mono">c.250</text>
+            <text x="190" y="80" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Arithmetica</text>
+            <text x="190" y="90" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">composed</text>
+
+            <circle cx="310" cy="60" r="5" fill="#4ecca3"/>
+            <text x="310" y="45" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="JetBrains Mono">c.284</text>
+            <text x="310" y="80" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Death (age 84?)</text>
+
+            <circle cx="430" cy="60" r="5" fill="#9b72cf"/>
+            <text x="430" y="45" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="JetBrains Mono">c.400</text>
+            <text x="430" y="80" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Hypatia's</text>
+            <text x="430" y="90" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">commentary</text>
+
+            <circle cx="530" cy="60" r="5" fill="#5b8cd4"/>
+            <text x="530" y="45" fill="#5b8cd4" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1621</text>
+            <text x="530" y="80" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Bachet Latin</text>
+            <text x="530" y="90" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">translation</text>
+
+            <circle cx="630" cy="60" r="5" fill="#cf7272"/>
+            <text x="630" y="45" fill="#cf7272" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1637</text>
+            <text x="630" y="80" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Fermat's</text>
+            <text x="630" y="90" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">marginal note</text>
+        </svg>
+    </div>
+    <div style="max-width:85%; margin:0.4em auto;">
+        <div class="timeline-item">
+            <span class="year">1968</span>
+            <div class="event"><strong>Arabic Books Rediscovered</strong>Four additional books of the Arithmetica found in Arabic translation at the Astan Quds Library in Mashhad, Iran</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1970</span>
+            <div class="event"><strong>Hilbert's 10th Problem Resolved</strong>Matiyasevich proved no algorithm can decide arbitrary Diophantine equation solvability</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1995</span>
+            <div class="event"><strong>Fermat's Last Theorem Proved</strong>Andrew Wiles resolved the conjecture Fermat wrote beside Diophantus's Problem II.8</div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">15 &mdash; FURTHER READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Diophantus of Alexandria: A Study in the History of Greek Algebra</h4>
+            <p><em>Thomas Heath</em> (1910). The classic English-language study with translation and detailed mathematical commentary.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Diophantus and Diophantine Equations</h4>
+            <p><em>Isabella Bashmakova</em> (1997). An accessible modern account tracing the influence from antiquity to Fermat and beyond.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Fermat's Enigma</h4>
+            <p><em>Simon Singh</em> (1997). The gripping story of Fermat's Last Theorem, starting from Diophantus's margin to Wiles's proof.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">An Introduction to Diophantine Equations</h4>
+            <p><em>Titu Andreescu, Dorin Andrica, Ion Cucurezeanu</em> (2010). Problem-solving approach to modern Diophantine methods.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Number Theory: An Approach Through History</h4>
+            <p><em>Andr&eacute; Weil</em> (1984). From Hammurapi to Legendre &mdash; a masterful historical survey by one of the 20th century's greatest number theorists.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">The Arithmetica of Diophantus</h4>
+            <p><em>Jean Christianidis &amp; Jeffrey Oaks</em> (2022). A new scholarly edition with fresh analysis of Diophantus's methods and notations.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="margin-top:3em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200">
+            <g stroke="#e8b84b" stroke-width="0.5" opacity="0.25">
+                <line x1="20" y1="20" x2="20" y2="180"/><line x1="50" y1="20" x2="50" y2="180"/>
+                <line x1="80" y1="20" x2="80" y2="180"/><line x1="110" y1="20" x2="110" y2="180"/>
+                <line x1="140" y1="20" x2="140" y2="180"/><line x1="170" y1="20" x2="170" y2="180"/>
+                <line x1="20" y1="20" x2="180" y2="20"/><line x1="20" y1="50" x2="180" y2="50"/>
+                <line x1="20" y1="80" x2="180" y2="80"/><line x1="20" y1="110" x2="180" y2="110"/>
+                <line x1="20" y1="140" x2="180" y2="140"/><line x1="20" y1="170" x2="180" y2="170"/>
+            </g>
+            <circle cx="80" cy="50" r="4" fill="#e8b84b" opacity="0.6"/>
+            <circle cx="140" cy="110" r="4" fill="#e8b84b" opacity="0.6"/>
+            <circle cx="50" cy="140" r="4" fill="#e8b84b" opacity="0.6"/>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%; margin:1em auto;">
+        <p>"I have discovered a truly marvellous demonstration of this proposition, which this margin is too narrow to contain."</p>
+        <span class="attribution">&mdash; Pierre de Fermat, marginalia on Diophantus's Arithmetica II.8 (1637)</span>
+    </div>
+    <div class="separator"></div>
+    <p style="text-align:center; color:var(--text-muted); font-size:0.45em !important;">Diophantus of Alexandria &middot; c. 200&ndash;284 AD &middot; Father of Algebra</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>
