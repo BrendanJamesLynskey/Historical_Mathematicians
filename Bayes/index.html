@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thomas Bayes — The Foundations of Inverse Probability</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #d4a053;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 140 140">
+  <circle cx="70" cy="70" r="60" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.3"/>
+  <circle cx="70" cy="70" r="45" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.4"/>
+  <circle cx="70" cy="70" r="30" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.5"/>
+  <circle cx="70" cy="70" r="15" fill="#d4a053" opacity="0.15"/>
+  <!-- Cross pattern -->
+  <line x1="70" y1="10" x2="70" y2="130" stroke="#d4a053" stroke-width="0.3" opacity="0.3"/>
+  <line x1="10" y1="70" x2="130" y2="70" stroke="#d4a053" stroke-width="0.3" opacity="0.3"/>
+  <line x1="28" y1="28" x2="112" y2="112" stroke="#d4a053" stroke-width="0.3" opacity="0.2"/>
+  <line x1="112" y1="28" x2="28" y2="112" stroke="#d4a053" stroke-width="0.3" opacity="0.2"/>
+  <!-- Dots at intersections -->
+  <circle cx="70" cy="10" r="2" fill="#d4a053" opacity="0.6"/>
+  <circle cx="70" cy="130" r="2" fill="#d4a053" opacity="0.6"/>
+  <circle cx="10" cy="70" r="2" fill="#d4a053" opacity="0.6"/>
+  <circle cx="130" cy="70" r="2" fill="#d4a053" opacity="0.6"/>
+</svg>
+</div>
+<h1>Thomas Bayes</h1>
+<p class="subtitle">1701 &ndash; 1761 &bull; The Foundations of Inverse Probability</p>
+<div class="separator"></div>
+<p style="max-width:70%;margin:0.5em auto;text-align:center;">Presbyterian minister, mathematician, and Fellow of the Royal Society whose posthumous essay transformed the science of reasoning under uncertainty.</p>
+<div style="margin-top:0.6em;">
+<span class="tag amber">Probability</span>
+<span class="tag green">Statistics</span>
+<span class="tag">Theology</span>
+<span class="tag blue">Inverse Problems</span>
+</div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+<span class="section-number">01 &mdash; ORIGINS</span>
+<h2>Early Life</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Thomas Bayes was born in 1701 in Hertfordshire, England, into a prominent Nonconformist family. His father, Joshua Bayes, was one of the first six Nonconformist ministers to be publicly ordained in England, a move that signalled the family's deep roots in dissenting Protestantism.</p>
+<p>Because Nonconformists were barred from attending Oxford and Cambridge, Bayes was educated at the University of Edinburgh, where he studied logic and theology. He matriculated around 1719 and likely encountered the mathematical ideas of the Scottish Enlightenment during his studies there.</p>
+<p>After completing his education, Bayes became a Presbyterian minister, initially assisting his father at the chapel in Leather Lane, London, before taking his own ministry in Tunbridge Wells, Kent, around 1734.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Nonconformist Heritage</h4>
+<p>Dissenting Protestants faced legal restrictions under the Act of Uniformity (1662), shaping Bayes's education and career path outside the Anglican establishment.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Edinburgh Education</h4>
+<p>Scotland's universities were open to Dissenters and offered a rigorous curriculum in natural philosophy, logic, and mathematics.</p>
+</div>
+<div class="card">
+<h4 class="accent">Tunbridge Wells</h4>
+<p>Bayes served as minister at the Mount Sion chapel from c.1734 until his retirement, living a quiet life of intellectual inquiry.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+<span class="section-number">02 &mdash; CAREER</span>
+<h2>Career &amp; Key Moments</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Bayes published little during his lifetime. His first known work was <em>Divine Benevolence</em> (1731), a theological tract defending God's goodness. In 1736, he anonymously published <em>An Introduction to the Doctrine of Fluxions</em>, defending Newton's calculus against the attacks of Bishop George Berkeley in <em>The Analyst</em>.</p>
+<p>This mathematical defence was significant enough to earn Bayes election as a Fellow of the Royal Society in 1742, despite having published no mathematical work under his own name. The nomination was supported by prominent members who recognised his abilities.</p>
+<p>Bayes likely worked on his probability essay throughout the 1740s and 1750s, but never published it. After his death on 7 April 1761, his friend Richard Price discovered the manuscript among his papers, edited it, and communicated it to the Royal Society in 1763.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">1731</h4>
+<p><em>Divine Benevolence</em> published &mdash; a work of theology and moral philosophy.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">1736</h4>
+<p>Anonymous defence of Newtonian calculus against Berkeley's philosophical critique.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">1742</h4>
+<p>Elected Fellow of the Royal Society &mdash; recognition of his mathematical talent.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">1763</h4>
+<p>Richard Price publishes "An Essay towards solving a Problem in the Doctrine of Chances" posthumously.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>Historical Context</h2>
+<div class="separator"></div>
+<p style="max-width:85%;margin:0.3em auto;">Bayes worked during the golden age of classical probability, a period sparked by the correspondence of Pascal and Fermat (1654) and formalised by Jacob Bernoulli's <em>Ars Conjectandi</em> (1713) and Abraham de Moivre's <em>The Doctrine of Chances</em> (1718).</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">The Forward Problem</h4>
+<p>Early probabilists solved the "forward" problem: given known odds (e.g., a fair die), what is the probability of observed outcomes? Bernoulli, de Moivre, and others built the combinatorial foundations.</p>
+</div>
+<div class="card">
+<h4 class="accent">The Inverse Problem</h4>
+<p>Bayes tackled the far harder "inverse" question: given observed data, what can we infer about the underlying cause or probability? This inversion is the heart of his essay.</p>
+</div>
+<div class="card">
+<h4 class="accent">Enlightenment Thought</h4>
+<p>The 18th century valued rational inquiry and evidence. Bayes's work aligned with the broader project of using mathematics to reason about the uncertain, observable world.</p>
+</div>
+</div>
+<div class="quote-box" style="margin-top:0.5em;">
+<p>"Given the number of times in which an unknown event has happened and failed: Required the chance that the probability of its happening in a single trial lies somewhere between any two degrees of probability that can be named."</p>
+<span class="attribution">&mdash; Thomas Bayes, opening problem statement of the Essay (1763)</span>
+</div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Bayes' Theorem + SVG -->
+<section>
+<span class="section-number">04 &mdash; CORE CONTRIBUTION</span>
+<h2>Bayes' Theorem</h2>
+<div class="separator"></div>
+<p style="max-width:85%;margin:0.3em auto;">The central result: <code>P(H|D) = P(D|H) &middot; P(H) / P(D)</code>. The posterior probability of a hypothesis H given data D equals the likelihood times the prior, normalised by the evidence.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
+  <!-- Background rectangle representing total probability space -->
+  <rect x="40" y="30" width="720" height="280" rx="8" fill="none" stroke="#2a2a3a" stroke-width="1.5"/>
+  <text x="400" y="22" text-anchor="middle" font-family="DM Sans" font-size="13" fill="#6a6a7a">Total Probability Space P(S) = 1</text>
+  <!-- Prior: P(H) region -->
+  <rect x="40" y="30" width="300" height="280" rx="8" fill="#d4a053" opacity="0.12" stroke="#d4a053" stroke-width="1"/>
+  <text x="190" y="60" text-anchor="middle" font-family="DM Sans" font-size="14" fill="#d4a053" font-weight="700">P(H) = Prior</text>
+  <text x="190" y="78" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#9a9a9a">Belief before data</text>
+  <!-- Not H region -->
+  <rect x="340" y="30" width="420" height="280" rx="0" fill="#5b8cd4" opacity="0.06" stroke="#5b8cd4" stroke-width="0.5"/>
+  <text x="550" y="60" text-anchor="middle" font-family="DM Sans" font-size="14" fill="#5b8cd4" font-weight="700">P(not H)</text>
+  <!-- Data region overlapping both -->
+  <rect x="160" y="100" width="380" height="180" rx="8" fill="#4ecca3" opacity="0.10" stroke="#4ecca3" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="350" y="125" text-anchor="middle" font-family="DM Sans" font-size="14" fill="#4ecca3" font-weight="700">P(D) = Evidence</text>
+  <!-- Intersection: P(D and H) — the key region -->
+  <rect x="160" y="100" width="180" height="180" rx="4" fill="#d4a053" opacity="0.25" stroke="#d4a053" stroke-width="2"/>
+  <text x="250" y="195" text-anchor="middle" font-family="Playfair Display" font-size="18" fill="#d4a053" font-weight="700">P(D &cap; H)</text>
+  <text x="250" y="218" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#e8e6e3">= P(D|H) &middot; P(H)</text>
+  <text x="250" y="238" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#9a9a9a">Likelihood x Prior</text>
+  <!-- P(D and not H) region -->
+  <rect x="340" y="100" width="200" height="180" rx="0" fill="#5b8cd4" opacity="0.10"/>
+  <text x="440" y="200" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#5b8cd4">P(D &cap; &not;H)</text>
+  <!-- Result formula at bottom -->
+  <text x="400" y="325" text-anchor="middle" font-family="Playfair Display" font-size="16" fill="#d4a053" font-weight="700">Posterior: P(H|D) = P(D &cap; H) / P(D) = P(D|H) &middot; P(H) / P(D)</text>
+</svg>
+</div>
+<p style="text-align:center;font-size:0.48em !important;color:var(--text-muted);">Area diagram: the posterior is the fraction of the evidence region that falls within the hypothesis region.</p>
+</section>
+
+<!-- Slide 6: Bayes' Theorem Deeper Dive -->
+<section>
+<span class="section-number">05 &mdash; DEEPER DIVE</span>
+<h2>Unpacking Inverse Probability</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Bayes's essay posed a thought experiment: imagine a ball thrown onto a flat table, landing at some unknown position. A second ball is then thrown multiple times. Each time we are told only whether it landed to the left or right of the first ball. From these binary observations, can we infer the position of the first ball?</p>
+<p>This billiard-table setup is a brilliant model for inverse probability. The unknown position corresponds to an unknown probability parameter &theta;. The observations (left/right) are the data. Bayes showed that, given a uniform prior on &theta;, the posterior distribution is what we now call a Beta distribution: <code>Beta(&alpha; + 1, &beta; + 1)</code> where &alpha; is successes and &beta; is failures.</p>
+<p>Crucially, Bayes did not just state the theorem &mdash; he derived the posterior distribution for a binomial parameter, performing the integration needed to normalise it. Richard Price added a philosophical preface arguing the result supported the existence of divine order.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Uniform Prior</h4>
+<p>Bayes assumed the prior probability of &theta; was uniformly distributed on [0, 1], treating all values as equally likely before observation &mdash; an assumption later debated extensively.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Beta Posterior</h4>
+<p>The result is what we now call conjugate analysis: a Beta prior combined with binomial data yields a Beta posterior, enabling exact computation.</p>
+</div>
+<div class="card">
+<h4 class="accent">Richard Price's Role</h4>
+<p>Price did far more than edit &mdash; he added worked examples, a philosophical introduction, and an appendix extending Bayes's calculations. Some historians argue Price deserves co-credit for "Bayes' theorem."</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Prior/Posterior Reasoning + SVG -->
+<section>
+<span class="section-number">06 &mdash; CORE CONTRIBUTION</span>
+<h2>Prior to Posterior: Bayesian Updating</h2>
+<div class="separator"></div>
+<p style="max-width:85%;margin:0.3em auto;">The power of Bayes' theorem lies in iterative updating. Each new piece of evidence transforms the posterior, which then becomes the prior for the next observation.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
+  <!-- Axes -->
+  <line x1="60" y1="250" x2="750" y2="250" stroke="#2a2a3a" stroke-width="1"/>
+  <line x1="60" y1="250" x2="60" y2="30" stroke="#2a2a3a" stroke-width="1"/>
+  <text x="400" y="285" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#6a6a7a">&theta; (probability parameter)</text>
+  <text x="25" y="140" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#6a6a7a" transform="rotate(-90,25,140)">Density</text>
+  <!-- x-axis labels -->
+  <text x="60" y="268" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6a6a7a">0</text>
+  <text x="405" y="268" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6a6a7a">0.5</text>
+  <text x="750" y="268" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6a6a7a">1</text>
+  <!-- Prior: Uniform — flat line -->
+  <line x1="60" y1="210" x2="750" y2="210" stroke="#9b72cf" stroke-width="2" opacity="0.8"/>
+  <text x="680" y="205" font-family="DM Sans" font-size="11" fill="#9b72cf">Prior (uniform)</text>
+  <!-- Posterior after 3/5 successes: Beta(4,3) shape -->
+  <path d="M60,250 Q130,240 200,190 Q280,120 350,90 Q420,70 450,68 Q500,75 540,100 Q600,150 660,210 Q710,240 750,250" fill="none" stroke="#5b8cd4" stroke-width="2.5" opacity="0.8"/>
+  <text x="520" y="60" font-family="DM Sans" font-size="11" fill="#5b8cd4">After 3/5 successes</text>
+  <!-- Posterior after 12/20 successes: Beta(13,9) shape — tighter -->
+  <path d="M60,250 Q150,250 250,248 Q320,230 380,160 Q420,80 450,45 Q480,80 520,160 Q570,230 620,248 Q700,250 750,250" fill="none" stroke="#d4a053" stroke-width="2.5"/>
+  <text x="520" y="38" font-family="DM Sans" font-size="11" fill="#d4a053" font-weight="700">After 12/20 successes</text>
+  <!-- Posterior after 60/100: Beta(61,41) — very tight -->
+  <path d="M60,250 Q200,250 320,250 Q380,248 410,200 Q430,100 450,30 Q470,100 490,200 Q520,248 560,250 Q700,250 750,250" fill="none" stroke="#4ecca3" stroke-width="2.5"/>
+  <text x="520" y="18" font-family="DM Sans" font-size="11" fill="#4ecca3">After 60/100 successes</text>
+  <!-- Vertical dashed line at 0.6 -->
+  <line x1="474" y1="250" x2="474" y2="25" stroke="#d4a053" stroke-width="0.5" stroke-dasharray="4,3" opacity="0.5"/>
+  <text x="478" y="270" font-family="JetBrains Mono" font-size="9" fill="#d4a053" opacity="0.7">0.6</text>
+</svg>
+</div>
+<p style="text-align:center;font-size:0.48em !important;color:var(--text-muted);">As data accumulates, the posterior concentrates around the true parameter value (here, &theta; = 0.6).</p>
+</section>
+
+<!-- Slide 8: Bayesian Updating Deeper Dive -->
+<section>
+<span class="section-number">07 &mdash; DEEPER DIVE</span>
+<h2>The Mechanics of Belief Revision</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Bayesian updating provides a principled, coherent framework for revising beliefs in light of new evidence. The process is sequential and consistent: the order in which data arrives does not change the final posterior, only the total evidence matters.</p>
+<p>Key properties of Bayesian updating:</p>
+<ul>
+<li><strong>Coherence:</strong> A Bayesian agent cannot be "Dutch-booked" &mdash; no series of bets can guarantee a loss, because Bayesian probabilities satisfy the axioms of probability.</li>
+<li><strong>Convergence:</strong> Under mild conditions, as data accumulates, Bayesian posteriors converge to the truth regardless of the prior (Doob's theorem). The prior "washes out."</li>
+<li><strong>Subjectivity of priors:</strong> Different agents may start with different priors, but with enough shared data, their posteriors will converge &mdash; a powerful form of objectivity emerging from subjectivity.</li>
+</ul>
+</div>
+<div>
+<h3 style="font-size:0.7em;">The Update Process</h3>
+<div class="process-flow" style="flex-direction:column;align-items:stretch;">
+<div class="process-step" style="width:100%;">
+<h4 class="accent">1. Start with Prior P(H)</h4>
+<p>Initial belief about hypothesis before seeing data</p>
+</div>
+<div class="process-arrow" style="text-align:center;">&darr;</div>
+<div class="process-step" style="width:100%;">
+<h4 class="accent">2. Observe Data D</h4>
+<p>Compute likelihood P(D|H) for each hypothesis</p>
+</div>
+<div class="process-arrow" style="text-align:center;">&darr;</div>
+<div class="process-step" style="width:100%;">
+<h4 class="accent">3. Apply Bayes' Rule</h4>
+<p>Multiply prior by likelihood, normalise by P(D)</p>
+</div>
+<div class="process-arrow" style="text-align:center;">&darr;</div>
+<div class="process-step" style="width:100%;">
+<h4 class="accent">4. Posterior becomes new Prior</h4>
+<p>Ready for the next observation &mdash; iterate</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 -->
+<section>
+<span class="section-number">08 &mdash; CORE CONTRIBUTION</span>
+<h2>The Problem of Induction</h2>
+<div class="separator"></div>
+<div class="two-col wide-left">
+<div>
+<p>Bayes's work directly addresses the philosophical problem of induction: how can we reason from specific observations to general conclusions? David Hume, Bayes's contemporary, had argued in his <em>Treatise of Human Nature</em> (1739) that induction had no rational justification.</p>
+<p>Bayes's theorem offers a mathematical response: while we cannot achieve certainty from finite observations, we can quantify our degree of rational belief. The posterior probability provides an exact measure of how much the evidence supports a hypothesis.</p>
+<p>Richard Price explicitly connected Bayes's mathematics to the problem of induction in his preface to the essay. Price argued that the result showed it was possible to reason rationally about causes from effects &mdash; a direct answer to Hume's scepticism about causation.</p>
+<p>This philosophical dimension distinguishes Bayes's contribution from mere mathematical technique. It proposed that probability itself is the logic of uncertain reasoning, an idea that would be fully developed two centuries later by Harold Jeffreys, Bruno de Finetti, and E.T. Jaynes.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-rose">Hume's Challenge</h4>
+<p>No number of observations can logically prove a universal law. The sun rising every day does not prove it will rise tomorrow.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">Bayes's Response</h4>
+<p>We cannot prove certainty, but we can calculate that after n consecutive sunrises, P(sunrise tomorrow) = (n+1)/(n+2) &mdash; Laplace's later "rule of succession" derived from Bayesian reasoning.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Legacy</h4>
+<p>Bayesian epistemology is now a major school of thought in philosophy of science, formalising how evidence should change belief.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+<span class="section-number">09 &mdash; METHOD</span>
+<h2>Bayes's Method of Reasoning</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Bayes's approach was characteristically Georgian English in its modesty and rigour. He worked from a concrete, physical model (the billiard table) rather than abstract axioms, building intuition before formalism.</p>
+<p>His method involved:</p>
+<ul>
+<li><strong>Geometric probability:</strong> Mapping probability to physical area, making continuous distributions tangible.</li>
+<li><strong>Careful integration:</strong> Computing the normalising constant by integrating the likelihood over all possible parameter values &mdash; what we now call the marginal likelihood.</li>
+<li><strong>Thought experiments:</strong> Using the billiard table as a device to make the abstract problem concrete and the assumptions transparent.</li>
+</ul>
+<p>Bayes was meticulous about stating his assumptions. His use of a uniform prior was explicit, not hidden, allowing later thinkers to debate and refine this choice. This transparency about assumptions is a hallmark of good Bayesian practice to this day.</p>
+</div>
+<div>
+<div class="quote-box">
+<p>"The problem is not about what we know, but about what we can rationally infer from what we observe."</p>
+<span class="attribution">&mdash; Paraphrase of Bayes's motivating question</span>
+</div>
+<div class="card" style="margin-top:0.5em;margin-bottom:0.4em;">
+<h4 class="accent">Geometric Intuition</h4>
+<p>By placing the problem on a table, Bayes made the integral over the parameter space literally an area calculation &mdash; elegant and accessible.</p>
+</div>
+<div class="card">
+<h4 class="accent">Principled Assumptions</h4>
+<p>Bayes's uniform prior assumes maximal ignorance. Later, Laplace independently derived the same approach, calling it the "principle of insufficient reason."</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 11: Connections & Collaborations -->
+<section>
+<span class="section-number">10 &mdash; CONNECTIONS</span>
+<h2>Connections &amp; Collaborations</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
+  <!-- Central node: Bayes -->
+  <circle cx="400" cy="160" r="40" fill="#d4a053" opacity="0.15" stroke="#d4a053" stroke-width="2"/>
+  <text x="400" y="155" text-anchor="middle" font-family="Playfair Display" font-size="14" fill="#d4a053" font-weight="700">Thomas</text>
+  <text x="400" y="173" text-anchor="middle" font-family="Playfair Display" font-size="14" fill="#d4a053" font-weight="700">Bayes</text>
+  <!-- Richard Price -->
+  <circle cx="160" cy="80" r="32" fill="#4ecca3" opacity="0.12" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="160" y="77" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#4ecca3" font-weight="700">Richard</text>
+  <text x="160" y="92" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#4ecca3" font-weight="700">Price</text>
+  <line x1="195" y1="100" x2="362" y2="145" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+  <text x="270" y="110" font-family="DM Sans" font-size="9" fill="#6a6a7a">Editor &amp; publisher</text>
+  <!-- De Moivre -->
+  <circle cx="160" cy="240" r="32" fill="#9b72cf" opacity="0.12" stroke="#9b72cf" stroke-width="1.5"/>
+  <text x="160" y="237" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#9b72cf" font-weight="700">Abraham</text>
+  <text x="160" y="252" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#9b72cf" font-weight="700">de Moivre</text>
+  <line x1="195" y1="225" x2="362" y2="178" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+  <text x="260" y="215" font-family="DM Sans" font-size="9" fill="#6a6a7a">Influenced by</text>
+  <!-- Laplace -->
+  <circle cx="640" cy="80" r="32" fill="#5b8cd4" opacity="0.12" stroke="#5b8cd4" stroke-width="1.5"/>
+  <text x="640" y="77" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#5b8cd4" font-weight="700">Pierre-Simon</text>
+  <text x="640" y="92" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#5b8cd4" font-weight="700">Laplace</text>
+  <line x1="605" y1="100" x2="438" y2="145" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+  <text x="530" y="108" font-family="DM Sans" font-size="9" fill="#6a6a7a">Independent rediscovery</text>
+  <!-- Hume -->
+  <circle cx="640" cy="240" r="32" fill="#cf7272" opacity="0.12" stroke="#cf7272" stroke-width="1.5"/>
+  <text x="640" y="237" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#cf7272" font-weight="700">David</text>
+  <text x="640" y="252" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#cf7272" font-weight="700">Hume</text>
+  <line x1="605" y1="225" x2="438" y2="178" stroke="#cf7272" stroke-width="1" opacity="0.5" stroke-dasharray="4,3"/>
+  <text x="535" y="215" font-family="DM Sans" font-size="9" fill="#6a6a7a">Philosophical foil</text>
+  <!-- Newton -->
+  <circle cx="400" cy="30" r="25" fill="#d4a053" opacity="0.08" stroke="#d4a053" stroke-width="1"/>
+  <text x="400" y="34" text-anchor="middle" font-family="DM Sans" font-size="10" fill="#d4a053">Newton</text>
+  <line x1="400" y1="55" x2="400" y2="120" stroke="#d4a053" stroke-width="1" opacity="0.3"/>
+  <text x="415" y="90" font-family="DM Sans" font-size="9" fill="#6a6a7a">Defended</text>
+</svg>
+</div>
+<p style="text-align:center;max-width:80%;margin:0.3em auto;">Bayes sat at a nexus of probability, philosophy, and theology. Price transmitted his ideas; Laplace independently developed and extended them; Hume posed the philosophical challenge Bayes answered.</p>
+</section>
+
+<!-- Slide 12: Rivalry/Controversy/Struggle -->
+<section>
+<span class="section-number">11 &mdash; CONTROVERSY</span>
+<h2>The Great Debate: Bayesian vs. Frequentist</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>The interpretation of probability spawned one of the most enduring debates in the history of science. Bayesians treat probability as a degree of belief, updated by evidence. Frequentists treat probability as a long-run frequency of events, rejecting the idea that unknown parameters have probability distributions.</p>
+<p>In the early 20th century, Ronald Fisher, Jerzy Neyman, and Egon Pearson developed frequentist methods (p-values, confidence intervals, hypothesis testing) that dominated statistics for decades. They regarded Bayesian priors as subjective and unscientific.</p>
+<p>The tide began turning in the late 20th century as computational advances (especially Markov Chain Monte Carlo methods in the 1990s) made Bayesian calculations practical for complex models. Today, both paradigms coexist, but Bayesian methods are increasingly dominant in machine learning, genomics, and artificial intelligence.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;border-left:3px solid #cf7272;">
+<h4 class="accent-rose">Frequentist Critique</h4>
+<p>"Where do priors come from? If two scientists choose different priors, they get different answers from the same data. This is not objective science."</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;border-left:3px solid #d4a053;">
+<h4 class="accent">Bayesian Response</h4>
+<p>"All statistical methods make assumptions. At least Bayesian priors are stated explicitly, not hidden in the choice of test statistic or significance level."</p>
+</div>
+<div class="card" style="border-left:3px solid #4ecca3;">
+<h4 class="accent-green">Modern Synthesis</h4>
+<p>Many modern statisticians are pragmatic, using whichever framework best suits the problem. Bayesian methods excel when priors are informative and models are complex.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 13: Legacy in Modern Math -->
+<section>
+<span class="section-number">12 &mdash; LEGACY</span>
+<h2>Legacy in Modern Mathematics</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Bayesian Statistics</h4>
+<p>A complete framework for statistical inference: prior specification, likelihood construction, posterior computation, and decision theory. Used in clinical trials, A/B testing, and actuarial science.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Machine Learning &amp; AI</h4>
+<p>Bayesian neural networks, Gaussian processes, probabilistic graphical models, and variational inference all descend from Bayes's core idea. Modern large language models use Bayesian principles in training.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Bayesian Epistemology</h4>
+<p>A formal philosophy of science where rational belief change follows Bayes's rule. Influential in philosophy departments worldwide.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Signal Processing</h4>
+<p>The Kalman filter (1960), used in spacecraft navigation, GPS, and autonomous vehicles, is a real-time Bayesian updater for noisy measurements.</p>
+</div>
+</div>
+<div class="quote-box" style="margin-top:0.5em;">
+<p>"Bayesian inference is the logic of science."</p>
+<span class="attribution">&mdash; E.T. Jaynes, <em>Probability Theory: The Logic of Science</em> (2003)</span>
+</div>
+</section>
+
+<!-- Slide 14: Applications -->
+<section>
+<span class="section-number">13 &mdash; APPLICATIONS</span>
+<h2>Applications in Science &amp; Engineering</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Medical Diagnosis</h4>
+<p>Bayes' theorem is fundamental to diagnostic testing. Given test sensitivity, specificity, and disease prevalence, it computes the probability a patient truly has the disease after a positive test.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Spam Filtering</h4>
+<p>Naive Bayes classifiers, introduced by Sahami et al. (1998), revolutionised email filtering. They compute P(spam | words) using Bayes' theorem over word frequencies.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Cryptanalysis</h4>
+<p>Alan Turing used Bayesian reasoning (he called it "Banburismus") to break the Enigma cipher in WWII, calculating posterior probabilities of rotor settings.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Climate Science</h4>
+<p>Bayesian model averaging combines predictions from multiple climate models, weighting each by how well it fits historical data.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Forensic Science</h4>
+<p>DNA profile matching uses Bayesian likelihood ratios to quantify the strength of evidence connecting a suspect to a crime scene.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Search &amp; Rescue</h4>
+<p>The US Coast Guard uses Bayesian search theory (SAROPS) to optimally allocate search resources, updating the probability map of a missing vessel's location as new data arrives.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 15: Timeline SVG -->
+<section>
+<span class="section-number">14 &mdash; TIMELINE</span>
+<h2>Life &amp; Legacy Timeline</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
+  <!-- Central timeline line -->
+  <line x1="80" y1="40" x2="80" y2="380" stroke="#2a2a3a" stroke-width="2"/>
+  <!-- 1701 -->
+  <circle cx="80" cy="45" r="5" fill="#d4a053"/>
+  <text x="100" y="43" font-family="JetBrains Mono" font-size="12" fill="#d4a053" font-weight="500">1701</text>
+  <text x="165" y="43" font-family="DM Sans" font-size="11" fill="#e8e6e3">Born in Hertfordshire, England</text>
+  <!-- c.1719 -->
+  <circle cx="80" cy="85" r="4" fill="#d4a053" opacity="0.7"/>
+  <text x="100" y="83" font-family="JetBrains Mono" font-size="12" fill="#d4a053" font-weight="500">c.1719</text>
+  <text x="165" y="83" font-family="DM Sans" font-size="11" fill="#9a9a9a">Matriculates at University of Edinburgh</text>
+  <!-- 1731 -->
+  <circle cx="80" cy="120" r="4" fill="#d4a053" opacity="0.7"/>
+  <text x="100" y="118" font-family="JetBrains Mono" font-size="12" fill="#d4a053" font-weight="500">1731</text>
+  <text x="165" y="118" font-family="DM Sans" font-size="11" fill="#9a9a9a">Publishes <tspan font-style="italic">Divine Benevolence</tspan></text>
+  <!-- 1734 -->
+  <circle cx="80" cy="155" r="4" fill="#d4a053" opacity="0.7"/>
+  <text x="100" y="153" font-family="JetBrains Mono" font-size="12" fill="#d4a053" font-weight="500">c.1734</text>
+  <text x="165" y="153" font-family="DM Sans" font-size="11" fill="#9a9a9a">Becomes minister at Tunbridge Wells</text>
+  <!-- 1736 -->
+  <circle cx="80" cy="190" r="4" fill="#d4a053" opacity="0.7"/>
+  <text x="100" y="188" font-family="JetBrains Mono" font-size="12" fill="#d4a053" font-weight="500">1736</text>
+  <text x="165" y="188" font-family="DM Sans" font-size="11" fill="#9a9a9a">Anonymously defends Newton's calculus</text>
+  <!-- 1742 -->
+  <circle cx="80" cy="225" r="5" fill="#d4a053"/>
+  <text x="100" y="223" font-family="JetBrains Mono" font-size="12" fill="#d4a053" font-weight="500">1742</text>
+  <text x="165" y="223" font-family="DM Sans" font-size="11" fill="#e8e6e3" font-weight="700">Elected Fellow of the Royal Society</text>
+  <!-- 1761 -->
+  <circle cx="80" cy="270" r="5" fill="#cf7272"/>
+  <text x="100" y="268" font-family="JetBrains Mono" font-size="12" fill="#cf7272" font-weight="500">1761</text>
+  <text x="165" y="268" font-family="DM Sans" font-size="11" fill="#e8e6e3">Dies 7 April; buried in Bunhill Fields, London</text>
+  <!-- 1763 -->
+  <circle cx="80" cy="310" r="6" fill="#d4a053"/>
+  <text x="100" y="308" font-family="JetBrains Mono" font-size="12" fill="#d4a053" font-weight="700">1763</text>
+  <text x="165" y="308" font-family="DM Sans" font-size="11" fill="#e8e6e3" font-weight="700">Essay published posthumously by Richard Price</text>
+  <!-- 1774 -->
+  <circle cx="80" cy="345" r="4" fill="#5b8cd4" opacity="0.7"/>
+  <text x="100" y="343" font-family="JetBrains Mono" font-size="12" fill="#5b8cd4" font-weight="500">1774</text>
+  <text x="165" y="343" font-family="DM Sans" font-size="11" fill="#9a9a9a">Laplace independently derives Bayes' theorem</text>
+  <!-- 1812 -->
+  <circle cx="80" cy="375" r="4" fill="#5b8cd4" opacity="0.7"/>
+  <text x="100" y="373" font-family="JetBrains Mono" font-size="12" fill="#5b8cd4" font-weight="500">1812</text>
+  <text x="165" y="373" font-family="DM Sans" font-size="11" fill="#9a9a9a">Laplace's <tspan font-style="italic">Th&eacute;orie analytique</tspan> fully develops Bayesian methods</text>
+</svg>
+</div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+<span class="section-number">15 &mdash; READING</span>
+<h2>Recommended Reading</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">The Theory That Would Not Die</h4>
+<p><strong>Sharon Bertsch McGrayne</strong> (2011). A brilliant narrative history of Bayes' theorem from 1740 to the 21st century, covering its suppression, rediscovery, and triumph. Accessible to general readers.</p>
+</div>
+<div class="card">
+<h4 class="accent">Bayesian Data Analysis</h4>
+<p><strong>Andrew Gelman et al.</strong> (3rd ed., 2013). The standard graduate textbook on Bayesian statistics. Rigorous yet practical, with extensive worked examples and computational guidance.</p>
+</div>
+<div class="card">
+<h4 class="accent">Probability Theory: The Logic of Science</h4>
+<p><strong>E.T. Jaynes</strong> (2003). A passionate, opinionated defence of Bayesian probability as the foundation of all scientific reasoning. Intellectually demanding but deeply rewarding.</p>
+</div>
+<div class="card">
+<h4 class="accent">An Essay towards solving a Problem in the Doctrine of Chances</h4>
+<p><strong>Thomas Bayes</strong> (1763). The original essay, readable and surprisingly modern. Available freely online through the Royal Society archives.</p>
+</div>
+<div class="card">
+<h4 class="accent">Bernoulli's Fallacy</h4>
+<p><strong>Aubrey Clayton</strong> (2021). A modern philosophical account of why frequentist statistics went wrong and how Bayesian thinking corrects deep conceptual errors in science.</p>
+</div>
+<div class="card">
+<h4 class="accent">Statistical Rethinking</h4>
+<p><strong>Richard McElreath</strong> (2nd ed., 2020). A practical introduction to Bayesian statistics using R and Stan, emphasising causal reasoning and model building. Excellent for scientists.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;">
+<div class="mandala-container">
+<svg viewBox="0 0 140 140">
+  <circle cx="70" cy="70" r="60" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.2"/>
+  <circle cx="70" cy="70" r="40" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.3"/>
+  <circle cx="70" cy="70" r="20" fill="#d4a053" opacity="0.1"/>
+  <circle cx="70" cy="70" r="3" fill="#d4a053" opacity="0.8"/>
+</svg>
+</div>
+<div class="quote-box" style="max-width:70%;border-left-color:#d4a053;">
+<p>"The probability of any event is the ratio between the value at which an expectation depending on the happening of the event ought to be computed, and the value of the thing expected upon its happening."</p>
+<span class="attribution">&mdash; Thomas Bayes, <em>An Essay towards solving a Problem in the Doctrine of Chances</em> (1763)</span>
+</div>
+<div class="separator" style="margin-top:1em;"></div>
+<p style="font-size:0.44em !important;color:var(--text-muted);margin-top:0.6em;">Thomas Bayes &bull; 1701&ndash;1761 &bull; The quiet minister whose posthumous essay became the foundation of modern inference.</p>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

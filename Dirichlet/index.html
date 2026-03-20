@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peter Gustav Lejeune Dirichlet — Primes, Functions &amp; Boundaries</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622; --accent: #4ecca3; --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf; --accent-rose: #cf7272; --accent-blue: #5b8cd4; --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a; }
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); } .reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); } .accent-amber { color: #d4a053; } .accent-green { color: #4ecca3; } .accent-purple { color: #9b72cf; } .accent-rose { color: #cf7272; } .accent-blue { color: #5b8cd4; }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; } .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: #d4a053; } .tag.green { background: rgba(78,204,163,0.12); color: #4ecca3; } .tag.rose { background: rgba(207,114,114,0.12); color: #cf7272; } .tag.blue { background: rgba(91,140,212,0.12); color: #5b8cd4; }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 140 140">
+<circle cx="70" cy="70" r="60" fill="none" stroke="#4ecca3" stroke-width="0.5" opacity="0.3"/>
+<circle cx="70" cy="70" r="45" fill="none" stroke="#4ecca3" stroke-width="0.5" opacity="0.4"/>
+<!-- Number line motif with prime dots -->
+<line x1="15" y1="70" x2="125" y2="70" stroke="#4ecca3" stroke-width="0.8" opacity="0.5"/>
+<circle cx="25" cy="70" r="3" fill="#4ecca3" opacity="0.7"/>
+<circle cx="37" cy="70" r="3" fill="#4ecca3" opacity="0.7"/>
+<circle cx="52" cy="70" r="3" fill="#d4a053" opacity="0.7"/>
+<circle cx="70" cy="70" r="3" fill="#4ecca3" opacity="0.7"/>
+<circle cx="88" cy="70" r="3" fill="#d4a053" opacity="0.7"/>
+<circle cx="103" cy="70" r="3" fill="#4ecca3" opacity="0.7"/>
+<circle cx="115" cy="70" r="3" fill="#d4a053" opacity="0.7"/>
+<!-- Vertical ticks -->
+<line x1="25" y1="65" x2="25" y2="75" stroke="#4ecca3" stroke-width="0.5" opacity="0.4"/>
+<line x1="37" y1="65" x2="37" y2="75" stroke="#4ecca3" stroke-width="0.5" opacity="0.4"/>
+<line x1="52" y1="65" x2="52" y2="75" stroke="#4ecca3" stroke-width="0.5" opacity="0.4"/>
+<line x1="70" y1="65" x2="70" y2="75" stroke="#4ecca3" stroke-width="0.5" opacity="0.4"/>
+<line x1="88" y1="65" x2="88" y2="75" stroke="#4ecca3" stroke-width="0.5" opacity="0.4"/>
+<line x1="103" y1="65" x2="103" y2="75" stroke="#4ecca3" stroke-width="0.5" opacity="0.4"/>
+<line x1="115" y1="65" x2="115" y2="75" stroke="#4ecca3" stroke-width="0.5" opacity="0.4"/>
+</svg>
+</div>
+<h1>Peter Gustav Lejeune Dirichlet</h1>
+<p class="subtitle">Primes, Functions &amp; Boundaries (1805&ndash;1859)</p>
+<div class="separator"></div>
+<p style="max-width:70%;margin:0.4em auto;text-align:center;">The mathematician who proved primes are infinite in arithmetic progressions, modernized the concept of function, and bridged the eras of Gauss and Riemann.</p>
+<div style="margin-top:0.8em;">
+<span class="tag green">Number Theory</span>
+<span class="tag amber">Analysis</span>
+<span class="tag">L-functions</span>
+<span class="tag blue">PDEs</span>
+<span class="tag rose">Combinatorics</span>
+</div>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+<span class="section-number">01 &mdash; ORIGINS</span>
+<h2>Early Life</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Born <strong class="accent">February 13, 1805</strong> in D&uuml;ren, a town in the Rhineland (then under French rule, now Germany). His family name &ldquo;Lejeune Dirichlet&rdquo; reflects this French-German heritage: his grandfather was from Richelet (Richelette) in Belgium, hence &ldquo;le jeune de Richelet.&rdquo;</p>
+<p>From an early age, Dirichlet showed an intense fascination with mathematics. At <strong>12</strong>, he reportedly spent his pocket money on mathematics books. By <strong>16</strong>, he left for <strong>Paris</strong>&mdash;then the world capital of mathematics&mdash;carrying a copy of Gauss's <em>Disquisitiones Arithmeticae</em> that he would study throughout his life.</p>
+<p>In Paris he studied under and impressed <strong>Fourier</strong>, <strong>Poisson</strong>, <strong>Laplace</strong>, and <strong>Legendre</strong>. He attended lectures at the Coll&egrave;ge de France and the Facult&eacute; des Sciences.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.45em;">
+<h4 class="accent">The Treasured Book</h4>
+<p>Dirichlet carried his personal copy of Gauss's <em>Disquisitiones</em> everywhere. Colleagues said it was always on his desk, dog-eared and annotated, throughout his entire career.</p>
+</div>
+<div class="card" style="margin-bottom:0.45em;">
+<h4 class="accent-amber">Franco-German Bridge</h4>
+<p>Born in French-ruled Rhineland, educated in Paris, career in Berlin&mdash;Dirichlet uniquely bridged French analytical traditions and German algebraic rigor.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">First Proof at 20</h4>
+<p>In 1825, aged just 20, he presented a partial proof of Fermat's Last Theorem for n = 5 (completed independently by Legendre), launching his career.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 3: Career -->
+<section>
+<span class="section-number">02 &mdash; CAREER</span>
+<h2>Academic Career</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>After his Paris years, Dirichlet returned to Germany. In <strong class="accent">1829</strong>, through the intervention of Alexander von Humboldt, he secured a position at the University of Berlin, initially as a <em>Privatdozent</em>, quickly promoted to professor.</p>
+<p>He spent <strong>27 years at Berlin</strong> (1828&ndash;1855), building it into a major center of mathematics. His teaching style was revolutionary&mdash;he emphasized <strong>understanding over calculation</strong>, conceptual clarity over mechanical manipulation.</p>
+<p>In <strong>1855</strong>, he succeeded <strong>Carl Friedrich Gauss</strong> at the University of G&ouml;ttingen, the most prestigious mathematical chair in the world. Tragically, he held it for only four years before his death.</p>
+<p>His most famous student was <strong>Bernhard Riemann</strong>, whose work on the zeta function directly extended Dirichlet's L-functions.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.45em;">
+<h4 class="accent-green">Teaching Revolution</h4>
+<p>Dirichlet transformed mathematical pedagogy. He was the first to teach number theory as a university course in Germany, and his lectures on partial differential equations set the standard for decades.</p>
+</div>
+<div class="card" style="margin-bottom:0.45em;">
+<h4 class="accent-purple">The Humboldt Connection</h4>
+<p>Alexander von Humboldt, the great naturalist, was Dirichlet's lifelong patron and advocate. Humboldt's lobbying was crucial in securing Dirichlet's Berlin appointment.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Marriage to Mendelssohn</h4>
+<p>In 1832, Dirichlet married Rebecka Mendelssohn, sister of composer Felix Mendelssohn Bartholdy. Their home became a salon for Berlin's intellectual elite.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>The Transition from Gauss to Riemann</h2>
+<div class="separator"></div>
+<p style="max-width:80%;margin:0.3em auto;">Dirichlet occupied a pivotal position in mathematical history&mdash;inheriting the legacy of Gauss and transmitting it to the next generation.</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Gauss's Shadow</h4>
+<p>Gauss had published his <em>Disquisitiones</em> in 1801 but kept many results private. Dirichlet's great achievement was to make Gauss's number theory accessible, extend it with new analytic methods, and transmit it to students.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Rise of Berlin</h4>
+<p>Under Dirichlet, Jacobi, Steiner, and others, Berlin became a rival to Paris and G&ouml;ttingen. The Berlin school emphasized rigorous foundations and deep structural understanding.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Analysis Meets Arithmetic</h4>
+<p>Dirichlet pioneered the use of continuous methods (analysis, infinite series) to prove results about discrete objects (primes, integers). This <strong>analytic number theory</strong> became one of the great traditions in mathematics.</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.4em;">
+<div class="card">
+<h4 class="accent-rose">Rigor Movement</h4>
+<p>Cauchy and Abel had begun demanding rigorous proofs for convergence and continuity. Dirichlet carried this forward, providing the first rigorous convergence conditions for Fourier series.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">The Function Concept</h4>
+<p>Euler's vague notion of function as an &ldquo;analytical expression&rdquo; was being replaced. Dirichlet's modern definition&mdash;an arbitrary correspondence between sets&mdash;was a conceptual revolution.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 5: Contribution #1 — Primes in Arithmetic Progressions + SVG -->
+<section>
+<span class="section-number">04 &mdash; CONTRIBUTION I</span>
+<h2>Primes in Arithmetic Progressions</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p><strong class="accent">Dirichlet's theorem</strong> (1837): If <em>a</em> and <em>d</em> are coprime positive integers (gcd(a, d) = 1), then the arithmetic progression</p>
+<p style="text-align:center;font-size:0.75em;color:var(--accent);font-family:'Playfair Display',serif;margin:0.4em 0;">
+a, a+d, a+2d, a+3d, ...
+</p>
+<p>contains <strong>infinitely many primes</strong>.</p>
+<p>For example, with d = 4:</p>
+<ul>
+<li><strong>4n + 1:</strong> 5, 13, 17, 29, 37, 41, 53, 61, 73, 89, 97, ...</li>
+<li><strong>4n + 3:</strong> 3, 7, 11, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83, ...</li>
+</ul>
+<p>Both sequences are infinite! Moreover, Dirichlet showed that primes are <strong>equidistributed</strong> among the residue classes&mdash;roughly the same density in each.</p>
+<p>The proof introduced <strong>Dirichlet L-functions</strong> and <strong>Dirichlet characters</strong>, founding analytic number theory.</p>
+</div>
+<div class="diagram-container">
+<svg viewBox="0 0 380 360" xmlns="http://www.w3.org/2000/svg">
+<text x="190" y="18" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="11">Primes in Progressions mod 4</text>
+<text x="190" y="35" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="9">Number line 1&ndash;100: highlighting primes by residue class</text>
+
+<!-- Legend -->
+<rect x="40" y="45" width="12" height="12" rx="2" fill="#4ecca3" opacity="0.8"/>
+<text x="58" y="55" fill="#4ecca3" font-family="JetBrains Mono" font-size="9">4n+1 primes</text>
+<rect x="170" y="45" width="12" height="12" rx="2" fill="#d4a053" opacity="0.8"/>
+<text x="188" y="55" fill="#d4a053" font-family="JetBrains Mono" font-size="9">4n+3 primes</text>
+<rect x="310" y="45" width="12" height="12" rx="2" fill="#2a2a3a"/>
+<text x="328" y="55" fill="#6a6a7a" font-family="JetBrains Mono" font-size="9">composite</text>
+
+<!-- Number grid: 10 columns x 10 rows, numbers 1-100 -->
+<!-- Row 1: 1-10 -->
+<g font-family="JetBrains Mono" font-size="10">
+<!-- 1: neither prime nor composite -->
+<rect x="10" y="68" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="26" y="84" text-anchor="middle" fill="#6a6a7a">1</text>
+<!-- 2: prime but even, special -->
+<rect x="47" y="68" width="32" height="24" rx="3" fill="#161622" stroke="#9b72cf" stroke-width="1"/>
+<text x="63" y="84" text-anchor="middle" fill="#9b72cf">2</text>
+<!-- 3: 4n+3 prime -->
+<rect x="84" y="68" width="32" height="24" rx="3" fill="rgba(212,160,83,0.15)" stroke="#d4a053" stroke-width="1"/>
+<text x="100" y="84" text-anchor="middle" fill="#d4a053">3</text>
+<!-- 4: composite -->
+<rect x="121" y="68" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="137" y="84" text-anchor="middle" fill="#6a6a7a">4</text>
+<!-- 5: 4n+1 prime -->
+<rect x="158" y="68" width="32" height="24" rx="3" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1"/>
+<text x="174" y="84" text-anchor="middle" fill="#4ecca3">5</text>
+<!-- 6 -->
+<rect x="195" y="68" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="211" y="84" text-anchor="middle" fill="#6a6a7a">6</text>
+<!-- 7: 4n+3 prime -->
+<rect x="232" y="68" width="32" height="24" rx="3" fill="rgba(212,160,83,0.15)" stroke="#d4a053" stroke-width="1"/>
+<text x="248" y="84" text-anchor="middle" fill="#d4a053">7</text>
+<!-- 8 -->
+<rect x="269" y="68" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="285" y="84" text-anchor="middle" fill="#6a6a7a">8</text>
+<!-- 9 -->
+<rect x="306" y="68" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="322" y="84" text-anchor="middle" fill="#6a6a7a">9</text>
+<!-- 10 -->
+<rect x="343" y="68" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="359" y="84" text-anchor="middle" fill="#6a6a7a">10</text>
+
+<!-- Row 2: 11-20 -->
+<!-- 11: 4n+3 -->
+<rect x="10" y="97" width="32" height="24" rx="3" fill="rgba(212,160,83,0.15)" stroke="#d4a053" stroke-width="1"/>
+<text x="26" y="113" text-anchor="middle" fill="#d4a053">11</text>
+<rect x="47" y="97" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="63" y="113" text-anchor="middle" fill="#6a6a7a">12</text>
+<!-- 13: 4n+1 -->
+<rect x="84" y="97" width="32" height="24" rx="3" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1"/>
+<text x="100" y="113" text-anchor="middle" fill="#4ecca3">13</text>
+<rect x="121" y="97" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="137" y="113" text-anchor="middle" fill="#6a6a7a">14</text>
+<rect x="158" y="97" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="174" y="113" text-anchor="middle" fill="#6a6a7a">15</text>
+<rect x="195" y="97" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="211" y="113" text-anchor="middle" fill="#6a6a7a">16</text>
+<!-- 17: 4n+1 -->
+<rect x="232" y="97" width="32" height="24" rx="3" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1"/>
+<text x="248" y="113" text-anchor="middle" fill="#4ecca3">17</text>
+<rect x="269" y="97" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="285" y="113" text-anchor="middle" fill="#6a6a7a">18</text>
+<!-- 19: 4n+3 -->
+<rect x="306" y="97" width="32" height="24" rx="3" fill="rgba(212,160,83,0.15)" stroke="#d4a053" stroke-width="1"/>
+<text x="322" y="113" text-anchor="middle" fill="#d4a053">19</text>
+<rect x="343" y="97" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="359" y="113" text-anchor="middle" fill="#6a6a7a">20</text>
+
+<!-- Row 3: 21-30 -->
+<rect x="10" y="126" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="26" y="142" text-anchor="middle" fill="#6a6a7a">21</text>
+<rect x="47" y="126" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="63" y="142" text-anchor="middle" fill="#6a6a7a">22</text>
+<!-- 23: 4n+3 -->
+<rect x="84" y="126" width="32" height="24" rx="3" fill="rgba(212,160,83,0.15)" stroke="#d4a053" stroke-width="1"/>
+<text x="100" y="142" text-anchor="middle" fill="#d4a053">23</text>
+<rect x="121" y="126" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="137" y="142" text-anchor="middle" fill="#6a6a7a">24</text>
+<rect x="158" y="126" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="174" y="142" text-anchor="middle" fill="#6a6a7a">25</text>
+<rect x="195" y="126" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="211" y="142" text-anchor="middle" fill="#6a6a7a">26</text>
+<rect x="232" y="126" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="248" y="142" text-anchor="middle" fill="#6a6a7a">27</text>
+<rect x="269" y="126" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="285" y="142" text-anchor="middle" fill="#6a6a7a">28</text>
+<!-- 29: 4n+1 -->
+<rect x="306" y="126" width="32" height="24" rx="3" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1"/>
+<text x="322" y="142" text-anchor="middle" fill="#4ecca3">29</text>
+<rect x="343" y="126" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="359" y="142" text-anchor="middle" fill="#6a6a7a">30</text>
+
+<!-- Rows 4-5 abbreviated for key primes -->
+<!-- Row 4: 31-40 -->
+<!-- 31: 4n+3 -->
+<rect x="10" y="155" width="32" height="24" rx="3" fill="rgba(212,160,83,0.15)" stroke="#d4a053" stroke-width="1"/>
+<text x="26" y="171" text-anchor="middle" fill="#d4a053">31</text>
+<rect x="47" y="155" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="63" y="171" text-anchor="middle" fill="#6a6a7a">32</text>
+<rect x="84" y="155" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="100" y="171" text-anchor="middle" fill="#6a6a7a">33</text>
+<rect x="121" y="155" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="137" y="171" text-anchor="middle" fill="#6a6a7a">34</text>
+<rect x="158" y="155" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="174" y="171" text-anchor="middle" fill="#6a6a7a">35</text>
+<rect x="195" y="155" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="211" y="171" text-anchor="middle" fill="#6a6a7a">36</text>
+<!-- 37: 4n+1 -->
+<rect x="232" y="155" width="32" height="24" rx="3" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1"/>
+<text x="248" y="171" text-anchor="middle" fill="#4ecca3">37</text>
+<rect x="269" y="155" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="285" y="171" text-anchor="middle" fill="#6a6a7a">38</text>
+<rect x="306" y="155" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="322" y="171" text-anchor="middle" fill="#6a6a7a">39</text>
+<rect x="343" y="155" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="359" y="171" text-anchor="middle" fill="#6a6a7a">40</text>
+
+<!-- Row 5: 41-50 -->
+<!-- 41: 4n+1 -->
+<rect x="10" y="184" width="32" height="24" rx="3" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1"/>
+<text x="26" y="200" text-anchor="middle" fill="#4ecca3">41</text>
+<rect x="47" y="184" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="63" y="200" text-anchor="middle" fill="#6a6a7a">42</text>
+<!-- 43: 4n+3 -->
+<rect x="84" y="184" width="32" height="24" rx="3" fill="rgba(212,160,83,0.15)" stroke="#d4a053" stroke-width="1"/>
+<text x="100" y="200" text-anchor="middle" fill="#d4a053">43</text>
+<rect x="121" y="184" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="137" y="200" text-anchor="middle" fill="#6a6a7a">44</text>
+<rect x="158" y="184" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="174" y="200" text-anchor="middle" fill="#6a6a7a">45</text>
+<rect x="195" y="184" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="211" y="200" text-anchor="middle" fill="#6a6a7a">46</text>
+<!-- 47: 4n+3 -->
+<rect x="232" y="184" width="32" height="24" rx="3" fill="rgba(212,160,83,0.15)" stroke="#d4a053" stroke-width="1"/>
+<text x="248" y="200" text-anchor="middle" fill="#d4a053">47</text>
+<rect x="269" y="184" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="285" y="200" text-anchor="middle" fill="#6a6a7a">48</text>
+<rect x="306" y="184" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="322" y="200" text-anchor="middle" fill="#6a6a7a">49</text>
+<rect x="343" y="184" width="32" height="24" rx="3" fill="#161622" stroke="#2a2a3a" stroke-width="0.5"/>
+<text x="359" y="200" text-anchor="middle" fill="#6a6a7a">50</text>
+</g>
+
+<!-- Summary counts -->
+<text x="60" y="230" text-anchor="start" fill="#4ecca3" font-family="JetBrains Mono" font-size="10">4n+1 primes in 1&ndash;100: 11</text>
+<text x="60" y="248" text-anchor="start" fill="#d4a053" font-family="JetBrains Mono" font-size="10">4n+3 primes in 1&ndash;100: 13</text>
+<text x="60" y="266" text-anchor="start" fill="#6a6a7a" font-family="DM Sans" font-size="9" font-style="italic">Nearly equal&mdash;as Dirichlet proved they must be!</text>
+
+<!-- Arrow showing the pattern continues -->
+<text x="190" y="295" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="10">Both sequences continue to infinity...</text>
+<line x1="120" y1="305" x2="180" y2="305" stroke="#4ecca3" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="190" y="309" text-anchor="middle" fill="#4ecca3" font-size="14">&infin;</text>
+<line x1="200" y1="305" x2="260" y2="305" stroke="#d4a053" stroke-width="1" stroke-dasharray="3,3"/>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 6: Deeper on Primes theorem -->
+<section>
+<span class="section-number">05 &mdash; DEEPER DIVE</span>
+<h2>L-functions &amp; the Proof</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<h3>The Key Innovation</h3>
+<p>Euler had shown that &Sigma; 1/p diverges (sum over primes), proving infinitely many primes. But this says nothing about primes in specific residue classes.</p>
+<p>Dirichlet introduced <strong class="accent">Dirichlet characters</strong> &chi;(n)&mdash;periodic multiplicative functions that &ldquo;filter&rdquo; residue classes&mdash;and defined the <strong>L-function</strong>:</p>
+<p style="text-align:center;font-size:0.7em;color:var(--accent);font-family:'Playfair Display',serif;margin:0.4em 0;">
+L(s, &chi;) = &Sigma;<sub>n=1</sub><sup>&infin;</sup> &chi;(n) / n<sup>s</sup>
+</p>
+<p>The crucial step was proving that <strong>L(1, &chi;) &ne; 0</strong> for non-principal characters. This non-vanishing result, combined with an Euler product, shows that &Sigma; 1/p over primes p &equiv; a (mod d) diverges&mdash;hence infinitely many such primes.</p>
+<p>This was the first use of <strong>analysis to prove a theorem in pure number theory</strong>.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.45em;">
+<h4 class="accent">Birth of Analytic Number Theory</h4>
+<p>The 1837 proof is universally regarded as the founding moment of analytic number theory. The technique of using L-functions to detect primes remains central to the field today.</p>
+</div>
+<div class="card" style="margin-bottom:0.45em;">
+<h4 class="accent-purple">Connection to Riemann</h4>
+<p>Riemann generalized Dirichlet's L-functions to the complex plane, creating the Riemann zeta function &zeta;(s) whose zeros encode prime distribution. The Generalized Riemann Hypothesis concerns Dirichlet L-functions.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Class Number Formula</h4>
+<p>Dirichlet also discovered that L(1, &chi;) equals a remarkable expression involving the class number of quadratic forms&mdash;connecting analysis, algebra, and geometry in a single formula.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 7: Contribution #2 — Pigeonhole Principle + SVG -->
+<section>
+<span class="section-number">06 &mdash; CONTRIBUTION II</span>
+<h2>The Pigeonhole Principle</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Though the idea seems trivial, Dirichlet was the first to explicitly formulate and systematically exploit the <strong class="accent">Schubfachprinzip</strong> (drawer principle):</p>
+<div class="quote-box" style="margin:0.5em 0;">
+<p>If n items are placed into m containers and n &gt; m, then at least one container holds more than one item.</p>
+</div>
+<p>Dirichlet used this to prove deep results in <strong>Diophantine approximation</strong>: for any irrational &alpha; and integer N, there exist integers p, q with 1 &le; q &le; N such that |&alpha; &minus; p/q| &lt; 1/(qN).</p>
+<p>Applications extend far beyond:</p>
+<ul>
+<li>Ramsey theory and combinatorics</li>
+<li>Proving existence without construction</li>
+<li>Cryptographic analysis</li>
+<li>The birthday problem generalization</li>
+</ul>
+</div>
+<div class="diagram-container">
+<svg viewBox="0 0 340 320" xmlns="http://www.w3.org/2000/svg">
+<text x="170" y="18" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="11">Pigeonhole Principle: 5 pigeons, 4 holes</text>
+<!-- 4 boxes (holes) -->
+<rect x="30" y="180" width="60" height="80" rx="6" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="1.5"/>
+<text x="60" y="275" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="10">Hole 1</text>
+<rect x="105" y="180" width="60" height="80" rx="6" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="1.5"/>
+<text x="135" y="275" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="10">Hole 2</text>
+<rect x="180" y="180" width="60" height="80" rx="6" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="1.5"/>
+<text x="210" y="275" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="10">Hole 3</text>
+<rect x="255" y="180" width="60" height="80" rx="6" fill="rgba(207,114,114,0.12)" stroke="#cf7272" stroke-width="2"/>
+<text x="285" y="275" text-anchor="middle" fill="#cf7272" font-family="JetBrains Mono" font-size="10">Hole 4</text>
+
+<!-- 5 pigeons (circles) -->
+<circle cx="60" cy="80" r="18" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+<text x="60" y="85" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="11" font-weight="700">P1</text>
+<circle cx="120" cy="80" r="18" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+<text x="120" y="85" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="11" font-weight="700">P2</text>
+<circle cx="180" cy="80" r="18" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+<text x="180" y="85" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="11" font-weight="700">P3</text>
+<circle cx="240" cy="80" r="18" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+<text x="240" y="85" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="11" font-weight="700">P4</text>
+<circle cx="300" cy="80" r="18" fill="#161622" stroke="#cf7272" stroke-width="2"/>
+<text x="300" y="85" text-anchor="middle" fill="#cf7272" font-family="DM Sans" font-size="11" font-weight="700">P5</text>
+
+<!-- Arrows from pigeons to holes -->
+<line x1="60" y1="100" x2="60" y2="178" stroke="#2a2a3a" stroke-width="1"/>
+<polygon points="57,175 60,183 63,175" fill="#2a2a3a"/>
+<line x1="120" y1="100" x2="135" y2="178" stroke="#2a2a3a" stroke-width="1"/>
+<polygon points="132,175 135,183 138,175" fill="#2a2a3a"/>
+<line x1="180" y1="100" x2="210" y2="178" stroke="#2a2a3a" stroke-width="1"/>
+<polygon points="207,175 210,183 213,175" fill="#2a2a3a"/>
+<line x1="240" y1="100" x2="280" y2="178" stroke="#cf7272" stroke-width="1.5"/>
+<polygon points="277,175 280,183 283,175" fill="#cf7272"/>
+<line x1="300" y1="100" x2="290" y2="178" stroke="#cf7272" stroke-width="1.5"/>
+<polygon points="287,175 290,183 293,175" fill="#cf7272"/>
+
+<!-- Highlight: collision! -->
+<text x="285" y="300" text-anchor="middle" fill="#cf7272" font-family="DM Sans" font-size="11" font-weight="700">At least one hole must contain &ge; 2!</text>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 8: Deeper on Pigeonhole / Approximation -->
+<section>
+<span class="section-number">07 &mdash; DEEPER DIVE</span>
+<h2>Diophantine Approximation</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Dirichlet's Approximation Theorem</h4>
+<p>For any real &alpha; and any positive integer N, there exist integers p and q with 1 &le; q &le; N such that |&alpha; &minus; p/q| &lt; 1/(qN). Proof: consider the N+1 fractional parts {0}, {&alpha;}, {2&alpha;}, ..., {N&alpha;} in the N intervals [k/N, (k+1)/N). By pigeonhole, two must land in the same interval.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Hurwitz's Refinement</h4>
+<p>Hurwitz later improved the bound: for any irrational &alpha;, there are infinitely many p/q with |&alpha; &minus; p/q| &lt; 1/(&radic;5 q<sup>2</sup>). The constant &radic;5 is best possible, achieved by the golden ratio.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Pell's Equation</h4>
+<p>Dirichlet used his approximation theorem and the pigeonhole principle to give a new proof that Pell's equation x<sup>2</sup> &minus; Dy<sup>2</sup> = 1 always has non-trivial solutions for non-square D&mdash;a result known since Lagrange but with a much slicker proof.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Units in Number Fields</h4>
+<p>The pigeonhole principle is also the key tool in Dirichlet's unit theorem, which describes the group of units in the ring of integers of a number field as a finitely generated abelian group.</p>
+</div>
+</div>
+<div class="quote-box" style="margin-top:0.5em;">
+<p>The pigeonhole principle is the simplest principle in mathematics, yet in Dirichlet's hands it became a tool of extraordinary power&mdash;proving existence results that seem far beyond its humble statement.</p>
+</div>
+</section>
+
+<!-- SLIDE 9: Contribution #3 — Modern Function Definition, Boundary Conditions -->
+<section>
+<span class="section-number">08 &mdash; CONTRIBUTION III</span>
+<h2>Functions, Fourier Series &amp; Boundaries</h2>
+<div class="separator"></div>
+<div class="two-col wide-left">
+<div>
+<h3>The Modern Definition of Function</h3>
+<p>Before Dirichlet, &ldquo;function&rdquo; meant an expression built from algebraic and transcendental operations. In his 1837 paper on Fourier series, Dirichlet proposed a radical new definition:</p>
+<div class="quote-box" style="margin:0.4em 0;">
+<p>y is a function of x if for every value of x there is a definite value of y&mdash;regardless of whether y can be expressed by a formula.</p>
+</div>
+<p>This &ldquo;arbitrary correspondence&rdquo; concept is essentially the modern definition. He illustrated it with the <strong class="accent">Dirichlet function</strong>: D(x) = 1 if x is rational, 0 if x is irrational&mdash;a function with no formula, continuous nowhere.</p>
+<h3 style="margin-top:0.4em;">Dirichlet Boundary Conditions</h3>
+<p>In solving PDEs, <strong>Dirichlet conditions</strong> specify the value of the unknown function on the boundary of the domain (as opposed to Neumann conditions, which specify the derivative). The <strong>Dirichlet problem</strong>&mdash;finding a harmonic function matching given boundary values&mdash;became a central problem of 19th-century analysis.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.45em;">
+<h4 class="accent-rose">Fourier Series Convergence</h4>
+<p>Dirichlet gave the first rigorous proof (1829) that Fourier series converge for functions satisfying what are now called &ldquo;Dirichlet conditions&rdquo;: piecewise continuous with finitely many extrema.</p>
+</div>
+<div class="card" style="margin-bottom:0.45em;">
+<h4 class="accent-blue">The Dirichlet Kernel</h4>
+<p>D<sub>n</sub>(x) = &Sigma;<sub>k=&minus;n</sub><sup>n</sup> e<sup>ikx</sup> = sin((n+&frac12;)x) / sin(x/2). This kernel is the fundamental tool for studying Fourier series convergence.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Dirichlet Eta Function</h4>
+<p>&eta;(s) = &Sigma; (&minus;1)<sup>n&minus;1</sup>/n<sup>s</sup>. Related to the Riemann zeta function by &eta;(s) = (1 &minus; 2<sup>1&minus;s</sup>)&zeta;(s). Converges for Re(s) &gt; 0, extending the reach of &zeta;.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 10: Methodology -->
+<section>
+<span class="section-number">09 &mdash; METHOD</span>
+<h2>Working Methods</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Conceptual Clarity</h4>
+<p>Minkowski said of Dirichlet: &ldquo;He replaced calculation by ideas.&rdquo; Dirichlet preferred to understand <em>why</em> a result was true rather than to produce a formal manipulation. His proofs were clean, elegant, and economical.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Analytic Methods in Arithmetic</h4>
+<p>His signature innovation was deploying continuous analysis (series, integrals, limits) to prove discrete results about integers and primes. This cross-pollination between analysis and number theory was revolutionary.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">The Art of Lecturing</h4>
+<p>Dirichlet was renowned as a brilliant lecturer. He prepared meticulously, building concepts from first principles. Dedekind, Eisenstein, Kronecker, Lipschitz, and Riemann all studied under him.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Minimal Publication</h4>
+<p>Unlike the prolific Poisson, Dirichlet published relatively few papers&mdash;but each one was a gem. His <em>Vorlesungen &uuml;ber Zahlentheorie</em>, edited by Dedekind, became the standard reference for decades.</p>
+</div>
+</div>
+<div class="quote-box" style="margin-top:0.5em;">
+<p>&ldquo;Dirichlet alone, not I, not Cauchy, not Gauss, knew what a perfectly rigorous mathematical proof was.&rdquo;</p>
+<span class="attribution">&mdash; Carl Gustav Jacob Jacobi</span>
+</div>
+</section>
+
+<!-- SLIDE 11: Connections (SVG) -->
+<section>
+<span class="section-number">10 &mdash; CONNECTIONS</span>
+<h2>Intellectual Network</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg">
+<!-- Connection lines -->
+<line x1="350" y1="190" x2="130" y2="70" stroke="#4ecca3" stroke-width="2"/>
+<line x1="350" y1="190" x2="350" y2="50" stroke="#4ecca3" stroke-width="2"/>
+<line x1="350" y1="190" x2="570" y2="70" stroke="#2a2a3a" stroke-width="1.5"/>
+<line x1="350" y1="190" x2="130" y2="310" stroke="#4ecca3" stroke-width="2"/>
+<line x1="350" y1="190" x2="350" y2="340" stroke="#2a2a3a" stroke-width="1.5"/>
+<line x1="350" y1="190" x2="570" y2="310" stroke="#2a2a3a" stroke-width="1.5"/>
+<!-- Cross connections -->
+<line x1="130" y1="70" x2="350" y2="50" stroke="#2a2a3a" stroke-width="0.8" stroke-dasharray="4,3"/>
+<line x1="130" y1="310" x2="350" y2="340" stroke="#2a2a3a" stroke-width="0.8" stroke-dasharray="4,3"/>
+<line x1="350" y1="50" x2="570" y2="70" stroke="#2a2a3a" stroke-width="0.8" stroke-dasharray="4,3"/>
+
+<!-- Dirichlet (center) -->
+<circle cx="350" cy="190" r="32" fill="#161622" stroke="#4ecca3" stroke-width="2.5"/>
+<text x="350" y="188" text-anchor="middle" fill="#4ecca3" font-family="Playfair Display" font-size="11" font-weight="700">Dirichlet</text>
+
+<!-- Gauss -->
+<circle cx="130" cy="70" r="26" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+<text x="130" y="66" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="10" font-weight="700">Gauss</text>
+<text x="130" y="80" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">Predecessor</text>
+
+<!-- Fourier -->
+<circle cx="350" cy="50" r="26" fill="#161622" stroke="#5b8cd4" stroke-width="1.5"/>
+<text x="350" y="46" text-anchor="middle" fill="#5b8cd4" font-family="DM Sans" font-size="10" font-weight="700">Fourier</text>
+<text x="350" y="60" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">Paris mentor</text>
+
+<!-- Jacobi -->
+<circle cx="570" cy="70" r="26" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
+<text x="570" y="66" text-anchor="middle" fill="#9b72cf" font-family="DM Sans" font-size="10" font-weight="700">Jacobi</text>
+<text x="570" y="80" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">Close friend</text>
+
+<!-- Riemann -->
+<circle cx="130" cy="310" r="26" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
+<text x="130" y="306" text-anchor="middle" fill="#cf7272" font-family="DM Sans" font-size="10" font-weight="700">Riemann</text>
+<text x="130" y="320" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">Student</text>
+
+<!-- Dedekind -->
+<circle cx="350" cy="340" r="26" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+<text x="350" y="336" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="10" font-weight="700">Dedekind</text>
+<text x="350" y="350" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">Student &amp; editor</text>
+
+<!-- Kronecker -->
+<circle cx="570" cy="310" r="26" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+<text x="570" y="306" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="10" font-weight="700">Kronecker</text>
+<text x="570" y="320" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">Student</text>
+
+<!-- Edge labels -->
+<text x="220" y="115" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="8" font-style="italic">succeeded at G&ouml;ttingen</text>
+<text x="365" y="115" text-anchor="start" fill="#6a6a7a" font-family="DM Sans" font-size="8" font-style="italic">Fourier series rigor</text>
+<text x="220" y="270" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="8" font-style="italic">L-functions &rarr; zeta</text>
+</svg>
+</div>
+<p style="text-align:center;">Dirichlet was the crucial link between Gauss's era and the modern period. Through Riemann and Dedekind, his ideas shaped 20th-century mathematics profoundly.</p>
+</section>
+
+<!-- SLIDE 12: Controversy -->
+<section>
+<span class="section-number">11 &mdash; CONTROVERSY</span>
+<h2>Disputes &amp; Difficulties</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent-rose">The Habilitation Ordeal</h4>
+<p>Despite strong backing from Humboldt, Dirichlet's appointment at Berlin was complicated because he lacked a doctorate from a German university (his degree was honorary from Bonn). Bureaucratic obstruction delayed his full professorship for years&mdash;academic politics at its worst.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Priority with Legendre</h4>
+<p>Dirichlet's proof of FLT for n = 5 (1825) overlapped with Legendre's independent proof. The two reached similar results around the same time, leading to some tension, though both are credited.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">The Dirichlet Principle Controversy</h4>
+<p>Dirichlet assumed (without proof) that the minimizer of a certain energy functional exists, using this to solve the Dirichlet problem. Weierstrass showed in 1870 that this assumption could fail. Hilbert later vindicated the principle under proper conditions (1900), but for decades it was considered a gap.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Unfinished Business</h4>
+<p>Dirichlet published far less than he proved. Many of his results were communicated only in letters or lectures. Some were reconstructed by Dedekind after his death; others were surely lost. His habit of not writing things down frustrated contemporaries and historians alike.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 13: Legacy -->
+<section>
+<span class="section-number">12 &mdash; LEGACY</span>
+<h2>Enduring Impact</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Analytic Number Theory</h4>
+<p>Dirichlet created an entire field of mathematics. His L-functions and characters remain the primary tools for studying prime distribution. The Generalized Riemann Hypothesis, one of the great open problems, concerns Dirichlet L-functions.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">The Function Concept</h4>
+<p>His definition of function as an arbitrary correspondence liberated mathematics from formulas. This conceptual shift enabled set theory, measure theory, and the entire framework of modern analysis.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">PDE Theory</h4>
+<p>Dirichlet boundary conditions and the Dirichlet problem are ubiquitous in physics and engineering. Every finite element simulation, every numerical PDE solver, uses his framework.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Student Legacy</h4>
+<p>Through Riemann (who revolutionized geometry and analysis), Dedekind (who created modern algebra), and Kronecker (who advanced algebraic number theory), Dirichlet's influence extends through all of modern mathematics.</p>
+</div>
+</div>
+<div class="quote-box" style="margin-top:0.5em;">
+<p>No mathematician has a stronger claim to having founded analytic number theory. The tools Dirichlet introduced in 1837 are still used, essentially unchanged, in research published today.</p>
+</div>
+</section>
+
+<!-- SLIDE 14: Modern Applications -->
+<section>
+<span class="section-number">13 &mdash; APPLICATIONS</span>
+<h2>Modern Applications</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Cryptography</h4>
+<p>RSA, Diffie-Hellman, and elliptic curve cryptography all depend on the distribution of primes. Dirichlet's theorem guarantees primes in desired residue classes, used in generating cryptographic primes with specific properties.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Machine Learning</h4>
+<p>The Dirichlet distribution (a multivariate generalization) is the cornerstone of Bayesian topic modeling (LDA), mixed-membership models, and nonparametric priors via the Dirichlet process.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Finite Element Methods</h4>
+<p>Every structural engineer, fluid dynamicist, and computational physicist uses Dirichlet boundary conditions daily. FEM simulations of bridges, aircraft, and chips all solve Dirichlet problems.</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.4em;">
+<div class="card">
+<h4 class="accent-green">Signal Processing</h4>
+<p>The Dirichlet kernel underlies the mathematical theory of sampling and reconstruction. Understanding Fourier series convergence (Dirichlet conditions) is essential for digital audio, imaging, and communications.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Combinatorial Optimization</h4>
+<p>The pigeonhole principle appears throughout computer science: in hash table analysis, data compression bounds (pigeonhole proves lossless compression cannot shrink all inputs), and algorithm lower bounds.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 15: Timeline + SVG -->
+<section>
+<span class="section-number">14 &mdash; TIMELINE</span>
+<h2>Life &amp; Works</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<div class="timeline-item">
+<span class="year">1805</span>
+<div class="event"><strong>Born in D&uuml;ren</strong>Rhineland, then under French rule.</div>
+</div>
+<div class="timeline-item">
+<span class="year">1822</span>
+<div class="event"><strong>Goes to Paris</strong>Studies under Fourier, Poisson, Laplace, Legendre.</div>
+</div>
+<div class="timeline-item">
+<span class="year">1825</span>
+<div class="event"><strong>FLT for n = 5</strong>Partial proof presented to the French Academy at age 20.</div>
+</div>
+<div class="timeline-item">
+<span class="year">1829</span>
+<div class="event"><strong>Fourier series convergence</strong>First rigorous proof of convergence conditions.</div>
+</div>
+<div class="timeline-item">
+<span class="year">1829</span>
+<div class="event"><strong>Berlin appointment</strong>Through Humboldt's patronage; begins 27-year tenure.</div>
+</div>
+<div class="timeline-item">
+<span class="year">1837</span>
+<div class="event"><strong>Primes in progressions</strong>Founding paper of analytic number theory.</div>
+</div>
+<div class="timeline-item">
+<span class="year">1842</span>
+<div class="event"><strong>Unit theorem</strong>Describes units in algebraic number fields.</div>
+</div>
+<div class="timeline-item">
+<span class="year">1855</span>
+<div class="event"><strong>Succeeds Gauss</strong>Appointed to Gauss's chair at G&ouml;ttingen.</div>
+</div>
+<div class="timeline-item">
+<span class="year">1859</span>
+<div class="event"><strong>Dies in G&ouml;ttingen</strong>Heart attack, aged 54. Riemann succeeds him.</div>
+</div>
+</div>
+<div class="diagram-container">
+<svg viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg">
+<text x="140" y="15" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="10">Career Trajectory</text>
+<!-- Vertical timeline -->
+<line x1="40" y1="30" x2="40" y2="410" stroke="#2a2a3a" stroke-width="2"/>
+
+<circle cx="40" cy="40" r="4" fill="#4ecca3"/>
+<text x="30" y="44" text-anchor="end" fill="#4ecca3" font-family="JetBrains Mono" font-size="9">1805</text>
+<rect x="52" y="33" width="40" height="14" rx="2" fill="rgba(78,204,163,0.2)"/>
+<text x="58" y="44" fill="#9a9a9a" font-family="DM Sans" font-size="8">Born</text>
+
+<circle cx="40" cy="80" r="4" fill="#5b8cd4"/>
+<text x="30" y="84" text-anchor="end" fill="#5b8cd4" font-family="JetBrains Mono" font-size="9">1822</text>
+<rect x="52" y="73" width="90" height="14" rx="2" fill="rgba(91,140,212,0.15)"/>
+<text x="58" y="84" fill="#9a9a9a" font-family="DM Sans" font-size="8">Paris studies</text>
+
+<circle cx="40" cy="120" r="4" fill="#d4a053"/>
+<text x="30" y="124" text-anchor="end" fill="#d4a053" font-family="JetBrains Mono" font-size="9">1825</text>
+<rect x="52" y="113" width="110" height="14" rx="2" fill="rgba(212,160,83,0.15)"/>
+<text x="58" y="124" fill="#9a9a9a" font-family="DM Sans" font-size="8">FLT for n = 5</text>
+
+<circle cx="40" cy="165" r="4" fill="#9b72cf"/>
+<text x="30" y="169" text-anchor="end" fill="#9b72cf" font-family="JetBrains Mono" font-size="9">1829</text>
+<rect x="52" y="158" width="160" height="14" rx="2" fill="rgba(155,114,207,0.15)"/>
+<text x="58" y="169" fill="#9a9a9a" font-family="DM Sans" font-size="8">Fourier convergence + Berlin</text>
+
+<circle cx="40" cy="215" r="4" fill="#4ecca3"/>
+<text x="30" y="219" text-anchor="end" fill="#4ecca3" font-family="JetBrains Mono" font-size="9">1837</text>
+<rect x="52" y="208" width="200" height="14" rx="2" fill="rgba(78,204,163,0.25)"/>
+<text x="58" y="219" fill="#e8e6e3" font-family="DM Sans" font-size="8" font-weight="700">Primes in arithmetic progressions</text>
+
+<circle cx="40" cy="260" r="4" fill="#d4a053"/>
+<text x="30" y="264" text-anchor="end" fill="#d4a053" font-family="JetBrains Mono" font-size="9">1842</text>
+<rect x="52" y="253" width="120" height="14" rx="2" fill="rgba(212,160,83,0.15)"/>
+<text x="58" y="264" fill="#9a9a9a" font-family="DM Sans" font-size="8">Dirichlet unit theorem</text>
+
+<circle cx="40" cy="310" r="4" fill="#cf7272"/>
+<text x="30" y="314" text-anchor="end" fill="#cf7272" font-family="JetBrains Mono" font-size="9">1850</text>
+<rect x="52" y="303" width="140" height="14" rx="2" fill="rgba(207,114,114,0.15)"/>
+<text x="58" y="314" fill="#9a9a9a" font-family="DM Sans" font-size="8">Dirichlet principle (PDEs)</text>
+
+<circle cx="40" cy="355" r="4" fill="#5b8cd4"/>
+<text x="30" y="359" text-anchor="end" fill="#5b8cd4" font-family="JetBrains Mono" font-size="9">1855</text>
+<rect x="52" y="348" width="150" height="14" rx="2" fill="rgba(91,140,212,0.2)"/>
+<text x="58" y="359" fill="#e8e6e3" font-family="DM Sans" font-size="8" font-weight="700">Succeeds Gauss at G&ouml;ttingen</text>
+
+<circle cx="40" cy="400" r="4" fill="#4ecca3"/>
+<text x="30" y="404" text-anchor="end" fill="#4ecca3" font-family="JetBrains Mono" font-size="9">1859</text>
+<rect x="52" y="393" width="50" height="14" rx="2" fill="rgba(78,204,163,0.2)"/>
+<text x="58" y="404" fill="#9a9a9a" font-family="DM Sans" font-size="8">Death</text>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 16: Further Reading -->
+<section>
+<span class="section-number">15 &mdash; FURTHER READING</span>
+<h2>Recommended Reading</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Primary Sources</h4>
+<ul>
+<li>Dirichlet, P.G.L. <em>Vorlesungen &uuml;ber Zahlentheorie</em>, ed. R. Dedekind (1863; multiple editions with Dedekind's supplements)</li>
+<li>Dirichlet, P.G.L. "Beweis des Satzes, dass jede unbegrenzte arithmetische Progression&hellip;" <em>Abhandlungen der K&ouml;niglichen Preu&szlig;ischen Akademie</em> (1837)</li>
+<li>Dirichlet, P.G.L. "Sur la convergence des s&eacute;ries trigonom&eacute;triques" (1829)</li>
+</ul>
+</div>
+<div class="card">
+<h4 class="accent-amber">Historical Studies</h4>
+<ul>
+<li>Elstrodt, J. "The Life and Work of Gustav Lejeune Dirichlet" in <em>Clay Mathematics Proceedings</em> (2007)</li>
+<li>Scharlau, W. &amp; Opolka, H. <em>From Fermat to Minkowski</em> (Springer, 1985)</li>
+</ul>
+</div>
+<div class="card">
+<h4 class="accent-green">Modern Textbooks</h4>
+<ul>
+<li>Apostol, T. <em>Introduction to Analytic Number Theory</em>&mdash;full treatment of Dirichlet's theorem</li>
+<li>Davenport, H. <em>Multiplicative Number Theory</em>&mdash;Dirichlet L-functions and beyond</li>
+<li>Iwaniec, H. &amp; Kowalski, E. <em>Analytic Number Theory</em></li>
+</ul>
+</div>
+<div class="card">
+<h4 class="accent-purple">Popular / Accessible</h4>
+<ul>
+<li>du Sautoy, M. <em>The Music of the Primes</em>&mdash;accessible history from Dirichlet to the Riemann Hypothesis</li>
+<li>Derbyshire, J. <em>Prime Obsession</em>&mdash;traces the story from Dirichlet's L-functions to Riemann</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 17: Closing Quote -->
+<section>
+<div style="max-width:75%;margin:2em auto;text-align:center;">
+<div class="mandala-container">
+<svg viewBox="0 0 140 140">
+<circle cx="70" cy="70" r="55" fill="none" stroke="#4ecca3" stroke-width="0.5" opacity="0.3"/>
+<circle cx="70" cy="70" r="40" fill="none" stroke="#4ecca3" stroke-width="0.5" opacity="0.4"/>
+<!-- Primes scattered -->
+<text x="30" y="55" fill="#4ecca3" font-family="JetBrains Mono" font-size="8" opacity="0.5">2</text>
+<text x="50" y="40" fill="#4ecca3" font-family="JetBrains Mono" font-size="8" opacity="0.5">3</text>
+<text x="75" y="35" fill="#4ecca3" font-family="JetBrains Mono" font-size="8" opacity="0.5">5</text>
+<text x="100" y="45" fill="#4ecca3" font-family="JetBrains Mono" font-size="8" opacity="0.5">7</text>
+<text x="110" y="65" fill="#4ecca3" font-family="JetBrains Mono" font-size="8" opacity="0.5">11</text>
+<text x="108" y="85" fill="#4ecca3" font-family="JetBrains Mono" font-size="8" opacity="0.5">13</text>
+<text x="95" y="105" fill="#4ecca3" font-family="JetBrains Mono" font-size="8" opacity="0.5">17</text>
+<text x="70" y="115" fill="#4ecca3" font-family="JetBrains Mono" font-size="8" opacity="0.5">19</text>
+<text x="42" y="105" fill="#4ecca3" font-family="JetBrains Mono" font-size="8" opacity="0.5">23</text>
+<text x="25" y="85" fill="#4ecca3" font-family="JetBrains Mono" font-size="8" opacity="0.5">29</text>
+</svg>
+</div>
+<div class="quote-box" style="border-left-width:3px;max-width:90%;">
+<p style="font-size:0.55em !important;">&ldquo;Dirichlet alone, not I, not Cauchy, not Gauss, knew what a perfectly rigorous mathematical proof was.&rdquo;</p>
+<span class="attribution">&mdash; Carl Gustav Jacob Jacobi</span>
+</div>
+<div class="separator" style="margin:1em auto;"></div>
+<p style="color:var(--text-muted);font-size:0.5em;">Peter Gustav Lejeune Dirichlet (1805&ndash;1859)</p>
+<p style="color:var(--text-muted);font-size:0.42em;">He replaced calculation by ideas.</p>
+<div style="margin-top:1em;">
+<span class="tag green">Number Theory</span>
+<span class="tag amber">Analysis</span>
+<span class="tag blue">PDEs</span>
+</div>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

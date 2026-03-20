@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brook Taylor — The Calculus of Approximation</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622; --accent: #cf7272; --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf; --accent-rose: #cf7272; --accent-blue: #5b8cd4; --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a; }
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); } .accent-amber { color: #d4a053; } .accent-green { color: #4ecca3; } .accent-purple { color: #9b72cf; } .accent-rose { color: #cf7272; } .accent-blue { color: #5b8cd4; }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; } .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: #d4a053; } .tag.green { background: rgba(78,204,163,0.12); color: #4ecca3; } .tag.rose { background: rgba(207,114,114,0.12); color: #cf7272; } .tag.blue { background: rgba(91,140,212,0.12); color: #5b8cd4; }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+  <div class="mandala-container">
+    <svg viewBox="0 0 140 140">
+      <circle cx="70" cy="70" r="60" fill="none" stroke="#cf7272" stroke-width="0.5" opacity="0.3"/>
+      <circle cx="70" cy="70" r="45" fill="none" stroke="#cf7272" stroke-width="0.5" opacity="0.3"/>
+      <circle cx="70" cy="70" r="30" fill="none" stroke="#cf7272" stroke-width="0.5" opacity="0.4"/>
+      <path d="M70 10 Q100 40 70 70 Q40 40 70 10Z" fill="none" stroke="#cf7272" stroke-width="0.8" opacity="0.5"/>
+      <path d="M130 70 Q100 100 70 70 Q100 40 130 70Z" fill="none" stroke="#cf7272" stroke-width="0.8" opacity="0.5"/>
+      <path d="M70 130 Q40 100 70 70 Q100 100 70 130Z" fill="none" stroke="#cf7272" stroke-width="0.8" opacity="0.5"/>
+      <path d="M10 70 Q40 40 70 70 Q40 100 10 70Z" fill="none" stroke="#cf7272" stroke-width="0.8" opacity="0.5"/>
+    </svg>
+  </div>
+  <h1>Brook Taylor</h1>
+  <p class="subtitle">1685 &ndash; 1731 &middot; The Calculus of Approximation</p>
+  <div class="separator"></div>
+  <p style="max-width:60%; margin:0.5em auto; text-align:center;">The mathematician who taught us to approximate the infinite with polynomials, transforming analysis and laying foundations for modern computation.</p>
+  <div style="margin-top:0.6em;">
+    <span class="tag rose">Taylor Series</span>
+    <span class="tag amber">Finite Differences</span>
+    <span class="tag blue">Perspective Geometry</span>
+  </div>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+  <span class="section-number">01</span>
+  <h2>Early Life</h2>
+  <div class="separator"></div>
+  <div class="two-col">
+    <div>
+      <p>Born on <strong class="accent">18 August 1685</strong> in Edmonton, Middlesex, into a prosperous and well-connected English family. His father, John Taylor, was a man of means who ensured his son received an excellent education.</p>
+      <p>From an early age, Brook showed prodigious talent in both mathematics and music. He entered <strong>St John's College, Cambridge</strong> in 1701, at age 16, receiving his LL.B. in 1709 and LL.D. in 1714.</p>
+      <p>At Cambridge, Taylor studied under the influence of the Newtonian school, absorbing the methods of fluxions that would shape his entire mathematical career.</p>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent">Family Background</h4>
+        <p>Son of John Taylor of Bifrons House, Kent. The family had connections to the minor nobility and valued education.</p>
+      </div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent-amber">Musical Talent</h4>
+        <p>Taylor was an accomplished musician who would later apply mathematics to the vibrating string problem, linking his two passions.</p>
+      </div>
+      <div class="card">
+        <h4 class="accent-blue">Cambridge Years</h4>
+        <p>Studied alongside figures who would become key players in British mathematics during the Newton-Leibniz controversy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3: Career -->
+<section>
+  <span class="section-number">02</span>
+  <h2>A Brief but Brilliant Career</h2>
+  <div class="separator"></div>
+  <div class="two-col wide-left">
+    <div>
+      <p>Taylor's mathematical career was remarkably concentrated. Elected a <strong class="accent">Fellow of the Royal Society in 1712</strong> at just 27, he quickly rose to prominence in the English mathematical establishment.</p>
+      <p>He served as <strong>Secretary of the Royal Society</strong> from 1714 to 1718, during a period when the society was deeply embroiled in the priority dispute between Newton and Leibniz. Taylor was firmly in Newton's camp.</p>
+      <p>His masterwork, <em class="accent">Methodus Incrementorum Directa et Inversa</em> (1715), contained both the Taylor series theorem and pioneering work on finite differences, all published in a single landmark year.</p>
+      <p>Personal tragedies &mdash; the deaths of both his first and second wives in childbirth &mdash; and declining health curtailed his mathematical output. He died on <strong>29 December 1731</strong>, aged just 46.</p>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent">Key Positions</h4>
+        <p>FRS (1712), Secretary of the Royal Society (1714&ndash;1718)</p>
+      </div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent-green">Major Works</h4>
+        <p><em>Methodus Incrementorum</em> (1715), <em>Linear Perspective</em> (1715), <em>New Principles</em> (1719)</p>
+      </div>
+      <div class="card">
+        <h4 class="accent-purple">Legacy Note</h4>
+        <p>Much of his work was not fully appreciated until Euler and later Lagrange extended and formalized his results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+  <span class="section-number">03</span>
+  <h2>Historical Context</h2>
+  <div class="separator"></div>
+  <p style="max-width:80%; margin:0 auto 0.5em auto; text-align:center;">Taylor worked during the golden age of British Newtonian mathematics, but also during the bitter calculus priority war.</p>
+  <div class="card-grid cols-3">
+    <div class="card">
+      <h4 class="accent">Newton's Shadow</h4>
+      <p>Newton was still alive (d. 1727) and dominated British mathematics. Taylor's work used Newton's fluxional notation and methods exclusively.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-amber">The Priority Dispute</h4>
+      <p>The Royal Society's 1712 <em>Commercium Epistolicum</em> sided with Newton over Leibniz. Taylor, as a Royal Society insider, was deeply involved.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-purple">Continental Rivals</h4>
+      <p>Johann Bernoulli and Leibniz were developing calculus in parallel. The ideological split between British and Continental methods would last a century.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-green">Age of Series</h4>
+      <p>The early 18th century saw explosive growth in infinite series methods. Newton, Gregory, and Mercator had all used series expansions before Taylor.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-blue">Augustan England</h4>
+      <p>The reign of Queen Anne and George I &mdash; a period of political stability, scientific patronage, and the flowering of the Royal Society.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-rose">Art Meets Math</h4>
+      <p>The early 1700s saw growing interest in the mathematical principles underlying art, architecture, and perspective &mdash; a topic Taylor would pioneer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5: Contribution #1 — Taylor's Theorem + SVG -->
+<section>
+  <span class="section-number">04</span>
+  <h2>Taylor's Theorem</h2>
+  <div class="separator"></div>
+  <div class="two-col">
+    <div>
+      <h3>The Master Formula</h3>
+      <p>Taylor's theorem states that any sufficiently smooth function can be represented as an infinite sum of terms calculated from its derivatives at a single point:</p>
+      <div class="quote-box">
+        <p>f(x) = f(a) + f'(a)(x&minus;a) + f''(a)(x&minus;a)&sup2;/2! + f'''(a)(x&minus;a)&sup3;/3! + &hellip;</p>
+      </div>
+      <p>Or in compact sigma notation:</p>
+      <div class="quote-box">
+        <p>f(x) = &Sigma; f<sup>(n)</sup>(a)/n! &middot; (x &minus; a)<sup>n</sup>, &nbsp; n = 0 to &infin;</p>
+      </div>
+      <p>Published in <em>Methodus Incrementorum</em> (1715), this result unified many earlier special-case series expansions known to Newton, Gregory, and Mercator into a single, general theorem.</p>
+    </div>
+    <div>
+      <div class="diagram-container">
+        <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sinGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#cf7272" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#cf7272"/>
+            </linearGradient>
+          </defs>
+          <!-- Grid -->
+          <rect x="40" y="10" width="370" height="300" fill="none" stroke="#2a2a3a" stroke-width="0.5" rx="4"/>
+          <line x1="40" y1="160" x2="410" y2="160" stroke="#2a2a3a" stroke-width="1"/>
+          <line x1="160" y1="10" x2="160" y2="310" stroke="#2a2a3a" stroke-width="1"/>
+          <!-- Axis labels -->
+          <text x="415" y="163" fill="#6a6a7a" font-size="10" font-family="JetBrains Mono">x</text>
+          <text x="163" y="18" fill="#6a6a7a" font-size="10" font-family="JetBrains Mono">y</text>
+          <text x="155" y="175" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono">0</text>
+          <!-- sin(x) actual curve -->
+          <path d="M40,160 Q70,80 100,55 Q130,30 160,55 Q175,70 190,95 Q220,160 250,225 Q265,260 280,265 Q310,290 340,265 Q355,250 370,225 Q400,160 410,120" fill="none" stroke="#e8e6e3" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- P1: linear approximation (x) -->
+          <line x1="40" y1="280" x2="400" y2="-80" stroke="#5b8cd4" stroke-width="1.2" stroke-dasharray="6,4" opacity="0.7"/>
+          <!-- P3: x - x^3/6 -->
+          <path d="M40,290 Q80,170 100,120 Q130,50 160,55 Q190,60 210,110 Q240,185 270,260 Q300,340 340,440" fill="none" stroke="#4ecca3" stroke-width="1.3" stroke-dasharray="4,3" opacity="0.7"/>
+          <!-- P5 approximation -->
+          <path d="M60,15 Q100,30 130,48 Q150,53 160,55 Q175,68 190,93 Q220,165 250,230 Q280,278 310,280 Q340,260 370,200" fill="none" stroke="#d4a053" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.8"/>
+          <!-- P7 approximation (very close to sin) -->
+          <path d="M50,140 Q80,60 100,50 Q130,30 160,55 Q175,70 190,95 Q220,160 250,225 Q265,258 280,265 Q310,286 340,265 Q360,240 380,200" fill="none" stroke="#cf7272" stroke-width="1.5" opacity="0.9"/>
+          <!-- Legend -->
+          <rect x="255" y="20" width="148" height="95" rx="6" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+          <line x1="265" y1="38" x2="285" y2="38" stroke="#e8e6e3" stroke-width="2.5"/>
+          <text x="292" y="42" fill="#e8e6e3" font-size="10" font-family="DM Sans">sin(x)</text>
+          <line x1="265" y1="55" x2="285" y2="55" stroke="#5b8cd4" stroke-width="1.2" stroke-dasharray="6,4"/>
+          <text x="292" y="59" fill="#5b8cd4" font-size="10" font-family="DM Sans">P1 = x</text>
+          <line x1="265" y1="72" x2="285" y2="72" stroke="#4ecca3" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <text x="292" y="76" fill="#4ecca3" font-size="10" font-family="DM Sans">P3 = x &minus; x&sup3;/3!</text>
+          <line x1="265" y1="89" x2="285" y2="89" stroke="#d4a053" stroke-width="1.3" stroke-dasharray="3,3"/>
+          <text x="292" y="93" fill="#d4a053" font-size="10" font-family="DM Sans">P5</text>
+          <line x1="265" y1="106" x2="285" y2="106" stroke="#cf7272" stroke-width="1.5"/>
+          <text x="292" y="110" fill="#cf7272" font-size="10" font-family="DM Sans">P7</text>
+        </svg>
+      </div>
+      <p style="text-align:center; font-size:0.4em !important; color:var(--text-muted);">Taylor polynomial approximations of sin(x): as degree increases, the approximation converges to the true curve over a wider interval.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: Deeper Dive into Taylor Series -->
+<section>
+  <span class="section-number">05</span>
+  <h2>Inside Taylor's Theorem</h2>
+  <div class="separator"></div>
+  <div class="two-col">
+    <div>
+      <h3>Why It Matters</h3>
+      <p>Taylor's theorem transforms <strong>local information</strong> (derivatives at a single point) into <strong>global knowledge</strong> (the function's behavior everywhere within the radius of convergence).</p>
+      <p>The <span class="accent">remainder term</span> R<sub>n</sub>(x) = f<sup>(n+1)</sup>(c)/(n+1)! &middot; (x&minus;a)<sup>n+1</sup> for some c between a and x, quantifies the error of truncation &mdash; crucial for numerical analysis.</p>
+      <p>Before Taylor, individual series expansions were known (Newton's binomial series, Mercator's log series, Gregory's arctangent series), but no one had stated the <strong>general principle</strong> connecting derivatives to power series coefficients.</p>
+    </div>
+    <div>
+      <h3>Key Properties</h3>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent">Convergence</h4>
+        <p>The series converges within a radius R determined by the nearest singularity in the complex plane. Outside this radius, the series diverges.</p>
+      </div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent-green">Uniqueness</h4>
+        <p>If a function has a power series representation, it must be the Taylor series. This uniqueness is fundamental to complex analysis.</p>
+      </div>
+      <div class="card">
+        <h4 class="accent-purple">Analytic Functions</h4>
+        <p>Functions equal to their Taylor series are called analytic. Not all smooth functions are analytic &mdash; the function e<sup>&minus;1/x&sup2;</sup> is smooth everywhere but not analytic at x=0.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: Contribution #2 — Finite Differences + SVG -->
+<section>
+  <span class="section-number">06</span>
+  <h2>Finite Differences</h2>
+  <div class="separator"></div>
+  <div class="two-col">
+    <div>
+      <h3>The Calculus of Discrete Steps</h3>
+      <p>The very title of Taylor's masterwork &mdash; <em>Methodus Incrementorum Directa et Inversa</em> &mdash; translates as "Direct and Inverse Methods of Increments," referring to <strong class="accent">finite differences</strong>.</p>
+      <p>The <span class="accent">forward difference operator</span> &Delta;f(x) = f(x+h) &minus; f(x) is the discrete analogue of the derivative. Taylor showed how to build a complete parallel calculus using this operator.</p>
+      <p>He derived the <strong>Taylor/Gregory-Newton interpolation formula</strong>:</p>
+      <div class="quote-box">
+        <p>f(a+nh) = &Sigma;<sub>k=0</sub> C(n,k) &middot; &Delta;<sup>k</sup>f(a)</p>
+      </div>
+      <p>This is the finite-difference analogue of the Taylor series, replacing derivatives with difference operators and factorials with binomial coefficients.</p>
+    </div>
+    <div>
+      <div class="diagram-container">
+        <svg viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg">
+          <!-- Grid -->
+          <rect x="30" y="10" width="340" height="280" fill="none" stroke="#2a2a3a" stroke-width="0.5" rx="4"/>
+          <line x1="30" y1="250" x2="370" y2="250" stroke="#2a2a3a" stroke-width="1"/>
+          <line x1="50" y1="10" x2="50" y2="290" stroke="#2a2a3a" stroke-width="0.5"/>
+          <!-- Discrete data points -->
+          <circle cx="70" cy="200" r="5" fill="#cf7272"/>
+          <circle cx="130" cy="140" r="5" fill="#cf7272"/>
+          <circle cx="190" cy="100" r="5" fill="#cf7272"/>
+          <circle cx="250" cy="120" r="5" fill="#cf7272"/>
+          <circle cx="310" cy="180" r="5" fill="#cf7272"/>
+          <!-- Interpolating curve -->
+          <path d="M70,200 C95,160 110,140 130,140 C155,140 170,100 190,100 C210,100 230,110 250,120 C270,130 290,160 310,180" fill="none" stroke="#cf7272" stroke-width="2" opacity="0.8"/>
+          <!-- Vertical lines to x-axis -->
+          <line x1="70" y1="200" x2="70" y2="250" stroke="#6a6a7a" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <line x1="130" y1="140" x2="130" y2="250" stroke="#6a6a7a" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <line x1="190" y1="100" x2="190" y2="250" stroke="#6a6a7a" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <line x1="250" y1="120" x2="250" y2="250" stroke="#6a6a7a" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <line x1="310" y1="180" x2="310" y2="250" stroke="#6a6a7a" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <!-- Labels -->
+          <text x="65" y="268" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono">x0</text>
+          <text x="122" y="268" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono">x0+h</text>
+          <text x="180" y="268" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono">x0+2h</text>
+          <text x="240" y="268" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono">x0+3h</text>
+          <text x="300" y="268" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono">x0+4h</text>
+          <!-- Delta annotations -->
+          <path d="M75,198 L125,142" fill="none" stroke="#4ecca3" stroke-width="1" marker-end="url(#arrowG)"/>
+          <text x="85" y="165" fill="#4ecca3" font-size="9" font-family="JetBrains Mono">&Delta;f0</text>
+          <path d="M135,138 L185,102" fill="none" stroke="#5b8cd4" stroke-width="1"/>
+          <text x="145" y="115" fill="#5b8cd4" font-size="9" font-family="JetBrains Mono">&Delta;f1</text>
+          <!-- Title in chart -->
+          <text x="190" y="35" fill="#e8e6e3" font-size="12" font-family="Playfair Display" text-anchor="middle">Finite Difference Interpolation</text>
+          <text x="190" y="50" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Discrete data points connected by interpolating polynomial</text>
+        </svg>
+      </div>
+      <div class="card" style="margin-top:0.4em;">
+        <h4 class="accent-green">Modern Impact</h4>
+        <p>Finite difference methods are the backbone of numerical computing: from solving differential equations to computer graphics to financial modeling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8: Deeper Dive — Finite Differences -->
+<section>
+  <span class="section-number">07</span>
+  <h2>The Difference Table</h2>
+  <div class="separator"></div>
+  <p style="max-width:80%; margin:0 auto 0.4em auto; text-align:center;">Taylor organized finite differences into a systematic table structure, revealing hidden patterns in discrete data.</p>
+  <div class="card-grid cols-2">
+    <div class="card">
+      <h4 class="accent">Forward Differences</h4>
+      <p>&Delta;<sup>0</sup>f = f(x)<br>&Delta;<sup>1</sup>f = f(x+h) &minus; f(x)<br>&Delta;<sup>2</sup>f = &Delta;f(x+h) &minus; &Delta;f(x)<br>Each level captures a higher-order discrete rate of change, analogous to successive derivatives.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-amber">The Operator Analogy</h4>
+      <p>Taylor recognized that the shift operator E (where Ef(x) = f(x+h)) relates to &Delta; by E = 1 + &Delta;. This mirrors the relation e<sup>hD</sup> = 1 + hD + h&sup2;D&sup2;/2! + &hellip; for derivatives.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-green">Summation</h4>
+      <p>Just as integration is the inverse of differentiation, Taylor developed the <em>inverse method of increments</em> &mdash; what we now call indefinite summation, the discrete analogue of the antiderivative.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-blue">Vibrating Strings</h4>
+      <p>Taylor applied his methods to the vibrating string problem, deriving the fundamental frequency formula f = (1/2L)&radic;(T/&mu;), the first correct solution in mathematical physics.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 9: Contribution #3 — Perspective Geometry -->
+<section>
+  <span class="section-number">08</span>
+  <h2>Linear Perspective</h2>
+  <div class="separator"></div>
+  <div class="two-col">
+    <div>
+      <h3>Mathematics of Vision</h3>
+      <p>Also in 1715, Taylor published <em class="accent">Linear Perspective: or, a New Method of Representing Justly All Manner of Objects as They Appear to the Eye</em>, the first rigorous mathematical treatment of perspective drawing.</p>
+      <p>Previous treatments by artists (Alberti, D&uuml;rer) were practical but lacked mathematical precision. Taylor introduced:</p>
+      <ul>
+        <li><strong>Vanishing points</strong> as formal geometric constructs</li>
+        <li>The <strong>vanishing line</strong> (horizon line) as the image of a plane at infinity</li>
+        <li>General methods for any orientation, not just simple cases</li>
+        <li>A fully <strong>projective geometric</strong> framework</li>
+      </ul>
+      <p>The work was so abstract and concise that it was poorly received at first. Taylor published a revised, more accessible edition, <em>New Principles of Linear Perspective</em>, in 1719.</p>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent">Impact on Art</h4>
+        <p>Taylor's work influenced 18th-century treatises on perspective by Joshua Kirby and others. His vanishing point theory became standard in both art and engineering drawing.</p>
+      </div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent-purple">Projective Geometry</h4>
+        <p>Taylor's perspective theory anticipated concepts later formalized by Poncelet and other projective geometers in the 19th century.</p>
+      </div>
+      <div class="card">
+        <h4 class="accent-amber">Lost Recognition</h4>
+        <p>Because the 1715 book was so terse, many of Taylor's ideas were rediscovered independently by later mathematicians, without credit to him.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10: Method -->
+<section>
+  <span class="section-number">09</span>
+  <h2>Taylor's Method</h2>
+  <div class="separator"></div>
+  <p style="max-width:80%; margin:0 auto 0.5em auto; text-align:center;">Taylor's approach exemplified the Newtonian style: moving fluidly between continuous and discrete, between geometry and algebra.</p>
+  <div class="process-flow">
+    <div class="process-step">
+      <h4 class="accent">Increments</h4>
+      <p>Start with discrete finite differences &Delta;x, &Delta;y</p>
+    </div>
+    <div class="process-arrow">&rarr;</div>
+    <div class="process-step">
+      <h4 class="accent-amber">Fluxions</h4>
+      <p>Let increments become infinitely small &mdash; Newton's fluxional calculus</p>
+    </div>
+    <div class="process-arrow">&rarr;</div>
+    <div class="process-step">
+      <h4 class="accent-green">Series</h4>
+      <p>Expand in power series to obtain general formulas</p>
+    </div>
+    <div class="process-arrow">&rarr;</div>
+    <div class="process-step">
+      <h4 class="accent-blue">Application</h4>
+      <p>Apply to physics, geometry, or numerical problems</p>
+    </div>
+  </div>
+  <div class="card-grid cols-2" style="margin-top:0.5em;">
+    <div class="card">
+      <h4 class="accent-purple">Conciseness as Virtue</h4>
+      <p>Taylor wrote in an extremely compressed style, packing major results into brief passages. This made his work hard to read but intellectually dense. The <em>Methodus Incrementorum</em> contains results that later mathematicians expanded into entire treatises.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-rose">Newton's Notation</h4>
+      <p>Taylor used Newton's dot notation for fluxions exclusively, contributing to the isolation of British mathematics from the more powerful Leibnizian notation used on the Continent. This methodological divide hampered British mathematics for a century.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 11: Connections SVG -->
+<section>
+  <span class="section-number">10</span>
+  <h2>Intellectual Network</h2>
+  <div class="separator"></div>
+  <div class="diagram-container">
+    <svg viewBox="0 0 750 420" xmlns="http://www.w3.org/2000/svg">
+      <!-- Connection lines -->
+      <line x1="375" y1="180" x2="160" y2="80" stroke="#2a2a3a" stroke-width="1.5"/>
+      <line x1="375" y1="180" x2="590" y2="80" stroke="#2a2a3a" stroke-width="1.5"/>
+      <line x1="375" y1="180" x2="120" y2="260" stroke="#2a2a3a" stroke-width="1.5"/>
+      <line x1="375" y1="180" x2="630" y2="260" stroke="#2a2a3a" stroke-width="1.5"/>
+      <line x1="375" y1="180" x2="250" y2="360" stroke="#2a2a3a" stroke-width="1.5"/>
+      <line x1="375" y1="180" x2="500" y2="360" stroke="#2a2a3a" stroke-width="1.5"/>
+      <line x1="160" y1="80" x2="590" y2="80" stroke="#2a2a3a" stroke-width="0.8" stroke-dasharray="4,4"/>
+      <line x1="160" y1="80" x2="120" y2="260" stroke="#2a2a3a" stroke-width="0.8" stroke-dasharray="4,4"/>
+      <!-- Central node: Taylor -->
+      <circle cx="375" cy="180" r="35" fill="#161622" stroke="#cf7272" stroke-width="2.5"/>
+      <text x="375" y="175" fill="#cf7272" font-size="12" font-family="Playfair Display" font-weight="700" text-anchor="middle">Brook</text>
+      <text x="375" y="192" fill="#cf7272" font-size="12" font-family="Playfair Display" font-weight="700" text-anchor="middle">Taylor</text>
+      <!-- Newton -->
+      <circle cx="160" cy="80" r="28" fill="#161622" stroke="#d4a053" stroke-width="2"/>
+      <text x="160" y="76" fill="#d4a053" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Isaac</text>
+      <text x="160" y="90" fill="#d4a053" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Newton</text>
+      <text x="160" y="120" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Mentor, patron</text>
+      <!-- Bernoulli -->
+      <circle cx="590" cy="80" r="28" fill="#161622" stroke="#9b72cf" stroke-width="2"/>
+      <text x="590" y="76" fill="#9b72cf" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Johann</text>
+      <text x="590" y="90" fill="#9b72cf" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Bernoulli</text>
+      <text x="590" y="120" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Rival, disputant</text>
+      <!-- De Moivre -->
+      <circle cx="120" cy="260" r="28" fill="#161622" stroke="#4ecca3" stroke-width="2"/>
+      <text x="120" y="256" fill="#4ecca3" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Abraham</text>
+      <text x="120" y="270" fill="#4ecca3" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">de Moivre</text>
+      <text x="120" y="300" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Fellow Newtonian</text>
+      <!-- Maclaurin -->
+      <circle cx="630" cy="260" r="28" fill="#161622" stroke="#5b8cd4" stroke-width="2"/>
+      <text x="630" y="256" fill="#5b8cd4" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Colin</text>
+      <text x="630" y="270" fill="#5b8cd4" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Maclaurin</text>
+      <text x="630" y="300" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Extended Taylor's work</text>
+      <!-- Euler -->
+      <circle cx="250" cy="360" r="28" fill="#161622" stroke="#4ecca3" stroke-width="2"/>
+      <text x="250" y="356" fill="#4ecca3" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Leonhard</text>
+      <text x="250" y="370" fill="#4ecca3" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Euler</text>
+      <text x="250" y="400" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Popularized Taylor series</text>
+      <!-- Stirling -->
+      <circle cx="500" cy="360" r="28" fill="#161622" stroke="#d4a053" stroke-width="2"/>
+      <text x="500" y="356" fill="#d4a053" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">James</text>
+      <text x="500" y="370" fill="#d4a053" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Stirling</text>
+      <text x="500" y="400" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Interpolation methods</text>
+    </svg>
+  </div>
+</section>
+
+<!-- SLIDE 12: Controversy -->
+<section>
+  <span class="section-number">11</span>
+  <h2>Controversies &amp; Disputes</h2>
+  <div class="separator"></div>
+  <div class="card-grid cols-2">
+    <div class="card">
+      <h4 class="accent">The Bernoulli Feud</h4>
+      <p>Johann Bernoulli accused Taylor of plagiarizing his work on the oscillating string and the isoperimetric problem. Their dispute, conducted through published letters and papers, became one of the bitterest in 18th-century mathematics. Bernoulli claimed priority for results in the <em>Methodus Incrementorum</em>.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-amber">Priority of the Series</h4>
+      <p>Taylor's theorem was, in special cases, known before Taylor. James Gregory (1668), Newton (1691), and Leibniz all used specific series expansions. Taylor's contribution was the general statement, but some historians question how much was truly new.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-purple">The Newton-Leibniz War</h4>
+      <p>As Secretary of the Royal Society, Taylor was involved in the institutional side of the priority dispute. He served on committees investigating Leibniz's claims and was seen by Continental mathematicians as a partisan agent of Newton.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-green">Rigor Questions</h4>
+      <p>Taylor's original proof of his theorem lacked the rigor demanded by later standards. He assumed that every function could be expanded in a power series without proving convergence &mdash; a gap that would not be fully addressed until Cauchy in the 1820s.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 13: Legacy -->
+<section>
+  <span class="section-number">12</span>
+  <h2>Enduring Legacy</h2>
+  <div class="separator"></div>
+  <div class="two-col">
+    <div>
+      <h3>What Survived</h3>
+      <p>Taylor's theorem became one of the most important results in all of mathematics. Every student of calculus encounters it; every numerical method relies on it.</p>
+      <ul>
+        <li><strong class="accent">Analysis:</strong> Foundation of analytic function theory and complex analysis</li>
+        <li><strong class="accent-amber">Numerical Methods:</strong> Basis for numerical differentiation, integration, and ODE solvers</li>
+        <li><strong class="accent-green">Physics:</strong> Perturbation theory, linearization, small-angle approximations</li>
+        <li><strong class="accent-blue">Engineering:</strong> Control theory, signal processing, error analysis</li>
+        <li><strong class="accent-purple">Computer Science:</strong> Polynomial evaluation, automatic differentiation</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent">Named After Him</h4>
+        <p>Taylor series, Taylor expansion, Taylor polynomial, Taylor's theorem, Taylor remainder &mdash; his name is among the most frequently cited in mathematics.</p>
+      </div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent-rose">A Short Life</h4>
+        <p>Dying at 46, Taylor produced a remarkably compact body of work. Yet the density and originality of his contributions earned him a permanent place in the mathematical canon.</p>
+      </div>
+      <div class="card">
+        <h4 class="accent-green">The Euler Connection</h4>
+        <p>Euler took Taylor's series and ran with it, using it as the backbone of his analytic approach to mathematics. Without Taylor's general theorem, Euler's <em>Introductio in analysin infinitorum</em> would not have been possible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 14: Applications -->
+<section>
+  <span class="section-number">13</span>
+  <h2>Modern Applications</h2>
+  <div class="separator"></div>
+  <div class="card-grid cols-3">
+    <div class="card">
+      <h4 class="accent">Machine Learning</h4>
+      <p>Gradient descent uses first-order Taylor approximations. Second-order methods (Newton's method) use the quadratic Taylor approximation. Backpropagation is essentially Taylor expansion applied to computational graphs.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-amber">Physics</h4>
+      <p>Small-angle approximation (sin &theta; &asymp; &theta;), perturbation theory in quantum mechanics, post-Newtonian expansions in general relativity &mdash; all are Taylor expansions at their core.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-green">Finance</h4>
+      <p>Duration and convexity in bond pricing are first and second Taylor coefficients. The Greeks in options pricing (&Delta;, &Gamma;, &Theta;) are Taylor expansion terms of the Black-Scholes formula.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-purple">Computer Graphics</h4>
+      <p>Polynomial approximations of trigonometric and exponential functions in shader code use truncated Taylor series for fast evaluation on GPUs.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-blue">Control Theory</h4>
+      <p>Linearization of nonlinear systems around operating points is a first-order Taylor expansion. Extended Kalman filters use Taylor expansion for state estimation.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-rose">Numerical ODE Solvers</h4>
+      <p>Runge-Kutta methods, the Euler method, and all classical ODE solvers are derived from Taylor expansion of the solution. Higher-order methods match more Taylor terms.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 15: Timeline + SVG -->
+<section>
+  <span class="section-number">14</span>
+  <h2>Life &amp; Times</h2>
+  <div class="separator"></div>
+  <div class="diagram-container">
+    <svg viewBox="0 0 800 80" xmlns="http://www.w3.org/2000/svg">
+      <!-- Timeline bar -->
+      <rect x="40" y="35" width="720" height="4" rx="2" fill="#2a2a3a"/>
+      <!-- Markers -->
+      <circle cx="60" cy="37" r="6" fill="#cf7272"/>
+      <text x="60" y="25" fill="#cf7272" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1685</text>
+      <text x="60" y="60" fill="#9a9a9a" font-size="7" font-family="DM Sans" text-anchor="middle">Born</text>
+
+      <circle cx="180" cy="37" r="6" fill="#d4a053"/>
+      <text x="180" y="25" fill="#d4a053" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1701</text>
+      <text x="180" y="60" fill="#9a9a9a" font-size="7" font-family="DM Sans" text-anchor="middle">Cambridge</text>
+
+      <circle cx="310" cy="37" r="6" fill="#4ecca3"/>
+      <text x="310" y="25" fill="#4ecca3" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1712</text>
+      <text x="310" y="60" fill="#9a9a9a" font-size="7" font-family="DM Sans" text-anchor="middle">FRS</text>
+
+      <circle cx="420" cy="37" r="6" fill="#9b72cf"/>
+      <text x="420" y="25" fill="#9b72cf" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1714</text>
+      <text x="420" y="60" fill="#9a9a9a" font-size="7" font-family="DM Sans" text-anchor="middle">Secretary RS</text>
+
+      <circle cx="480" cy="37" r="8" fill="#cf7272" stroke="#e8e6e3" stroke-width="1"/>
+      <text x="480" y="25" fill="#cf7272" font-size="9" font-family="JetBrains Mono" font-weight="700" text-anchor="middle">1715</text>
+      <text x="480" y="60" fill="#e8e6e3" font-size="7" font-family="DM Sans" text-anchor="middle" font-weight="700">Methodus &amp; Perspective</text>
+
+      <circle cx="580" cy="37" r="6" fill="#5b8cd4"/>
+      <text x="580" y="25" fill="#5b8cd4" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1719</text>
+      <text x="580" y="60" fill="#9a9a9a" font-size="7" font-family="DM Sans" text-anchor="middle">New Principles</text>
+
+      <circle cx="740" cy="37" r="6" fill="#6a6a7a"/>
+      <text x="740" y="25" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1731</text>
+      <text x="740" y="60" fill="#6a6a7a" font-size="7" font-family="DM Sans" text-anchor="middle">Died</text>
+    </svg>
+  </div>
+  <div style="max-width:85%; margin:0.3em auto;">
+    <div class="timeline-item">
+      <span class="year">1685</span>
+      <span class="event"><strong>Born in Edmonton, Middlesex</strong>Into a wealthy English family; educated privately before Cambridge.</span>
+    </div>
+    <div class="timeline-item">
+      <span class="year">1709</span>
+      <span class="event"><strong>LL.B. from St John's College</strong>Studied mathematics under the Newtonian tradition at Cambridge.</span>
+    </div>
+    <div class="timeline-item">
+      <span class="year">1712</span>
+      <span class="event"><strong>Elected Fellow of the Royal Society</strong>At age 27, one of the youngest Fellows; published early papers on logarithmic series.</span>
+    </div>
+    <div class="timeline-item">
+      <span class="year">1715</span>
+      <span class="event"><strong>Annus mirabilis</strong>Published both <em>Methodus Incrementorum</em> (containing Taylor's theorem) and <em>Linear Perspective</em> in a single year.</span>
+    </div>
+    <div class="timeline-item">
+      <span class="year">1719</span>
+      <span class="event"><strong>New Principles of Linear Perspective</strong>Revised, more accessible treatment of his perspective geometry.</span>
+    </div>
+    <div class="timeline-item">
+      <span class="year">1731</span>
+      <span class="event"><strong>Death in London</strong>Died on 29 December, aged 46, after years of declining health and personal loss.</span>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 16: Further Reading -->
+<section>
+  <span class="section-number">15</span>
+  <h2>Further Reading</h2>
+  <div class="separator"></div>
+  <div class="card-grid cols-2">
+    <div class="card">
+      <h4 class="accent">Primary Sources</h4>
+      <p><em>Methodus Incrementorum Directa et Inversa</em> (1715) &mdash; Taylor's masterwork containing the theorem, finite differences, and the vibrating string problem.</p>
+      <p style="margin-top:0.3em;"><em>Linear Perspective</em> (1715) and <em>New Principles of Linear Perspective</em> (1719) &mdash; his treatises on projective geometry and art.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-amber">Historical Studies</h4>
+      <p>L. Feigenbaum, "Brook Taylor and the Method of Increments," <em>Archive for History of Exact Sciences</em> (1985) &mdash; the definitive modern study of Taylor's mathematics.</p>
+      <p style="margin-top:0.3em;">N. Guicciardini, <em>The Development of Newtonian Calculus in Britain, 1700&ndash;1800</em> (1989) &mdash; essential context for Taylor's milieu.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-green">Textbook Treatments</h4>
+      <p>W. Dunham, <em>The Calculus Gallery</em> (2005) &mdash; accessible chapter on Taylor's contributions to analysis.</p>
+      <p style="margin-top:0.3em;">V. Katz, <em>A History of Mathematics</em> (3rd ed., 2009) &mdash; excellent coverage of Taylor within 18th-century analysis.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-purple">On Perspective</h4>
+      <p>K. Andersen, <em>The Geometry of an Art</em> (2007) &mdash; comprehensive study of the mathematics of perspective, with substantial coverage of Taylor's pivotal role.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 17: Quote -->
+<section>
+  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:60vh;">
+    <div class="mandala-container">
+      <svg viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="55" fill="none" stroke="#cf7272" stroke-width="0.5" opacity="0.2"/>
+        <circle cx="70" cy="70" r="40" fill="none" stroke="#cf7272" stroke-width="0.5" opacity="0.3"/>
+        <circle cx="70" cy="70" r="25" fill="none" stroke="#cf7272" stroke-width="0.5" opacity="0.4"/>
+        <path d="M70 15 L85 55 L130 55 L93 80 L105 120 L70 95 L35 120 L47 80 L10 55 L55 55 Z" fill="none" stroke="#cf7272" stroke-width="0.6" opacity="0.3"/>
+      </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%;">
+      <p>"The method of series is of the greatest use in all parts of the Mathematics, both pure and mixed; it being the most universal, and indeed almost the only method which, in the present state of science, can make us masters of the more difficult problems."</p>
+      <span class="attribution">&mdash; Brook Taylor, preface to <em>Methodus Incrementorum Directa et Inversa</em>, 1715</span>
+    </div>
+    <div class="separator" style="margin-top:1em;"></div>
+    <p style="color:var(--text-muted); font-size:0.4em !important; margin-top:0.5em;">Brook Taylor (1685&ndash;1731)</p>
+  </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

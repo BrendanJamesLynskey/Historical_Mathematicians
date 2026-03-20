@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Augustus De Morgan — Laws of Logic and Complements</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #9b72cf;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 140 140">
+<!-- Venn diagram motif -->
+<circle cx="55" cy="65" r="30" fill="rgba(155,114,207,0.08)" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+<circle cx="85" cy="65" r="30" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+<!-- Complement overlay -->
+<rect x="15" y="25" width="110" height="80" rx="4" fill="none" stroke="#9b72cf" stroke-width="0.5" opacity="0.3" stroke-dasharray="3,2"/>
+<text x="70" y="115" text-anchor="middle" fill="#9b72cf" font-family="JetBrains Mono" font-size="7" opacity="0.6">(A&cup;B)' = A'&cap;B'</text>
+</svg>
+</div>
+<h1>Augustus De Morgan</h1>
+<p class="subtitle">1806 &ndash; 1871 &nbsp;|&nbsp; Laws of Logic and Complements</p>
+<div class="separator"></div>
+<p style="max-width:70%;margin:0.4em auto;text-align:center;">The logician who formalised the laws of negation, named mathematical induction, co-founded the London Mathematical Society, and helped make logic a branch of mathematics.</p>
+<div style="margin-top:0.8em;">
+<span class="tag">De Morgan's Laws</span>
+<span class="tag green">Formal Logic</span>
+<span class="tag amber">Mathematical Induction</span>
+<span class="tag blue">Relation Algebra</span>
+</div>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+<span class="section-number">01 &mdash; ORIGINS</span>
+<h2>Early Life</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Augustus De Morgan was born on 27 June 1806 in Madurai, southern India, where his father was a colonel in the East India Company. He was blind in one eye from birth, a condition that excluded him from many activities but sharpened his intellectual focus.</p>
+<p>The family returned to England when Augustus was seven months old. He was educated at several private schools before entering <span class="accent">Trinity College, Cambridge</span> in 1823 at age 16. He studied under William Whewell and George Peacock.</p>
+<p>De Morgan graduated as <span class="accent">fourth wrangler</span> in 1827 but refused to take the religious test required for an MA at Cambridge, a principled stand he maintained throughout his life. He was appointed the first Professor of Mathematics at the newly founded <span class="accent-amber">University College London</span> in 1828, at age 21.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Born</h4>
+<p>27 June 1806, Madurai, India</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Education</h4>
+<p>Trinity College, Cambridge. Fourth wrangler, 1827.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Principled Stand</h4>
+<p>Refused religious tests at Cambridge; championed secular education at UCL</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Character</h4>
+<p>Known for wit, generosity, and a vast knowledge of mathematical history. Prolific correspondent (over 10,000 letters survive).</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 3: Career & Key Moments -->
+<section>
+<span class="section-number">02 &mdash; CAREER</span>
+<h2>Career &amp; Key Moments</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>De Morgan spent most of his career at University College London, serving as Professor of Mathematics from 1828 to 1831 and again from 1836 to 1866. He resigned twice on principle: first over the dismissal of a colleague, and finally over the refusal to appoint a Unitarian to a chair.</p>
+<p>He was an extraordinary teacher who influenced a generation of British mathematicians, including <span class="accent-green">James Joseph Sylvester</span> and <span class="accent-blue">William Stanley Jevons</span>. His textbooks on algebra, differential calculus, and logic were widely used.</p>
+<p>In 1866, he co-founded the <span class="accent">London Mathematical Society</span> and served as its first president. This institution became one of the most important mathematical societies in the world.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">1828</h4>
+<p>Appointed first Professor of Mathematics at University College London, age 21</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">1838</h4>
+<p>Published "Essay on Probabilities" and began work on formal logic</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">1847</h4>
+<p>Published "Formal Logic" on the same day Boole published "Mathematical Analysis of Logic"</p>
+</div>
+<div class="card">
+<h4 class="accent">1866</h4>
+<p>Co-founded the London Mathematical Society; served as first president</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>Historical Context</h2>
+<div class="separator"></div>
+<p style="max-width:85%;margin:0 auto 0.5em auto;">De Morgan worked during a period when logic was being transformed from a branch of philosophy into a branch of mathematics.</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent-amber">Aristotelian Tradition</h4>
+<p>For over two thousand years, logic meant Aristotle's syllogistic logic. De Morgan and his contemporaries sought to extend logic beyond the categorical syllogism, making it algebraic and quantitative.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Reform in Britain</h4>
+<p>The 1820s-1860s saw the reform of British universities: new institutions like UCL (1826), the end of religious tests, and the modernisation of the Cambridge Mathematical Tripos. De Morgan was at the centre of these reforms.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">The Algebraic Revolution</h4>
+<p>British algebraists (Peacock, Gregory, Boole) were freeing algebra from arithmetic, treating it as the study of formal operations. De Morgan applied this approach to logic, treating logical operations as algebraic ones.</p>
+</div>
+</div>
+<div class="quote-box" style="margin-top:0.6em;">
+<p>"The two great branches of exact thinking are mathematics and logic, and De Morgan did more than any man of his time to show the connection between them."</p>
+<span class="attribution">&mdash; Alexander Macfarlane, Ten British Mathematicians of the Nineteenth Century</span>
+</div>
+</section>
+
+<!-- SLIDE 5: De Morgan's Laws + SVG -->
+<section>
+<span class="section-number">04 &mdash; CONTRIBUTION I</span>
+<h2>De Morgan's Laws</h2>
+<div class="separator"></div>
+<div class="two-col wide-right">
+<div>
+<p><span class="accent">De Morgan's laws</span> state that negation distributes over conjunction and disjunction by swapping them:</p>
+<p style="font-size:0.7em;margin:0.4em 0;"><code>NOT (A AND B) = (NOT A) OR (NOT B)</code></p>
+<p style="font-size:0.7em;margin:0.4em 0;"><code>NOT (A OR B) = (NOT A) AND (NOT B)</code></p>
+<p>In set-theoretic notation:</p>
+<p style="font-size:0.7em;margin:0.4em 0;"><code>(A &cup; B)' = A' &cap; B'</code></p>
+<p style="font-size:0.7em;margin:0.4em 0;"><code>(A &cap; B)' = A' &cup; B'</code></p>
+<p>These dualities are fundamental to Boolean algebra, digital circuit design, set theory, and programming. Every <code>if</code> statement you simplify uses De Morgan.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 380 420" xmlns="http://www.w3.org/2000/svg">
+<text x="190" y="20" text-anchor="middle" fill="#9b72cf" font-family="Playfair Display" font-size="13" font-weight="700">De Morgan's Laws</text>
+<!-- Law 1: (A ∪ B)' = A' ∩ B' -->
+<text x="190" y="48" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="10" font-weight="700">Law 1: (A &cup; B)&apos; = A&apos; &cap; B&apos;</text>
+<!-- Universe box -->
+<rect x="20" y="60" width="155" height="110" rx="4" fill="rgba(155,114,207,0.04)" stroke="#2a2a3a" stroke-width="1"/>
+<text x="28" y="74" fill="#6a6a7a" font-family="JetBrains Mono" font-size="7">U</text>
+<!-- A ∪ B shaded, complement highlighted -->
+<circle cx="75" cy="115" r="28" fill="rgba(155,114,207,0.15)" stroke="#9b72cf" stroke-width="1.2"/>
+<circle cx="110" cy="115" r="28" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1.2"/>
+<text x="67" y="118" text-anchor="middle" fill="#9b72cf" font-family="Playfair Display" font-size="11" font-style="italic">A</text>
+<text x="118" y="118" text-anchor="middle" fill="#4ecca3" font-family="Playfair Display" font-size="11" font-style="italic">B</text>
+<!-- Shading for complement (outside A∪B) -->
+<text x="38" y="165" fill="#e8b84b" font-family="JetBrains Mono" font-size="7">shaded = (A&cup;B)&apos;</text>
+<!-- = sign -->
+<text x="190" y="120" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="18">=</text>
+<!-- Right side: A' ∩ B' -->
+<rect x="210" y="60" width="155" height="110" rx="4" fill="rgba(232,184,75,0.06)" stroke="#2a2a3a" stroke-width="1"/>
+<text x="218" y="74" fill="#6a6a7a" font-family="JetBrains Mono" font-size="7">U</text>
+<circle cx="265" cy="115" r="28" fill="none" stroke="#9b72cf" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="300" cy="115" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="257" y="118" text-anchor="middle" fill="#9b72cf" font-family="Playfair Display" font-size="11" font-style="italic">A</text>
+<text x="308" y="118" text-anchor="middle" fill="#4ecca3" font-family="Playfair Display" font-size="11" font-style="italic">B</text>
+<text x="228" y="165" fill="#e8b84b" font-family="JetBrains Mono" font-size="7">shaded = A&apos;&cap;B&apos;</text>
+
+<!-- Law 2: (A ∩ B)' = A' ∪ B' -->
+<text x="190" y="208" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="10" font-weight="700">Law 2: (A &cap; B)&apos; = A&apos; &cup; B&apos;</text>
+<!-- Left diagram -->
+<rect x="20" y="220" width="155" height="110" rx="4" fill="rgba(155,114,207,0.04)" stroke="#2a2a3a" stroke-width="1"/>
+<text x="28" y="234" fill="#6a6a7a" font-family="JetBrains Mono" font-size="7">U</text>
+<circle cx="75" cy="275" r="28" fill="none" stroke="#9b72cf" stroke-width="1.2"/>
+<circle cx="110" cy="275" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2"/>
+<!-- Intersection highlight -->
+<path d="M92 250 A28 28 0 0 1 92 300 A28 28 0 0 1 92 250Z" fill="rgba(232,184,75,0.2)" stroke="none"/>
+<text x="67" y="278" text-anchor="middle" fill="#9b72cf" font-family="Playfair Display" font-size="11" font-style="italic">A</text>
+<text x="118" y="278" text-anchor="middle" fill="#4ecca3" font-family="Playfair Display" font-size="11" font-style="italic">B</text>
+<text x="38" y="325" fill="#e8b84b" font-family="JetBrains Mono" font-size="7">shaded = (A&cap;B)&apos;</text>
+<!-- = sign -->
+<text x="190" y="280" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="18">=</text>
+<!-- Right diagram -->
+<rect x="210" y="220" width="155" height="110" rx="4" fill="rgba(232,184,75,0.06)" stroke="#2a2a3a" stroke-width="1"/>
+<text x="218" y="234" fill="#6a6a7a" font-family="JetBrains Mono" font-size="7">U</text>
+<circle cx="265" cy="275" r="28" fill="none" stroke="#9b72cf" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="300" cy="275" r="28" fill="none" stroke="#4ecca3" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="257" y="278" text-anchor="middle" fill="#9b72cf" font-family="Playfair Display" font-size="11" font-style="italic">A</text>
+<text x="308" y="278" text-anchor="middle" fill="#4ecca3" font-family="Playfair Display" font-size="11" font-style="italic">B</text>
+<text x="228" y="325" fill="#e8b84b" font-family="JetBrains Mono" font-size="7">shaded = A&apos;&cup;B&apos;</text>
+
+<!-- Summary box -->
+<rect x="45" y="355" width="290" height="50" rx="6" fill="rgba(155,114,207,0.08)" stroke="#9b72cf" stroke-width="0.8"/>
+<text x="190" y="375" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="9">Negation swaps AND/OR (or &cap;/&cup;)</text>
+<text x="190" y="393" text-anchor="middle" fill="#9b72cf" font-family="JetBrains Mono" font-size="9">Duality: complement exchanges join and meet</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 6: De Morgan's Laws Deeper Dive -->
+<section>
+<span class="section-number">04b &mdash; DEEPER DIVE</span>
+<h2>De Morgan's Laws &mdash; Deeper</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<h3>In Boolean Algebra</h3>
+<p>De Morgan's laws are axioms of Boolean algebra. In any Boolean algebra (sets, propositions, digital logic), the complement operation exchanges join and meet:</p>
+<p style="text-align:center;"><code>(a &or; b)' = a' &and; b'</code><br/><code>(a &and; b)' = a' &or; b'</code></p>
+<p>This duality extends to arbitrary operations: every theorem in Boolean algebra has a dual obtained by swapping &and; and &or;, and swapping 0 and 1.</p>
+<h3>In Digital Circuits</h3>
+<p>De Morgan's laws are essential for circuit simplification. A NAND gate implements NOT(A AND B) = (NOT A) OR (NOT B). Since NAND gates alone can implement any Boolean function, De Morgan's duality shows that all logic can be built from a single gate type.</p>
+</div>
+<div>
+<h3>In Programming</h3>
+<p>Every programmer uses De Morgan's laws when simplifying conditionals:</p>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">Before</h4>
+<p><code>!(isActive && isValid)</code></p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">After</h4>
+<p><code>!isActive || !isValid</code></p>
+</div>
+<h3>Generalisations</h3>
+<p>De Morgan's laws extend to:</p>
+<ul>
+<li><span class="accent">Infinite operations:</span> complement of arbitrary union = intersection of complements</li>
+<li><span class="accent-blue">Topology:</span> interior and closure are De Morgan duals</li>
+<li><span class="accent-amber">Lattice theory:</span> any complemented distributive lattice satisfies De Morgan's laws</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 7: Formal Logic + SVG -->
+<section>
+<span class="section-number">05 &mdash; CONTRIBUTION II</span>
+<h2>Formal Logic &amp; Relations</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>De Morgan's 1847 book <span class="accent">Formal Logic</span> extended Aristotelian syllogistic in several ways:</p>
+<ul>
+<li>He introduced the concept of a <span class="accent">universe of discourse</span> &mdash; the set from which all elements are drawn</li>
+<li>He extended syllogistic logic to handle <span class="accent-green">quantified relations</span>, not just properties</li>
+<li>He developed a <span class="accent-amber">logic of relations</span>, studying properties like transitivity, symmetry, and reflexivity</li>
+</ul>
+<p>De Morgan's relation algebra was ahead of its time. He showed that many inferences depend on the properties of relations (e.g., "if A is a parent of B and B is a parent of C, then A is a grandparent of C") and cannot be captured by traditional syllogistic.</p>
+<p>This work influenced <span class="accent-blue">Charles Sanders Peirce</span>, who developed it into a full algebra of relations, and ultimately fed into modern predicate logic and relational databases.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 310 360" xmlns="http://www.w3.org/2000/svg">
+<text x="155" y="20" text-anchor="middle" fill="#9b72cf" font-family="Playfair Display" font-size="13" font-weight="700">Logic: Aristotle to De Morgan</text>
+<!-- Aristotelian box -->
+<rect x="20" y="40" width="270" height="90" rx="6" fill="rgba(207,114,114,0.06)" stroke="#cf7272" stroke-width="1"/>
+<text x="155" y="60" text-anchor="middle" fill="#cf7272" font-family="DM Sans" font-size="10" font-weight="700">Aristotelian Syllogistic</text>
+<text x="155" y="78" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">All M are P, All S are M &rArr; All S are P</text>
+<text x="155" y="95" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Only properties, no relations</text>
+<text x="155" y="112" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="7">~350 BC &mdash; 1847</text>
+<!-- Arrow -->
+<line x1="155" y1="130" x2="155" y2="155" stroke="#9b72cf" stroke-width="1.5" marker-end="url(#arrDM)"/>
+<defs><marker id="arrDM" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto"><path d="M0,0 L6,2 L0,4" fill="#9b72cf"/></marker></defs>
+<!-- De Morgan's extensions -->
+<rect x="20" y="160" width="270" height="110" rx="6" fill="rgba(155,114,207,0.06)" stroke="#9b72cf" stroke-width="1.5"/>
+<text x="155" y="180" text-anchor="middle" fill="#9b72cf" font-family="DM Sans" font-size="10" font-weight="700">De Morgan's Extensions</text>
+<text x="40" y="200" fill="#4ecca3" font-family="JetBrains Mono" font-size="8">+ Universe of discourse</text>
+<text x="40" y="218" fill="#4ecca3" font-family="JetBrains Mono" font-size="8">+ Quantified relations</text>
+<text x="40" y="236" fill="#4ecca3" font-family="JetBrains Mono" font-size="8">+ Relation algebra (R;S, R&macr;)</text>
+<text x="40" y="254" fill="#4ecca3" font-family="JetBrains Mono" font-size="8">+ Negation laws (De Morgan)</text>
+<!-- Arrow -->
+<line x1="155" y1="275" x2="155" y2="300" stroke="#5b8cd4" stroke-width="1.5" marker-end="url(#arrDM2)"/>
+<defs><marker id="arrDM2" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto"><path d="M0,0 L6,2 L0,4" fill="#5b8cd4"/></marker></defs>
+<!-- Modern logic -->
+<rect x="20" y="305" width="270" height="45" rx="6" fill="rgba(91,140,212,0.06)" stroke="#5b8cd4" stroke-width="1"/>
+<text x="155" y="325" text-anchor="middle" fill="#5b8cd4" font-family="DM Sans" font-size="10" font-weight="700">Modern Predicate Logic &amp; Set Theory</text>
+<text x="155" y="342" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Frege, Peirce, Russell &mdash; built on De Morgan</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 8: Formal Logic Deeper Dive -->
+<section>
+<span class="section-number">05b &mdash; DEEPER DIVE</span>
+<h2>Mathematical Induction &amp; Notation</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<h3>Naming Induction</h3>
+<p>De Morgan is credited with <span class="accent">coining the term "mathematical induction"</span> in 1838, distinguishing the mathematical method of proof from the philosophical concept of inductive reasoning.</p>
+<p>The method itself was known earlier (used by Pascal, Fermat, and others), but De Morgan gave it its name, formalised it explicitly, and advocated for its central role in mathematical proof.</p>
+<p>He articulated the principle clearly: if a property holds for <em>n</em> = 1, and if its truth for <em>n</em> = <em>k</em> implies its truth for <em>n</em> = <em>k</em> + 1, then it holds for all natural numbers.</p>
+</div>
+<div>
+<h3>Other Contributions</h3>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">De Morgan Algebras</h4>
+<p>Lattices with an involution satisfying De Morgan's laws but not necessarily complementation. These arise in many-valued logic and fuzzy logic. A De Morgan algebra is weaker than a Boolean algebra.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">Budget of Paradoxes</h4>
+<p>Published posthumously in 1872, this witty collection examines mathematical cranks, circle-squarers, and pseudoscience. It remains a delightful read and a model of mathematical debunking.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Mathematical History</h4>
+<p>De Morgan was a meticulous historian of mathematics. His biographical essays and historical notes in the Penny Cyclopaedia (over 850 articles) remain valuable references.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 9: London Mathematical Society -->
+<section>
+<span class="section-number">06 &mdash; CONTRIBUTION III</span>
+<h2>The London Mathematical Society</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>In 1865, De Morgan and two of his students, <span class="accent-green">Arthur Cowper Ranyard</span> and <span class="accent-blue">George Campbell De Morgan</span> (his own son), founded the <span class="accent">London Mathematical Society</span> (LMS).</p>
+<p>De Morgan served as its first president from 1866 to 1867. In his inaugural address, he articulated a vision of a society open to all who pursued mathematics seriously, regardless of institutional affiliation or social standing.</p>
+<p>The LMS became a model for national mathematical societies worldwide. Today it is one of the oldest and most respected mathematical societies, publishing several leading journals and awarding prestigious prizes including the De Morgan Medal.</p>
+<p>The founding of the LMS reflected De Morgan's lifelong commitment to making mathematics accessible and professional, moving it beyond the gentleman-amateur tradition of British mathematics.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">The De Morgan Medal</h4>
+<p>The highest honour awarded by the LMS, given every three years for outstanding contributions to mathematics. Recipients include Bertrand Russell, G. H. Hardy, Michael Atiyah, and Andrew Wiles.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">LMS Legacy</h4>
+<p>The society today has over 3,000 members and publishes the Bulletin, Journal, and Proceedings of the London Mathematical Society, among other publications.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Vision</h4>
+<p>De Morgan's vision of an inclusive, professional mathematical community helped transform British mathematics from a Cambridge-centred, amateur pursuit into a modern professional discipline.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 10: The Method -->
+<section>
+<span class="section-number">07 &mdash; METHOD</span>
+<h2>The Method</h2>
+<div class="separator"></div>
+<p style="max-width:85%;margin:0 auto 0.5em auto;">De Morgan approached logic as an <span class="accent">algebraist</span>: abstract the formal structure, study its laws, and let the symbols do the thinking.</p>
+<div class="process-flow">
+<div class="process-step">
+<h4 class="accent">Observe Patterns</h4>
+<p>Study logical reasoning as practised</p>
+</div>
+<span class="process-arrow">&rarr;</span>
+<div class="process-step">
+<h4 class="accent">Symbolise</h4>
+<p>Introduce notation for operations</p>
+</div>
+<span class="process-arrow">&rarr;</span>
+<div class="process-step">
+<h4 class="accent">Discover Laws</h4>
+<p>Find algebraic identities</p>
+</div>
+<span class="process-arrow">&rarr;</span>
+<div class="process-step">
+<h4 class="accent">Generalise</h4>
+<p>Extend to new domains</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.5em;">
+<div class="card">
+<h4 class="accent-green">Pedagogy First</h4>
+<p>De Morgan was above all a teacher. He wrote textbooks designed to build understanding, not merely to display technique. His "Elements of Algebra" (1835) was revolutionary in its explanatory approach, anticipating modern pedagogical methods by a century.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">History as Method</h4>
+<p>De Morgan believed that understanding the history of a mathematical idea was essential to understanding the idea itself. He brought historical perspective to all his work, tracing concepts from their origins to their modern forms.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 11: Connections & Collaborations SVG -->
+<section>
+<span class="section-number">08 &mdash; CONNECTIONS</span>
+<h2>Connections &amp; Collaborations</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+<!-- Central node -->
+<circle cx="350" cy="150" r="36" fill="rgba(155,114,207,0.12)" stroke="#9b72cf" stroke-width="2"/>
+<text x="350" y="145" text-anchor="middle" fill="#9b72cf" font-family="Playfair Display" font-size="10" font-weight="700">De Morgan</text>
+<text x="350" y="162" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">1806-1871</text>
+<!-- Boole -->
+<circle cx="140" cy="70" r="28" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.2"/>
+<text x="140" y="67" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="9" font-weight="700">Boole</text>
+<text x="140" y="80" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="7">Correspondent</text>
+<line x1="168" y1="83" x2="318" y2="135" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+<!-- Hamilton -->
+<circle cx="140" cy="230" r="28" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.2"/>
+<text x="140" y="227" text-anchor="middle" fill="#5b8cd4" font-family="DM Sans" font-size="9" font-weight="700">Hamilton</text>
+<text x="140" y="240" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="7">Close friend</text>
+<line x1="168" y1="217" x2="318" y2="165" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+<!-- Babbage -->
+<circle cx="560" cy="70" r="28" fill="rgba(212,160,83,0.1)" stroke="#d4a053" stroke-width="1.2"/>
+<text x="560" y="67" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="9" font-weight="700">Babbage</text>
+<text x="560" y="80" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="7">Colleague</text>
+<line x1="532" y1="83" x2="382" y2="135" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+<!-- Lovelace -->
+<circle cx="560" cy="230" r="28" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1.2"/>
+<text x="560" y="227" text-anchor="middle" fill="#cf7272" font-family="DM Sans" font-size="9" font-weight="700">Lovelace</text>
+<text x="560" y="240" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="7">Tutored her</text>
+<line x1="532" y1="217" x2="382" y2="165" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+<!-- Peirce -->
+<circle cx="350" cy="280" r="24" fill="rgba(232,184,75,0.1)" stroke="#e8b84b" stroke-width="1"/>
+<text x="350" y="283" text-anchor="middle" fill="#e8b84b" font-family="DM Sans" font-size="9" font-weight="700">Peirce</text>
+<line x1="350" y1="256" x2="350" y2="186" stroke="#e8b84b" stroke-width="0.8" opacity="0.4"/>
+<!-- Peacock -->
+<circle cx="350" cy="30" r="22" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="0.8"/>
+<text x="350" y="33" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="8" font-weight="700">Peacock</text>
+<line x1="350" y1="52" x2="350" y2="114" stroke="#4ecca3" stroke-width="0.8" opacity="0.3"/>
+</svg>
+</div>
+<p style="text-align:center;max-width:80%;margin:0 auto;">De Morgan maintained extensive correspondences, notably with Boole (they developed Boolean logic in parallel) and Hamilton (over 1,000 letters survive). He tutored Ada Lovelace in mathematics.</p>
+</section>
+
+<!-- SLIDE 12: Rivalry / Controversy -->
+<section>
+<span class="section-number">09 &mdash; CONTROVERSY</span>
+<h2>The Hamilton-De Morgan Controversy</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<h3>Priority Dispute with Sir William Hamilton</h3>
+<p>Not to be confused with the Irish mathematician William Rowan Hamilton (De Morgan's friend), <span class="accent-rose">Sir William Hamilton</span> was a Scottish philosopher who claimed priority over De Morgan in extending Aristotelian logic.</p>
+<p>Hamilton (the philosopher) accused De Morgan of plagiarism in 1846, claiming that De Morgan had stolen his idea of "quantification of the predicate" &mdash; extending syllogistic logic by quantifying both subject and predicate.</p>
+<p>The dispute was bitter and public, playing out in the pages of journals and the Athenaeum. De Morgan's supporters (including Boole) sided with him, while Hamilton's philosophical allies backed the philosopher.</p>
+</div>
+<div>
+<h3>Resolution</h3>
+<p>Modern historians generally agree that both men arrived at their ideas independently, and that De Morgan's version was mathematically superior. Hamilton's approach was philosophically motivated but technically flawed.</p>
+<div class="card" style="margin-top:0.5em;margin-bottom:0.4em;">
+<h4 class="accent">Principled Resignations</h4>
+<p>De Morgan resigned from UCL twice on principle: first in 1831 when the university dismissed a colleague without just cause, and finally in 1866 when it refused to appoint a Unitarian professor. His integrity was absolute.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Religious Tests</h4>
+<p>De Morgan refused to sit for a Cambridge MA because it required subscribing to the Thirty-Nine Articles of the Church of England. He was not anti-religious, but fiercely opposed to religious coercion in education.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 13: Legacy in Modern Math -->
+<section>
+<span class="section-number">10 &mdash; LEGACY</span>
+<h2>Legacy in Modern Mathematics</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Boolean Algebra</h4>
+<p>De Morgan's laws are axioms of Boolean algebra. Every digital computer operates on Boolean logic, making De Morgan's identities among the most frequently applied mathematical results in human history.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Mathematical Logic</h4>
+<p>De Morgan's work on relations paved the way for Peirce's relation algebra and, through it, for modern predicate logic. His notion of the universe of discourse is standard in logic and model theory.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Lattice Theory</h4>
+<p>De Morgan algebras (lattices with a De Morgan involution) are studied in their own right. They arise in many-valued logic, fuzzy sets, and rough set theory.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Computer Science</h4>
+<p>De Morgan's laws are fundamental to compiler optimisation, circuit minimisation (NAND/NOR logic), and program verification. Every software engineer learns them.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Database Theory</h4>
+<p>De Morgan's relation algebra influenced Codd's relational model. SQL query optimisation uses De Morgan-like transformations to simplify WHERE clauses with NOT, AND, and OR.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Mathematical Community</h4>
+<p>The London Mathematical Society, which De Morgan founded, remains a pillar of the international mathematical community. The model of a national professional mathematical society spread worldwide.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 14: Applications -->
+<section>
+<span class="section-number">11 &mdash; APPLICATIONS</span>
+<h2>Applications in Science &amp; Engineering</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Digital Circuit Design</h4>
+<p>De Morgan's laws are used in every step of logic circuit design. NAND and NOR gates are "universal" gates precisely because De Morgan's laws allow AND/OR conversion. VLSI chip design relies on these transformations millions of times per chip.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Software Engineering</h4>
+<p>Compiler optimisers apply De Morgan's laws to simplify Boolean expressions in code. Program verification tools (model checkers, theorem provers) use them to normalise logical formulas. Every conditional expression benefits.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Formal Verification</h4>
+<p>Hardware and software verification requires manipulating complex logical formulas. De Morgan's laws are essential for converting between conjunctive and disjunctive normal forms, which are the standard representations used by SAT solvers.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Information Retrieval</h4>
+<p>Search engines use Boolean logic to combine queries. De Morgan's laws help optimise NOT queries: "NOT (A OR B)" becomes "NOT A AND NOT B", enabling efficient index intersection rather than expensive complement operations.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 15: Timeline SVG -->
+<section>
+<span class="section-number">12 &mdash; TIMELINE</span>
+<h2>Life &amp; Work Timeline</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 750 340" xmlns="http://www.w3.org/2000/svg">
+<line x1="50" y1="170" x2="710" y2="170" stroke="#2a2a3a" stroke-width="2"/>
+
+<circle cx="80" cy="170" r="5" fill="#9b72cf"/>
+<text x="80" y="155" text-anchor="middle" fill="#9b72cf" font-family="JetBrains Mono" font-size="9" font-weight="500">1806</text>
+<text x="80" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Born in</text>
+<text x="80" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Madurai, India</text>
+
+<circle cx="175" cy="170" r="5" fill="#4ecca3"/>
+<text x="175" y="155" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="9" font-weight="500">1828</text>
+<text x="175" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Professor at</text>
+<text x="175" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">UCL (age 21)</text>
+
+<circle cx="280" cy="170" r="5" fill="#d4a053"/>
+<text x="280" y="155" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="9" font-weight="500">1838</text>
+<text x="280" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Coined "math.</text>
+<text x="280" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">induction"</text>
+
+<circle cx="385" cy="170" r="6" fill="#9b72cf"/>
+<text x="385" y="155" text-anchor="middle" fill="#9b72cf" font-family="JetBrains Mono" font-size="10" font-weight="700">1847</text>
+<text x="385" y="195" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="8" font-weight="700">Published</text>
+<text x="385" y="207" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="8" font-weight="700">Formal Logic</text>
+
+<circle cx="490" cy="170" r="5" fill="#5b8cd4"/>
+<text x="490" y="155" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="9" font-weight="500">1860</text>
+<text x="490" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Syllabus of a</text>
+<text x="490" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Logic System</text>
+
+<circle cx="580" cy="170" r="5" fill="#e8b84b"/>
+<text x="580" y="155" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="9" font-weight="500">1866</text>
+<text x="580" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Founded</text>
+<text x="580" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">LMS</text>
+
+<circle cx="670" cy="170" r="5" fill="#cf7272"/>
+<text x="670" y="155" text-anchor="middle" fill="#cf7272" font-family="JetBrains Mono" font-size="9" font-weight="500">1871</text>
+<text x="670" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Died in</text>
+<text x="670" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">London</text>
+
+<rect x="80" y="240" width="190" height="22" rx="4" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="0.5"/>
+<text x="175" y="255" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="8">Teaching &amp; Early Work</text>
+<rect x="290" y="240" width="190" height="22" rx="4" fill="rgba(155,114,207,0.08)" stroke="#9b72cf" stroke-width="0.5"/>
+<text x="385" y="255" text-anchor="middle" fill="#9b72cf" font-family="DM Sans" font-size="8">Logic &amp; Relations</text>
+<rect x="500" y="240" width="180" height="22" rx="4" fill="rgba(212,160,83,0.08)" stroke="#d4a053" stroke-width="0.5"/>
+<text x="590" y="255" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="8">LMS &amp; Late Career</text>
+</svg>
+</div>
+</section>
+
+<!-- SLIDE 16: Recommended Reading -->
+<section>
+<span class="section-number">13 &mdash; READING</span>
+<h2>Recommended Reading</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Memoir of Augustus De Morgan</h4>
+<p>Sophia Elizabeth De Morgan (1882). Written by his wife, this affectionate biography provides intimate details of De Morgan's character, teaching, and intellectual life.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">A Budget of Paradoxes</h4>
+<p>Augustus De Morgan (1872, posthumous). A witty collection of essays on mathematical cranks and paradoxes. Entertaining and still relevant as a guide to recognising pseudomathematics.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">The Mathematical Analysis of Logic</h4>
+<p>George Boole (1847). Published the same day as De Morgan's Formal Logic. Reading both together reveals how two independent minds converged on algebraic logic.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Victorian Mathematical Logic</h4>
+<p>Adrian Rice (2011). A detailed study of the British contribution to mathematical logic, with extensive treatment of De Morgan's role in the development of formal logic and relation algebra.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">The Laws of Thought</h4>
+<p>George Boole (1854). The fuller development of Boolean algebra, building on the foundations that Boole and De Morgan laid in 1847. Essential context for understanding De Morgan's contribution.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Formal Logic</h4>
+<p>Augustus De Morgan (1847). The original work. Dense but rewarding. The section on relations anticipates modern relational logic by decades.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 17: Closing Quote -->
+<section>
+<div style="display:flex;align-items:center;justify-content:center;min-height:60vh;flex-direction:column;">
+<div class="quote-box" style="max-width:70%;border-left-width:4px;">
+<p style="font-size:0.55em !important;">"The moving power of mathematical invention is not reasoning but imagination."</p>
+<span class="attribution">&mdash; Augustus De Morgan</span>
+</div>
+<div class="separator" style="margin-top:1.2em;"></div>
+<p style="color:var(--text-muted);font-size:0.48em;margin-top:0.8em;">Augustus De Morgan &nbsp;&middot;&nbsp; 1806 &ndash; 1871</p>
+<div style="margin-top:0.6em;">
+<span class="tag">De Morgan's Laws</span>
+<span class="tag green">Formal Logic</span>
+<span class="tag amber">Mathematical Induction</span>
+<span class="tag blue">London Mathematical Society</span>
+</div>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

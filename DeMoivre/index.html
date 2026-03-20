@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abraham de Moivre — Probability and the Complex Plane</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622; --accent: #3ec9b0; --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf; --accent-rose: #cf7272; --accent-blue: #5b8cd4; --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a; }
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); } .accent-amber { color: #d4a053; } .accent-green { color: #4ecca3; } .accent-purple { color: #9b72cf; } .accent-rose { color: #cf7272; } .accent-blue { color: #5b8cd4; }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; } .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: #d4a053; } .tag.green { background: rgba(78,204,163,0.12); color: #4ecca3; } .tag.rose { background: rgba(207,114,114,0.12); color: #cf7272; } .tag.blue { background: rgba(91,140,212,0.12); color: #5b8cd4; }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+  <div class="mandala-container">
+    <svg viewBox="0 0 140 140">
+      <circle cx="70" cy="70" r="60" fill="none" stroke="#3ec9b0" stroke-width="0.5" opacity="0.3"/>
+      <circle cx="70" cy="70" r="45" fill="none" stroke="#3ec9b0" stroke-width="0.5" opacity="0.3"/>
+      <circle cx="70" cy="70" r="30" fill="none" stroke="#3ec9b0" stroke-width="0.5" opacity="0.4"/>
+      <!-- Unit circle reference -->
+      <circle cx="70" cy="70" r="50" fill="none" stroke="#3ec9b0" stroke-width="1" opacity="0.4"/>
+      <line x1="70" y1="70" x2="105" y2="40" stroke="#3ec9b0" stroke-width="0.8" opacity="0.6"/>
+      <line x1="70" y1="70" x2="30" y2="40" stroke="#3ec9b0" stroke-width="0.8" opacity="0.6"/>
+      <line x1="70" y1="70" x2="70" y2="120" stroke="#3ec9b0" stroke-width="0.8" opacity="0.6"/>
+    </svg>
+  </div>
+  <h1>Abraham de Moivre</h1>
+  <p class="subtitle">1667 &ndash; 1754 &middot; Probability and the Complex Plane</p>
+  <div class="separator"></div>
+  <p style="max-width:60%; margin:0.5em auto; text-align:center;">The Huguenot refugee who became Newton's closest mathematical confidant, founded probability theory, and revealed the deep connection between complex numbers and trigonometry.</p>
+  <div style="margin-top:0.6em;">
+    <span class="tag green">De Moivre's Formula</span>
+    <span class="tag amber">Normal Distribution</span>
+    <span class="tag rose">Doctrine of Chances</span>
+    <span class="tag blue">Stirling's Approximation</span>
+  </div>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+  <span class="section-number">01</span>
+  <h2>Early Life</h2>
+  <div class="separator"></div>
+  <div class="two-col">
+    <div>
+      <p>Born on <strong class="accent">26 May 1667</strong> in Vitry-le-Fran&ccedil;ois, Champagne, France, into a <strong>Huguenot</strong> (French Protestant) family. His father was a surgeon.</p>
+      <p>De Moivre studied at the Protestant academy at Sedan until its forced closure in 1681, then at Saumur, and finally in Paris under the private tutelage of the mathematician Jacques Ozanam.</p>
+      <p>In <strong class="accent">1685</strong>, Louis XIV revoked the Edict of Nantes, stripping French Protestants of their rights. De Moivre was <strong>imprisoned in the Priory of Saint-Martin</strong> for over a year before escaping to <strong>London</strong> around 1688.</p>
+      <p>As a refugee, he never obtained a university position despite his brilliance. He spent his entire career as a <strong>private mathematics tutor</strong>, meeting students in Slaughter's Coffee House in St. Martin's Lane.</p>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent">Huguenot Exile</h4>
+        <p>The revocation of the Edict of Nantes caused a mass exodus of French Protestants. De Moivre was one of roughly 200,000 refugees who fled, many bringing skills that enriched their host countries.</p>
+      </div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent-amber">Self-Taught in England</h4>
+        <p>Legend has it that de Moivre learned higher mathematics by tearing pages from Newton's <em>Principia</em> and studying them between tutoring sessions as he walked across London.</p>
+      </div>
+      <div class="card">
+        <h4 class="accent-rose">Lifelong Poverty</h4>
+        <p>Despite being one of the finest mathematicians in Europe, de Moivre never received a salaried academic position. His refugee status and French accent were permanent barriers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3: Career -->
+<section>
+  <span class="section-number">02</span>
+  <h2>A Career on the Margins</h2>
+  <div class="separator"></div>
+  <div class="two-col wide-left">
+    <div>
+      <p>De Moivre's intellectual brilliance was recognized early by the English mathematical establishment. He was elected a <strong class="accent">Fellow of the Royal Society in 1697</strong> and became a close personal friend of <strong>Isaac Newton</strong>.</p>
+      <p>Newton regarded de Moivre so highly that when visitors asked him about mathematics, Newton would reportedly say, <em>"Go to Mr. de Moivre; he knows these things better than I do."</em></p>
+      <p>His major work, <em class="accent">The Doctrine of Chances</em> (1st ed. 1718, expanded 1738, 1756), was the first textbook of probability theory and remained the standard reference for over a century.</p>
+      <p>De Moivre also served on the Royal Society commission that adjudicated the Newton-Leibniz priority dispute, firmly siding with his friend Newton.</p>
+      <p>He lived to the remarkable age of <strong>87</strong>, dying on <strong>27 November 1754</strong> in London. A famous legend claims he predicted the day of his own death by noting that he was sleeping 15 minutes longer each day.</p>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent">Newton's Friend</h4>
+        <p>Their friendship lasted from the 1690s until Newton's death in 1727 &mdash; one of the most important intellectual friendships of the era.</p>
+      </div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent-amber">Key Works</h4>
+        <p><em>Doctrine of Chances</em> (1718), <em>Miscellanea Analytica</em> (1730), <em>Annuities upon Lives</em> (1725)</p>
+      </div>
+      <div class="card">
+        <h4 class="accent-purple">The Coffee House</h4>
+        <p>Slaughter's Coffee House was de Moivre's "office." Gamblers, insurance brokers, and students sought him out there for calculations involving probability and risk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+  <span class="section-number">03</span>
+  <h2>Historical Context</h2>
+  <div class="separator"></div>
+  <p style="max-width:80%; margin:0 auto 0.5em auto; text-align:center;">De Moivre worked at the intersection of several revolutions: in mathematics, in commerce, and in the understanding of uncertainty.</p>
+  <div class="card-grid cols-3">
+    <div class="card">
+      <h4 class="accent">Birth of Probability</h4>
+      <p>Pascal and Fermat had exchanged letters on probability in 1654. Huygens published the first treatise in 1657. De Moivre transformed these beginnings into a systematic theory.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-amber">Insurance &amp; Annuities</h4>
+      <p>The late 17th century saw the birth of modern insurance (Lloyd's of London, 1688) and government annuities. There was urgent demand for mathematical tools to price risk.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-purple">Gambling Culture</h4>
+      <p>The aristocratic gambling culture of Georgian England created a market for probability calculations. The <em>Doctrine of Chances</em> was partly a manual for sophisticated gamblers.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-green">Huguenot Diaspora</h4>
+      <p>The Huguenot refugees brought immense talent to England, the Netherlands, and Prussia. De Moivre was the most distinguished mathematician among them.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-blue">Complex Numbers</h4>
+      <p>Complex numbers were still controversial &mdash; called "imaginary" and viewed with suspicion. De Moivre's formula helped legitimize them by connecting them to geometry.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-rose">Newton's Circle</h4>
+      <p>De Moivre was part of Newton's inner circle alongside Halley, Cotes, and Taylor. This group dominated British mathematics in the early 18th century.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5: Contribution #1 — De Moivre's Formula + SVG -->
+<section>
+  <span class="section-number">04</span>
+  <h2>De Moivre's Formula</h2>
+  <div class="separator"></div>
+  <div class="two-col">
+    <div>
+      <h3>Complex Numbers Meet Trigonometry</h3>
+      <p>De Moivre's formula, first stated around 1707, connects complex exponentiation to trigonometry:</p>
+      <div class="quote-box">
+        <p>(cos &theta; + i sin &theta;)<sup>n</sup> = cos n&theta; + i sin n&theta;</p>
+      </div>
+      <p>In modern notation using Euler's formula e<sup>i&theta;</sup> = cos &theta; + i sin &theta;, this becomes simply:</p>
+      <div class="quote-box">
+        <p>(e<sup>i&theta;</sup>)<sup>n</sup> = e<sup>in&theta;</sup></p>
+      </div>
+      <p>The formula means that <strong>raising a point on the unit circle to the n-th power corresponds to multiplying its angle by n</strong>. This elegant geometric interpretation reveals that complex multiplication is really <em>rotation</em>.</p>
+      <p>De Moivre used this to find <strong>n-th roots of complex numbers</strong>, derive trigonometric identities, and solve equations that were intractable by other means.</p>
+    </div>
+    <div>
+      <div class="diagram-container">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background -->
+          <rect x="10" y="10" width="380" height="380" fill="none" stroke="#2a2a3a" stroke-width="0.5" rx="4"/>
+          <!-- Axes -->
+          <line x1="200" y1="10" x2="200" y2="390" stroke="#2a2a3a" stroke-width="1"/>
+          <line x1="10" y1="200" x2="390" y2="200" stroke="#2a2a3a" stroke-width="1"/>
+          <text x="385" y="195" fill="#6a6a7a" font-size="10" font-family="JetBrains Mono">Re</text>
+          <text x="205" y="20" fill="#6a6a7a" font-size="10" font-family="JetBrains Mono">Im</text>
+          <!-- Unit circle -->
+          <circle cx="200" cy="200" r="140" fill="none" stroke="#2a2a3a" stroke-width="1.5"/>
+          <!-- z = e^(iθ) at θ=40° -->
+          <line x1="200" y1="200" x2="307" y2="110" stroke="#3ec9b0" stroke-width="2" opacity="0.8"/>
+          <circle cx="307" cy="110" r="6" fill="#3ec9b0"/>
+          <text x="315" y="105" fill="#3ec9b0" font-size="11" font-family="Playfair Display" font-weight="700">z</text>
+          <text x="315" y="120" fill="#6a6a7a" font-size="8" font-family="JetBrains Mono">&theta;</text>
+          <!-- Arc for theta -->
+          <path d="M230,200 A30,30 0 0,0 223,180" fill="none" stroke="#3ec9b0" stroke-width="1" opacity="0.6"/>
+          <!-- z² at θ=80° -->
+          <line x1="200" y1="200" x2="224" y2="62" stroke="#d4a053" stroke-width="1.8" opacity="0.7"/>
+          <circle cx="224" cy="62" r="6" fill="#d4a053"/>
+          <text x="232" y="58" fill="#d4a053" font-size="11" font-family="Playfair Display" font-weight="700">z&sup2;</text>
+          <text x="232" y="73" fill="#6a6a7a" font-size="8" font-family="JetBrains Mono">2&theta;</text>
+          <!-- z³ at θ=120° -->
+          <line x1="200" y1="200" x2="130" y2="79" stroke="#9b72cf" stroke-width="1.8" opacity="0.7"/>
+          <circle cx="130" cy="79" r="6" fill="#9b72cf"/>
+          <text x="110" y="74" fill="#9b72cf" font-size="11" font-family="Playfair Display" font-weight="700">z&sup3;</text>
+          <text x="110" y="89" fill="#6a6a7a" font-size="8" font-family="JetBrains Mono">3&theta;</text>
+          <!-- z⁴ at θ=160° -->
+          <line x1="200" y1="200" x2="68" y2="152" stroke="#cf7272" stroke-width="1.8" opacity="0.7"/>
+          <circle cx="68" cy="152" r="6" fill="#cf7272"/>
+          <text x="45" y="148" fill="#cf7272" font-size="11" font-family="Playfair Display" font-weight="700">z&sup4;</text>
+          <text x="45" y="163" fill="#6a6a7a" font-size="8" font-family="JetBrains Mono">4&theta;</text>
+          <!-- Curved arrows showing rotation -->
+          <path d="M300,118 A140,140 0 0,0 232,68" fill="none" stroke="#d4a053" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arr)"/>
+          <path d="M230,68 A140,140 0 0,0 138,85" fill="none" stroke="#9b72cf" stroke-width="1" stroke-dasharray="3,2"/>
+          <path d="M138,85 A140,140 0 0,0 74,158" fill="none" stroke="#cf7272" stroke-width="1" stroke-dasharray="3,2"/>
+          <!-- Legend -->
+          <rect x="230" y="290" width="155" height="85" rx="6" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+          <text x="240" y="310" fill="#e8e6e3" font-size="10" font-family="DM Sans">Each power rotates by &theta;:</text>
+          <circle cx="248" cy="325" r="4" fill="#3ec9b0"/>
+          <text x="258" y="329" fill="#3ec9b0" font-size="9" font-family="JetBrains Mono">z = cos&theta; + isin&theta;</text>
+          <circle cx="248" cy="342" r="4" fill="#d4a053"/>
+          <text x="258" y="346" fill="#d4a053" font-size="9" font-family="JetBrains Mono">z&sup2; at angle 2&theta;</text>
+          <circle cx="248" cy="359" r="4" fill="#9b72cf"/>
+          <text x="258" y="363" fill="#9b72cf" font-size="9" font-family="JetBrains Mono">z&sup3; at angle 3&theta;</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: Deeper Dive -->
+<section>
+  <span class="section-number">05</span>
+  <h2>The Power of the Formula</h2>
+  <div class="separator"></div>
+  <div class="two-col">
+    <div>
+      <h3>Why It Matters</h3>
+      <p>De Moivre's formula is the key that unlocks a vast territory of mathematics:</p>
+      <p><strong class="accent">Trigonometric identities:</strong> Expanding (cos &theta; + i sin &theta;)<sup>n</sup> by the binomial theorem and separating real and imaginary parts gives expressions for cos(n&theta;) and sin(n&theta;) in terms of cos &theta; and sin &theta;.</p>
+      <p><strong class="accent-amber">Roots of unity:</strong> The n-th roots of 1 are z<sub>k</sub> = cos(2&pi;k/n) + i sin(2&pi;k/n) for k = 0, 1, ..., n&minus;1. These form a regular n-gon inscribed in the unit circle.</p>
+      <p><strong class="accent-green">Chebyshev polynomials:</strong> The formula leads directly to the Chebyshev polynomials T<sub>n</sub>(cos &theta;) = cos(n&theta;), fundamental in approximation theory.</p>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent">Before Euler</h4>
+        <p>De Moivre's formula predates Euler's formula e<sup>i&theta;</sup> = cos &theta; + i sin &theta; by several decades. Euler generalized de Moivre's insight, but de Moivre discovered the fundamental connection first.</p>
+      </div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent-purple">Complex Analysis</h4>
+        <p>The formula is the seed from which complex analysis grew. Without the geometric interpretation of complex multiplication as rotation, the theory of analytic functions might have developed much later.</p>
+      </div>
+      <div class="card">
+        <h4 class="accent-rose">Signal Processing</h4>
+        <p>The connection between complex exponentials and trigonometry is the mathematical foundation of Fourier analysis, the DFT, and all of modern signal processing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: Contribution #2 — Normal Distribution + SVG -->
+<section>
+  <span class="section-number">06</span>
+  <h2>The Normal Distribution</h2>
+  <div class="separator"></div>
+  <div class="two-col">
+    <div>
+      <h3>The Bell Curve Before Gauss</h3>
+      <p>In 1733, de Moivre published a Latin pamphlet (later included in the <em>Doctrine of Chances</em>) proving that the <strong class="accent">binomial distribution approaches a continuous bell-shaped curve</strong> as the number of trials grows large.</p>
+      <p>He showed that for a fair coin flipped n times, the probability of getting k heads approaches:</p>
+      <div class="quote-box">
+        <p>P(k) &asymp; (1/&radic;(2&pi;n &middot; pq)) &middot; e<sup>&minus;(k&minus;np)&sup2;/(2npq)</sup></p>
+      </div>
+      <p>This is the <strong>normal approximation to the binomial</strong> &mdash; the first appearance of what we now call the Gaussian or normal distribution, published <strong>76 years before Gauss</strong>.</p>
+      <p>To derive this, de Moivre needed an approximation for n! &mdash; which led him to discover what is now (ironically) called <strong>Stirling's approximation</strong>.</p>
+    </div>
+    <div>
+      <div class="diagram-container">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="10" width="370" height="280" fill="none" stroke="#2a2a3a" stroke-width="0.5" rx="4"/>
+          <!-- Axes -->
+          <line x1="40" y1="260" x2="380" y2="260" stroke="#2a2a3a" stroke-width="1"/>
+          <line x1="40" y1="260" x2="40" y2="20" stroke="#2a2a3a" stroke-width="0.5"/>
+          <!-- Binomial bars -->
+          <rect x="80" y="248" width="14" height="12" fill="#3ec9b0" opacity="0.4" rx="1"/>
+          <rect x="105" y="235" width="14" height="25" fill="#3ec9b0" opacity="0.4" rx="1"/>
+          <rect x="130" y="215" width="14" height="45" fill="#3ec9b0" opacity="0.5" rx="1"/>
+          <rect x="155" y="185" width="14" height="75" fill="#3ec9b0" opacity="0.5" rx="1"/>
+          <rect x="180" y="140" width="14" height="120" fill="#3ec9b0" opacity="0.6" rx="1"/>
+          <rect x="205" y="80" width="14" height="180" fill="#3ec9b0" opacity="0.7" rx="1"/>
+          <rect x="230" y="60" width="14" height="200" fill="#3ec9b0" opacity="0.8" rx="1"/>
+          <rect x="255" y="80" width="14" height="180" fill="#3ec9b0" opacity="0.7" rx="1"/>
+          <rect x="280" y="140" width="14" height="120" fill="#3ec9b0" opacity="0.6" rx="1"/>
+          <rect x="305" y="185" width="14" height="75" fill="#3ec9b0" opacity="0.5" rx="1"/>
+          <rect x="330" y="215" width="14" height="45" fill="#3ec9b0" opacity="0.5" rx="1"/>
+          <rect x="355" y="235" width="14" height="25" fill="#3ec9b0" opacity="0.4" rx="1"/>
+          <!-- Normal curve overlay -->
+          <path d="M60,258 Q100,250 130,228 Q155,195 180,148 Q200,95 220,65 Q237,52 237,52 Q237,52 255,65 Q270,90 290,148 Q310,195 335,228 Q360,250 380,258" fill="none" stroke="#e8e6e3" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Labels -->
+          <text x="237" y="278" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono" text-anchor="middle">np</text>
+          <text x="210" y="40" fill="#e8e6e3" font-size="12" font-family="Playfair Display" text-anchor="middle">Normal Approximation to Binomial</text>
+          <!-- Legend -->
+          <rect x="50" y="20" width="140" height="45" rx="6" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+          <rect x="60" y="32" width="12" height="8" fill="#3ec9b0" opacity="0.6" rx="1"/>
+          <text x="78" y="40" fill="#3ec9b0" font-size="9" font-family="DM Sans">Binomial P(k)</text>
+          <line x1="60" y1="53" x2="72" y2="53" stroke="#e8e6e3" stroke-width="2.5"/>
+          <text x="78" y="57" fill="#e8e6e3" font-size="9" font-family="DM Sans">Normal curve</text>
+        </svg>
+      </div>
+      <p style="text-align:center; font-size:0.4em !important; color:var(--text-muted);">The binomial distribution (bars) is approximated by the continuous normal curve &mdash; de Moivre's central limit theorem in action.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8: Deeper Dive — Doctrine of Chances -->
+<section>
+  <span class="section-number">07</span>
+  <h2>The Doctrine of Chances</h2>
+  <div class="separator"></div>
+  <div class="two-col">
+    <div>
+      <h3>Founding Probability Theory</h3>
+      <p>The <em class="accent">Doctrine of Chances</em> (1st edition 1718, greatly expanded 1738 and 1756) was the first comprehensive textbook of probability theory. It went far beyond the gambling problems of Pascal and Fermat.</p>
+      <p>Key contributions in the <em>Doctrine</em>:</p>
+      <ul>
+        <li>The <strong>multiplication rule</strong> for independent events</li>
+        <li><strong>Generating functions</strong> &mdash; de Moivre invented them to solve recurrence relations</li>
+        <li>The <strong>normal approximation</strong> to the binomial</li>
+        <li>Solutions to the <strong>problem of points</strong> (dividing stakes in an interrupted game)</li>
+        <li>The <strong>gambler's ruin</strong> problem</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent">Generating Functions</h4>
+        <p>De Moivre invented generating functions to solve the Fibonacci-like recurrence relations arising in probability. This technique became one of the most powerful tools in combinatorics.</p>
+      </div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent-amber">Annuities</h4>
+        <p>His <em>Annuities upon Lives</em> (1725) applied probability to life insurance and pension calculations &mdash; the birth of actuarial science.</p>
+      </div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent-green">Stirling's Formula</h4>
+        <p>De Moivre first derived n! &asymp; C &middot; n<sup>n+1/2</sup>e<sup>&minus;n</sup>. Stirling later found the constant C = &radic;(2&pi;), but the approximation itself is de Moivre's work.</p>
+      </div>
+      <div class="card">
+        <h4 class="accent-purple">Influence</h4>
+        <p>The <em>Doctrine</em> influenced Bayes, Laplace, and Gauss. It established probability as a legitimate branch of mathematics, not mere gambling arithmetic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 9: Contribution #3 — Generating Functions & Recurrences -->
+<section>
+  <span class="section-number">08</span>
+  <h2>Generating Functions &amp; Recurrences</h2>
+  <div class="separator"></div>
+  <div class="two-col">
+    <div>
+      <h3>A New Technique</h3>
+      <p>De Moivre introduced <strong class="accent">generating functions</strong> as a systematic method for solving linear recurrence relations. Given a sequence a<sub>0</sub>, a<sub>1</sub>, a<sub>2</sub>, ..., the generating function is:</p>
+      <div class="quote-box">
+        <p>G(x) = a<sub>0</sub> + a<sub>1</sub>x + a<sub>2</sub>x&sup2; + a<sub>3</sub>x&sup3; + &hellip;</p>
+      </div>
+      <p>By encoding a recurrence relation as an equation in G(x), de Moivre could use algebraic methods (partial fractions, etc.) to find closed-form solutions for sequences defined recursively.</p>
+      <p>He applied this to the <strong class="accent-amber">Fibonacci sequence</strong> and related recurrences arising in probability problems, obtaining explicit formulas where direct computation would be impractical.</p>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent">The Fibonacci Formula</h4>
+        <p>De Moivre derived the closed form F<sub>n</sub> = (&phi;<sup>n</sup> &minus; &psi;<sup>n</sup>)/&radic;5 where &phi; = (1+&radic;5)/2 is the golden ratio. This is sometimes called the Binet formula but was known to de Moivre first.</p>
+      </div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent-green">Modern Impact</h4>
+        <p>Generating functions are now fundamental in combinatorics, computer science (analysis of algorithms), probability theory, and analytic number theory.</p>
+      </div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent-purple">Partial Fractions</h4>
+        <p>De Moivre's technique of decomposing rational generating functions into partial fractions to extract sequence terms became a standard technique taught in every discrete mathematics course.</p>
+      </div>
+      <div class="card">
+        <h4 class="accent-rose">Beyond Probability</h4>
+        <p>While de Moivre developed generating functions for probability, they proved universal. Euler, Laplace, and P&oacute;lya extended them far beyond their origins.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10: Method -->
+<section>
+  <span class="section-number">09</span>
+  <h2>De Moivre's Method</h2>
+  <div class="separator"></div>
+  <p style="max-width:80%; margin:0 auto 0.5em auto; text-align:center;">De Moivre combined algebraic virtuosity with practical problem-solving, always driven by concrete applications.</p>
+  <div class="process-flow">
+    <div class="process-step">
+      <h4 class="accent">Problem</h4>
+      <p>A gambling, insurance, or mathematical question</p>
+    </div>
+    <div class="process-arrow">&rarr;</div>
+    <div class="process-step">
+      <h4 class="accent-amber">Encode</h4>
+      <p>Translate into generating functions or series</p>
+    </div>
+    <div class="process-arrow">&rarr;</div>
+    <div class="process-step">
+      <h4 class="accent-green">Compute</h4>
+      <p>Apply algebraic and analytic techniques</p>
+    </div>
+    <div class="process-arrow">&rarr;</div>
+    <div class="process-step">
+      <h4 class="accent-blue">Approximate</h4>
+      <p>Use asymptotic methods for large values</p>
+    </div>
+  </div>
+  <div class="card-grid cols-2" style="margin-top:0.5em;">
+    <div class="card">
+      <h4 class="accent-purple">Algebraic Mastery</h4>
+      <p>De Moivre was one of the supreme algebraists of his era. His facility with series, infinite products, and complex numbers allowed him to solve problems that defeated others. Newton himself deferred to de Moivre on questions of algebraic technique.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-rose">Practical Motivation</h4>
+      <p>As a tutor who made his living solving problems for gamblers and insurance brokers, de Moivre was always motivated by applications. This kept his work grounded and useful, even as the mathematics reached deep levels of abstraction.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 11: Connections SVG -->
+<section>
+  <span class="section-number">10</span>
+  <h2>Intellectual Network</h2>
+  <div class="separator"></div>
+  <div class="diagram-container">
+    <svg viewBox="0 0 750 420" xmlns="http://www.w3.org/2000/svg">
+      <!-- Connections -->
+      <line x1="375" y1="180" x2="160" y2="80" stroke="#2a2a3a" stroke-width="2"/>
+      <line x1="375" y1="180" x2="590" y2="80" stroke="#2a2a3a" stroke-width="1.5"/>
+      <line x1="375" y1="180" x2="120" y2="280" stroke="#2a2a3a" stroke-width="1.5"/>
+      <line x1="375" y1="180" x2="630" y2="280" stroke="#2a2a3a" stroke-width="1.5"/>
+      <line x1="375" y1="180" x2="250" y2="370" stroke="#2a2a3a" stroke-width="1.5"/>
+      <line x1="375" y1="180" x2="500" y2="370" stroke="#2a2a3a" stroke-width="1.5"/>
+      <!-- Secondary -->
+      <line x1="160" y1="80" x2="120" y2="280" stroke="#2a2a3a" stroke-width="0.8" stroke-dasharray="4,4"/>
+      <line x1="160" y1="80" x2="590" y2="80" stroke="#2a2a3a" stroke-width="0.8" stroke-dasharray="4,4"/>
+      <line x1="630" y1="280" x2="500" y2="370" stroke="#2a2a3a" stroke-width="0.8" stroke-dasharray="4,4"/>
+      <!-- Central node -->
+      <circle cx="375" cy="180" r="35" fill="#161622" stroke="#3ec9b0" stroke-width="2.5"/>
+      <text x="375" y="172" fill="#3ec9b0" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Abraham</text>
+      <text x="375" y="188" fill="#3ec9b0" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">de Moivre</text>
+      <!-- Newton -->
+      <circle cx="160" cy="80" r="30" fill="#161622" stroke="#d4a053" stroke-width="2.5"/>
+      <text x="160" y="76" fill="#d4a053" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Isaac</text>
+      <text x="160" y="90" fill="#d4a053" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Newton</text>
+      <text x="160" y="122" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Closest friend</text>
+      <!-- Bernoulli -->
+      <circle cx="590" cy="80" r="28" fill="#161622" stroke="#9b72cf" stroke-width="2"/>
+      <text x="590" y="76" fill="#9b72cf" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Jakob</text>
+      <text x="590" y="90" fill="#9b72cf" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Bernoulli</text>
+      <text x="590" y="120" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Ars Conjectandi rival</text>
+      <!-- Taylor -->
+      <circle cx="120" cy="280" r="28" fill="#161622" stroke="#cf7272" stroke-width="2"/>
+      <text x="120" y="276" fill="#cf7272" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Brook</text>
+      <text x="120" y="290" fill="#cf7272" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Taylor</text>
+      <text x="120" y="318" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Royal Society colleague</text>
+      <!-- Stirling -->
+      <circle cx="630" cy="280" r="28" fill="#161622" stroke="#d4a053" stroke-width="2"/>
+      <text x="630" y="276" fill="#d4a053" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">James</text>
+      <text x="630" y="290" fill="#d4a053" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Stirling</text>
+      <text x="630" y="318" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Completed n! formula</text>
+      <!-- Laplace -->
+      <circle cx="250" cy="370" r="28" fill="#161622" stroke="#5b8cd4" stroke-width="2"/>
+      <text x="250" y="366" fill="#5b8cd4" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Pierre-Simon</text>
+      <text x="250" y="380" fill="#5b8cd4" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Laplace</text>
+      <text x="250" y="408" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Extended probability theory</text>
+      <!-- Euler -->
+      <circle cx="500" cy="370" r="28" fill="#161622" stroke="#4ecca3" stroke-width="2"/>
+      <text x="500" y="366" fill="#4ecca3" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Leonhard</text>
+      <text x="500" y="380" fill="#4ecca3" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Euler</text>
+      <text x="500" y="408" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Generalized the formula</text>
+    </svg>
+  </div>
+</section>
+
+<!-- SLIDE 12: Controversy -->
+<section>
+  <span class="section-number">11</span>
+  <h2>Controversies &amp; Injustices</h2>
+  <div class="separator"></div>
+  <div class="card-grid cols-2">
+    <div class="card">
+      <h4 class="accent">Stirling Gets the Credit</h4>
+      <p>De Moivre first derived the factorial approximation n! &asymp; C &middot; n<sup>n+1/2</sup>e<sup>&minus;n</sup> in 1733. Stirling then determined the constant C = &radic;(2&pi;). Yet the result is universally called "Stirling's approximation" &mdash; one of mathematics' great misattributions.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-amber">Gauss Gets the Bell Curve</h4>
+      <p>The normal distribution is called "Gaussian" despite de Moivre discovering it 76 years before Gauss. Stigler's law strikes again: the most important probability distribution bears the wrong name.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-purple">The Montmort Priority Dispute</h4>
+      <p>Pierre R&eacute;mond de Montmort published <em>Essay d'analyse sur les jeux de hazard</em> in 1708, before de Moivre's <em>Doctrine</em>. A bitter priority dispute followed, with accusations of plagiarism on both sides. Montmort had the earlier publication; de Moivre had the deeper results.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-rose">The Outsider</h4>
+      <p>Despite being acknowledged as one of Europe's greatest mathematicians, de Moivre was never offered a professorship in England or France. His status as a Huguenot refugee and his lack of independent wealth kept him permanently on the margins of academic life.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 13: Legacy -->
+<section>
+  <span class="section-number">12</span>
+  <h2>Enduring Legacy</h2>
+  <div class="separator"></div>
+  <div class="two-col">
+    <div>
+      <h3>What Survived</h3>
+      <p>De Moivre's influence permeates modern mathematics far more deeply than his name recognition suggests.</p>
+      <ul>
+        <li><strong class="accent">Complex Analysis:</strong> His formula is the foundation stone of the connection between complex exponentials and trigonometry</li>
+        <li><strong class="accent-amber">Probability:</strong> The normal distribution, central limit theorem, and generating functions all originate in his work</li>
+        <li><strong class="accent-green">Combinatorics:</strong> Generating functions became one of the most powerful tools in enumerative combinatorics</li>
+        <li><strong class="accent-blue">Actuarial Science:</strong> His work on annuities and life tables founded the mathematical basis of insurance</li>
+        <li><strong class="accent-purple">Number Theory:</strong> His formula connects to cyclotomic polynomials and roots of unity</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent">Named After Him</h4>
+        <p>De Moivre's formula, de Moivre's theorem, de Moivre-Laplace theorem (CLT), de Moivre numbers. Far less than he deserves.</p>
+      </div>
+      <div class="card" style="margin-bottom:0.4em;">
+        <h4 class="accent-rose">Underappreciated Giant</h4>
+        <p>De Moivre is perhaps the most underrated mathematician of the 18th century. His work on probability, complex numbers, and asymptotic analysis were decades ahead of their time.</p>
+      </div>
+      <div class="card">
+        <h4 class="accent-amber">The Refugee's Triumph</h4>
+        <p>Despite lifelong poverty and marginalization, de Moivre produced work of the highest order. His story is a testament to intellectual resilience in the face of systemic exclusion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 14: Applications -->
+<section>
+  <span class="section-number">13</span>
+  <h2>Modern Applications</h2>
+  <div class="separator"></div>
+  <div class="card-grid cols-3">
+    <div class="card">
+      <h4 class="accent">Electrical Engineering</h4>
+      <p>AC circuit analysis uses complex phasors. De Moivre's formula is how engineers compute powers and roots of phasors, essential for multi-phase power systems and impedance calculations.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-amber">Quantum Mechanics</h4>
+      <p>The wave function is complex-valued. De Moivre's formula underlies the mathematics of quantum state evolution, interference, and measurement &mdash; the rotation of state vectors in Hilbert space.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-green">Statistics</h4>
+      <p>The normal distribution he discovered is the foundation of statistical inference, hypothesis testing, confidence intervals, and the central limit theorem that justifies most of applied statistics.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-purple">Cryptography</h4>
+      <p>Roots of unity and cyclotomic polynomials (direct consequences of de Moivre's formula) appear in number-theoretic cryptographic protocols and error-correcting codes.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-blue">Computer Science</h4>
+      <p>The FFT (Fast Fourier Transform) relies on roots of unity &mdash; direct applications of de Moivre's formula. Generating functions analyze algorithm complexity.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-rose">Finance</h4>
+      <p>The Black-Scholes model, Value-at-Risk, and portfolio theory all rest on the normal distribution. Modern quantitative finance descends directly from de Moivre's <em>Doctrine of Chances</em>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 15: Timeline + SVG -->
+<section>
+  <span class="section-number">14</span>
+  <h2>Life &amp; Times</h2>
+  <div class="separator"></div>
+  <div class="diagram-container">
+    <svg viewBox="0 0 800 80" xmlns="http://www.w3.org/2000/svg">
+      <rect x="40" y="35" width="720" height="4" rx="2" fill="#2a2a3a"/>
+      <circle cx="60" cy="37" r="6" fill="#3ec9b0"/>
+      <text x="60" y="25" fill="#3ec9b0" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1667</text>
+      <text x="60" y="60" fill="#9a9a9a" font-size="7" font-family="DM Sans" text-anchor="middle">Born, France</text>
+
+      <circle cx="160" cy="37" r="6" fill="#cf7272"/>
+      <text x="160" y="25" fill="#cf7272" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1685</text>
+      <text x="160" y="60" fill="#9a9a9a" font-size="7" font-family="DM Sans" text-anchor="middle">Edict revoked</text>
+
+      <circle cx="230" cy="37" r="6" fill="#d4a053"/>
+      <text x="230" y="25" fill="#d4a053" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1697</text>
+      <text x="230" y="60" fill="#9a9a9a" font-size="7" font-family="DM Sans" text-anchor="middle">FRS</text>
+
+      <circle cx="310" cy="37" r="6" fill="#9b72cf"/>
+      <text x="310" y="25" fill="#9b72cf" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1707</text>
+      <text x="310" y="60" fill="#9a9a9a" font-size="7" font-family="DM Sans" text-anchor="middle">Formula stated</text>
+
+      <circle cx="410" cy="37" r="8" fill="#3ec9b0" stroke="#e8e6e3" stroke-width="1"/>
+      <text x="410" y="25" fill="#3ec9b0" font-size="9" font-family="JetBrains Mono" font-weight="700" text-anchor="middle">1718</text>
+      <text x="410" y="60" fill="#e8e6e3" font-size="7" font-family="DM Sans" text-anchor="middle" font-weight="700">Doctrine of Chances</text>
+
+      <circle cx="510" cy="37" r="6" fill="#5b8cd4"/>
+      <text x="510" y="25" fill="#5b8cd4" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1733</text>
+      <text x="510" y="60" fill="#9a9a9a" font-size="7" font-family="DM Sans" text-anchor="middle">Normal distribution</text>
+
+      <circle cx="610" cy="37" r="6" fill="#4ecca3"/>
+      <text x="610" y="25" fill="#4ecca3" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1738</text>
+      <text x="610" y="60" fill="#9a9a9a" font-size="7" font-family="DM Sans" text-anchor="middle">Doctrine 2nd ed.</text>
+
+      <circle cx="740" cy="37" r="6" fill="#6a6a7a"/>
+      <text x="740" y="25" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1754</text>
+      <text x="740" y="60" fill="#6a6a7a" font-size="7" font-family="DM Sans" text-anchor="middle">Died, age 87</text>
+    </svg>
+  </div>
+  <div style="max-width:85%; margin:0.3em auto;">
+    <div class="timeline-item">
+      <span class="year">1667</span>
+      <span class="event"><strong>Born in Vitry-le-Fran&ccedil;ois, France</strong>Into a Huguenot family during the reign of Louis XIV.</span>
+    </div>
+    <div class="timeline-item">
+      <span class="year">1685</span>
+      <span class="event"><strong>Edict of Nantes revoked</strong>Imprisoned, then fled to London as a religious refugee.</span>
+    </div>
+    <div class="timeline-item">
+      <span class="year">1697</span>
+      <span class="event"><strong>Elected FRS</strong>Recognized by the Royal Society; befriended Newton and Halley.</span>
+    </div>
+    <div class="timeline-item">
+      <span class="year">1718</span>
+      <span class="event"><strong>Doctrine of Chances published</strong>The first textbook of probability theory &mdash; a landmark in mathematical history.</span>
+    </div>
+    <div class="timeline-item">
+      <span class="year">1733</span>
+      <span class="event"><strong>Discovery of the normal distribution</strong>Derived the bell curve as an approximation to the binomial, 76 years before Gauss.</span>
+    </div>
+    <div class="timeline-item">
+      <span class="year">1754</span>
+      <span class="event"><strong>Death in London</strong>Died on 27 November, aged 87, having never obtained a university position.</span>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 16: Further Reading -->
+<section>
+  <span class="section-number">15</span>
+  <h2>Further Reading</h2>
+  <div class="separator"></div>
+  <div class="card-grid cols-2">
+    <div class="card">
+      <h4 class="accent">Primary Sources</h4>
+      <p><em>The Doctrine of Chances</em> (3rd ed., 1756) &mdash; de Moivre's magnum opus. Available in modern reprint.</p>
+      <p style="margin-top:0.3em;"><em>Miscellanea Analytica</em> (1730) &mdash; contains de Moivre's formula, generating functions, and the factorial approximation.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-amber">Biographies</h4>
+      <p>I. Schneider, "Abraham de Moivre," in <em>Companion Encyclopedia of the History and Philosophy of the Mathematical Sciences</em> (1994).</p>
+      <p style="margin-top:0.3em;">H.M. Walker, "Abraham de Moivre," <em>Scripta Mathematica</em> (1934) &mdash; classic biographical study.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-green">On Probability History</h4>
+      <p>A. Hald, <em>A History of Probability and Statistics and Their Applications before 1750</em> (2003) &mdash; comprehensive treatment of de Moivre's probability work in context.</p>
+      <p style="margin-top:0.3em;">S. Stigler, <em>The History of Statistics</em> (1986) &mdash; essential for understanding de Moivre's statistical legacy.</p>
+    </div>
+    <div class="card">
+      <h4 class="accent-purple">On Complex Numbers</h4>
+      <p>P. Nahin, <em>An Imaginary Tale: The Story of &radic;(&minus;1)</em> (1998) &mdash; accessible account of how de Moivre's formula fits into the history of complex numbers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 17: Quote -->
+<section>
+  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:60vh;">
+    <div class="mandala-container">
+      <svg viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="55" fill="none" stroke="#3ec9b0" stroke-width="0.5" opacity="0.2"/>
+        <circle cx="70" cy="70" r="40" fill="none" stroke="#3ec9b0" stroke-width="0.5" opacity="0.3"/>
+        <circle cx="70" cy="70" r="25" fill="none" stroke="#3ec9b0" stroke-width="0.5" opacity="0.4"/>
+        <!-- Unit circle with points -->
+        <circle cx="70" cy="70" r="50" fill="none" stroke="#3ec9b0" stroke-width="0.6" opacity="0.3"/>
+        <circle cx="120" cy="70" r="2" fill="#3ec9b0" opacity="0.5"/>
+        <circle cx="95" cy="27" r="2" fill="#3ec9b0" opacity="0.5"/>
+        <circle cx="45" cy="27" r="2" fill="#3ec9b0" opacity="0.5"/>
+        <circle cx="20" cy="70" r="2" fill="#3ec9b0" opacity="0.5"/>
+        <circle cx="45" cy="113" r="2" fill="#3ec9b0" opacity="0.5"/>
+        <circle cx="95" cy="113" r="2" fill="#3ec9b0" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%;">
+      <p>"Chance very often discovers to us that which reason could not, and it is an effect of the highest wisdom to be able to manage and direct it."</p>
+      <span class="attribution">&mdash; Abraham de Moivre, <em>The Doctrine of Chances</em>, 1718</span>
+    </div>
+    <div class="separator" style="margin-top:1em;"></div>
+    <p style="color:var(--text-muted); font-size:0.4em !important; margin-top:0.5em;">Abraham de Moivre (1667&ndash;1754)</p>
+  </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

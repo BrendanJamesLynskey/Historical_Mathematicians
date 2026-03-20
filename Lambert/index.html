@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johann Lambert — The Irrationality of Pi and Beyond</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #c97b4b;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 140 140">
+  <circle cx="70" cy="70" r="60" fill="none" stroke="#c97b4b" stroke-width="0.5" opacity="0.3"/>
+  <circle cx="70" cy="70" r="45" fill="none" stroke="#c97b4b" stroke-width="0.5" opacity="0.4"/>
+  <circle cx="70" cy="70" r="30" fill="none" stroke="#c97b4b" stroke-width="0.5" opacity="0.5"/>
+  <!-- Pi symbol approximation -->
+  <line x1="50" y1="55" x2="90" y2="55" stroke="#c97b4b" stroke-width="2" opacity="0.7"/>
+  <line x1="60" y1="55" x2="58" y2="85" stroke="#c97b4b" stroke-width="2" opacity="0.7"/>
+  <line x1="80" y1="55" x2="82" y2="85" stroke="#c97b4b" stroke-width="2" opacity="0.7"/>
+  <circle cx="70" cy="70" r="4" fill="#c97b4b" opacity="0.3"/>
+</svg>
+</div>
+<h1>Johann Heinrich Lambert</h1>
+<p class="subtitle">1728 &ndash; 1777 &bull; The Irrationality of Pi and Beyond</p>
+<div class="separator"></div>
+<p style="max-width:70%;margin:0.5em auto;text-align:center;">Self-taught polymath who proved &pi; is irrational, systematised hyperbolic functions, invented new map projections, and contributed to optics, logic, and philosophy.</p>
+<div style="margin-top:0.6em;">
+<span class="tag amber">Number Theory</span>
+<span class="tag green">Analysis</span>
+<span class="tag">Cartography</span>
+<span class="tag blue">Optics</span>
+<span class="tag rose">Logic</span>
+</div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+<span class="section-number">01 &mdash; ORIGINS</span>
+<h2>Early Life</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Johann Heinrich Lambert was born on 26 August 1728 in M&uuml;lhausen, Alsace (then part of the Swiss Confederation, now Mulhouse, France). His family was of modest means &mdash; his father was a tailor. Financial necessity forced Lambert to leave school at age 12 to help support the family.</p>
+<p>Lambert was almost entirely self-taught. He educated himself by reading voraciously in his spare time, studying mathematics, astronomy, and philosophy from borrowed books. His autodidactic path is one of the most remarkable in the history of mathematics.</p>
+<p>In 1748, at age 20, he secured a position as a private tutor to the children of Count Peter von Salis in Chur, Switzerland. This gave him access to the Count's excellent library and time for intellectual pursuits. He accompanied the von Salis children on a grand tour of Europe (1756&ndash;1758), meeting leading scholars including Euler, d'Alembert, and Kastner.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Autodidact</h4>
+<p>Lambert's lack of formal education beyond age 12 makes his achievements all the more extraordinary. He taught himself Latin, French, and higher mathematics from books.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">The von Salis Household</h4>
+<p>Ten years as tutor (1748&ndash;1758) provided stability, library access, and eventually the European tour that connected him to the scientific community.</p>
+</div>
+<div class="card">
+<h4 class="accent">M&uuml;lhausen Origins</h4>
+<p>A free imperial city allied with the Swiss, M&uuml;lhausen was a crossroads of French, German, and Swiss culture &mdash; reflected in Lambert's multilingual scholarship.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+<span class="section-number">02 &mdash; CAREER</span>
+<h2>Career &amp; Key Moments</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>After the grand tour, Lambert settled in Augsburg (1759), then moved to Munich. In 1764, he was invited to Berlin by Frederick the Great and became a member of the Berlin Academy of Sciences, where he spent the remainder of his career.</p>
+<p>At the Berlin Academy, Lambert was phenomenally productive, publishing over 150 papers and several major books. He worked across an astonishing range of fields: mathematics, astronomy, physics, philosophy, and cartography.</p>
+<p>Lambert's unconventional manners and eccentric appearance reportedly troubled Frederick the Great, who once asked him which science he was most skilled in. Lambert replied, "All of them" &mdash; a claim that his publication record largely justified. He died on 25 September 1777 in Berlin at just 49 years old.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">1761</h4>
+<p>Publishes proof that &pi; is irrational in <em>M&eacute;moire sur quelques propri&eacute;t&eacute;s remarquables des quantit&eacute;s transcendantes</em>.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">1764</h4>
+<p>Joins the Berlin Academy of Sciences under Frederick the Great.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">1768</h4>
+<p>Publishes map projections including the Lambert conformal conic projection.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">1772</h4>
+<p>Introduces the Lambert W function in studying transcendental equations.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>Historical Context</h2>
+<div class="separator"></div>
+<p style="max-width:85%;margin:0.3em auto;">Lambert worked during the high Enlightenment, when the mathematical revolution initiated by Newton and Leibniz was being extended by Euler, d'Alembert, and the Bernoulli family. The nature of fundamental constants like &pi; and e was a central question.</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">The Nature of Numbers</h4>
+<p>By the 1760s, mathematicians suspected that &pi; was not rational, but no one had proved it. The ancient Greeks had shown &pi; was not exactly 22/7, but could it be some other fraction? Lambert settled this forever.</p>
+</div>
+<div class="card">
+<h4 class="accent">Euler's Influence</h4>
+<p>Euler dominated 18th-century mathematics. His work on infinite series, continued fractions, and the exponential function provided the tools Lambert would use in his irrationality proof.</p>
+</div>
+<div class="card">
+<h4 class="accent">The Berlin Academy</h4>
+<p>Under Frederick the Great, Berlin's Academy rivalled Paris as a centre of science. Euler himself had been a member before departing for St. Petersburg, and Lambert took up a similar role.</p>
+</div>
+</div>
+<div class="quote-box" style="margin-top:0.5em;">
+<p>"I am going to demonstrate a property of the ratio of the diameter to the circumference which has not been noticed before, namely that this ratio is not expressible as a fraction."</p>
+<span class="attribution">&mdash; Johann Lambert, opening of his 1761 memoir</span>
+</div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Irrationality of Pi + SVG -->
+<section>
+<span class="section-number">04 &mdash; CORE CONTRIBUTION</span>
+<h2>Proof that &pi; is Irrational</h2>
+<div class="separator"></div>
+<p style="max-width:85%;margin:0.3em auto;">Lambert proved in 1761 that if <code>x</code> is a nonzero rational number, then <code>tan(x)</code> is irrational. Since <code>tan(&pi;/4) = 1</code> is rational, it follows that <code>&pi;/4</code> &mdash; and hence <code>&pi;</code> &mdash; must be irrational.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
+  <text x="400" y="25" text-anchor="middle" font-family="Playfair Display" font-size="15" fill="#c97b4b" font-weight="700">Lambert's Continued Fraction for tan(x)</text>
+  <!-- The continued fraction display -->
+  <rect x="80" y="40" width="640" height="80" rx="8" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+  <text x="400" y="72" text-anchor="middle" font-family="JetBrains Mono" font-size="16" fill="#e8e6e3">
+    tan(x) = x / (1 - x&sup2; / (3 - x&sup2; / (5 - x&sup2; / (7 - ...))))
+  </text>
+  <text x="400" y="105" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#6a6a7a">Generalised continued fraction representation</text>
+  <!-- Proof logic flow -->
+  <text x="80" y="155" font-family="DM Sans" font-size="13" fill="#c97b4b" font-weight="700">Proof Structure (by contradiction):</text>
+  <!-- Step 1 -->
+  <rect x="80" y="170" width="280" height="60" rx="6" fill="#161622" stroke="#c97b4b" stroke-width="1" opacity="0.8"/>
+  <text x="90" y="190" font-family="JetBrains Mono" font-size="10" fill="#c97b4b">STEP 1: ASSUME</text>
+  <text x="90" y="210" font-family="DM Sans" font-size="12" fill="#e8e6e3">Suppose x = p/q is rational, x &ne; 0</text>
+  <!-- Arrow -->
+  <line x1="360" y1="200" x2="420" y2="200" stroke="#c97b4b" stroke-width="1.5" marker-end="url(#arrowLambert)"/>
+  <defs><marker id="arrowLambert" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#c97b4b"/></marker></defs>
+  <!-- Step 2 -->
+  <rect x="430" y="170" width="290" height="60" rx="6" fill="#161622" stroke="#c97b4b" stroke-width="1" opacity="0.8"/>
+  <text x="440" y="190" font-family="JetBrains Mono" font-size="10" fill="#c97b4b">STEP 2: EXPAND</text>
+  <text x="440" y="210" font-family="DM Sans" font-size="12" fill="#e8e6e3">Write tan(p/q) as continued fraction</text>
+  <!-- Step 3 -->
+  <rect x="80" y="250" width="280" height="60" rx="6" fill="#161622" stroke="#4ecca3" stroke-width="1" opacity="0.8"/>
+  <text x="90" y="270" font-family="JetBrains Mono" font-size="10" fill="#4ecca3">STEP 3: KEY LEMMA</text>
+  <text x="90" y="290" font-family="DM Sans" font-size="12" fill="#e8e6e3">The continued fraction is infinite &amp; does</text>
+  <text x="90" y="303" font-family="DM Sans" font-size="12" fill="#e8e6e3">not terminate &rArr; represents irrational value</text>
+  <!-- Arrow -->
+  <line x1="360" y1="280" x2="420" y2="280" stroke="#4ecca3" stroke-width="1.5" marker-end="url(#arrowLambert2)"/>
+  <defs><marker id="arrowLambert2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#4ecca3"/></marker></defs>
+  <!-- Step 4 -->
+  <rect x="430" y="250" width="290" height="60" rx="6" fill="#161622" stroke="#cf7272" stroke-width="1" opacity="0.8"/>
+  <text x="440" y="270" font-family="JetBrains Mono" font-size="10" fill="#cf7272">STEP 4: CONTRADICTION</text>
+  <text x="440" y="290" font-family="DM Sans" font-size="12" fill="#e8e6e3">tan(&pi;/4) = 1 is rational, so &pi;/4</text>
+  <text x="440" y="303" font-family="DM Sans" font-size="12" fill="#e8e6e3">cannot be rational &rArr; &pi; is irrational</text>
+  <!-- Final result -->
+  <rect x="220" y="325" width="360" height="30" rx="6" fill="#c97b4b" opacity="0.15" stroke="#c97b4b" stroke-width="1.5"/>
+  <text x="400" y="345" text-anchor="middle" font-family="Playfair Display" font-size="14" fill="#c97b4b" font-weight="700">&pi; &notin; Q &mdash; Pi is irrational &bull; Q.E.D.</text>
+</svg>
+</div>
+</section>
+
+<!-- Slide 6: Irrationality Deeper Dive -->
+<section>
+<span class="section-number">05 &mdash; DEEPER DIVE</span>
+<h2>The Irrationality Proof in Detail</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Lambert's proof rested on a sophisticated use of generalised continued fractions. He showed that the continued fraction expansion of <code>tan(x)</code> has a specific structure when <code>x</code> is rational: the partial denominators grow without bound relative to the partial numerators.</p>
+<p>The key technical lemma (later made fully rigorous by Legendre in 1794) states: if a generalised continued fraction <code>a1/(b1 + a2/(b2 + ...))</code> has the property that <code>|bn| > |an| + 1</code> for all sufficiently large n, then the fraction converges to an irrational number.</p>
+<p>For <code>tan(x) = x/(1 - x&sup2;/(3 - x&sup2;/(5 - ...)))</code>, when x = p/q is rational, the partial numerators are p&sup2;/q&sup2; (constant) while the partial denominators 1, 3, 5, 7, ... grow without bound. This guarantees irrationality of the value.</p>
+<p>Lambert also conjectured that &pi; is transcendental (not the root of any polynomial with integer coefficients), but this would not be proved until Lindemann's work in 1882.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Also Proved: e is Irrational</h4>
+<p>Lambert applied the same continued-fraction technique to show that e (Euler's number) is also irrational, using the continued fraction for <code>tanh(x)</code>.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-purple">Legendre's Refinement</h4>
+<p>Legendre (1794) provided a more rigorous version of Lambert's convergence lemma. Some modern accounts credit "the Lambert-Legendre proof."</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-blue">Historical Impact</h4>
+<p>The proof ended millennia of attempts to express &pi; as a ratio of integers and opened the door to transcendence theory.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Modern Standard</h4>
+<p>Today, simpler proofs exist (Niven, 1947), but Lambert's approach via continued fractions remains mathematically deep and influential.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Hyperbolic Functions + SVG -->
+<section>
+<span class="section-number">06 &mdash; CORE CONTRIBUTION</span>
+<h2>Hyperbolic Functions</h2>
+<div class="separator"></div>
+<p style="max-width:85%;margin:0.3em auto;">Lambert systematically studied and named the hyperbolic functions <code>sinh</code>, <code>cosh</code>, and <code>tanh</code>, recognising their deep analogy with the circular trigonometric functions.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
+  <!-- Left: unit circle for trig -->
+  <text x="180" y="20" text-anchor="middle" font-family="DM Sans" font-size="13" fill="#5b8cd4" font-weight="700">Circular Functions</text>
+  <text x="180" y="36" text-anchor="middle" font-family="DM Sans" font-size="10" fill="#6a6a7a">x&sup2; + y&sup2; = 1</text>
+  <!-- Unit circle -->
+  <circle cx="180" cy="170" r="100" fill="none" stroke="#5b8cd4" stroke-width="1.5" opacity="0.4"/>
+  <!-- Angle arc -->
+  <path d="M280,170 A100,100 0 0,0 250,83" fill="none" stroke="#5b8cd4" stroke-width="2" opacity="0.8"/>
+  <!-- cos, sin lines -->
+  <line x1="180" y1="170" x2="250" y2="83" stroke="#e8e6e3" stroke-width="1.5"/>
+  <line x1="250" y1="170" x2="250" y2="83" stroke="#cf7272" stroke-width="2" stroke-dasharray="4,2"/>
+  <line x1="180" y1="170" x2="250" y2="170" stroke="#4ecca3" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="215" y="188" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#4ecca3">cos &theta;</text>
+  <text x="268" y="130" font-family="JetBrains Mono" font-size="11" fill="#cf7272">sin &theta;</text>
+  <circle cx="250" cy="83" r="3" fill="#c97b4b"/>
+  <!-- Axes -->
+  <line x1="60" y1="170" x2="300" y2="170" stroke="#2a2a3a" stroke-width="0.8"/>
+  <line x1="180" y1="50" x2="180" y2="290" stroke="#2a2a3a" stroke-width="0.8"/>
+  <!-- Right: unit hyperbola -->
+  <text x="600" y="20" text-anchor="middle" font-family="DM Sans" font-size="13" fill="#c97b4b" font-weight="700">Hyperbolic Functions</text>
+  <text x="600" y="36" text-anchor="middle" font-family="DM Sans" font-size="10" fill="#6a6a7a">x&sup2; - y&sup2; = 1</text>
+  <!-- Hyperbola right branch -->
+  <path d="M520,50 Q530,80 540,100 Q555,140 570,160 Q575,165 580,170 Q590,180 600,190 Q620,210 640,230 Q660,248 680,262 Q700,275 720,285" fill="none" stroke="#c97b4b" stroke-width="1.5" opacity="0.4"/>
+  <!-- Hyperbola reflected -->
+  <path d="M520,290 Q530,260 540,240 Q555,200 570,180 Q575,175 580,170 Q590,160 600,150 Q620,130 640,110 Q660,92 680,78 Q700,65 720,55" fill="none" stroke="#c97b4b" stroke-width="1.5" opacity="0.2"/>
+  <!-- Area sector -->
+  <path d="M580,170 L640,110 Q620,130 600,150 Q590,160 580,170 Z" fill="#c97b4b" opacity="0.15"/>
+  <line x1="500" y1="170" x2="640" y2="110" stroke="#e8e6e3" stroke-width="1.5"/>
+  <line x1="640" y1="170" x2="640" y2="110" stroke="#cf7272" stroke-width="2" stroke-dasharray="4,2"/>
+  <line x1="500" y1="170" x2="640" y2="170" stroke="#4ecca3" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="570" y="188" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#4ecca3">cosh t</text>
+  <text x="658" y="145" font-family="JetBrains Mono" font-size="11" fill="#cf7272">sinh t</text>
+  <circle cx="640" cy="110" r="3" fill="#c97b4b"/>
+  <!-- Axes -->
+  <line x1="480" y1="170" x2="740" y2="170" stroke="#2a2a3a" stroke-width="0.8"/>
+  <line x1="500" y1="50" x2="500" y2="290" stroke="#2a2a3a" stroke-width="0.8"/>
+  <!-- Central analogy arrow -->
+  <text x="400" y="160" text-anchor="middle" font-family="DM Sans" font-size="28" fill="#c97b4b" opacity="0.4">&harr;</text>
+  <text x="400" y="185" text-anchor="middle" font-family="DM Sans" font-size="10" fill="#6a6a7a">Lambert's</text>
+  <text x="400" y="198" text-anchor="middle" font-family="DM Sans" font-size="10" fill="#6a6a7a">analogy</text>
+  <!-- Formulas -->
+  <text x="180" y="310" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#5b8cd4">cos&sup2;&theta; + sin&sup2;&theta; = 1</text>
+  <text x="600" y="310" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#c97b4b">cosh&sup2;t - sinh&sup2;t = 1</text>
+</svg>
+</div>
+</section>
+
+<!-- Slide 8: Hyperbolic Functions Deeper Dive -->
+<section>
+<span class="section-number">07 &mdash; DEEPER DIVE</span>
+<h2>The Hyperbolic World</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>While Vincenzo Riccati had introduced hyperbolic functions slightly earlier (1757), it was Lambert who developed them systematically and gave them the names we still use: <code>sinh</code> (sinus hyperbolicus), <code>cosh</code> (cosinus hyperbolicus), and <code>tanh</code> (tangens hyperbolica).</p>
+<p>Lambert recognised that just as circular functions parametrise the unit circle <code>x&sup2; + y&sup2; = 1</code>, hyperbolic functions parametrise the unit hyperbola <code>x&sup2; - y&sup2; = 1</code>. The "angle" parameter t in the hyperbolic case represents twice the area of the hyperbolic sector, exactly as the circular angle &theta; represents twice the area of the circular sector.</p>
+<p>Lambert derived the key identities:</p>
+<ul>
+<li><code>cosh(x) = (e^x + e^(-x))/2</code></li>
+<li><code>sinh(x) = (e^x - e^(-x))/2</code></li>
+<li><code>cosh&sup2;(x) - sinh&sup2;(x) = 1</code></li>
+</ul>
+<p>These functions are now essential in special relativity (rapidity), differential equations, and the geometry of hyperbolic space.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Special Relativity</h4>
+<p>Lorentz transformations can be written as hyperbolic rotations: <code>x' = x cosh(&phi;) - ct sinh(&phi;)</code>, where &phi; is the rapidity. Lambert's functions perfectly describe relativistic velocity addition.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-blue">Catenary Curve</h4>
+<p>A hanging chain or cable forms a catenary: <code>y = a cosh(x/a)</code>. This curve appears in architecture (Gateway Arch), power lines, and spider webs.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Hyperbolic Geometry</h4>
+<p>In the Poincar&eacute; and Beltrami-Klein models of hyperbolic geometry, distances and angles are expressed using Lambert's hyperbolic functions.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 -->
+<section>
+<span class="section-number">08 &mdash; CORE CONTRIBUTION</span>
+<h2>Lambert's Cartography &amp; Optics</h2>
+<div class="separator"></div>
+<div class="two-col wide-left">
+<div>
+<p><strong>The Lambert Conformal Conic Projection (1772):</strong> Lambert invented several map projections, but his conformal conic projection became the most important. It projects the Earth's surface onto a cone that intersects the globe along two standard parallels, preserving local angles (conformality). It remains the standard for aviation charts (ICAO) and national mapping systems worldwide.</p>
+<p><strong>Lambert's Cosine Law (1760):</strong> In his work <em>Photometria</em> (1760), Lambert established the cosine law of illumination: the intensity of light falling on a surface is proportional to the cosine of the angle between the light ray and the surface normal. He also formulated the Beer-Lambert law for light absorption in materials (independently of August Beer, who extended it in 1852).</p>
+<p><strong>The Lambert W Function:</strong> In studying the trinomial equation <code>x = x^a + q</code>, Lambert introduced a function now called W(z), defined as the inverse of <code>f(w) = we^w</code>. It appears throughout combinatorics, quantum mechanics, and enzyme kinetics.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-rose">Photometria</h4>
+<p>Lambert coined the terms "albedo" for reflectivity and introduced quantitative photometry. The SI unit of luminance, the <strong>lambert</strong>, is named after him.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-blue">Aviation Standard</h4>
+<p>The Lambert conformal conic projection is used on virtually all aeronautical charts because straight lines closely approximate great-circle routes at mid-latitudes.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">W Function Applications</h4>
+<p>The Lambert W function solves equations in delay differential equations, the Omega constant (&Omega; = W(1)), combinatorics (tree counting), and Wien's displacement law in physics.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+<span class="section-number">09 &mdash; METHOD</span>
+<h2>Lambert's Method of Working</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Lambert was a true polymath whose method was characterised by seeking deep structural analogies between different domains. His recognition that hyperbolic functions mirror circular functions exemplifies this approach: he looked for the common algebraic skeleton beneath apparently different phenomena.</p>
+<p>His approach to proof was constructive and explicit. In his irrationality proof, he did not merely show that &pi; was irrational by some existence argument &mdash; he exhibited the specific continued fraction and proved its irrationality directly.</p>
+<ul>
+<li><strong>Cross-disciplinary transfer:</strong> Lambert moved ideas freely between optics, geometry, logic, and number theory.</li>
+<li><strong>Quantitative rigour:</strong> He insisted on measurement and numerical verification, as in his photometric experiments.</li>
+<li><strong>Systematic naming:</strong> He created clear, lasting terminology (sinh, cosh, albedo) that organised new concepts for future generations.</li>
+</ul>
+</div>
+<div>
+<div class="quote-box">
+<p>"In all sciences, one must seek the simplest hypotheses that explain the phenomena."</p>
+<span class="attribution">&mdash; Johann Lambert</span>
+</div>
+<div class="card" style="margin-top:0.5em;margin-bottom:0.4em;">
+<h4 class="accent">Logic Pioneer</h4>
+<p>Lambert's <em>Neues Organon</em> (1764) advanced formal logic, introducing diagrams similar to Euler diagrams (published the same year) and anticipating aspects of symbolic logic.</p>
+</div>
+<div class="card">
+<h4 class="accent">Non-Euclidean Geometry</h4>
+<p>Lambert studied the consequences of denying Euclid's parallel postulate, investigating what we now call the Lambert quadrilateral. He came remarkably close to discovering hyperbolic geometry, 60 years before Bolyai and Lobachevsky.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 11: Connections & Collaborations -->
+<section>
+<span class="section-number">10 &mdash; CONNECTIONS</span>
+<h2>Connections &amp; Collaborations</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
+  <!-- Central node: Lambert -->
+  <circle cx="400" cy="160" r="42" fill="#c97b4b" opacity="0.15" stroke="#c97b4b" stroke-width="2"/>
+  <text x="400" y="155" text-anchor="middle" font-family="Playfair Display" font-size="13" fill="#c97b4b" font-weight="700">Johann</text>
+  <text x="400" y="173" text-anchor="middle" font-family="Playfair Display" font-size="13" fill="#c97b4b" font-weight="700">Lambert</text>
+  <!-- Euler -->
+  <circle cx="140" cy="80" r="32" fill="#5b8cd4" opacity="0.12" stroke="#5b8cd4" stroke-width="1.5"/>
+  <text x="140" y="77" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#5b8cd4" font-weight="700">Leonhard</text>
+  <text x="140" y="92" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#5b8cd4" font-weight="700">Euler</text>
+  <line x1="175" y1="98" x2="360" y2="145" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+  <text x="250" y="110" font-family="DM Sans" font-size="9" fill="#6a6a7a">Met 1756; tools for proof</text>
+  <!-- Kant -->
+  <circle cx="140" cy="240" r="32" fill="#9b72cf" opacity="0.12" stroke="#9b72cf" stroke-width="1.5"/>
+  <text x="140" y="237" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#9b72cf" font-weight="700">Immanuel</text>
+  <text x="140" y="252" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#9b72cf" font-weight="700">Kant</text>
+  <line x1="175" y1="225" x2="360" y2="175" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+  <text x="245" y="215" font-family="DM Sans" font-size="9" fill="#6a6a7a">Correspondence on cosmology</text>
+  <!-- Legendre -->
+  <circle cx="660" cy="80" r="32" fill="#9b72cf" opacity="0.12" stroke="#9b72cf" stroke-width="1.5"/>
+  <text x="660" y="77" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#9b72cf" font-weight="700">Adrien-Marie</text>
+  <text x="660" y="92" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#9b72cf" font-weight="700">Legendre</text>
+  <line x1="625" y1="100" x2="440" y2="145" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+  <text x="545" y="108" font-family="DM Sans" font-size="9" fill="#6a6a7a">Rigourised &pi; proof</text>
+  <!-- d'Alembert -->
+  <circle cx="660" cy="240" r="32" fill="#4ecca3" opacity="0.12" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="660" y="237" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#4ecca3" font-weight="700">Jean le Rond</text>
+  <text x="660" y="252" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#4ecca3" font-weight="700">d'Alembert</text>
+  <line x1="625" y1="225" x2="440" y2="175" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+  <text x="545" y="215" font-family="DM Sans" font-size="9" fill="#6a6a7a">Met on grand tour 1757</text>
+  <!-- Frederick the Great -->
+  <circle cx="400" cy="30" r="25" fill="#c97b4b" opacity="0.08" stroke="#c97b4b" stroke-width="1"/>
+  <text x="400" y="28" text-anchor="middle" font-family="DM Sans" font-size="9" fill="#c97b4b">Frederick</text>
+  <text x="400" y="40" text-anchor="middle" font-family="DM Sans" font-size="9" fill="#c97b4b">the Great</text>
+  <line x1="400" y1="55" x2="400" y2="118" stroke="#c97b4b" stroke-width="1" opacity="0.3"/>
+  <text x="420" y="90" font-family="DM Sans" font-size="9" fill="#6a6a7a">Patron</text>
+</svg>
+</div>
+<p style="text-align:center;max-width:80%;margin:0.3em auto;">Lambert's European tour and Berlin position connected him with the leading minds of the Enlightenment. His philosophical correspondence with Kant influenced both men's thinking about space and cosmology.</p>
+</section>
+
+<!-- Slide 12: Rivalry/Controversy/Struggle -->
+<section>
+<span class="section-number">11 &mdash; STRUGGLE</span>
+<h2>The Outsider at Court</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Lambert's greatest struggle was social, not intellectual. As a self-taught son of a tailor with no university degree, he was a perpetual outsider in the aristocratic world of 18th-century science. His path to the Berlin Academy was unusually difficult.</p>
+<p>Frederick the Great, who prided himself on cultivating an elegant, French-speaking court, found Lambert's rough manners, provincial accent, and eccentric dress embarrassing. There are accounts of Frederick asking Lambert about his knowledge, to which Lambert famously replied that he was skilled in "all" sciences. Frederick reportedly said: "Which science did you study?" Lambert: "All of them, Your Majesty." Frederick: "Are you also a skilled mathematician?" Lambert: "Yes." Frederick: "Who taught you mathematics?" Lambert: "I did, Your Majesty."</p>
+<p>Despite this tension, Lambert's brilliance was undeniable, and he was elected to the Academy on Euler's recommendation. He remained productive until his early death at 49, possibly from tuberculosis.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;border-left:3px solid #cf7272;">
+<h4 class="accent-rose">No Formal Degree</h4>
+<p>In an era when academic credentials and noble birth opened doors, Lambert had neither. His path was opened solely by the quality of his published work.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;border-left:3px solid #c97b4b;">
+<h4 class="accent">Euler's Support</h4>
+<p>Euler, himself no stranger to productivity, recognised Lambert's genius and supported his election to the Berlin Academy &mdash; a crucial act of professional generosity.</p>
+</div>
+<div class="card" style="border-left:3px solid #4ecca3;">
+<h4 class="accent-green">Posthumous Recognition</h4>
+<p>Lambert's full stature was only appreciated after his death. His contributions to cartography, photometry, and number theory are now recognised as foundational.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 13: Legacy in Modern Math -->
+<section>
+<span class="section-number">12 &mdash; LEGACY</span>
+<h2>Legacy in Modern Mathematics</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Transcendence Theory</h4>
+<p>Lambert's proof that &pi; is irrational, and his conjecture that it is transcendental, opened the field that Hermite (e is transcendental, 1873) and Lindemann (&pi; is transcendental, 1882) would complete.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">The W Function Renaissance</h4>
+<p>The Lambert W function, largely forgotten for two centuries, was rediscovered and systematised by Corless, Gonnet, Hare, Jeffrey, and Knuth (1996). It now appears in thousands of applications.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Hyperbolic Geometry</h4>
+<p>Lambert's investigation of the "third hypothesis" (where angle sums of triangles are less than 180&deg;) anticipated Bolyai and Lobachevsky's non-Euclidean geometry by 60 years.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Cartographic Standards</h4>
+<p>The Lambert conformal conic projection remains the basis for the US State Plane Coordinate System, NATO military maps, and the French national mapping system (RGF93).</p>
+</div>
+</div>
+<div class="quote-box" style="margin-top:0.5em;">
+<p>"Lambert was one of the most remarkable men of the eighteenth century, and his works have a freshness and originality which is truly astonishing."</p>
+<span class="attribution">&mdash; W.W. Rouse Ball, <em>A Short Account of the History of Mathematics</em></span>
+</div>
+</section>
+
+<!-- Slide 14: Applications -->
+<section>
+<span class="section-number">13 &mdash; APPLICATIONS</span>
+<h2>Applications in Science &amp; Engineering</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Aviation Navigation</h4>
+<p>Lambert conformal conic projections are used on all ICAO aeronautical charts. Pilots plot straight-line courses that closely approximate great circles at mid-latitudes.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Computer Graphics</h4>
+<p>Lambert's cosine law is the foundation of diffuse (Lambertian) shading in 3D rendering. Every modern game engine and ray tracer implements Lambert shading.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Spectroscopy</h4>
+<p>The Beer-Lambert law governs how light is absorbed by materials: <code>A = &epsilon;lc</code>. It is the basis of UV-Vis spectroscopy, used daily in chemistry and biology labs worldwide.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Orbital Mechanics</h4>
+<p>Lambert's problem &mdash; determining an orbit from two position vectors and a time of flight &mdash; is solved routinely in spacecraft mission planning (e.g., interplanetary transfers).</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Combinatorics</h4>
+<p>The Lambert W function counts the number of labelled trees (Cayley's formula: n^(n-1)) and appears in the analysis of algorithms, especially in average-case complexity.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Quantum Mechanics</h4>
+<p>The W function appears in solutions to the quantum-mechanical double-well potential and in Wien's displacement law, which relates a black body's peak wavelength to its temperature.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 15: Timeline SVG -->
+<section>
+<span class="section-number">14 &mdash; TIMELINE</span>
+<h2>Life &amp; Legacy Timeline</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
+  <line x1="80" y1="30" x2="80" y2="400" stroke="#2a2a3a" stroke-width="2"/>
+  <!-- 1728 -->
+  <circle cx="80" cy="35" r="5" fill="#c97b4b"/>
+  <text x="100" y="33" font-family="JetBrains Mono" font-size="12" fill="#c97b4b" font-weight="500">1728</text>
+  <text x="165" y="33" font-family="DM Sans" font-size="11" fill="#e8e6e3">Born in M&uuml;lhausen, Alsace</text>
+  <!-- 1740 -->
+  <circle cx="80" cy="70" r="4" fill="#c97b4b" opacity="0.7"/>
+  <text x="100" y="68" font-family="JetBrains Mono" font-size="12" fill="#c97b4b" font-weight="500">1740</text>
+  <text x="165" y="68" font-family="DM Sans" font-size="11" fill="#9a9a9a">Leaves school at 12; begins self-education</text>
+  <!-- 1748 -->
+  <circle cx="80" cy="105" r="4" fill="#c97b4b" opacity="0.7"/>
+  <text x="100" y="103" font-family="JetBrains Mono" font-size="12" fill="#c97b4b" font-weight="500">1748</text>
+  <text x="165" y="103" font-family="DM Sans" font-size="11" fill="#9a9a9a">Becomes tutor to von Salis family in Chur</text>
+  <!-- 1756 -->
+  <circle cx="80" cy="140" r="4" fill="#c97b4b" opacity="0.7"/>
+  <text x="100" y="138" font-family="JetBrains Mono" font-size="12" fill="#c97b4b" font-weight="500">1756</text>
+  <text x="165" y="138" font-family="DM Sans" font-size="11" fill="#9a9a9a">Grand tour of Europe; meets Euler and d'Alembert</text>
+  <!-- 1760 -->
+  <circle cx="80" cy="180" r="5" fill="#c97b4b"/>
+  <text x="100" y="178" font-family="JetBrains Mono" font-size="12" fill="#c97b4b" font-weight="500">1760</text>
+  <text x="165" y="178" font-family="DM Sans" font-size="11" fill="#e8e6e3" font-weight="700">Publishes <tspan font-style="italic">Photometria</tspan> &mdash; founds quantitative photometry</text>
+  <!-- 1761 -->
+  <circle cx="80" cy="215" r="6" fill="#c97b4b"/>
+  <text x="100" y="213" font-family="JetBrains Mono" font-size="12" fill="#c97b4b" font-weight="700">1761</text>
+  <text x="165" y="213" font-family="DM Sans" font-size="11" fill="#e8e6e3" font-weight="700">Proves &pi; is irrational</text>
+  <!-- 1764 -->
+  <circle cx="80" cy="250" r="5" fill="#c97b4b"/>
+  <text x="100" y="248" font-family="JetBrains Mono" font-size="12" fill="#c97b4b" font-weight="500">1764</text>
+  <text x="165" y="248" font-family="DM Sans" font-size="11" fill="#e8e6e3">Joins Berlin Academy; publishes <tspan font-style="italic">Neues Organon</tspan></text>
+  <!-- 1768-72 -->
+  <circle cx="80" cy="285" r="4" fill="#c97b4b" opacity="0.7"/>
+  <text x="100" y="283" font-family="JetBrains Mono" font-size="12" fill="#c97b4b" font-weight="500">1772</text>
+  <text x="165" y="283" font-family="DM Sans" font-size="11" fill="#9a9a9a">Publishes map projections and work on W function</text>
+  <!-- 1777 -->
+  <circle cx="80" cy="320" r="5" fill="#cf7272"/>
+  <text x="100" y="318" font-family="JetBrains Mono" font-size="12" fill="#cf7272" font-weight="500">1777</text>
+  <text x="165" y="318" font-family="DM Sans" font-size="11" fill="#e8e6e3">Dies in Berlin, aged 49</text>
+  <!-- 1882 -->
+  <circle cx="80" cy="360" r="4" fill="#5b8cd4" opacity="0.7"/>
+  <text x="100" y="358" font-family="JetBrains Mono" font-size="12" fill="#5b8cd4" font-weight="500">1882</text>
+  <text x="165" y="358" font-family="DM Sans" font-size="11" fill="#9a9a9a">Lindemann proves &pi; is transcendental, confirming Lambert's conjecture</text>
+  <!-- 1996 -->
+  <circle cx="80" cy="395" r="4" fill="#5b8cd4" opacity="0.7"/>
+  <text x="100" y="393" font-family="JetBrains Mono" font-size="12" fill="#5b8cd4" font-weight="500">1996</text>
+  <text x="165" y="393" font-family="DM Sans" font-size="11" fill="#9a9a9a">Lambert W function systematised by Corless et al.</text>
+</svg>
+</div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+<span class="section-number">15 &mdash; READING</span>
+<h2>Recommended Reading</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Irrationality and Transcendence in Number Theory</h4>
+<p><strong>David Angell</strong> (2021). A modern textbook covering Lambert's proof and its descendants, including the transcendence of &pi; and e. Accessible to advanced undergraduates.</p>
+</div>
+<div class="card">
+<h4 class="accent">A History of Pi</h4>
+<p><strong>Petr Beckmann</strong> (1971). Classic narrative history of &pi; from antiquity to the computer age. Lambert's irrationality proof features prominently in the Enlightenment chapters.</p>
+</div>
+<div class="card">
+<h4 class="accent">On the Lambert W Function</h4>
+<p><strong>Corless, Gonnet, Hare, Jeffrey, Knuth</strong> (1996). The landmark paper that revived interest in Lambert's function. Published in <em>Advances in Computational Mathematics</em>.</p>
+</div>
+<div class="card">
+<h4 class="accent">The History of Cartography, Vol. 4</h4>
+<p><strong>Matthew Edney &amp; Mary Pedley, eds.</strong> (2019). Comprehensive scholarly treatment of Enlightenment cartography, including Lambert's revolutionary projections.</p>
+</div>
+<div class="card">
+<h4 class="accent">Johann Heinrich Lambert: Mathematician, Scientist, Philosopher</h4>
+<p><strong>Various authors</strong>. Collected essays on Lambert's diverse contributions. Valuable for understanding his range and the connections between his fields.</p>
+</div>
+<div class="card">
+<h4 class="accent">Making Sense of Data: A Practical Guide to Exploratory Data Analysis</h4>
+<p><strong>Glenn Myatt</strong> (2007). Covers the Beer-Lambert law in practical analytical contexts, showing Lambert's optics work in modern laboratory use.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;">
+<div class="mandala-container">
+<svg viewBox="0 0 140 140">
+  <circle cx="70" cy="70" r="60" fill="none" stroke="#c97b4b" stroke-width="0.5" opacity="0.2"/>
+  <circle cx="70" cy="70" r="40" fill="none" stroke="#c97b4b" stroke-width="0.5" opacity="0.3"/>
+  <circle cx="70" cy="70" r="20" fill="#c97b4b" opacity="0.1"/>
+  <circle cx="70" cy="70" r="3" fill="#c97b4b" opacity="0.8"/>
+</svg>
+</div>
+<div class="quote-box" style="max-width:70%;border-left-color:#c97b4b;">
+<p>"I must demonstrate a property of the ratio of the diameter to the circumference of the circle, a property which no one has so far suspected, namely that this ratio is neither a fraction nor a surd, and consequently cannot be expressed exactly by any number of terms, whether finite or recurring."</p>
+<span class="attribution">&mdash; Johann Heinrich Lambert, <em>M&eacute;moire sur quelques propri&eacute;t&eacute;s remarquables des quantit&eacute;s transcendantes</em> (1761)</span>
+</div>
+<div class="separator" style="margin-top:1em;"></div>
+<p style="font-size:0.44em !important;color:var(--text-muted);margin-top:0.6em;">Johann Heinrich Lambert &bull; 1728&ndash;1777 &bull; The self-taught polymath who proved &pi; irrational and illuminated the mathematics of light, maps, and curves.</p>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

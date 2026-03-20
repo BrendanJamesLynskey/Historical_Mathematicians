@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Stokes — The Mathematics of Flow and Light</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622; --accent: #5b8cd4; --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf; --accent-rose: #cf7272; --accent-blue: #5b8cd4; --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a; }
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); } .reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); } .accent-amber { color: #d4a053; } .accent-green { color: #4ecca3; } .accent-purple { color: #9b72cf; } .accent-rose { color: #cf7272; } .accent-blue { color: #5b8cd4; }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; } .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: #d4a053; } .tag.green { background: rgba(78,204,163,0.12); color: #4ecca3; } .tag.rose { background: rgba(207,114,114,0.12); color: #cf7272; } .tag.blue { background: rgba(91,140,212,0.12); color: #5b8cd4; }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 140 140">
+<circle cx="70" cy="70" r="60" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.3"/>
+<circle cx="70" cy="70" r="45" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.25"/>
+<circle cx="70" cy="70" r="30" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.2"/>
+<path d="M70 10 Q100 40 70 70 Q40 40 70 10Z" fill="none" stroke="#5b8cd4" stroke-width="0.6" opacity="0.4"/>
+<path d="M130 70 Q100 100 70 70 Q100 40 130 70Z" fill="none" stroke="#5b8cd4" stroke-width="0.6" opacity="0.4"/>
+<path d="M70 130 Q40 100 70 70 Q100 100 70 130Z" fill="none" stroke="#5b8cd4" stroke-width="0.6" opacity="0.4"/>
+<path d="M10 70 Q40 40 70 70 Q40 100 10 70Z" fill="none" stroke="#5b8cd4" stroke-width="0.6" opacity="0.4"/>
+</svg>
+</div>
+<h1>George Gabriel Stokes</h1>
+<p class="subtitle">1819 &ndash; 1903 &nbsp;|&nbsp; The Mathematics of Flow and Light</p>
+<div class="separator"></div>
+<p style="max-width:70%;margin:0.4em auto;text-align:center;">Lucasian Professor of Mathematics at Cambridge for 54 years, bridging the worlds of fluid dynamics, optics, and vector calculus.</p>
+<div style="margin-top:0.8em;">
+<span class="tag blue">Fluid Dynamics</span>
+<span class="tag green">Optics</span>
+<span class="tag">Vector Calculus</span>
+<span class="tag amber">Mathematical Physics</span>
+</div>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+<span class="section-number">01 &mdash; ORIGINS</span>
+<h2>Early Life in Ireland</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>George Gabriel Stokes was born on <strong class="accent">13 August 1819</strong> in Skreen, County Sligo, Ireland, the youngest of eight children of the Reverend Gabriel Stokes, rector of the parish.</p>
+<p>Educated first at home and then at schools in Dublin, he showed prodigious mathematical talent from an early age. His brother William later recalled that George could solve problems that baffled his tutors.</p>
+<p>In <strong class="accent">1837</strong>, Stokes entered Pembroke College, Cambridge, where he studied under the renowned William Hopkins. He graduated as <strong class="accent">Senior Wrangler</strong> in 1841 &mdash; the highest-scoring student in the Mathematical Tripos &mdash; and was also awarded the first Smith's Prize.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Born</h4>
+<p>13 August 1819, Skreen, County Sligo, Ireland</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Family</h4>
+<p>Son of Reverend Gabriel Stokes; youngest of eight children in a Church of Ireland rectory</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Education</h4>
+<p>Pembroke College, Cambridge (1837&ndash;1841). Senior Wrangler &amp; first Smith's Prize, 1841</p>
+</div>
+<div class="card">
+<h4 class="accent">Mentor</h4>
+<p>William Hopkins, the celebrated "Senior Wrangler maker" who coached many top mathematicians</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 3: Career -->
+<section>
+<span class="section-number">02 &mdash; CAREER</span>
+<h2>Newton's Chair &mdash; 54 Years as Lucasian Professor</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>In <strong class="accent">1849</strong>, at just 30, Stokes was appointed <strong class="accent">Lucasian Professor of Mathematics</strong> at Cambridge &mdash; the chair once held by Isaac Newton and later by Stephen Hawking. He would hold this position for an extraordinary 54 years, until his death in 1903.</p>
+<p>Stokes served as <strong class="accent">Secretary of the Royal Society</strong> from 1854 to 1885, and then as <strong class="accent">President</strong> from 1885 to 1890. His administrative diligence earned him the nickname "the permanent secretary" &mdash; he personally vetted hundreds of scientific papers.</p>
+<p>He was elected to Parliament as the <strong class="accent">Member for Cambridge University</strong> (1887&ndash;1892), one of the few scientists to serve in Parliament. He was made a baronet in 1889.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-amber">Key Roles</h4>
+<p>Lucasian Professor (1849&ndash;1903), Secretary of the Royal Society (1854&ndash;1885), President of the Royal Society (1885&ndash;1890), MP for Cambridge University (1887&ndash;1892)</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">Honours</h4>
+<p>Rumford Medal (1852), Copley Medal (1893), Baronetcy (1889), Fellow of the Royal Society (1851)</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Teaching Legacy</h4>
+<p>Though the Lucasian chair carried no obligation to teach, Stokes lectured regularly and mentored generations of Cambridge physicists, including James Clerk Maxwell and Lord Kelvin</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>Victorian Mathematical Physics</h2>
+<div class="separator"></div>
+<p style="max-width:80%;margin:0.3em auto;text-align:center;">Stokes worked at the height of the <strong class="accent">Victorian era of mathematical physics</strong>, when Britain led the world in applying rigorous mathematics to physical phenomena.</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">The Cambridge School</h4>
+<p>The Mathematical Tripos at Cambridge was the world's toughest exam. Graduates like Stokes, Kelvin, Maxwell, and Rayleigh transformed physics with analytical methods.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Industrial Revolution</h4>
+<p>Steam engines, telegraphy, and hydraulic engineering created urgent demand for theories of fluid flow, heat transfer, and electromagnetism &mdash; exactly Stokes' strengths.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Continental Rivals</h4>
+<p>Stokes built upon the work of Euler, Navier, Cauchy, and Poisson. His genius lay in giving French mathematical physics rigorous English clarity and physical intuition.</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.3em;">
+<div class="card">
+<h4 class="accent-purple">The Aether Debates</h4>
+<p>Much of Stokes' optical work was framed in terms of the luminiferous aether. His fluid-mechanical analogies for light propagation were influential even after aether was abandoned.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">The Royal Society Network</h4>
+<p>As Secretary for 31 years, Stokes was at the centre of British science, corresponding with virtually every major physicist and mathematician of the era.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 5: Contribution #1 + SVG (Stokes' Theorem) -->
+<section>
+<span class="section-number">04 &mdash; CONTRIBUTION</span>
+<h2>Stokes' Theorem</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Stokes' theorem is one of the great unifying results of vector calculus, relating a <strong class="accent">surface integral</strong> of the curl of a vector field to a <strong class="accent">line integral</strong> around the boundary:</p>
+<div style="text-align:center;margin:0.5em 0;">
+<p style="font-size:0.7em !important;color:var(--text-primary);font-family:'Playfair Display',serif;">
+&iint;<sub>S</sub> (&nabla; &times; <strong>F</strong>) &middot; d<strong>S</strong> = &oint;<sub>&part;S</sub> <strong>F</strong> &middot; d<strong>r</strong>
+</p>
+</div>
+<p>The theorem first appeared as a question on the <strong class="accent">1854 Smith's Prize exam</strong>, set by Stokes. It was actually communicated to him by Lord Kelvin in a letter, but Stokes recognised its significance and popularised it.</p>
+<p>It generalises Green's theorem to arbitrary surfaces in three dimensions and is itself a special case of the <strong class="accent">generalised Stokes' theorem</strong> on differential forms.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
+<!-- Surface S -->
+<ellipse cx="180" cy="140" rx="130" ry="80" fill="rgba(91,140,212,0.08)" stroke="#5b8cd4" stroke-width="1.5" stroke-dasharray="4,3"/>
+<!-- Grid lines on surface to suggest curvature -->
+<path d="M70 130 Q130 100 180 120 Q230 140 290 130" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.25"/>
+<path d="M80 155 Q130 130 180 145 Q230 160 280 150" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.25"/>
+<path d="M150 65 Q155 100 160 140 Q165 180 160 215" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.25"/>
+<path d="M200 62 Q200 100 200 140 Q200 180 200 218" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.25"/>
+<!-- Boundary curve dS (solid) -->
+<ellipse cx="180" cy="140" rx="130" ry="80" fill="none" stroke="#4ecca3" stroke-width="2.5"/>
+<!-- Arrows on boundary showing circulation direction -->
+<polygon points="310,138 305,128 300,140" fill="#4ecca3"/>
+<polygon points="50,142 55,152 60,140" fill="#4ecca3"/>
+<polygon points="180,60 170,65 182,70" fill="#4ecca3"/>
+<polygon points="180,220 190,215 178,210" fill="#4ecca3"/>
+<!-- Normal vectors (curl F dot dS) -->
+<line x1="150" y1="120" x2="150" y2="80" stroke="#d4a053" stroke-width="1.5"/>
+<polygon points="150,80 146,90 154,90" fill="#d4a053"/>
+<line x1="210" y1="130" x2="210" y2="90" stroke="#d4a053" stroke-width="1.5"/>
+<polygon points="210,90 206,100 214,100" fill="#d4a053"/>
+<line x1="180" y1="150" x2="180" y2="110" stroke="#d4a053" stroke-width="1.5"/>
+<polygon points="180,110 176,120 184,120" fill="#d4a053"/>
+<!-- Labels -->
+<text x="180" y="148" text-anchor="middle" fill="#5b8cd4" font-family="Playfair Display,serif" font-size="18" font-style="italic">S</text>
+<text x="315" y="162" fill="#4ecca3" font-family="DM Sans,sans-serif" font-size="13">&part;S</text>
+<text x="215" y="82" fill="#d4a053" font-family="DM Sans,sans-serif" font-size="11">&nabla;&times;F</text>
+<!-- Equation at bottom -->
+<text x="180" y="265" text-anchor="middle" fill="#e8e6e3" font-family="Playfair Display,serif" font-size="14" font-style="italic">&iint; (&nabla;&times;F)&middot;dS = &oint; F&middot;dr</text>
+<text x="180" y="290" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="11">Surface integral of curl = line integral around boundary</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 6: Deeper on Stokes' Theorem -->
+<section>
+<span class="section-number">05 &mdash; DEEPER DIVE</span>
+<h2>Why Stokes' Theorem Matters</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Electromagnetism</h4>
+<p>Stokes' theorem is essential to Maxwell's equations. Faraday's law and Amp&egrave;re's law are direct applications: the integral form of &nabla;&times;E = &minus;&part;B/&part;t relates the EMF around a loop to the changing magnetic flux through it.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Fluid Dynamics</h4>
+<p>The circulation of a fluid around a closed curve equals the flux of vorticity through any surface bounded by that curve. This connects local rotation (curl) to global circulation &mdash; Kelvin's circulation theorem follows directly.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Generalisation</h4>
+<p>The generalised Stokes' theorem on manifolds, &int;<sub>&part;&Omega;</sub>&omega; = &int;<sub>&Omega;</sub>d&omega;, unifies Green's theorem, the divergence theorem, and the fundamental theorem of calculus as special cases of a single principle.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Topology</h4>
+<p>Stokes' theorem underpins de Rham cohomology: closed forms that are not exact reveal topological "holes" in a space. The theorem connects local differential geometry to global topology.</p>
+</div>
+</div>
+<div class="quote-box" style="margin-top:0.5em;">
+<p>"The integral of the curl over any surface depends only on the boundary &mdash; this is perhaps the deepest idea in all of vector calculus."</p>
+<span class="attribution">&mdash; Modern interpretation of Stokes' legacy</span>
+</div>
+</section>
+
+<!-- SLIDE 7: Contribution #2 + SVG (Navier-Stokes) -->
+<section>
+<span class="section-number">06 &mdash; CONTRIBUTION</span>
+<h2>The Navier-Stokes Equations</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>In 1845, Stokes independently derived the equations of motion for a <strong class="accent">viscous, incompressible fluid</strong>, building on earlier work by Claude-Louis Navier (1822). The result is the celebrated <strong class="accent">Navier-Stokes equations</strong>:</p>
+<div style="text-align:center;margin:0.5em 0;">
+<p style="font-size:0.58em !important;color:var(--text-primary);font-family:'Playfair Display',serif;">
+&rho;(&part;<strong>v</strong>/&part;t + (<strong>v</strong>&middot;&nabla;)<strong>v</strong>) = &minus;&nabla;p + &mu;&nabla;&sup2;<strong>v</strong> + <strong>f</strong>
+</p>
+</div>
+<p>These equations describe the flow of nearly all fluids &mdash; from water in pipes to air over wings to blood in arteries. Despite being written down over 180 years ago, proving whether smooth solutions always exist in 3D remains one of the <strong class="accent-rose">Clay Millennium Prize Problems</strong> (worth $1,000,000).</p>
+<p>Stokes' key insight was correctly incorporating <strong class="accent">viscous stress</strong> via the rate-of-strain tensor, moving beyond Euler's inviscid model.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 340 300" xmlns="http://www.w3.org/2000/svg">
+<!-- Pipe walls -->
+<rect x="40" y="40" width="260" height="8" rx="2" fill="#2a2a3a"/>
+<rect x="40" y="232" width="260" height="8" rx="2" fill="#2a2a3a"/>
+<!-- Velocity profile arrows (parabolic) -->
+<line x1="80" y1="60" x2="105" y2="60" stroke="#5b8cd4" stroke-width="1.5"/>
+<polygon points="105,60 99,56 99,64" fill="#5b8cd4"/>
+<line x1="80" y1="85" x2="130" y2="85" stroke="#5b8cd4" stroke-width="1.5"/>
+<polygon points="130,85 124,81 124,89" fill="#5b8cd4"/>
+<line x1="80" y1="110" x2="160" y2="110" stroke="#5b8cd4" stroke-width="1.5"/>
+<polygon points="160,110 154,106 154,114" fill="#5b8cd4"/>
+<line x1="80" y1="140" x2="190" y2="140" stroke="#5b8cd4" stroke-width="2"/>
+<polygon points="190,140 184,135 184,145" fill="#5b8cd4"/>
+<line x1="80" y1="170" x2="160" y2="170" stroke="#5b8cd4" stroke-width="1.5"/>
+<polygon points="160,170 154,166 154,174" fill="#5b8cd4"/>
+<line x1="80" y1="195" x2="130" y2="195" stroke="#5b8cd4" stroke-width="1.5"/>
+<polygon points="130,195 124,191 124,199" fill="#5b8cd4"/>
+<line x1="80" y1="220" x2="105" y2="220" stroke="#5b8cd4" stroke-width="1.5"/>
+<polygon points="105,220 99,216 99,224" fill="#5b8cd4"/>
+<!-- Parabolic envelope -->
+<path d="M80,48 Q200,140 80,232" fill="none" stroke="#4ecca3" stroke-width="1.5" stroke-dasharray="4,3"/>
+<!-- Labels -->
+<text x="205" y="138" fill="#d4a053" font-family="DM Sans,sans-serif" font-size="11">v_max</text>
+<text x="50" y="38" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="10">wall (no-slip)</text>
+<text x="50" y="256" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="10">wall (no-slip)</text>
+<text x="170" y="270" text-anchor="middle" fill="#4ecca3" font-family="DM Sans,sans-serif" font-size="11">parabolic velocity profile</text>
+<text x="170" y="292" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="10">Poiseuille flow &mdash; exact Navier-Stokes solution</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 8: Deeper on Navier-Stokes -->
+<section>
+<span class="section-number">07 &mdash; DEEPER DIVE</span>
+<h2>The Millennium Problem</h2>
+<div class="separator"></div>
+<p style="max-width:80%;margin:0.3em auto;text-align:center;">The Navier-Stokes existence and smoothness problem asks: given smooth initial conditions in 3D, do solutions remain smooth for all time, or can singularities (blow-ups) form?</p>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent-rose">The Problem</h4>
+<p>Prove or disprove that smooth, globally defined solutions exist for the 3D incompressible Navier-Stokes equations with any smooth initial velocity field of finite energy. No one has succeeded since the equations were written in 1845.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Why It's Hard</h4>
+<p>The nonlinear advection term (v&middot;&nabla;)v can amplify velocity gradients. In 2D, conservation of vorticity prevents blow-up. In 3D, vortex stretching creates an uncontrolled feedback loop that defies all current analytical techniques.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Practical Impact</h4>
+<p>Despite the theoretical gap, Navier-Stokes is used daily in weather prediction, aircraft design, blood flow simulation, ocean modelling, and turbulence research. Numerical solutions (CFD) work &mdash; we just can't prove they always will.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Stokes' Own Work</h4>
+<p>Stokes himself studied low-Reynolds-number (creeping) flow where the nonlinear term vanishes. His exact solutions for slow viscous flow around spheres remain foundational in colloidal science and biophysics.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 9: Contribution #3 (Stokes' Law + Stokes Shift) -->
+<section>
+<span class="section-number">08 &mdash; CONTRIBUTIONS</span>
+<h2>Stokes' Law &amp; the Stokes Shift</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card" style="padding:0.7em;">
+<h4 class="accent">Stokes' Law (1851)</h4>
+<p>The drag force on a small sphere moving through a viscous fluid at low Reynolds number:</p>
+<p style="text-align:center;font-size:0.52em !important;color:var(--text-primary);font-family:'Playfair Display',serif;margin:0.4em 0;">F<sub>d</sub> = 6&pi;&mu;rv</p>
+<p>where &mu; is the dynamic viscosity, r the sphere radius, and v the velocity. This is fundamental to:</p>
+<ul>
+<li>Millikan's oil-drop experiment (measured the electron charge)</li>
+<li>Sedimentation analysis in geology and biology</li>
+<li>Terminal velocity of raindrops and fog droplets</li>
+<li>Colloidal and nanoparticle physics</li>
+</ul>
+</div>
+<div class="card" style="padding:0.7em;">
+<h4 class="accent-green">The Stokes Shift (1852)</h4>
+<p>Stokes discovered that <strong>fluorescent</strong> materials emit light at a <strong>longer wavelength</strong> (lower energy) than the light they absorb. The difference is the <strong>Stokes shift</strong>.</p>
+<p>He coined the very term <strong>"fluorescence"</strong> after the mineral fluorite. His 1852 paper "On the Change of Refrangibility of Light" was a landmark in spectroscopy.</p>
+<ul>
+<li>Explains why fluorescent markers glow a different colour</li>
+<li>Foundation of fluorescence spectroscopy and microscopy</li>
+<li>Key to modern LEDs, biological imaging (GFP), and quantum dots</li>
+<li>Anti-Stokes shifts (emission at shorter wavelength) are also named for him</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 10: Methodology -->
+<section>
+<span class="section-number">09 &mdash; METHOD</span>
+<h2>Stokes' Scientific Method</h2>
+<div class="separator"></div>
+<p style="max-width:80%;margin:0.3em auto;text-align:center;">Stokes was a quintessential <strong class="accent">mathematical physicist</strong>: he moved fluidly between experiment, physical intuition, and rigorous analysis.</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Physical Intuition First</h4>
+<p>Stokes always began with the physical phenomenon. He observed fluids, light, and pendulums before writing equations. His work on viscosity started with experiments on pendulum damping for the Royal Society.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Exact Solutions</h4>
+<p>Where possible, Stokes sought exact, closed-form solutions to idealised problems. Stokes' law, Stokes flow around a sphere, and his wave analyses all have elegant analytical forms.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Asymptotic Analysis</h4>
+<p>When exact solutions were impossible, Stokes pioneered asymptotic methods. "Stokes lines" and "Stokes phenomena" in asymptotic expansions bear his name and remain central to applied mathematics.</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.3em;">
+<div class="card">
+<h4 class="accent-purple">Experimental Verification</h4>
+<p>Stokes personally conducted optical experiments, demonstrating fluorescence with UV light and a solution of quinine sulphate. He combined theoretical predictions with hands-on laboratory work.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Cautious Publication</h4>
+<p>Stokes was notoriously slow to publish, often sitting on results for years. Lord Kelvin frequently urged him to publish work that Stokes considered incomplete. Many results were communicated only in letters or exam questions.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 11: Connections + SVG -->
+<section>
+<span class="section-number">10 &mdash; CONNECTIONS</span>
+<h2>Stokes' Intellectual Network</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
+<!-- Connection lines (drawn first, behind nodes) -->
+<line x1="350" y1="110" x2="140" y2="60" stroke="#2a2a3a" stroke-width="2"/>
+<line x1="350" y1="110" x2="560" y2="60" stroke="#2a2a3a" stroke-width="2"/>
+<line x1="350" y1="110" x2="130" y2="190" stroke="#2a2a3a" stroke-width="2"/>
+<line x1="350" y1="110" x2="570" y2="190" stroke="#2a2a3a" stroke-width="2"/>
+<line x1="350" y1="110" x2="200" y2="290" stroke="#2a2a3a" stroke-width="2"/>
+<line x1="350" y1="110" x2="350" y2="290" stroke="#2a2a3a" stroke-width="2"/>
+<line x1="350" y1="110" x2="510" y2="290" stroke="#2a2a3a" stroke-width="2"/>
+<!-- Central node: Stokes -->
+<circle cx="350" cy="110" r="38" fill="#161622" stroke="#5b8cd4" stroke-width="2.5"/>
+<text x="350" y="107" text-anchor="middle" fill="#5b8cd4" font-family="Playfair Display,serif" font-size="13" font-weight="700">Stokes</text>
+<text x="350" y="122" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="9">1819&ndash;1903</text>
+<!-- Kelvin -->
+<circle cx="140" cy="60" r="30" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+<text x="140" y="57" text-anchor="middle" fill="#4ecca3" font-family="DM Sans,sans-serif" font-size="11" font-weight="700">Kelvin</text>
+<text x="140" y="70" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="8">thermodynamics</text>
+<!-- Maxwell -->
+<circle cx="560" cy="60" r="30" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+<text x="560" y="57" text-anchor="middle" fill="#d4a053" font-family="DM Sans,sans-serif" font-size="11" font-weight="700">Maxwell</text>
+<text x="560" y="70" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="8">EM theory</text>
+<!-- Rayleigh -->
+<circle cx="130" cy="190" r="30" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
+<text x="130" y="187" text-anchor="middle" fill="#9b72cf" font-family="DM Sans,sans-serif" font-size="11" font-weight="700">Rayleigh</text>
+<text x="130" y="200" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="8">wave theory</text>
+<!-- Navier -->
+<circle cx="570" cy="190" r="30" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
+<text x="570" y="187" text-anchor="middle" fill="#cf7272" font-family="DM Sans,sans-serif" font-size="11" font-weight="700">Navier</text>
+<text x="570" y="200" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="8">fluid equations</text>
+<!-- Faraday -->
+<circle cx="200" cy="290" r="30" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+<text x="200" y="287" text-anchor="middle" fill="#4ecca3" font-family="DM Sans,sans-serif" font-size="11" font-weight="700">Faraday</text>
+<text x="200" y="300" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="8">optics</text>
+<!-- Helmholtz -->
+<circle cx="350" cy="290" r="30" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+<text x="350" y="287" text-anchor="middle" fill="#d4a053" font-family="DM Sans,sans-serif" font-size="11" font-weight="700">Helmholtz</text>
+<text x="350" y="300" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="8">vortex theory</text>
+<!-- Airy -->
+<circle cx="510" cy="290" r="30" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
+<text x="510" y="287" text-anchor="middle" fill="#9b72cf" font-family="DM Sans,sans-serif" font-size="11" font-weight="700">Airy</text>
+<text x="510" y="300" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="8">asymptotics</text>
+</svg>
+</div>
+<p style="text-align:center;max-width:75%;margin:0.2em auto;">Stokes sat at the nexus of Victorian mathematical physics. His 31-year tenure as Royal Society Secretary made him a gateway for all major scientific publications in Britain.</p>
+</section>
+
+<!-- SLIDE 12: Controversy -->
+<section>
+<span class="section-number">11 &mdash; CONTROVERSY</span>
+<h2>Debates &amp; Criticisms</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent-rose">The Priority Question</h4>
+<p>Stokes' theorem was actually first proved by Lord Kelvin (William Thomson) and communicated to Stokes in an 1850 letter. Stokes used it as an exam question in 1854 without crediting Kelvin, and the result became known as "Stokes' theorem." Kelvin never publicly objected, but historians have debated whether Stokes received undue credit.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Reluctance to Publish</h4>
+<p>Stokes' extreme caution in publishing meant many of his results reached the community years late &mdash; or only through private letters. Some insights were independently rediscovered by others. His friends, especially Kelvin, repeatedly urged him to publish, often in vain.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">The Aether Attachment</h4>
+<p>Stokes devoted considerable effort to his "aether drag" hypothesis to explain stellar aberration, proposing that the aether was dragged along by moving bodies. This theory was ultimately falsified, though Stokes' mathematical treatment influenced later developments.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Stokes' Paradox</h4>
+<p>Stokes' solution for slow viscous flow (Stokes flow) works for spheres but fails for infinite cylinders in 2D &mdash; no solution satisfying both the boundary condition and the far-field condition exists. This "Stokes paradox" was resolved only later by Oseen's improved approximation.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 13: Legacy -->
+<section>
+<span class="section-number">12 &mdash; LEGACY</span>
+<h2>Enduring Legacy</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Named Concepts</h4>
+<p>Stokes' theorem, Navier-Stokes equations, Stokes' law, Stokes shift, Stokes lines, Stokes parameters, Stokes flow, Stokes number, Stokes drift, Stokes wave, Stokes phenomenon &mdash; few scientists have lent their name to so many fundamental concepts.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Fluorescence</h4>
+<p>Stokes coined the term "fluorescence" and established the field of fluorescence spectroscopy, now essential in biology (GFP, confocal microscopy), chemistry, forensics, and medical diagnostics.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Millennium Problem</h4>
+<p>The Navier-Stokes existence and smoothness problem, one of seven $1M Clay Millennium Prize Problems, ensures Stokes' name remains at the frontier of pure mathematics.</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.3em;">
+<div class="card">
+<h4 class="accent-purple">Asymptotics</h4>
+<p>Stokes phenomena &mdash; the discontinuous change of asymptotic behaviour across certain lines in the complex plane &mdash; remain central to semiclassical physics, WKB theory, and resurgence.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Institutional Impact</h4>
+<p>His 54-year Lucasian Professorship and 31-year Royal Society secretaryship shaped the institutional structure of British science. He mentored Maxwell, Rayleigh, Kelvin, and dozens of others.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 14: Modern Applications -->
+<section>
+<span class="section-number">13 &mdash; APPLICATIONS</span>
+<h2>Stokes in the Modern World</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Aerospace &amp; CFD</h4>
+<p>Every computational fluid dynamics simulation &mdash; from aircraft wing design to Formula 1 aerodynamics &mdash; solves some form of the Navier-Stokes equations. Stokes' work is run billions of times daily on supercomputers worldwide.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Biomedical Imaging</h4>
+<p>Fluorescence microscopy, flow cytometry, and FRET all rely on the Stokes shift. Green fluorescent protein (GFP) imaging, which won the 2008 Nobel Prize, is built on Stokes' 1852 discovery.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Climate &amp; Weather</h4>
+<p>Global climate models and weather forecasting solve Navier-Stokes equations on spherical grids. Understanding ocean currents, atmospheric turbulence, and cloud formation all depend on Stokes' framework.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Nanotechnology</h4>
+<p>Stokes' law governs particle sedimentation and diffusion at the nanoscale. It underlies centrifugation, dynamic light scattering, and nanoparticle characterisation techniques used daily in materials science.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Differential Forms</h4>
+<p>The generalised Stokes' theorem on differential forms is a unifying principle in modern differential geometry, gauge theory, and string theory &mdash; connecting local and global properties of space.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">LED Technology</h4>
+<p>White LEDs work by converting blue light to longer wavelengths via phosphors &mdash; a direct application of the Stokes shift. Stokes' 1852 observation now illuminates billions of devices worldwide.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 15: Timeline + SVG -->
+<section>
+<span class="section-number">14 &mdash; TIMELINE</span>
+<h2>Life &amp; Milestones</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<div class="timeline-item">
+<span class="year">1819</span>
+<div class="event"><strong>Born in Skreen, County Sligo</strong>Youngest of eight children of Reverend Gabriel Stokes</div>
+</div>
+<div class="timeline-item">
+<span class="year">1837</span>
+<div class="event"><strong>Enters Pembroke College, Cambridge</strong>Studies under William Hopkins</div>
+</div>
+<div class="timeline-item">
+<span class="year">1841</span>
+<div class="event"><strong>Senior Wrangler &amp; Smith's Prize</strong>Highest marks in the Mathematical Tripos</div>
+</div>
+<div class="timeline-item">
+<span class="year">1845</span>
+<div class="event"><strong>Derives the Navier-Stokes equations</strong>Independently of Navier's 1822 work</div>
+</div>
+<div class="timeline-item">
+<span class="year">1849</span>
+<div class="event"><strong>Appointed Lucasian Professor</strong>Newton's chair, held for 54 years</div>
+</div>
+<div class="timeline-item">
+<span class="year">1851</span>
+<div class="event"><strong>Publishes Stokes' law</strong>Drag on spheres in viscous flow</div>
+</div>
+<div class="timeline-item">
+<span class="year">1852</span>
+<div class="event"><strong>Discovers fluorescence &amp; Stokes shift</strong>Coins the term "fluorescence"</div>
+</div>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 280 400" xmlns="http://www.w3.org/2000/svg">
+<!-- Vertical timeline line -->
+<line x1="30" y1="20" x2="30" y2="380" stroke="#5b8cd4" stroke-width="2" opacity="0.4"/>
+<!-- Timeline dots and labels -->
+<circle cx="30" cy="30" r="5" fill="#5b8cd4"/>
+<text x="45" y="34" fill="#e8e6e3" font-family="JetBrains Mono,monospace" font-size="10">1854</text>
+<text x="100" y="34" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="9">Secretary, Royal Society</text>
+
+<circle cx="30" cy="80" r="5" fill="#d4a053"/>
+<text x="45" y="84" fill="#e8e6e3" font-family="JetBrains Mono,monospace" font-size="10">1854</text>
+<text x="100" y="84" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="9">Stokes' theorem (exam)</text>
+
+<circle cx="30" cy="130" r="5" fill="#4ecca3"/>
+<text x="45" y="134" fill="#e8e6e3" font-family="JetBrains Mono,monospace" font-size="10">1857</text>
+<text x="100" y="134" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="9">Rumford Medal</text>
+
+<circle cx="30" cy="180" r="5" fill="#9b72cf"/>
+<text x="45" y="184" fill="#e8e6e3" font-family="JetBrains Mono,monospace" font-size="10">1885</text>
+<text x="100" y="184" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="9">President, Royal Society</text>
+
+<circle cx="30" cy="230" r="5" fill="#cf7272"/>
+<text x="45" y="234" fill="#e8e6e3" font-family="JetBrains Mono,monospace" font-size="10">1887</text>
+<text x="100" y="234" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="9">MP for Cambridge Univ.</text>
+
+<circle cx="30" cy="280" r="5" fill="#d4a053"/>
+<text x="45" y="284" fill="#e8e6e3" font-family="JetBrains Mono,monospace" font-size="10">1889</text>
+<text x="100" y="284" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="9">Created Baronet</text>
+
+<circle cx="30" cy="330" r="5" fill="#4ecca3"/>
+<text x="45" y="334" fill="#e8e6e3" font-family="JetBrains Mono,monospace" font-size="10">1893</text>
+<text x="100" y="334" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="9">Copley Medal</text>
+
+<circle cx="30" cy="380" r="5" fill="#cf7272"/>
+<text x="45" y="384" fill="#e8e6e3" font-family="JetBrains Mono,monospace" font-size="10">1903</text>
+<text x="100" y="384" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="9">Dies in Cambridge, age 83</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 16: Further Reading -->
+<section>
+<span class="section-number">15 &mdash; FURTHER READING</span>
+<h2>Recommended Reading</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Primary Works</h4>
+<ul>
+<li><em>Mathematical and Physical Papers</em> (5 vols, 1880&ndash;1905) &mdash; collected works</li>
+<li>"On the Theories of the Internal Friction of Fluids" (1845) &mdash; the Navier-Stokes derivation</li>
+<li>"On the Effect of the Internal Friction of Fluids on the Motion of Pendulums" (1851)</li>
+<li>"On the Change of Refrangibility of Light" (1852) &mdash; the fluorescence paper</li>
+</ul>
+</div>
+<div class="card">
+<h4 class="accent-amber">Biographies &amp; Context</h4>
+<ul>
+<li>David B. Wilson, <em>Kelvin and Stokes: A Comparative Study in Victorian Physics</em> (1987)</li>
+<li>E. M. Parkinson, "Stokes, Sir George Gabriel" in <em>Dictionary of Scientific Biography</em></li>
+<li>Andrew Warwick, <em>Masters of Theory: Cambridge and the Rise of Mathematical Physics</em> (2003)</li>
+</ul>
+</div>
+<div class="card">
+<h4 class="accent-green">Modern Treatments</h4>
+<ul>
+<li>Charles Fefferman, "Existence and Smoothness of the Navier-Stokes Equation" &mdash; Clay Millennium Problem statement</li>
+<li>Joseph R. Lakowicz, <em>Principles of Fluorescence Spectroscopy</em> &mdash; Stokes shift applications</li>
+<li>Michael Spivak, <em>Calculus on Manifolds</em> &mdash; the generalised Stokes' theorem</li>
+</ul>
+</div>
+<div class="card">
+<h4 class="accent-purple">Online Resources</h4>
+<ul>
+<li>MacTutor History of Mathematics &mdash; Stokes biography</li>
+<li>Clay Mathematics Institute &mdash; Navier-Stokes problem page</li>
+<li>Cambridge University digital archives &mdash; Stokes correspondence</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 17: Closing Quote -->
+<section>
+<div style="margin-top:2em;"></div>
+<div class="mandala-container">
+<svg viewBox="0 0 140 140">
+<circle cx="70" cy="70" r="60" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.3"/>
+<circle cx="70" cy="70" r="45" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.25"/>
+<circle cx="70" cy="70" r="30" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.2"/>
+<path d="M70 10 Q100 40 70 70 Q40 40 70 10Z" fill="none" stroke="#5b8cd4" stroke-width="0.6" opacity="0.4"/>
+<path d="M130 70 Q100 100 70 70 Q100 40 130 70Z" fill="none" stroke="#5b8cd4" stroke-width="0.6" opacity="0.4"/>
+<path d="M70 130 Q40 100 70 70 Q100 100 70 130Z" fill="none" stroke="#5b8cd4" stroke-width="0.6" opacity="0.4"/>
+<path d="M10 70 Q40 40 70 70 Q40 100 10 70Z" fill="none" stroke="#5b8cd4" stroke-width="0.6" opacity="0.4"/>
+</svg>
+</div>
+<div class="quote-box" style="max-width:70%;">
+<p>"I am a man who has always tried to keep theory and experiment in close touch, and who considers neither complete without the other."</p>
+<span class="attribution">&mdash; George Gabriel Stokes</span>
+</div>
+<div class="separator" style="margin-top:1em;"></div>
+<h3 style="text-align:center;margin-top:0.5em;"><span class="accent">George Gabriel Stokes</span></h3>
+<p style="text-align:center;color:var(--text-muted);font-size:0.48em !important;">1819 &ndash; 1903 &nbsp;&bull;&nbsp; Lucasian Professor &nbsp;&bull;&nbsp; Flow, Light, and the Calculus that Connects Them</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

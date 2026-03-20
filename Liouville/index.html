@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joseph Liouville — Transcendence and Phase Space</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #e8b84b;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 140 140">
+<circle cx="70" cy="70" r="60" fill="none" stroke="#e8b84b" stroke-width="1" opacity="0.3"/>
+<circle cx="70" cy="70" r="45" fill="none" stroke="#e8b84b" stroke-width="0.8" opacity="0.25"/>
+<circle cx="70" cy="70" r="30" fill="none" stroke="#e8b84b" stroke-width="0.6" opacity="0.2"/>
+<text x="70" y="60" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="7" opacity="0.7">0.110001000...</text>
+<text x="70" y="75" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="5" opacity="0.5">transcendental</text>
+<line x1="20" y1="70" x2="120" y2="70" stroke="#e8b84b" stroke-width="0.4" opacity="0.15"/>
+<line x1="70" y1="20" x2="70" y2="120" stroke="#e8b84b" stroke-width="0.4" opacity="0.15"/>
+<path d="M70 10 Q120 70 70 130 Q20 70 70 10Z" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.2"/>
+</svg>
+</div>
+<h1>Joseph Liouville</h1>
+<p class="subtitle">1809 &ndash; 1882 &nbsp;|&nbsp; Transcendence and Phase Space</p>
+<div class="separator"></div>
+<p style="max-width:70%;margin:0.4em auto;text-align:center;">The French mathematician who proved numbers exist beyond algebraic reach, preserved phase space volumes, and built the theory of boundary-value problems.</p>
+<div style="margin-top:0.8em;">
+<span class="tag amber">Transcendental Numbers</span>
+<span class="tag green">Complex Analysis</span>
+<span class="tag">Hamiltonian Mechanics</span>
+<span class="tag rose">Sturm-Liouville Theory</span>
+</div>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+<span class="section-number">01 &mdash; ORIGINS</span>
+<h2>Early Life</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Joseph Liouville was born on 24 March 1809 in Saint-Omer, Pas-de-Calais, in northern France. His father was a captain in Napoleon's army, and the family relocated frequently during the Napoleonic Wars. Young Joseph was largely raised by an uncle in Toul.</p>
+<p>He showed remarkable mathematical ability early. At age 16 he entered the <span class="accent">Ecole Polytechnique</span> in Paris, studying under Ampere and Arago. He then continued at the Ecole des Ponts et Chaussees, training as an engineer, though his passion was always for pure mathematics.</p>
+<p>Even as a student he began publishing original research, producing papers on electrodynamics and heat conduction that caught the attention of the Parisian mathematical establishment.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Born</h4>
+<p>24 March 1809, Saint-Omer, France</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Education</h4>
+<p>Ecole Polytechnique (1825), Ecole des Ponts et Chaussees</p>
+</div>
+<div class="card">
+<h4 class="accent">Early Influences</h4>
+<p>Ampere, Arago, Laplace's celestial mechanics, Fourier's heat theory</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 3: Career & Key Moments -->
+<section>
+<span class="section-number">02 &mdash; CAREER</span>
+<h2>Career &amp; Key Moments</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Liouville's career was centred in Paris. He held positions at the Ecole Polytechnique, the Ecole Centrale, and the College de France. In 1851 he was elected to the French National Assembly, and in 1857 he obtained a chair at the Faculte des Sciences.</p>
+<p>His most consequential institutional act was founding the <span class="accent">Journal de Mathematiques Pures et Appliquees</span> in 1836, which he edited for nearly four decades. This journal became one of the premier venues for mathematical research in Europe, publishing works by Dirichlet, Kummer, Lebesgue, and many others.</p>
+<p>Liouville was also instrumental in recognising the genius of <span class="accent-purple">Evariste Galois</span>. In 1846, he published Galois's manuscripts posthumously in his journal, rescuing group theory and Galois theory from obscurity.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">1836</h4>
+<p>Founded Journal de Mathematiques Pures et Appliquees ("Liouville's Journal")</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">1846</h4>
+<p>Published Galois's revolutionary manuscripts on group theory</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">1851</h4>
+<p>Elected to the Bureau des Longitudes and French National Assembly</p>
+</div>
+<div class="card">
+<h4 class="accent">1856</h4>
+<p>Awarded the Copley Medal by the Royal Society of London</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>Historical Context</h2>
+<div class="separator"></div>
+<p style="max-width:85%;margin:0 auto 0.5em auto;">Liouville worked during the golden age of French mathematics, a period shaped by revolution, empire, and restoration.</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent-amber">Political Turbulence</h4>
+<p>Liouville lived through the July Revolution (1830), the Revolution of 1848, Louis-Napoleon's coup (1851), and the Franco-Prussian War (1870). His brief political career ended in disillusionment.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Mathematical Paris</h4>
+<p>Paris was the world capital of mathematics. Cauchy, Fourier, Poisson, and Sturm were active contemporaries. The Academie des Sciences was the supreme arbiter of mathematical merit.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Rise of Rigour</h4>
+<p>The 19th century saw analysis placed on firm foundations. Cauchy's epsilon-delta definitions, Weierstrass's rigour, and the classification of numbers were central concerns that Liouville's work addressed directly.</p>
+</div>
+</div>
+<div class="quote-box" style="margin-top:0.6em;">
+<p>"The age demanded precision where previously intuition had sufficed, and Liouville was among those who answered the call."</p>
+<span class="attribution">&mdash; Jesper Lutzen, Joseph Liouville 1809-1882: Master of Pure and Applied Mathematics</span>
+</div>
+</section>
+
+<!-- SLIDE 5: Transcendental Numbers + SVG -->
+<section>
+<span class="section-number">04 &mdash; CONTRIBUTION I</span>
+<h2>Transcendental Numbers</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>In 1844, Liouville gave the <span class="accent">first proof that transcendental numbers exist</span>. He did this by constructing explicit examples &mdash; now called <em>Liouville numbers</em>.</p>
+<p>His key insight: algebraic numbers of degree <em>n</em> cannot be "too well" approximated by rationals. Specifically, if &alpha; is algebraic of degree <em>n</em>, then there exists a constant <em>c</em> &gt; 0 such that |&alpha; &minus; p/q| &gt; c/q<sup>n</sup> for all rationals p/q.</p>
+<p>Therefore, a number that <em>can</em> be approximated extraordinarily well by rationals must be transcendental. His canonical example:</p>
+<p style="text-align:center;font-size:0.7em;"><code>L = &Sigma; 10<sup>&minus;k!</sup> = 0.110001000000000000000001000...</code></p>
+<p>The 1s appear at positions 1!, 2!, 3!, 6!, 24!, 120!, ... &mdash; the gaps grow factorially, enabling arbitrarily good rational approximation.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 340 360" xmlns="http://www.w3.org/2000/svg">
+<!-- Liouville number construction -->
+<text x="170" y="22" text-anchor="middle" fill="#e8b84b" font-family="Playfair Display" font-size="14" font-weight="700">Liouville Number Construction</text>
+<!-- Number line representation -->
+<line x1="20" y1="60" x2="320" y2="60" stroke="#2a2a3a" stroke-width="1.5"/>
+<text x="20" y="55" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="9">0</text>
+<text x="320" y="55" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="9">1</text>
+<!-- Liouville number point -->
+<circle cx="53" cy="60" r="4" fill="#e8b84b"/>
+<text x="53" y="78" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="8">L</text>
+<!-- Decimal expansion display -->
+<text x="170" y="110" text-anchor="middle" fill="#e8e6e3" font-family="JetBrains Mono" font-size="10">0 . 1 1 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 ...</text>
+<!-- Position markers -->
+<text x="74" y="125" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="7">&uarr;</text>
+<text x="84" y="125" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="7">&uarr;</text>
+<text x="124" y="125" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="7">&uarr;</text>
+<text x="280" y="125" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="7">&uarr;</text>
+<text x="74" y="137" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="7">1!</text>
+<text x="84" y="137" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="7">2!</text>
+<text x="124" y="137" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="7">3!</text>
+<text x="280" y="137" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="7">4!</text>
+<!-- Factorial positions table -->
+<rect x="40" y="155" width="260" height="130" rx="6" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+<text x="170" y="175" text-anchor="middle" fill="#e8b84b" font-family="DM Sans" font-size="10" font-weight="700">Digit Positions (factorial spacing)</text>
+<text x="70" y="198" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="9">k = 1</text>
+<text x="170" y="198" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="9">k! = 1</text>
+<text x="265" y="198" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="9">pos 1</text>
+<text x="70" y="215" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="9">k = 2</text>
+<text x="170" y="215" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="9">k! = 2</text>
+<text x="265" y="215" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="9">pos 2</text>
+<text x="70" y="232" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="9">k = 3</text>
+<text x="170" y="232" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="9">k! = 6</text>
+<text x="265" y="232" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="9">pos 6</text>
+<text x="70" y="249" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="9">k = 4</text>
+<text x="170" y="249" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="9">k! = 24</text>
+<text x="265" y="249" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="9">pos 24</text>
+<text x="70" y="266" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="9">k = 5</text>
+<text x="170" y="266" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="9">k! = 120</text>
+<text x="265" y="266" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="9">pos 120</text>
+<!-- Key insight -->
+<rect x="40" y="295" width="260" height="50" rx="6" fill="rgba(232,184,75,0.08)" stroke="#e8b84b" stroke-width="0.8"/>
+<text x="170" y="315" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="9">Gaps grow so fast that partial sums</text>
+<text x="170" y="332" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="9">approximate L better than any algebraic can allow</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 6: Transcendental Numbers Deeper Dive -->
+<section>
+<span class="section-number">04b &mdash; DEEPER DIVE</span>
+<h2>Liouville's Approximation Theorem</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<h3>The Theorem</h3>
+<p>If &alpha; is an algebraic number of degree <em>n</em> &ge; 2, then there exists a constant <em>c</em>(&alpha;) &gt; 0 such that for all integers <em>p</em>, <em>q</em> with <em>q</em> &gt; 0:</p>
+<p style="text-align:center;font-size:0.7em;color:var(--accent);">|&alpha; &minus; p/q| &gt; c / q<sup>n</sup></p>
+<p>This says algebraic irrationals have a <span class="accent">bounded approximation rate</span>. The higher the degree, the better they can be approximated &mdash; but there is always a limit.</p>
+<h3>The Contrapositive</h3>
+<p>If a number can be approximated by rationals faster than <em>any</em> polynomial rate, it cannot be algebraic. Such numbers are <span class="accent">transcendental by construction</span>.</p>
+</div>
+<div>
+<h3>Historical Significance</h3>
+<p>Before 1844, no one had proven that any specific number was transcendental. Euler conjectured <em>e</em> was transcendental; Lambert proved &pi; irrational (1761); but existence of transcendentals was unresolved.</p>
+<p>Liouville's method was <em>constructive</em>: he built explicit examples rather than using counting arguments (Cantor's diagonal argument came in 1874).</p>
+<div class="card" style="margin-top:0.5em;">
+<h4 class="accent">Later Developments</h4>
+<p>Hermite proved <em>e</em> transcendental (1873). Lindemann proved &pi; transcendental (1882). Thue, Siegel, and Roth refined Liouville's bound; Roth proved the optimal exponent is 2 + &epsilon; (1955 Fields Medal).</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 7: Liouville's Theorem (Complex Analysis) + SVG -->
+<section>
+<span class="section-number">05 &mdash; CONTRIBUTION II</span>
+<h2>Liouville's Theorem in Complex Analysis</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p><span class="accent">Theorem:</span> Every bounded entire function is constant.</p>
+<p>An <em>entire function</em> is one that is holomorphic (complex-differentiable) on all of the complex plane. If such a function is also bounded &mdash; meaning |f(z)| &le; M for some constant M and all z &mdash; then f must be a constant function.</p>
+<p>This deceptively simple result has profound consequences:</p>
+<ul>
+<li>It provides an elegant proof of the <span class="accent-green">Fundamental Theorem of Algebra</span>: every non-constant polynomial has a root in the complex numbers</li>
+<li>It reveals the rigidity of holomorphic functions: boundedness forces constancy</li>
+<li>It underpins much of complex analysis and algebraic geometry</li>
+</ul>
+<p>The proof uses Cauchy's integral formula: the derivative of a bounded entire function can be made arbitrarily small by choosing a large enough contour, hence it must be zero everywhere.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
+<text x="150" y="20" text-anchor="middle" fill="#e8b84b" font-family="Playfair Display" font-size="13" font-weight="700">Bounded Entire &rArr; Constant</text>
+<!-- Complex plane -->
+<line x1="30" y1="180" x2="270" y2="180" stroke="#2a2a3a" stroke-width="1"/>
+<line x1="150" y1="50" x2="150" y2="300" stroke="#2a2a3a" stroke-width="1"/>
+<text x="275" y="183" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">Re</text>
+<text x="153" y="45" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">Im</text>
+<!-- Expanding contours -->
+<circle cx="150" cy="180" r="30" fill="none" stroke="#e8b84b" stroke-width="1" opacity="0.4" stroke-dasharray="3,2"/>
+<circle cx="150" cy="180" r="60" fill="none" stroke="#e8b84b" stroke-width="1" opacity="0.5" stroke-dasharray="3,2"/>
+<circle cx="150" cy="180" r="95" fill="none" stroke="#e8b84b" stroke-width="1.2" opacity="0.7" stroke-dasharray="3,2"/>
+<text x="185" y="165" fill="#e8b84b" font-family="JetBrains Mono" font-size="7">R&rarr;&infin;</text>
+<!-- Arrows showing expansion -->
+<line x1="165" y1="180" x2="240" y2="180" stroke="#e8b84b" stroke-width="0.8" opacity="0.4" marker-end="url(#arrowGold)"/>
+<defs><marker id="arrowGold" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto"><path d="M0,0 L6,2 L0,4" fill="#e8b84b" opacity="0.6"/></marker></defs>
+<!-- Bound indicator -->
+<rect x="60" y="85" width="180" height="195" rx="0" fill="none" stroke="#cf7272" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+<text x="245" y="98" fill="#cf7272" font-family="JetBrains Mono" font-size="8">|f| &le; M</text>
+<!-- Point z0 -->
+<circle cx="150" cy="180" r="3" fill="#4ecca3"/>
+<text x="157" y="195" fill="#4ecca3" font-family="JetBrains Mono" font-size="8">z&#8320;</text>
+<!-- Formula -->
+<text x="150" y="312" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="9">|f'(z&#8320;)| &le; M/R &rarr; 0 as R&rarr;&infin;</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 8: Complex Analysis Deeper Dive -->
+<section>
+<span class="section-number">05b &mdash; DEEPER DIVE</span>
+<h2>Consequences of Liouville's Theorem</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Fundamental Theorem of Algebra</h4>
+<p>If p(z) is a non-constant polynomial with no roots, then 1/p(z) is entire and bounded (since |p(z)| grows without bound). By Liouville's theorem, 1/p(z) is constant, contradicting non-constancy of p. Hence every non-constant polynomial has at least one root.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Picard's Little Theorem</h4>
+<p>Liouville's theorem is a stepping stone to Picard's much stronger result: a non-constant entire function takes every complex value with at most one exception. Liouville corresponds to the weakest case: omitting an open set forces constancy.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Elliptic Functions</h4>
+<p>Liouville used his theorem to study doubly-periodic functions on the complex plane. A bounded doubly-periodic entire function is constant; thus non-trivial elliptic functions must have poles. This shaped the modern theory of elliptic curves.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Rigidity Principle</h4>
+<p>The theorem illustrates a core theme: holomorphic functions are rigid. Small local constraints propagate globally. This rigidity is exploited throughout complex analysis, algebraic geometry, and string theory.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 9: Hamiltonian Mechanics / Sturm-Liouville -->
+<section>
+<span class="section-number">06 &mdash; CONTRIBUTION III</span>
+<h2>Phase Space &amp; Sturm-Liouville Theory</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<h3>Liouville's Theorem (Mechanics)</h3>
+<p>In Hamiltonian mechanics, Liouville proved that the <span class="accent">phase-space volume is preserved</span> under time evolution. If a system of particles evolves according to Hamilton's equations, any region in phase space (positions + momenta) changes shape but not volume.</p>
+<p>This is foundational for statistical mechanics: it justifies the microcanonical ensemble and Boltzmann's ergodic hypothesis. Without Liouville's theorem, the very concept of thermal equilibrium would lack mathematical grounding.</p>
+</div>
+<div>
+<h3>Sturm-Liouville Theory</h3>
+<p>With Charles-Francois Sturm, Liouville developed the theory of <span class="accent">Sturm-Liouville boundary value problems</span>: second-order linear ODEs of the form</p>
+<p style="text-align:center;"><code>d/dx[p(x) dy/dx] + q(x)y = -&lambda; w(x) y</code></p>
+<p>They proved that such problems have a discrete set of eigenvalues with orthogonal eigenfunctions that form a complete basis. This became the backbone of:</p>
+<ul>
+<li>Fourier series and spectral theory</li>
+<li>Quantum mechanics (the Schrodinger equation is a Sturm-Liouville problem)</li>
+<li>Heat conduction and vibration analysis</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 10: The Method -->
+<section>
+<span class="section-number">07 &mdash; METHOD</span>
+<h2>The Method</h2>
+<div class="separator"></div>
+<p style="max-width:85%;margin:0 auto 0.5em auto;">Liouville's approach combined <span class="accent">constructive ingenuity</span> with rigorous analysis. His working methods reveal a mathematician who bridged pure and applied domains.</p>
+<div class="process-flow">
+<div class="process-step">
+<h4 class="accent">Physical Intuition</h4>
+<p>Start from physics: heat, electricity, celestial mechanics</p>
+</div>
+<span class="process-arrow">&rarr;</span>
+<div class="process-step">
+<h4 class="accent">Abstract Formulation</h4>
+<p>Extract the mathematical core of the problem</p>
+</div>
+<span class="process-arrow">&rarr;</span>
+<div class="process-step">
+<h4 class="accent">Constructive Proof</h4>
+<p>Build explicit examples or solutions</p>
+</div>
+<span class="process-arrow">&rarr;</span>
+<div class="process-step">
+<h4 class="accent">General Theory</h4>
+<p>Extend to broad classes of problems</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.5em;">
+<div class="card">
+<h4 class="accent-green">The Notebooks</h4>
+<p>Liouville left behind over 340 notebooks containing unpublished results, sketches, and ideas. Scholars estimate he published only a fraction of his discoveries. Many results attributed to later mathematicians appear in embryonic form in these notebooks.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">The Journal</h4>
+<p>As editor of his journal for nearly 40 years, Liouville shaped the direction of European mathematics. He championed young talent, maintained rigorous standards, and created a venue where French, German, and British mathematicians could exchange ideas.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 11: Connections & Collaborations + SVG -->
+<section>
+<span class="section-number">08 &mdash; CONNECTIONS</span>
+<h2>Connections &amp; Collaborations</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+<!-- Central node -->
+<circle cx="350" cy="160" r="36" fill="rgba(232,184,75,0.12)" stroke="#e8b84b" stroke-width="2"/>
+<text x="350" y="157" text-anchor="middle" fill="#e8b84b" font-family="Playfair Display" font-size="11" font-weight="700">Liouville</text>
+<text x="350" y="172" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">1809-1882</text>
+<!-- Sturm -->
+<circle cx="140" cy="80" r="28" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.2"/>
+<text x="140" y="77" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="9" font-weight="700">Sturm</text>
+<text x="140" y="90" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="7">Collaborator</text>
+<line x1="168" y1="93" x2="318" y2="145" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+<!-- Galois -->
+<circle cx="140" cy="240" r="28" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1.2"/>
+<text x="140" y="237" text-anchor="middle" fill="#9b72cf" font-family="DM Sans" font-size="9" font-weight="700">Galois</text>
+<text x="140" y="250" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="7">Published posthum.</text>
+<line x1="168" y1="227" x2="318" y2="175" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+<!-- Dirichlet -->
+<circle cx="560" cy="80" r="28" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.2"/>
+<text x="560" y="77" text-anchor="middle" fill="#5b8cd4" font-family="DM Sans" font-size="9" font-weight="700">Dirichlet</text>
+<text x="560" y="90" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="7">Correspondent</text>
+<line x1="532" y1="93" x2="382" y2="145" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+<!-- Hermite -->
+<circle cx="560" cy="240" r="28" fill="rgba(212,160,83,0.1)" stroke="#d4a053" stroke-width="1.2"/>
+<text x="560" y="237" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="9" font-weight="700">Hermite</text>
+<text x="560" y="250" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="7">Student/Successor</text>
+<line x1="532" y1="227" x2="382" y2="175" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+<!-- Cauchy -->
+<circle cx="350" cy="30" r="24" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1"/>
+<text x="350" y="33" text-anchor="middle" fill="#cf7272" font-family="DM Sans" font-size="9" font-weight="700">Cauchy</text>
+<line x1="350" y1="54" x2="350" y2="124" stroke="#cf7272" stroke-width="1" opacity="0.4"/>
+<!-- Jacobi -->
+<circle cx="350" cy="290" r="24" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1"/>
+<text x="350" y="293" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="9" font-weight="700">Jacobi</text>
+<line x1="350" y1="266" x2="350" y2="196" stroke="#4ecca3" stroke-width="1" opacity="0.4"/>
+</svg>
+</div>
+<p style="text-align:center;max-width:80%;margin:0 auto;">Liouville occupied a central position in 19th-century mathematics, connecting French, German, and British traditions through his journal, correspondence, and teaching.</p>
+</section>
+
+<!-- SLIDE 12: Rivalry / Struggle -->
+<section>
+<span class="section-number">09 &mdash; RIVALRY &amp; STRUGGLE</span>
+<h2>The Libri Affair &amp; Later Decline</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<h3>The Feud with Libri</h3>
+<p>Liouville's most bitter rivalry was with <span class="accent-rose">Guglielmo Libri</span>, an Italian mathematician who held a chair at the College de France. The two clashed repeatedly at the Academie des Sciences over priority, appointments, and intellectual territory.</p>
+<p>Libri used political connections to block Liouville's candidates and promote his own allies. The feud intensified when Libri was exposed as a massive book thief who had plundered libraries across France. After the 1848 Revolution, Libri fled to England, and Liouville was vindicated &mdash; but the years of conflict had taken a toll.</p>
+</div>
+<div>
+<h3>The Political Disappointment</h3>
+<p>In 1849, Liouville was elected to the Constituent Assembly, but lost his seat in 1851 after Louis-Napoleon's coup. This political failure devastated him. His later years were marked by increasing depression and isolation.</p>
+<div class="card" style="margin-top:0.5em;">
+<h4 class="accent-rose">The Final Years</h4>
+<p>After 1860, Liouville's mathematical output declined sharply. He became reclusive, though he continued editing his journal until 1874. He died in Paris on 8 September 1882, largely withdrawn from the mathematical community he had once led.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 13: Legacy in Modern Math -->
+<section>
+<span class="section-number">10 &mdash; LEGACY</span>
+<h2>Legacy in Modern Mathematics</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Number Theory</h4>
+<p>Liouville numbers opened the study of transcendence. Roth's theorem (1955) and the Thue-Siegel-Roth sequence of improvements all descend from Liouville's approximation theorem. Modern Diophantine approximation is built on this foundation.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Spectral Theory</h4>
+<p>Sturm-Liouville theory evolved into the spectral theory of operators, fundamental to functional analysis and quantum mechanics. Every time we decompose a function into eigenmodes, we invoke Liouville's legacy.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Statistical Mechanics</h4>
+<p>Liouville's phase-space theorem is the starting point for the Boltzmann equation, the BBGKY hierarchy, and modern kinetic theory. It justifies the ensemble approach to thermodynamics.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Complex Analysis</h4>
+<p>Liouville's theorem remains a cornerstone, used daily in proofs across pure mathematics. Its generalizations (Picard, Nevanlinna theory) form major branches of modern complex analysis.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Symplectic Geometry</h4>
+<p>Phase-space volume preservation generalizes to Liouville's theorem on symplectic manifolds. This is central to modern Hamiltonian dynamics and geometric quantization.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Mathematical Publishing</h4>
+<p>Liouville's Journal (still published today as Journal de Mathematiques Pures et Appliquees) established the model for the modern peer-reviewed mathematical journal.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 14: Applications in Science/Engineering -->
+<section>
+<span class="section-number">11 &mdash; APPLICATIONS</span>
+<h2>Applications in Science &amp; Engineering</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Quantum Mechanics</h4>
+<p>The Schrodinger equation is a Sturm-Liouville problem. Energy eigenvalues, wavefunctions, and spectral decompositions all depend on the theory Liouville co-developed. Every quantum chemistry calculation invokes Sturm-Liouville theory.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Plasma Physics</h4>
+<p>Liouville's equation (the collisionless Boltzmann equation) governs particle distributions in plasmas. Fusion reactor design, space weather prediction, and particle accelerator physics all rely on this framework.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Signal Processing</h4>
+<p>Sturm-Liouville eigenfunction expansions underpin spectral methods in signal processing: Fourier transforms, wavelet decompositions, and Bessel function expansions for cylindrical geometries.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Celestial Mechanics</h4>
+<p>Liouville worked directly on perturbation theory for planetary orbits. His phase-space theorem guarantees that the long-term statistical behaviour of N-body systems can be studied through ensemble methods.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 15: Timeline SVG -->
+<section>
+<span class="section-number">12 &mdash; TIMELINE</span>
+<h2>Life &amp; Work Timeline</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 750 340" xmlns="http://www.w3.org/2000/svg">
+<!-- Main timeline line -->
+<line x1="50" y1="170" x2="710" y2="170" stroke="#2a2a3a" stroke-width="2"/>
+<!-- Events -->
+<circle cx="80" cy="170" r="5" fill="#e8b84b"/>
+<text x="80" y="155" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="9" font-weight="500">1809</text>
+<text x="80" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Born in</text>
+<text x="80" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Saint-Omer</text>
+
+<circle cx="170" cy="170" r="5" fill="#4ecca3"/>
+<text x="170" y="155" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="9" font-weight="500">1825</text>
+<text x="170" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Ecole</text>
+<text x="170" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Polytechnique</text>
+
+<circle cx="270" cy="170" r="5" fill="#e8b84b"/>
+<text x="270" y="155" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="9" font-weight="500">1836</text>
+<text x="270" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Founded</text>
+<text x="270" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">his Journal</text>
+
+<circle cx="355" cy="170" r="5" fill="#9b72cf"/>
+<text x="355" y="155" text-anchor="middle" fill="#9b72cf" font-family="JetBrains Mono" font-size="9" font-weight="500">1838</text>
+<text x="355" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Sturm-Liouville</text>
+<text x="355" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">theory published</text>
+
+<circle cx="440" cy="170" r="5" fill="#e8b84b"/>
+<text x="440" y="155" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="9" font-weight="500">1844</text>
+<text x="440" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Transcendental</text>
+<text x="440" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">numbers proof</text>
+
+<circle cx="520" cy="170" r="5" fill="#5b8cd4"/>
+<text x="520" y="155" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="9" font-weight="500">1846</text>
+<text x="520" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Published</text>
+<text x="520" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Galois's work</text>
+
+<circle cx="605" cy="170" r="5" fill="#d4a053"/>
+<text x="605" y="155" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="9" font-weight="500">1856</text>
+<text x="605" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Copley</text>
+<text x="605" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Medal</text>
+
+<circle cx="680" cy="170" r="5" fill="#cf7272"/>
+<text x="680" y="155" text-anchor="middle" fill="#cf7272" font-family="JetBrains Mono" font-size="9" font-weight="500">1882</text>
+<text x="680" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Died in</text>
+<text x="680" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Paris</text>
+
+<!-- Era labels -->
+<rect x="80" y="240" width="180" height="22" rx="4" fill="rgba(232,184,75,0.08)" stroke="#e8b84b" stroke-width="0.5"/>
+<text x="170" y="255" text-anchor="middle" fill="#e8b84b" font-family="DM Sans" font-size="8">Early Career &amp; Foundation</text>
+<rect x="280" y="240" width="200" height="22" rx="4" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="0.5"/>
+<text x="380" y="255" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="8">Peak Productivity</text>
+<rect x="500" y="240" width="190" height="22" rx="4" fill="rgba(207,114,114,0.08)" stroke="#cf7272" stroke-width="0.5"/>
+<text x="595" y="255" text-anchor="middle" fill="#cf7272" font-family="DM Sans" font-size="8">Honours &amp; Decline</text>
+</svg>
+</div>
+</section>
+
+<!-- SLIDE 16: Recommended Reading -->
+<section>
+<span class="section-number">13 &mdash; READING</span>
+<h2>Recommended Reading</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Joseph Liouville 1809-1882: Master of Pure and Applied Mathematics</h4>
+<p>Jesper Lutzen (1990). The definitive biography, drawing on Liouville's unpublished notebooks. Combines mathematical exposition with rich historical context.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Making Transcendence Transparent</h4>
+<p>Edward Burger &amp; Robert Tubbs (2004). An accessible introduction to transcendental number theory, starting from Liouville's original constructions and building to modern results.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Sturm-Liouville Theory: Past and Present</h4>
+<p>Werner Amrein, Andreas Hinz &amp; David Pearson, eds. (2005). A comprehensive survey of the field Liouville co-founded, from its origins to modern spectral theory.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Mathematical Thought from Ancient to Modern Times</h4>
+<p>Morris Kline (1972). Volume 3 provides excellent context for Liouville's work within the broader development of 19th-century analysis and algebra.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Visual Complex Analysis</h4>
+<p>Tristan Needham (1997). Offers geometric intuition for Liouville's theorem and other results in complex analysis. A beautifully illustrated complement to standard texts.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">The Higher Arithmetic</h4>
+<p>H. Davenport (2008, 8th ed.). A classic introduction to number theory that includes discussion of Liouville's work on transcendental numbers and Diophantine approximation.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 17: Closing Quote -->
+<section>
+<div style="display:flex;align-items:center;justify-content:center;min-height:60vh;flex-direction:column;">
+<div class="quote-box" style="max-width:70%;border-left-width:4px;">
+<p style="font-size:0.55em !important;">"Liouville was the central figure in French mathematics for a generation. As researcher, teacher, editor, and judge of others' work, he shaped the mathematical landscape of the nineteenth century more profoundly than any single contemporary."</p>
+<span class="attribution">&mdash; Jesper Lutzen</span>
+</div>
+<div class="separator" style="margin-top:1.2em;"></div>
+<p style="color:var(--text-muted);font-size:0.48em;margin-top:0.8em;">Joseph Liouville &nbsp;&middot;&nbsp; 1809 &ndash; 1882</p>
+<div style="margin-top:0.6em;">
+<span class="tag amber">Transcendental Numbers</span>
+<span class="tag green">Bounded Entire Functions</span>
+<span class="tag">Phase Space Conservation</span>
+<span class="tag rose">Sturm-Liouville Theory</span>
+</div>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Green — The Self-Taught Miller of Nottingham</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #4ecca3;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 140 140">
+<circle cx="70" cy="70" r="55" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.3"/>
+<!-- Stylised region with boundary -->
+<ellipse cx="70" cy="70" rx="40" ry="30" fill="rgba(78,204,163,0.05)" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+<path d="M30 70 Q50 40 70 40 Q90 40 110 70 Q90 100 70 100 Q50 100 30 70Z" fill="none" stroke="#4ecca3" stroke-width="0.6" opacity="0.3"/>
+<!-- Arrow showing circulation -->
+<path d="M45 52 Q70 35 95 52" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.4" marker-end="url(#arrG)"/>
+<path d="M95 88 Q70 105 45 88" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.4" marker-end="url(#arrG)"/>
+<defs><marker id="arrG" markerWidth="5" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0,0 L5,2 L0,4" fill="#4ecca3" opacity="0.5"/></marker></defs>
+</svg>
+</div>
+<h1>George Green</h1>
+<p class="subtitle">1793 &ndash; 1841 &nbsp;|&nbsp; The Self-Taught Miller of Nottingham</p>
+<div class="separator"></div>
+<p style="max-width:70%;margin:0.4em auto;text-align:center;">A miller's son with barely a year of formal schooling who wrote one of the most important papers in the history of mathematical physics &mdash; and was forgotten for a generation.</p>
+<div style="margin-top:0.8em;">
+<span class="tag green">Green's Theorem</span>
+<span class="tag blue">Green's Functions</span>
+<span class="tag amber">Potential Theory</span>
+<span class="tag rose">Electromagnetism</span>
+</div>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+<span class="section-number">01 &mdash; ORIGINS</span>
+<h2>Early Life</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>George Green was born on 14 July 1793 in Sneinton, just outside Nottingham, England. His father was a baker who became a prosperous miller, building a brick windmill in 1807 that still stands today as a museum.</p>
+<p>Green received only about <span class="accent">one year of formal schooling</span>, between ages 8 and 9, at Robert Goodacre's academy. Everything else he taught himself, studying in the upper floors of the windmill while working as a miller below.</p>
+<p>His access to mathematics came through the Nottingham Subscription Library, where he read works by Laplace, Poisson, and Fourier. How a self-taught miller in a provincial English town mastered the advanced French mathematics of the day remains one of the great mysteries of scientific history.</p>
+<p>A local patron, <span class="accent-amber">Sir Edward Bromhead</span>, recognised Green's talent and helped arrange publication of his first work.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Born</h4>
+<p>14 July 1793, Sneinton, Nottingham</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Education</h4>
+<p>~1 year formal schooling. Self-taught from library books.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Occupation</h4>
+<p>Miller at his father's windmill until age 40</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Key Influence</h4>
+<p>French mathematical physics: Laplace's Mecanique Celeste, Poisson's electrostatics, Fourier's heat theory</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 3: Career & Key Moments -->
+<section>
+<span class="section-number">02 &mdash; CAREER</span>
+<h2>Career &amp; Key Moments</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>In 1828, at age 35, Green published his masterwork: <span class="accent">An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism</span>. It was published by subscription in Nottingham, with only 51 subscribers. The mathematical establishment barely noticed.</p>
+<p>After his father's death in 1829, Green sold the mill and, at age 40, entered <span class="accent">Gonville and Caius College, Cambridge</span> as an undergraduate. Despite being decades older than his classmates, he graduated as fourth wrangler in the Mathematical Tripos of 1837.</p>
+<p>He was elected a Fellow of Caius College in 1839, but his health was failing. He returned to Nottingham in 1840 and died on 31 May 1841, at the age of 47, likely of influenza. He left behind a common-law wife, Jane Smith, and seven children.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">1828</h4>
+<p>Published "An Essay on... Electricity and Magnetism" by subscription. Only 51 copies sold.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">1833</h4>
+<p>Entered Cambridge at age 40 as an undergraduate</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">1837</h4>
+<p>Graduated fourth wrangler in the Mathematical Tripos</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">1841</h4>
+<p>Died in Nottingham, age 47. His work was nearly lost.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>Historical Context</h2>
+<div class="separator"></div>
+<p style="max-width:85%;margin:0 auto 0.5em auto;">Green worked at the intersection of British experimental science and Continental mathematical rigour.</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent-amber">Industrial England</h4>
+<p>Nottingham in the 1820s was a centre of the Industrial Revolution. Green's mill was a commercial enterprise; his mathematical work was pursued entirely in private, outside any institutional framework.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">The French School</h4>
+<p>Laplace, Poisson, and Fourier had developed powerful mathematical tools for physics. Britain lagged behind: Cambridge mathematics was still dominated by Newton's geometric methods rather than Continental analysis.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Electricity &amp; Magnetism</h4>
+<p>The 1820s saw Oersted's discovery of electromagnetism (1820), Ampere's force laws, and Faraday's early experiments. A mathematical framework for these phenomena was urgently needed.</p>
+</div>
+</div>
+<div class="quote-box" style="margin-top:0.6em;">
+<p>"We can conceive few things more difficult than for a person situated as Green was to produce any work at all. To produce one of striking originality is a most remarkable feat."</p>
+<span class="attribution">&mdash; N. M. Ferrers, editor of Green's collected works (1871)</span>
+</div>
+</section>
+
+<!-- SLIDE 5: Green's Theorem + SVG -->
+<section>
+<span class="section-number">04 &mdash; CONTRIBUTION I</span>
+<h2>Green's Theorem</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p><span class="accent">Green's theorem</span> relates a line integral around a simple closed curve <em>C</em> to a double integral over the plane region <em>D</em> it encloses:</p>
+<p style="text-align:center;font-size:0.7em;"><code>&oint;<sub>C</sub> (P dx + Q dy) = &iint;<sub>D</sub> (&part;Q/&part;x &minus; &part;P/&part;y) dA</code></p>
+<p>This says the <span class="accent">circulation</span> of a vector field around the boundary equals the total <span class="accent">curl</span> (rotational tendency) inside the region.</p>
+<p>Green's theorem is the two-dimensional case of the more general Stokes' theorem. It connects:</p>
+<ul>
+<li>Local behaviour (partial derivatives inside)</li>
+<li>Global behaviour (integral around the boundary)</li>
+</ul>
+<p>This local-to-global principle is one of the deepest ideas in mathematics, pervading topology, analysis, and physics.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg">
+<text x="160" y="22" text-anchor="middle" fill="#4ecca3" font-family="Playfair Display" font-size="13" font-weight="700">Green's Theorem</text>
+<!-- Region D -->
+<path d="M160 60 Q250 70 260 160 Q270 250 190 280 Q110 310 70 240 Q30 170 80 100 Q120 50 160 60Z" fill="rgba(78,204,163,0.06)" stroke="#4ecca3" stroke-width="2"/>
+<!-- Region label -->
+<text x="165" y="180" text-anchor="middle" fill="#4ecca3" font-family="Playfair Display" font-size="18" font-style="italic" opacity="0.7">D</text>
+<!-- Boundary curve arrows -->
+<path d="M160 60 Q250 70 260 160" fill="none" stroke="#e8b84b" stroke-width="1.5" marker-end="url(#arrGT)"/>
+<path d="M260 160 Q270 250 190 280" fill="none" stroke="#e8b84b" stroke-width="1.5" marker-end="url(#arrGT)"/>
+<path d="M190 280 Q110 310 70 240" fill="none" stroke="#e8b84b" stroke-width="1.5" marker-end="url(#arrGT)"/>
+<path d="M70 240 Q30 170 80 100" fill="none" stroke="#e8b84b" stroke-width="1.5" marker-end="url(#arrGT)"/>
+<path d="M80 100 Q120 50 160 60" fill="none" stroke="#e8b84b" stroke-width="1.5" marker-end="url(#arrGT)"/>
+<defs><marker id="arrGT" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><path d="M0,0 L7,2.5 L0,5" fill="#e8b84b"/></marker></defs>
+<!-- C label -->
+<text x="270" y="120" fill="#e8b84b" font-family="Playfair Display" font-size="16" font-style="italic">C</text>
+<!-- Curl arrows inside -->
+<g opacity="0.4">
+<circle cx="140" cy="140" r="10" fill="none" stroke="#9b72cf" stroke-width="0.8"/>
+<path d="M140 130 Q150 130 150 140" fill="none" stroke="#9b72cf" stroke-width="0.8" marker-end="url(#arrCurl)"/>
+<circle cx="180" cy="200" r="10" fill="none" stroke="#9b72cf" stroke-width="0.8"/>
+<path d="M180 190 Q190 190 190 200" fill="none" stroke="#9b72cf" stroke-width="0.8" marker-end="url(#arrCurl)"/>
+<circle cx="120" cy="220" r="10" fill="none" stroke="#9b72cf" stroke-width="0.8"/>
+<path d="M120 210 Q130 210 130 220" fill="none" stroke="#9b72cf" stroke-width="0.8" marker-end="url(#arrCurl)"/>
+</g>
+<defs><marker id="arrCurl" markerWidth="4" markerHeight="3" refX="4" refY="1.5" orient="auto"><path d="M0,0 L4,1.5 L0,3" fill="#9b72cf"/></marker></defs>
+<!-- Labels -->
+<rect x="30" y="320" width="260" height="48" rx="6" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="0.8"/>
+<text x="160" y="338" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="9">Line integral (circulation around C)</text>
+<text x="160" y="355" text-anchor="middle" fill="#9b72cf" font-family="JetBrains Mono" font-size="9">= Double integral (curl over D)</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 6: Green's Theorem Deeper Dive -->
+<section>
+<span class="section-number">04b &mdash; DEEPER DIVE</span>
+<h2>Green's Theorem &mdash; Deeper</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<h3>Special Cases</h3>
+<p>Setting P = 0, Q = x gives the <span class="accent">area formula</span>:</p>
+<p style="text-align:center;"><code>Area(D) = &oint;<sub>C</sub> x dy</code></p>
+<p>Setting P = &minus;y, Q = x gives:</p>
+<p style="text-align:center;"><code>Area(D) = &frac12; &oint;<sub>C</sub> (x dy &minus; y dx)</code></p>
+<p>These are used in computer graphics, surveying (the shoelace formula), and computational geometry to calculate areas from boundary coordinates.</p>
+<h3>Multiply-Connected Domains</h3>
+<p>For regions with holes, Green's theorem applies with the boundary oriented correctly: outer boundary counterclockwise, inner boundaries clockwise. This is crucial for complex analysis (residue calculus).</p>
+</div>
+<div>
+<h3>From Green to Stokes to Gauss</h3>
+<p>Green's theorem is part of a family of theorems relating boundary integrals to interior integrals:</p>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">2D: Green's Theorem</h4>
+<p>Line integral = double integral of curl</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-blue">3D Surfaces: Stokes' Theorem</h4>
+<p>Line integral = surface integral of curl</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-purple">3D Volumes: Divergence Theorem</h4>
+<p>Surface integral = volume integral of divergence</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">General: Generalized Stokes' Theorem</h4>
+<p>All unified by differential forms: &int;<sub>&part;M</sub> &omega; = &int;<sub>M</sub> d&omega;</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 7: Green's Functions + SVG -->
+<section>
+<span class="section-number">05 &mdash; CONTRIBUTION II</span>
+<h2>Green's Functions</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Green introduced the concept of a <span class="accent">Green's function</span>: the response of a linear differential operator to a point source (impulse). If <em>L</em> is a linear operator, the Green's function G(x, s) satisfies:</p>
+<p style="text-align:center;"><code>L G(x, s) = &delta;(x &minus; s)</code></p>
+<p>where &delta; is the Dirac delta. Once you know G, you can solve <em>Lu = f</em> for any source <em>f</em> by superposition:</p>
+<p style="text-align:center;"><code>u(x) = &int; G(x, s) f(s) ds</code></p>
+<p>This transforms solving a differential equation into computing an integral &mdash; a profound simplification. Green's functions became one of the most powerful tools in mathematical physics.</p>
+<p>Green called them "potential functions" in his 1828 Essay. The modern name was given later by Riemann.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 310 350" xmlns="http://www.w3.org/2000/svg">
+<text x="155" y="20" text-anchor="middle" fill="#4ecca3" font-family="Playfair Display" font-size="13" font-weight="700">Green's Function Concept</text>
+<!-- Axes for impulse -->
+<text x="155" y="45" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="9">Input: Point source at s</text>
+<line x1="30" y1="110" x2="280" y2="110" stroke="#2a2a3a" stroke-width="1"/>
+<line x1="155" y1="55" x2="155" y2="115" stroke="#2a2a3a" stroke-width="1"/>
+<!-- Delta function spike -->
+<line x1="155" y1="110" x2="155" y2="62" stroke="#e8b84b" stroke-width="2.5"/>
+<circle cx="155" cy="62" r="3" fill="#e8b84b"/>
+<text x="168" y="68" fill="#e8b84b" font-family="JetBrains Mono" font-size="8">&delta;(x-s)</text>
+<text x="155" y="125" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">s</text>
+<!-- Arrow: operator L -->
+<text x="155" y="150" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="10" font-weight="700">&darr; Apply operator L</text>
+<!-- Axes for Green's function response -->
+<text x="155" y="178" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="9">Output: Green's function G(x,s)</text>
+<line x1="30" y1="260" x2="280" y2="260" stroke="#2a2a3a" stroke-width="1"/>
+<line x1="30" y1="190" x2="30" y2="265" stroke="#2a2a3a" stroke-width="1"/>
+<!-- Green's function curve (example: log-type for 2D Laplacian) -->
+<path d="M35 258 Q60 255 80 250 Q100 240 120 225 Q140 200 150 192 L155 190 Q160 192 170 200 Q180 215 200 230 Q220 245 240 252 Q260 257 275 258" fill="none" stroke="#4ecca3" stroke-width="2"/>
+<text x="155" y="275" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">s</text>
+<circle cx="155" cy="190" r="3" fill="#4ecca3"/>
+<!-- Superposition box -->
+<rect x="25" y="295" width="260" height="45" rx="6" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="0.8"/>
+<text x="155" y="313" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="9">Superposition principle:</text>
+<text x="155" y="330" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="10">u(x) = &int; G(x,s) f(s) ds</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 8: Green's Functions Deeper Dive -->
+<section>
+<span class="section-number">05b &mdash; DEEPER DIVE</span>
+<h2>Green's Functions &mdash; The Universal Solver</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Laplace/Poisson Equations</h4>
+<p>For the 3D Laplacian, G(x,s) = -1/(4&pi;|x-s|). This is the Coulomb potential of a point charge &mdash; electrostatics is solved entirely by Green's functions. Green essentially invented potential theory.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Heat Equation</h4>
+<p>The Green's function for the heat equation is the Gaussian kernel: G(x,t;s,0) = exp(-|x-s|&sup2;/4t)/&radic;(4&pi;t). Heat diffusion from any initial condition is obtained by convolution.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Quantum Mechanics</h4>
+<p>Green's functions become propagators in quantum theory. Feynman's path integral formulation is essentially a Green's function approach. Particle physics scattering amplitudes are computed via Green's functions.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Boundary Value Problems</h4>
+<p>Green's functions encode boundary conditions: different Green's functions for the same operator correspond to different physical setups (Dirichlet, Neumann, Robin). This is the basis of the boundary element method in engineering.</p>
+</div>
+</div>
+<div class="quote-box" style="margin-top:0.5em;">
+<p>"Green's functions are to differential equations what logarithm tables were to arithmetic: they transform hard problems into easy ones."</p>
+<span class="attribution">&mdash; Ivar Stakgold, Green's Functions and Boundary Value Problems</span>
+</div>
+</section>
+
+<!-- SLIDE 9: The 1828 Essay -->
+<section>
+<span class="section-number">06 &mdash; CONTRIBUTION III</span>
+<h2>The 1828 Essay</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<h3>An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism</h3>
+<p>Green's 72-page essay, published privately in Nottingham in 1828, is one of the most remarkable documents in the history of mathematical physics. Written by a self-taught miller, it:</p>
+<ul>
+<li>Introduced the term <span class="accent">"potential function"</span> (now called the potential)</li>
+<li>Established what we now call <span class="accent">Green's theorem</span></li>
+<li>Introduced <span class="accent">Green's functions</span></li>
+<li>Derived Green's identities (integration by parts in multiple dimensions)</li>
+<li>Solved problems in electrostatics and magnetism</li>
+</ul>
+<p>The essay anticipated results that Gauss, Thomson (Kelvin), and others would independently discover years later.</p>
+</div>
+<div>
+<h3>Rediscovery</h3>
+<p>Only 51 copies were printed. The essay was essentially unknown until <span class="accent-amber">William Thomson</span> (later Lord Kelvin) found a copy in 1845, four years after Green's death.</p>
+<p>Thomson immediately recognised its importance and arranged republication in Crelle's Journal (1850-1854). He wrote: "It is a work of the highest order of originality."</p>
+<div class="card" style="margin-top:0.5em;">
+<h4 class="accent-rose">What If?</h4>
+<p>Had Green's essay reached the Continental mathematicians when published, the development of potential theory and electromagnetism might have been accelerated by a decade or more. The obscurity of its Nottingham publication is one of the great "what ifs" of mathematical history.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 10: The Method -->
+<section>
+<span class="section-number">07 &mdash; METHOD</span>
+<h2>The Method</h2>
+<div class="separator"></div>
+<p style="max-width:85%;margin:0 auto 0.5em auto;">Green's approach was characterised by a fusion of <span class="accent">physical intuition</span> and <span class="accent">mathematical abstraction</span> that was decades ahead of its time.</p>
+<div class="process-flow">
+<div class="process-step">
+<h4 class="accent">Physical Problem</h4>
+<p>Electricity, magnetism, fluid flow</p>
+</div>
+<span class="process-arrow">&rarr;</span>
+<div class="process-step">
+<h4 class="accent">Potential Function</h4>
+<p>Encode physics as a scalar field</p>
+</div>
+<span class="process-arrow">&rarr;</span>
+<div class="process-step">
+<h4 class="accent">Integral Identity</h4>
+<p>Relate interior to boundary</p>
+</div>
+<span class="process-arrow">&rarr;</span>
+<div class="process-step">
+<h4 class="accent">Green's Function</h4>
+<p>Solve via superposition of point sources</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.5em;">
+<div class="card">
+<h4 class="accent-green">Isolation as Advantage</h4>
+<p>Working alone in Nottingham, Green was free from the fashions and rivalries of academic mathematics. He developed his own notation, his own methods, and his own problems. The result was strikingly original work that owed little to contemporary British mathematics.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Continental Inspiration</h4>
+<p>Green read Laplace and Poisson in the original French. He absorbed their methods but went further: where they solved specific problems, Green created general tools. His Green's functions are a universal method, applicable far beyond electrostatics.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 11: Connections & Collaborations SVG -->
+<section>
+<span class="section-number">08 &mdash; CONNECTIONS</span>
+<h2>Connections &amp; Influence</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+<!-- Central node -->
+<circle cx="350" cy="150" r="36" fill="rgba(78,204,163,0.12)" stroke="#4ecca3" stroke-width="2"/>
+<text x="350" y="147" text-anchor="middle" fill="#4ecca3" font-family="Playfair Display" font-size="12" font-weight="700">Green</text>
+<text x="350" y="162" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">1793-1841</text>
+<!-- Influences on Green (left) -->
+<circle cx="100" cy="70" r="26" fill="rgba(212,160,83,0.1)" stroke="#d4a053" stroke-width="1"/>
+<text x="100" y="73" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="9" font-weight="700">Laplace</text>
+<line x1="126" y1="82" x2="318" y2="135" stroke="#d4a053" stroke-width="0.8" opacity="0.4" stroke-dasharray="4,3"/>
+<circle cx="100" cy="150" r="26" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1"/>
+<text x="100" y="153" text-anchor="middle" fill="#9b72cf" font-family="DM Sans" font-size="9" font-weight="700">Poisson</text>
+<line x1="126" y1="150" x2="314" y2="150" stroke="#9b72cf" stroke-width="0.8" opacity="0.4" stroke-dasharray="4,3"/>
+<circle cx="100" cy="230" r="26" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1"/>
+<text x="100" y="233" text-anchor="middle" fill="#cf7272" font-family="DM Sans" font-size="9" font-weight="700">Fourier</text>
+<line x1="126" y1="218" x2="318" y2="165" stroke="#cf7272" stroke-width="0.8" opacity="0.4" stroke-dasharray="4,3"/>
+<!-- Influenced by Green (right) -->
+<circle cx="580" cy="60" r="28" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.2"/>
+<text x="580" y="55" text-anchor="middle" fill="#5b8cd4" font-family="DM Sans" font-size="9" font-weight="700">Thomson</text>
+<text x="580" y="68" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="7">(Lord Kelvin)</text>
+<line x1="382" y1="135" x2="552" y2="72" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+<circle cx="600" cy="150" r="28" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.2"/>
+<text x="600" y="147" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="9" font-weight="700">Stokes</text>
+<text x="600" y="160" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="7">Generalised</text>
+<line x1="386" y1="150" x2="572" y2="150" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+<circle cx="580" cy="240" r="28" fill="rgba(232,184,75,0.1)" stroke="#e8b84b" stroke-width="1.2"/>
+<text x="580" y="237" text-anchor="middle" fill="#e8b84b" font-family="DM Sans" font-size="9" font-weight="700">Maxwell</text>
+<text x="580" y="250" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="7">Built upon</text>
+<line x1="382" y1="165" x2="552" y2="228" stroke="#e8b84b" stroke-width="1" opacity="0.5"/>
+<!-- Patron -->
+<circle cx="350" cy="280" r="22" fill="rgba(212,160,83,0.1)" stroke="#d4a053" stroke-width="0.8"/>
+<text x="350" y="278" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="8" font-weight="700">Bromhead</text>
+<text x="350" y="290" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="7">Patron</text>
+<line x1="350" y1="258" x2="350" y2="186" stroke="#d4a053" stroke-width="0.8" opacity="0.3"/>
+<!-- Labels -->
+<text x="100" y="38" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="9" font-style="italic">Influences</text>
+<text x="590" y="28" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="9" font-style="italic">Legacy</text>
+</svg>
+</div>
+<p style="text-align:center;max-width:80%;margin:0 auto;">Green's work, nearly lost, became foundational once Thomson rediscovered it. It directly shaped the Cambridge school of mathematical physics that dominated the 19th century.</p>
+</section>
+
+<!-- SLIDE 12: Struggle -->
+<section>
+<span class="section-number">09 &mdash; STRUGGLE</span>
+<h2>Obscurity, Class, and Lost Time</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<h3>The Class Barrier</h3>
+<p>In early 19th-century England, mathematics was the province of the educated gentry. Green was a tradesman &mdash; a miller. He had no degree, no connections, and no institutional affiliation when he published his Essay.</p>
+<p>The Nottingham Subscription Library gave him access to books, but he had no one to discuss ideas with. His 1828 Essay was published by subscription, a method typically used for novels and poetry, not mathematics. The 51 subscribers were mostly local gentlemen, few of whom could understand the contents.</p>
+<h3>Cambridge, Too Late</h3>
+<p>When Green finally entered Cambridge at 40, he was already ill. He published several more papers during his brief time there, but he never had the years needed to develop his ideas fully. He died just four years after graduating.</p>
+</div>
+<div>
+<h3>Posthumous Recognition</h3>
+<p>Green's vindication came slowly. Key milestones:</p>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">1845</h4>
+<p>William Thomson discovers the Essay. Writes to his father: "I have just met with the most important work..."</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-blue">1871</h4>
+<p>N. M. Ferrers publishes Green's collected mathematical papers</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-purple">1993</h4>
+<p>Green's Mill in Sneinton restored as a working windmill and science museum</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Today</h4>
+<p>Westminster Abbey memorial plaque. Green's functions are used daily by millions of scientists and engineers worldwide.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 13: Legacy in Modern Math -->
+<section>
+<span class="section-number">10 &mdash; LEGACY</span>
+<h2>Legacy in Modern Mathematics</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Potential Theory</h4>
+<p>Green essentially created potential theory as a mathematical discipline. The concept of a potential function, Green's identities, and the notion of solving PDEs via integral representations all originate in his 1828 Essay.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Functional Analysis</h4>
+<p>Green's functions led to the theory of integral operators. The spectral theory of compact operators, Hilbert-Schmidt theory, and resolvent operators all descend from Green's idea of representing solutions as integrals against a kernel.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Differential Geometry</h4>
+<p>Green's theorem generalises to the language of differential forms on manifolds. It is a special case of the generalised Stokes' theorem, which unifies the fundamental theorems of vector calculus.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Quantum Field Theory</h4>
+<p>Feynman propagators are Green's functions. The entire perturbative framework of QFT &mdash; Feynman diagrams, renormalisation, S-matrix theory &mdash; is built on the idea of propagating point-source responses through spacetime.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Numerical Methods</h4>
+<p>The boundary element method (BEM), widely used in engineering, is a direct computational implementation of Green's integral representation. It reduces 3D problems to 2D boundary computations.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Signal Processing</h4>
+<p>Green's function = impulse response. The entire framework of linear systems theory &mdash; convolution, transfer functions, frequency response &mdash; is a reformulation of Green's original idea for time-dependent systems.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 14: Applications in Science/Engineering -->
+<section>
+<span class="section-number">11 &mdash; APPLICATIONS</span>
+<h2>Applications in Science &amp; Engineering</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Electrostatics &amp; Electromagnetism</h4>
+<p>Green's original application. Every electrostatics problem is solved via Green's functions for the Laplacian. Antenna design, electromagnetic shielding, and circuit analysis all use Green's function methods.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Structural Engineering</h4>
+<p>Green's functions determine how structures respond to point loads. The influence function of a beam or plate is its Green's function. Bridges, aircraft wings, and buildings are designed using these tools.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Seismology</h4>
+<p>Seismic waves are modelled using Green's functions for the elastic wave equation. Earthquake simulations, oil exploration, and seismic imaging all rely on Green's function-based forward and inverse modelling.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Acoustics</h4>
+<p>The Green's function for the Helmholtz equation governs sound propagation. Room acoustics, noise cancellation, and speaker design use Green's function methods. Every acoustic simulation invokes Green's ideas.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 15: Timeline SVG -->
+<section>
+<span class="section-number">12 &mdash; TIMELINE</span>
+<h2>Life &amp; Work Timeline</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 750 340" xmlns="http://www.w3.org/2000/svg">
+<!-- Main timeline -->
+<line x1="50" y1="170" x2="710" y2="170" stroke="#2a2a3a" stroke-width="2"/>
+<!-- Events -->
+<circle cx="80" cy="170" r="5" fill="#4ecca3"/>
+<text x="80" y="155" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="9" font-weight="500">1793</text>
+<text x="80" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Born in</text>
+<text x="80" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Sneinton</text>
+
+<circle cx="160" cy="170" r="5" fill="#d4a053"/>
+<text x="160" y="155" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="9" font-weight="500">1801</text>
+<text x="160" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">One year of</text>
+<text x="160" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">schooling</text>
+
+<circle cx="240" cy="170" r="5" fill="#9b72cf"/>
+<text x="240" y="155" text-anchor="middle" fill="#9b72cf" font-family="JetBrains Mono" font-size="9" font-weight="500">1807</text>
+<text x="240" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Father builds</text>
+<text x="240" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">the windmill</text>
+
+<circle cx="340" cy="170" r="6" fill="#4ecca3"/>
+<text x="340" y="155" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="10" font-weight="700">1828</text>
+<text x="340" y="195" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="8" font-weight="700">Published</text>
+<text x="340" y="207" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="8" font-weight="700">the Essay</text>
+
+<circle cx="430" cy="170" r="5" fill="#5b8cd4"/>
+<text x="430" y="155" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="9" font-weight="500">1833</text>
+<text x="430" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Entered</text>
+<text x="430" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Cambridge</text>
+
+<circle cx="510" cy="170" r="5" fill="#d4a053"/>
+<text x="510" y="155" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="9" font-weight="500">1837</text>
+<text x="510" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">4th Wrangler</text>
+<text x="510" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Tripos</text>
+
+<circle cx="580" cy="170" r="5" fill="#cf7272"/>
+<text x="580" y="155" text-anchor="middle" fill="#cf7272" font-family="JetBrains Mono" font-size="9" font-weight="500">1841</text>
+<text x="580" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Died in</text>
+<text x="580" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Nottingham</text>
+
+<circle cx="660" cy="170" r="5" fill="#e8b84b" stroke="#e8b84b" stroke-width="1" fill-opacity="0.5"/>
+<text x="660" y="155" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="9" font-weight="500">1845</text>
+<text x="660" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Thomson</text>
+<text x="660" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">rediscovers</text>
+
+<!-- Era labels -->
+<rect x="80" y="240" width="240" height="22" rx="4" fill="rgba(207,114,114,0.08)" stroke="#cf7272" stroke-width="0.5"/>
+<text x="200" y="255" text-anchor="middle" fill="#cf7272" font-family="DM Sans" font-size="8">Self-taught miller in obscurity</text>
+<rect x="340" y="240" width="120" height="22" rx="4" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="0.5"/>
+<text x="400" y="255" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="8">Brief recognition</text>
+<rect x="580" y="240" width="100" height="22" rx="4" fill="rgba(232,184,75,0.08)" stroke="#e8b84b" stroke-width="0.5"/>
+<text x="630" y="255" text-anchor="middle" fill="#e8b84b" font-family="DM Sans" font-size="8">Posthumous</text>
+</svg>
+</div>
+</section>
+
+<!-- SLIDE 16: Recommended Reading -->
+<section>
+<span class="section-number">13 &mdash; READING</span>
+<h2>Recommended Reading</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">George Green: Mathematician and Physicist 1793-1841</h4>
+<p>D. M. Cannell (2001). The definitive biography, tracing Green's life from Nottingham mill to Cambridge fellowship. Rich in historical detail and mathematical context.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Green's Functions and Boundary Value Problems</h4>
+<p>Ivar Stakgold &amp; Michael Holst (2011, 3rd ed.). The standard graduate text on Green's functions. Rigorous yet accessible, connecting Green's ideas to modern PDE theory.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">An Essay on the Application of Mathematical Analysis...</h4>
+<p>George Green (1828). The original essay, available in Ferrers' 1871 edition of Green's collected works. Remarkably readable and still instructive.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">The Cambridge Mathematical Journal and Its Descendants</h4>
+<p>Tony Crilly (2004). Provides context for the mathematical community Green entered late in life and the journals that eventually published his rediscovered work.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Div, Grad, Curl, and All That</h4>
+<p>H. M. Schey (2005, 4th ed.). An informal introduction to vector calculus that presents Green's theorem and its relatives with physical intuition and clear diagrams.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">The Road to Reality</h4>
+<p>Roger Penrose (2004). Chapters 12 and 19 place Green's theorem and Green's functions in the broader context of modern mathematical physics.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 17: Closing Quote -->
+<section>
+<div style="display:flex;align-items:center;justify-content:center;min-height:60vh;flex-direction:column;">
+<div class="quote-box" style="max-width:70%;border-left-width:4px;">
+<p style="font-size:0.55em !important;">"It would be difficult to find a more striking example of neglected genius than is afforded by the life of George Green. Had his Essay been published in Paris instead of Nottingham, the history of mathematical physics might have been very different."</p>
+<span class="attribution">&mdash; E. T. Whittaker, A History of the Theories of Aether and Electricity</span>
+</div>
+<div class="separator" style="margin-top:1.2em;"></div>
+<p style="color:var(--text-muted);font-size:0.48em;margin-top:0.8em;">George Green &nbsp;&middot;&nbsp; 1793 &ndash; 1841</p>
+<div style="margin-top:0.6em;">
+<span class="tag green">Green's Theorem</span>
+<span class="tag blue">Green's Functions</span>
+<span class="tag amber">Potential Theory</span>
+<span class="tag rose">Self-Taught Genius</span>
+</div>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

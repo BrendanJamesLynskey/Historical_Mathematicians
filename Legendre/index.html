@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adrien-Marie Legendre — Polynomials, Primes, and the Method of Least Squares</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #9b72cf;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 140 140">
+  <circle cx="70" cy="70" r="60" fill="none" stroke="#9b72cf" stroke-width="0.5" opacity="0.3"/>
+  <circle cx="70" cy="70" r="45" fill="none" stroke="#9b72cf" stroke-width="0.5" opacity="0.4"/>
+  <!-- Polynomial wave hint -->
+  <path d="M15,70 Q35,30 55,70 Q75,110 95,70 Q115,30 125,70" fill="none" stroke="#9b72cf" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="70" cy="70" r="4" fill="#9b72cf" opacity="0.4"/>
+</svg>
+</div>
+<h1>Adrien-Marie Legendre</h1>
+<p class="subtitle">1752 &ndash; 1833 &bull; Polynomials, Primes, and the Method of Least Squares</p>
+<div class="separator"></div>
+<p style="max-width:70%;margin:0.5em auto;text-align:center;">French mathematician whose contributions to number theory, analysis, and geometry shaped the foundations of 19th-century mathematics, though his fame was often eclipsed by his contemporaries.</p>
+<div style="margin-top:0.6em;">
+<span class="tag">Number Theory</span>
+<span class="tag green">Analysis</span>
+<span class="tag amber">Statistics</span>
+<span class="tag blue">Geometry</span>
+<span class="tag rose">Elliptic Integrals</span>
+</div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+<span class="section-number">01 &mdash; ORIGINS</span>
+<h2>Early Life</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Adrien-Marie Legendre was born on 18 September 1752 in Paris (some sources say Toulouse) into a wealthy bourgeois family. His comfortable financial situation allowed him to pursue mathematics without economic pressure &mdash; at least until the French Revolution devastated his fortune.</p>
+<p>Legendre was educated at the Coll&egrave;ge Mazarin (also called the Coll&egrave;ge des Quatre-Nations) in Paris, one of the finest schools in France. There he studied under the Abb&eacute; Joseph-Fran&ccedil;ois Marie, a distinguished mathematician and physicist who recognised Legendre's exceptional talent.</p>
+<p>He defended his thesis in mathematics and physics in 1770, at age 18, and began teaching at the &Eacute;cole Militaire in Paris. His early research focused on celestial mechanics and ballistics &mdash; practical problems that led him toward the mathematical tools he would later develop.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Coll&egrave;ge Mazarin</h4>
+<p>Founded by Cardinal Mazarin in 1661, this elite Parisian institution provided rigorous training in mathematics, philosophy, and the sciences.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Comfortable Origins</h4>
+<p>Legendre's family wealth gave him independence to pursue pure mathematics &mdash; a luxury that the Revolution would strip away.</p>
+</div>
+<div class="card">
+<h4 class="accent">Early Career</h4>
+<p>Teaching at the &Eacute;cole Militaire connected Legendre to practical problems in ballistics and geodesy that would motivate his work on least squares and elliptic integrals.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+<span class="section-number">02 &mdash; CAREER</span>
+<h2>Career &amp; Key Moments</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Legendre's career spanned the turbulent era from the late Ancien R&eacute;gime through the Revolution, Napoleon, and the Restoration. In 1782, he won the prize of the Berlin Academy for his work on ballistics. In 1783, he was elected to the Acad&eacute;mie des Sciences.</p>
+<p>He participated in the Anglo-French geodetic survey (1787) that connected the Paris and Greenwich observatories, applying his developing expertise in least squares and spherical geometry. During the Revolution, he lost his fortune but survived, unlike many colleagues.</p>
+<p>Legendre held various official positions: he served on the commission that standardised weights and measures (leading to the metric system), and was appointed to posts at the Bureau des Longitudes and the &Eacute;cole Normale. His final years were marked by political disfavour under the Restoration, and he died in poverty on 10 January 1833.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">1782</h4>
+<p>Wins Berlin Academy prize for ballistic trajectory research.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">1794</h4>
+<p>Publishes <em>&Eacute;l&eacute;ments de g&eacute;om&eacute;trie</em> &mdash; the most influential geometry textbook for a century.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">1798</h4>
+<p><em>Essai sur la th&eacute;orie des nombres</em> &mdash; first devoted textbook on number theory.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">1805</h4>
+<p>Publishes the method of least squares in <em>Nouvelles m&eacute;thodes</em>.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">1825&ndash;32</h4>
+<p>Three-volume <em>Trait&eacute; des fonctions elliptiques</em> &mdash; his magnum opus.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>Historical Context</h2>
+<div class="separator"></div>
+<p style="max-width:85%;margin:0.3em auto;">Legendre worked during the most turbulent period in French history, a time when Paris was nevertheless the undisputed capital of world mathematics.</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">The French School</h4>
+<p>Lagrange, Laplace, Monge, Fourier, Cauchy, and Legendre formed an extraordinary constellation. Paris's mathematical culture, supported by institutions like the &Eacute;cole Polytechnique, was unmatched.</p>
+</div>
+<div class="card">
+<h4 class="accent">Revolution &amp; Science</h4>
+<p>The Revolution disrupted but also reorganised French science. The metric system, the &Eacute;cole Polytechnique, and the Bureau des Longitudes all emerged from revolutionary reforms.</p>
+</div>
+<div class="card">
+<h4 class="accent">The Rise of Rigour</h4>
+<p>The early 19th century saw a push for rigorous proof in analysis (Cauchy, Abel). Legendre's work, while often more computational than axiomatic, laid the foundations others would formalise.</p>
+</div>
+</div>
+<div class="quote-box" style="margin-top:0.5em;">
+<p>"It has long been recognised in the practice of the sciences of observation that, among the results of a set of observations, we must prefer those in which the sum of the squares of the errors is as small as possible."</p>
+<span class="attribution">&mdash; Adrien-Marie Legendre, <em>Nouvelles m&eacute;thodes pour la d&eacute;termination des orbites des com&egrave;tes</em> (1805)</span>
+</div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Legendre Polynomials + SVG -->
+<section>
+<span class="section-number">04 &mdash; CORE CONTRIBUTION</span>
+<h2>Legendre Polynomials</h2>
+<div class="separator"></div>
+<p style="max-width:85%;margin:0.3em auto;">Legendre polynomials P_n(x) are solutions to Legendre's differential equation. They form a complete orthogonal basis on [-1, 1], fundamental to physics, engineering, and approximation theory.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
+  <text x="400" y="20" text-anchor="middle" font-family="Playfair Display" font-size="15" fill="#9b72cf" font-weight="700">Legendre Polynomials P_0 through P_4</text>
+  <!-- Axes -->
+  <line x1="80" y1="190" x2="750" y2="190" stroke="#2a2a3a" stroke-width="1"/>
+  <line x1="415" y1="30" x2="415" y2="340" stroke="#2a2a3a" stroke-width="1"/>
+  <!-- x-axis labels -->
+  <text x="80" y="208" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6a6a7a">-1</text>
+  <text x="415" y="208" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6a6a7a">0</text>
+  <text x="750" y="208" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6a6a7a">1</text>
+  <!-- y-axis labels -->
+  <text x="405" y="48" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6a6a7a">1</text>
+  <text x="405" y="335" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6a6a7a">-1</text>
+  <!-- Grid lines -->
+  <line x1="80" y1="45" x2="750" y2="45" stroke="#2a2a3a" stroke-width="0.3" stroke-dasharray="3,3"/>
+  <line x1="80" y1="335" x2="750" y2="335" stroke="#2a2a3a" stroke-width="0.3" stroke-dasharray="3,3"/>
+  <!-- P0(x) = 1 — flat line at y=1 -->
+  <line x1="80" y1="45" x2="750" y2="45" stroke="#d4a053" stroke-width="2.5" opacity="0.8"/>
+  <text x="760" y="45" font-family="JetBrains Mono" font-size="11" fill="#d4a053">P&#x2080;</text>
+  <!-- P1(x) = x — straight line through origin -->
+  <line x1="80" y1="335" x2="750" y2="45" stroke="#4ecca3" stroke-width="2.5" opacity="0.8"/>
+  <text x="760" y="55" font-family="JetBrains Mono" font-size="11" fill="#4ecca3">P&#x2081;</text>
+  <!-- P2(x) = (3x^2-1)/2 — parabola opening up, min at x=0 -->
+  <path d="M80,45 Q130,100 180,175 Q230,260 280,295 Q330,315 370,325 Q400,328 415,327 Q430,328 460,325 Q510,315 550,295 Q600,260 650,175 Q700,100 750,45" fill="none" stroke="#5b8cd4" stroke-width="2.5" opacity="0.8"/>
+  <text x="760" y="65" font-family="JetBrains Mono" font-size="11" fill="#5b8cd4">P&#x2082;</text>
+  <!-- P3(x) = (5x^3-3x)/2 — cubic, passes through origin -->
+  <path d="M80,335 Q130,335 180,310 Q230,260 280,200 Q320,160 350,140 Q380,125 400,125 Q415,130 430,145 Q460,175 490,220 Q530,280 580,310 Q620,320 660,295 Q700,230 720,140 Q735,85 750,45" fill="none" stroke="#cf7272" stroke-width="2.5" opacity="0.8"/>
+  <text x="760" y="80" font-family="JetBrains Mono" font-size="11" fill="#cf7272">P&#x2083;</text>
+  <!-- P4(x) = (35x^4-30x^2+3)/8 — quartic -->
+  <path d="M80,45 Q110,60 140,120 Q170,200 200,260 Q225,295 250,310 Q280,315 310,300 Q340,265 365,220 Q385,175 400,145 Q410,130 415,125 Q420,130 430,145 Q450,175 470,220 Q500,265 530,300 Q555,315 580,310 Q610,295 635,260 Q665,200 695,120 Q725,60 750,45" fill="none" stroke="#9b72cf" stroke-width="2.5"/>
+  <text x="760" y="95" font-family="JetBrains Mono" font-size="11" fill="#9b72cf">P&#x2084;</text>
+  <!-- Legend box -->
+  <rect x="82" y="230" width="180" height="100" rx="6" fill="#161622" stroke="#2a2a3a" stroke-width="1" opacity="0.9"/>
+  <text x="95" y="250" font-family="JetBrains Mono" font-size="10" fill="#d4a053">P&#x2080;(x) = 1</text>
+  <text x="95" y="266" font-family="JetBrains Mono" font-size="10" fill="#4ecca3">P&#x2081;(x) = x</text>
+  <text x="95" y="282" font-family="JetBrains Mono" font-size="10" fill="#5b8cd4">P&#x2082;(x) = (3x&sup2;-1)/2</text>
+  <text x="95" y="298" font-family="JetBrains Mono" font-size="10" fill="#cf7272">P&#x2083;(x) = (5x&sup3;-3x)/2</text>
+  <text x="95" y="314" font-family="JetBrains Mono" font-size="10" fill="#9b72cf">P&#x2084;(x) = (35x&#x2074;-30x&sup2;+3)/8</text>
+</svg>
+</div>
+</section>
+
+<!-- Slide 6: Legendre Polynomials Deeper Dive -->
+<section>
+<span class="section-number">05 &mdash; DEEPER DIVE</span>
+<h2>Orthogonal Polynomials in Depth</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Legendre introduced these polynomials in 1782 while studying the gravitational attraction of ellipsoids. He needed to expand the Newtonian potential <code>1/|r - r'|</code> in a series, and the Legendre polynomials emerged as the coefficients.</p>
+<p>The key properties that make them so powerful:</p>
+<ul>
+<li><strong>Orthogonality:</strong> <code>&int; P_m(x) P_n(x) dx = 0</code> for m &ne; n, integrated over [-1, 1]. This allows any reasonable function to be expanded in a Legendre series.</li>
+<li><strong>Recurrence:</strong> <code>(n+1)P_{n+1}(x) = (2n+1)xP_n(x) - nP_{n-1}(x)</code>, enabling efficient computation.</li>
+<li><strong>Rodrigues' formula:</strong> <code>P_n(x) = (1/2^n n!) d^n/dx^n (x^2-1)^n</code>, giving a closed-form expression.</li>
+<li><strong>Generating function:</strong> <code>1/sqrt(1 - 2xt + t^2) = &Sigma; P_n(x) t^n</code>, connecting them to potential theory.</li>
+</ul>
+<p>The associated Legendre functions extend these to spherical harmonics, which are indispensable in physics.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Gravitational Origin</h4>
+<p>Legendre polynomials arise naturally when expanding the gravitational potential of a mass distribution in multipole moments &mdash; the mathematical language of celestial mechanics.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-blue">Spherical Harmonics</h4>
+<p>On the sphere, Legendre polynomials combine with trigonometric functions to form spherical harmonics Y_l^m(&theta;, &phi;), the "Fourier analysis" of the sphere.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">Gauss-Legendre Quadrature</h4>
+<p>The zeros of Legendre polynomials provide optimal nodes for numerical integration, achieving maximum accuracy for polynomial integrands.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Quantum Mechanics</h4>
+<p>The angular part of the hydrogen atom's wave function is expressed in associated Legendre functions &mdash; Legendre's 1782 work describing electron orbitals 150 years later.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Least Squares + SVG -->
+<section>
+<span class="section-number">06 &mdash; CORE CONTRIBUTION</span>
+<h2>The Method of Least Squares</h2>
+<div class="separator"></div>
+<p style="max-width:85%;margin:0.3em auto;">Legendre published the method of least squares in 1805: find the line (or curve) that minimises the sum of squared residuals. This became the most widely used estimation method in all of science.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
+  <text x="400" y="20" text-anchor="middle" font-family="Playfair Display" font-size="15" fill="#9b72cf" font-weight="700">Least Squares: Minimising &Sigma;(y_i - f(x_i))&sup2;</text>
+  <!-- Axes -->
+  <line x1="80" y1="290" x2="720" y2="290" stroke="#2a2a3a" stroke-width="1"/>
+  <line x1="80" y1="290" x2="80" y2="40" stroke="#2a2a3a" stroke-width="1"/>
+  <text x="400" y="320" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#6a6a7a">x</text>
+  <text x="50" y="165" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#6a6a7a" transform="rotate(-90,50,165)">y</text>
+  <!-- Best fit line -->
+  <line x1="100" y1="260" x2="700" y2="70" stroke="#9b72cf" stroke-width="2.5"/>
+  <text x="710" y="68" font-family="DM Sans" font-size="11" fill="#9b72cf" font-weight="700">Best fit</text>
+  <!-- Data points and residual squares -->
+  <!-- Point 1 -->
+  <circle cx="150" cy="230" r="5" fill="#4ecca3"/>
+  <line x1="150" y1="230" x2="150" y2="248" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="150" y="230" width="18" height="18" fill="#cf7272" opacity="0.2" stroke="#cf7272" stroke-width="0.5"/>
+  <!-- Point 2 -->
+  <circle cx="230" cy="200" r="5" fill="#4ecca3"/>
+  <line x1="230" y1="200" x2="230" y2="222" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="230" y="200" width="22" height="22" fill="#cf7272" opacity="0.2" stroke="#cf7272" stroke-width="0.5"/>
+  <!-- Point 3 -->
+  <circle cx="310" cy="215" r="5" fill="#4ecca3"/>
+  <line x1="310" y1="215" x2="310" y2="196" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="291" y="196" width="19" height="19" fill="#cf7272" opacity="0.2" stroke="#cf7272" stroke-width="0.5"/>
+  <!-- Point 4 -->
+  <circle cx="400" cy="140" r="5" fill="#4ecca3"/>
+  <line x1="400" y1="140" x2="400" y2="168" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="400" y="140" width="28" height="28" fill="#cf7272" opacity="0.2" stroke="#cf7272" stroke-width="0.5"/>
+  <!-- Point 5 -->
+  <circle cx="480" cy="155" r="5" fill="#4ecca3"/>
+  <line x1="480" y1="155" x2="480" y2="142" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="467" y="142" width="13" height="13" fill="#cf7272" opacity="0.2" stroke="#cf7272" stroke-width="0.5"/>
+  <!-- Point 6 -->
+  <circle cx="560" cy="90" r="5" fill="#4ecca3"/>
+  <line x1="560" y1="90" x2="560" y2="115" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="560" y="90" width="25" height="25" fill="#cf7272" opacity="0.2" stroke="#cf7272" stroke-width="0.5"/>
+  <!-- Point 7 -->
+  <circle cx="640" cy="100" r="5" fill="#4ecca3"/>
+  <line x1="640" y1="100" x2="640" y2="88" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="628" y="88" width="12" height="12" fill="#cf7272" opacity="0.2" stroke="#cf7272" stroke-width="0.5"/>
+  <!-- Legend -->
+  <circle cx="110" y="48" r="4" fill="#4ecca3"/>
+  <text x="120" y="52" font-family="DM Sans" font-size="10" fill="#9a9a9a">Data points</text>
+  <rect x="200" y="44" width="10" height="10" fill="#cf7272" opacity="0.3" stroke="#cf7272" stroke-width="0.5"/>
+  <text x="215" y="53" font-family="DM Sans" font-size="10" fill="#9a9a9a">Squared residuals (minimised)</text>
+  <!-- Formula -->
+  <text x="400" y="340" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#9b72cf">Minimise S = &Sigma; (y_i - (a + bx_i))&sup2; &rArr; solve &part;S/&part;a = 0, &part;S/&part;b = 0</text>
+</svg>
+</div>
+</section>
+
+<!-- Slide 8: Least Squares Deeper Dive -->
+<section>
+<span class="section-number">07 &mdash; DEEPER DIVE</span>
+<h2>The Priority Dispute with Gauss</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Legendre published the method of least squares in 1805 in his appendix to <em>Nouvelles m&eacute;thodes pour la d&eacute;termination des orbites des com&egrave;tes</em>. He presented it as a practical technique for fitting observational data to theoretical curves, calling it <em>m&eacute;thode des moindres quarr&eacute;s</em>.</p>
+<p>In 1809, Carl Friedrich Gauss published <em>Theoria motus corporum coelestium</em>, which also presented the method of least squares &mdash; but Gauss claimed he had been using it since 1795. Gauss provided no dated evidence for this claim, but his spectacular prediction of the orbit of Ceres (1801) lent it plausibility.</p>
+<p>Legendre was furious. He wrote to Gauss, protesting the priority claim. Gauss, characteristically, was unmoved. The dispute embittered Legendre for the rest of his life.</p>
+<p>Modern historians generally credit Legendre with first publication and Gauss with independent discovery and deeper theoretical justification (connecting least squares to the normal distribution via maximum likelihood).</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;border-left:3px solid #9b72cf;">
+<h4 class="accent">Legendre's Contribution</h4>
+<p>First clear publication (1805). Presented as a practical method with worked examples. Named the method. Made it accessible to working scientists.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;border-left:3px solid #cf7272;">
+<h4 class="accent-rose">Gauss's Claim</h4>
+<p>Claims use since 1795. Published 1809 with theoretical foundation connecting least squares to the normal (Gaussian) distribution. Never acknowledged Legendre's priority.</p>
+</div>
+<div class="card" style="border-left:3px solid #4ecca3;">
+<h4 class="accent-green">Modern Verdict</h4>
+<p>Both deserve credit. Legendre published first; Gauss provided deeper theory. The dispute reflects the 19th century's evolving norms around priority and publication.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 -->
+<section>
+<span class="section-number">08 &mdash; CORE CONTRIBUTION</span>
+<h2>Number Theory: The Legendre Symbol &amp; Beyond</h2>
+<div class="separator"></div>
+<div class="two-col wide-left">
+<div>
+<p>Legendre's <em>Essai sur la th&eacute;orie des nombres</em> (1798, expanded 1808) was the first textbook devoted to number theory. It introduced several key concepts:</p>
+<p><strong>The Legendre Symbol</strong> <code>(a/p)</code>: For an odd prime p and integer a, this symbol equals +1 if a is a quadratic residue mod p, -1 if not, and 0 if p divides a. It provides compact notation for quadratic reciprocity.</p>
+<p><strong>The Law of Quadratic Reciprocity:</strong> Legendre conjectured and partially proved this "golden theorem" of number theory. For distinct odd primes p and q: <code>(p/q)(q/p) = (-1)^{(p-1)(q-1)/4}</code>. Gauss gave the first complete proof in 1801.</p>
+<p><strong>The Prime Counting Function:</strong> Legendre proposed that <code>&pi;(n) &asymp; n / (ln(n) - 1.08366)</code>, an early approximation to the Prime Number Theorem. Though the constant was later shown to be exactly 1 (by Gauss's <code>Li(n)</code> approximation), Legendre's empirical work was pioneering.</p>
+<p><strong>Legendre's Conjecture:</strong> There exists a prime between n&sup2; and (n+1)&sup2; for every positive integer n. This remains unproven to this day.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-amber">Quadratic Residues</h4>
+<p>A number a is a quadratic residue mod p if x&sup2; &equiv; a (mod p) has a solution. The Legendre symbol encodes this information elegantly.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-blue">Fermat's Last Theorem</h4>
+<p>Legendre proved the case n = 5 of Fermat's Last Theorem (with Dirichlet, 1825), building on earlier work for n = 3 and n = 4.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Still Open</h4>
+<p>Legendre's conjecture (a prime between consecutive perfect squares) remains one of the oldest unsolved problems in number theory, over 200 years later.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+<span class="section-number">09 &mdash; METHOD</span>
+<h2>Legendre's Mathematical Style</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Legendre was a mathematician of extraordinary breadth and diligence rather than revolutionary flashes of insight. His method was characterised by:</p>
+<ul>
+<li><strong>Comprehensive treatment:</strong> Legendre wrote definitive textbooks (&Eacute;l&eacute;ments de g&eacute;om&eacute;trie, Essai sur la th&eacute;orie des nombres, Trait&eacute; des fonctions elliptiques) that organised and systematised entire fields.</li>
+<li><strong>Computational skill:</strong> He performed massive calculations by hand, especially in his tables of elliptic integrals and prime-counting data.</li>
+<li><strong>Pragmatic elegance:</strong> The method of least squares exemplifies his approach &mdash; a practical tool with immediate applications, clearly presented and named.</li>
+<li><strong>Persistence:</strong> He worked on elliptic integrals for 40 years, producing three volumes of tables and theory that others (Abel, Jacobi) would later transform.</li>
+</ul>
+<p>His <em>&Eacute;l&eacute;ments de g&eacute;om&eacute;trie</em> (1794) replaced Euclid's <em>Elements</em> as the standard geometry textbook, serving this role for over a century in both Europe and the United States.</p>
+</div>
+<div>
+<div class="quote-box">
+<p>"Of all the principles that can be proposed for this purpose, I think there is none more general, more exact, or easier to apply, than that which we have used in this work; it consists of making the sum of the squares of the errors a minimum."</p>
+<span class="attribution">&mdash; Legendre, <em>Nouvelles m&eacute;thodes</em> (1805)</span>
+</div>
+<div class="card" style="margin-top:0.5em;">
+<h4 class="accent">The Textbook Writer</h4>
+<p>Legendre's greatest gift was synthesis. He took scattered results and organised them into coherent, teachable frameworks that trained generations of mathematicians.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 11: Connections & Collaborations -->
+<section>
+<span class="section-number">10 &mdash; CONNECTIONS</span>
+<h2>Connections &amp; Collaborations</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
+  <!-- Central node -->
+  <circle cx="400" cy="160" r="42" fill="#9b72cf" opacity="0.15" stroke="#9b72cf" stroke-width="2"/>
+  <text x="400" y="153" text-anchor="middle" font-family="Playfair Display" font-size="12" fill="#9b72cf" font-weight="700">Adrien-Marie</text>
+  <text x="400" y="173" text-anchor="middle" font-family="Playfair Display" font-size="14" fill="#9b72cf" font-weight="700">Legendre</text>
+  <!-- Gauss -->
+  <circle cx="140" cy="80" r="32" fill="#cf7272" opacity="0.12" stroke="#cf7272" stroke-width="1.5"/>
+  <text x="140" y="77" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#cf7272" font-weight="700">Carl Friedrich</text>
+  <text x="140" y="92" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#cf7272" font-weight="700">Gauss</text>
+  <line x1="175" y1="98" x2="360" y2="145" stroke="#cf7272" stroke-width="1" opacity="0.5" stroke-dasharray="4,3"/>
+  <text x="240" y="108" font-family="DM Sans" font-size="9" fill="#6a6a7a">Rivalry (least squares)</text>
+  <!-- Lagrange -->
+  <circle cx="140" cy="240" r="32" fill="#d4a053" opacity="0.12" stroke="#d4a053" stroke-width="1.5"/>
+  <text x="140" y="237" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#d4a053" font-weight="700">Joseph-Louis</text>
+  <text x="140" y="252" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#d4a053" font-weight="700">Lagrange</text>
+  <line x1="175" y1="225" x2="360" y2="175" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+  <text x="245" y="215" font-family="DM Sans" font-size="9" fill="#6a6a7a">Colleague &amp; influence</text>
+  <!-- Abel -->
+  <circle cx="660" cy="80" r="32" fill="#4ecca3" opacity="0.12" stroke="#4ecca3" stroke-width="1.5"/>
+  <text x="660" y="77" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#4ecca3" font-weight="700">Niels Henrik</text>
+  <text x="660" y="92" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#4ecca3" font-weight="700">Abel</text>
+  <line x1="625" y1="98" x2="440" y2="145" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+  <text x="545" y="108" font-family="DM Sans" font-size="9" fill="#6a6a7a">Transformed his elliptic work</text>
+  <!-- Jacobi -->
+  <circle cx="660" cy="240" r="32" fill="#5b8cd4" opacity="0.12" stroke="#5b8cd4" stroke-width="1.5"/>
+  <text x="660" y="237" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#5b8cd4" font-weight="700">Carl Gustav</text>
+  <text x="660" y="252" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#5b8cd4" font-weight="700">Jacobi</text>
+  <line x1="625" y1="225" x2="440" y2="175" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+  <text x="545" y="215" font-family="DM Sans" font-size="9" fill="#6a6a7a">Revolutionised elliptic functions</text>
+  <!-- Laplace -->
+  <circle cx="400" cy="30" r="28" fill="#d4a053" opacity="0.08" stroke="#d4a053" stroke-width="1"/>
+  <text x="400" y="34" text-anchor="middle" font-family="DM Sans" font-size="10" fill="#d4a053">Laplace</text>
+  <line x1="400" y1="58" x2="400" y2="118" stroke="#d4a053" stroke-width="1" opacity="0.3"/>
+  <text x="420" y="90" font-family="DM Sans" font-size="9" fill="#6a6a7a">Collaborator</text>
+  <!-- Dirichlet -->
+  <circle cx="400" cy="300" r="25" fill="#4ecca3" opacity="0.08" stroke="#4ecca3" stroke-width="1"/>
+  <text x="400" y="304" text-anchor="middle" font-family="DM Sans" font-size="10" fill="#4ecca3">Dirichlet</text>
+  <line x1="400" y1="275" x2="400" y2="202" stroke="#4ecca3" stroke-width="1" opacity="0.3"/>
+  <text x="420" y="240" font-family="DM Sans" font-size="9" fill="#6a6a7a">Joint FLT n=5</text>
+</svg>
+</div>
+<p style="text-align:center;max-width:80%;margin:0.3em auto;">Legendre's career was shaped by productive collaborations with Lagrange and Laplace, a bitter rivalry with Gauss, and the transformative work of the younger generation (Abel, Jacobi) who built on his foundations.</p>
+</section>
+
+<!-- Slide 12: Rivalry/Controversy -->
+<section>
+<span class="section-number">11 &mdash; STRUGGLE</span>
+<h2>Eclipsed by Gauss</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Legendre's career was haunted by Carl Friedrich Gauss. Again and again, Legendre would publish a result only to have Gauss claim prior discovery &mdash; often plausibly, given Gauss's extraordinary abilities, but always without prior publication.</p>
+<p>The least squares dispute (1805 vs. 1809) was the most painful, but not the only one. Legendre's work on quadratic reciprocity was superseded by Gauss's complete proof in <em>Disquisitiones Arithmeticae</em> (1801). His approximation to the prime counting function was refined by Gauss's logarithmic integral.</p>
+<p>Perhaps most poignantly, Legendre spent 40 years developing elliptic integrals, only to see Abel and Jacobi (both in their twenties) transform the entire field in 1827&ndash;29 by inverting Legendre's integrals into elliptic functions. To his great credit, Legendre recognised their genius immediately, calling Abel's work "a monument more lasting than bronze."</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;border-left:3px solid #cf7272;">
+<h4 class="accent-rose">The Lost Portrait</h4>
+<p>Adding insult to injury, the only widely circulated "portrait of Legendre" for centuries turned out to be of the wrong person &mdash; politician Louis Legendre. The real mathematician's face was essentially lost to history until a caricature was rediscovered.</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;border-left:3px solid #9b72cf;">
+<h4 class="accent">Political Hardship</h4>
+<p>Under the Bourbon Restoration, Legendre lost his pension for refusing to vote for the government's candidate for the Institut. He spent his final years in near-poverty.</p>
+</div>
+<div class="card" style="border-left:3px solid #d4a053;">
+<h4 class="accent-amber">Gracious in Defeat</h4>
+<p>Despite his bitterness toward Gauss, Legendre was generous to Abel and Jacobi, championing their revolutionary work even though it superseded his own.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Slide 13: Legacy in Modern Math -->
+<section>
+<span class="section-number">12 &mdash; LEGACY</span>
+<h2>Legacy in Modern Mathematics</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Least Squares Everywhere</h4>
+<p>Linear regression, the workhorse of statistics and machine learning, is built on Legendre's method. Every regression line, every fitted model in science, traces back to his 1805 appendix.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Legendre Polynomials in Physics</h4>
+<p>Spherical harmonics (built from Legendre polynomials) describe electron orbitals, gravitational fields, magnetic fields, and the cosmic microwave background radiation.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Number Theory Foundations</h4>
+<p>The Legendre symbol, quadratic residues, and his work on quadratic reciprocity remain central to algebraic number theory and cryptography (e.g., the Jacobi symbol generalisation).</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Geometry Education</h4>
+<p>Legendre's <em>&Eacute;l&eacute;ments de g&eacute;om&eacute;trie</em> was translated into dozens of languages and shaped geometry education worldwide for over a century. Its influence persists in how geometry is taught today.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 14: Applications -->
+<section>
+<span class="section-number">13 &mdash; APPLICATIONS</span>
+<h2>Applications in Science &amp; Engineering</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Satellite Geodesy</h4>
+<p>Earth's gravitational field is modelled as a Legendre polynomial expansion. The GRACE and GOCE satellite missions measure gravity anomalies using spherical harmonic coefficients.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Climate Modelling</h4>
+<p>Spectral methods in climate models expand atmospheric variables in spherical harmonics (Legendre + Fourier), enabling efficient global simulations.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">MRI &amp; Medical Imaging</h4>
+<p>Spherical harmonic expansions based on Legendre polynomials are used in diffusion tensor imaging (DTI) to map neural pathways in the brain.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Cryptography</h4>
+<p>The Legendre symbol and quadratic residuosity underpin several cryptographic protocols, including the Goldwasser-Micali encryption scheme.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Machine Learning</h4>
+<p>Least squares regression is the foundation of linear models, and its extensions (ridge, lasso) are among the most used algorithms in data science.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Antenna Design</h4>
+<p>Electromagnetic radiation patterns are expressed in spherical harmonics. Antenna engineers use Legendre polynomial expansions to design and analyse beam patterns.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 15: Timeline SVG -->
+<section>
+<span class="section-number">14 &mdash; TIMELINE</span>
+<h2>Life &amp; Legacy Timeline</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
+  <line x1="80" y1="30" x2="80" y2="400" stroke="#2a2a3a" stroke-width="2"/>
+  <circle cx="80" cy="35" r="5" fill="#9b72cf"/>
+  <text x="100" y="33" font-family="JetBrains Mono" font-size="12" fill="#9b72cf" font-weight="500">1752</text>
+  <text x="165" y="33" font-family="DM Sans" font-size="11" fill="#e8e6e3">Born in Paris (or Toulouse)</text>
+
+  <circle cx="80" cy="70" r="4" fill="#9b72cf" opacity="0.7"/>
+  <text x="100" y="68" font-family="JetBrains Mono" font-size="12" fill="#9b72cf" font-weight="500">1770</text>
+  <text x="165" y="68" font-family="DM Sans" font-size="11" fill="#9a9a9a">Defends thesis; begins teaching at &Eacute;cole Militaire</text>
+
+  <circle cx="80" cy="105" r="5" fill="#9b72cf"/>
+  <text x="100" y="103" font-family="JetBrains Mono" font-size="12" fill="#9b72cf" font-weight="500">1782</text>
+  <text x="165" y="103" font-family="DM Sans" font-size="11" fill="#e8e6e3">Introduces Legendre polynomials; wins Berlin Academy prize</text>
+
+  <circle cx="80" cy="140" r="4" fill="#9b72cf" opacity="0.7"/>
+  <text x="100" y="138" font-family="JetBrains Mono" font-size="12" fill="#9b72cf" font-weight="500">1787</text>
+  <text x="165" y="138" font-family="DM Sans" font-size="11" fill="#9a9a9a">Anglo-French geodetic survey</text>
+
+  <circle cx="80" cy="175" r="5" fill="#9b72cf"/>
+  <text x="100" y="173" font-family="JetBrains Mono" font-size="12" fill="#9b72cf" font-weight="500">1794</text>
+  <text x="165" y="173" font-family="DM Sans" font-size="11" fill="#e8e6e3" font-weight="700"><tspan font-style="italic">&Eacute;l&eacute;ments de g&eacute;om&eacute;trie</tspan> published</text>
+
+  <circle cx="80" cy="210" r="5" fill="#9b72cf"/>
+  <text x="100" y="208" font-family="JetBrains Mono" font-size="12" fill="#9b72cf" font-weight="500">1798</text>
+  <text x="165" y="208" font-family="DM Sans" font-size="11" fill="#e8e6e3"><tspan font-style="italic">Essai sur la th&eacute;orie des nombres</tspan> &mdash; first number theory textbook</text>
+
+  <circle cx="80" cy="248" r="6" fill="#9b72cf"/>
+  <text x="100" y="246" font-family="JetBrains Mono" font-size="12" fill="#9b72cf" font-weight="700">1805</text>
+  <text x="165" y="246" font-family="DM Sans" font-size="11" fill="#e8e6e3" font-weight="700">Publishes the method of least squares</text>
+
+  <circle cx="80" cy="283" r="4" fill="#cf7272" opacity="0.7"/>
+  <text x="100" y="281" font-family="JetBrains Mono" font-size="12" fill="#cf7272" font-weight="500">1809</text>
+  <text x="165" y="281" font-family="DM Sans" font-size="11" fill="#9a9a9a">Gauss publishes <tspan font-style="italic">Theoria motus</tspan>, claiming prior use of least squares</text>
+
+  <circle cx="80" cy="318" r="4" fill="#9b72cf" opacity="0.7"/>
+  <text x="100" y="316" font-family="JetBrains Mono" font-size="12" fill="#9b72cf" font-weight="500">1825</text>
+  <text x="165" y="316" font-family="DM Sans" font-size="11" fill="#9a9a9a">Proves FLT for n=5 (with Dirichlet); begins <tspan font-style="italic">Trait&eacute; des fonctions elliptiques</tspan></text>
+
+  <circle cx="80" cy="355" r="4" fill="#4ecca3" opacity="0.7"/>
+  <text x="100" y="353" font-family="JetBrains Mono" font-size="12" fill="#4ecca3" font-weight="500">1829</text>
+  <text x="165" y="353" font-family="DM Sans" font-size="11" fill="#9a9a9a">Abel and Jacobi revolutionise elliptic functions</text>
+
+  <circle cx="80" cy="390" r="5" fill="#cf7272"/>
+  <text x="100" y="388" font-family="JetBrains Mono" font-size="12" fill="#cf7272" font-weight="500">1833</text>
+  <text x="165" y="388" font-family="DM Sans" font-size="11" fill="#e8e6e3">Dies 10 January in Paris, largely impoverished</text>
+</svg>
+</div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+<span class="section-number">15 &mdash; READING</span>
+<h2>Recommended Reading</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">The Higher Arithmetic</h4>
+<p><strong>H. Davenport</strong> (8th ed., 2008). Elegant introduction to number theory that covers quadratic residues, the Legendre symbol, and reciprocity in the tradition Legendre established.</p>
+</div>
+<div class="card">
+<h4 class="accent">Least Squares Data Fitting with Applications</h4>
+<p><strong>Per Christian Hansen, V. Pereyra, G. Scherer</strong> (2012). Comprehensive treatment of least squares from Legendre's original idea to modern computational methods.</p>
+</div>
+<div class="card">
+<h4 class="accent">Mathematics and Its History</h4>
+<p><strong>John Stillwell</strong> (3rd ed., 2010). Places Legendre's work in context, with excellent chapters on number theory, elliptic functions, and the evolution of geometric ideas.</p>
+</div>
+<div class="card">
+<h4 class="accent">Special Functions</h4>
+<p><strong>George Andrews, Richard Askey, Ranjan Roy</strong> (1999). The definitive reference on Legendre polynomials and their generalisations, with historical notes and modern applications.</p>
+</div>
+<div class="card">
+<h4 class="accent">The Queen of Mathematics</h4>
+<p><strong>Jay Goldman</strong> (1998). A historical introduction to number theory covering Legendre's contributions alongside those of Euler, Gauss, and Dirichlet.</p>
+</div>
+<div class="card">
+<h4 class="accent">Elliptic Curves, Modular Forms, and Their L-Functions</h4>
+<p><strong>&Aacute;lvaro Lozano-Robledo</strong> (2011). Traces the path from Legendre's elliptic integrals to the modern theory that proved Fermat's Last Theorem.</p>
+</div>
+</div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;">
+<div class="mandala-container">
+<svg viewBox="0 0 140 140">
+  <circle cx="70" cy="70" r="60" fill="none" stroke="#9b72cf" stroke-width="0.5" opacity="0.2"/>
+  <circle cx="70" cy="70" r="40" fill="none" stroke="#9b72cf" stroke-width="0.5" opacity="0.3"/>
+  <circle cx="70" cy="70" r="20" fill="#9b72cf" opacity="0.1"/>
+  <circle cx="70" cy="70" r="3" fill="#9b72cf" opacity="0.8"/>
+</svg>
+</div>
+<div class="quote-box" style="max-width:70%;border-left-color:#9b72cf;">
+<p>"These discoveries of Messrs Abel and Jacobi, which go far beyond what we had foreseen, are not less glorious for their authors than they are useful for science, and they constitute a monument more lasting than bronze."</p>
+<span class="attribution">&mdash; Adrien-Marie Legendre, on the work of Abel and Jacobi (1830)</span>
+</div>
+<div class="separator" style="margin-top:1em;"></div>
+<p style="font-size:0.44em !important;color:var(--text-muted);margin-top:0.6em;">Adrien-Marie Legendre &bull; 1752&ndash;1833 &bull; The diligent architect whose polynomials, least squares, and number theory underpin modern science.</p>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

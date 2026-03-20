@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sophie Germain — Resilience in Numbers</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622; --accent: #cf7272; --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf; --accent-rose: #cf7272; --accent-blue: #5b8cd4; --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a; }
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); } .reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); } .accent-amber { color: #d4a053; } .accent-green { color: #4ecca3; } .accent-purple { color: #9b72cf; } .accent-rose { color: #cf7272; } .accent-blue { color: #5b8cd4; }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; } .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: #d4a053; } .tag.green { background: rgba(78,204,163,0.12); color: #4ecca3; } .tag.rose { background: rgba(207,114,114,0.12); color: #cf7272; } .tag.blue { background: rgba(91,140,212,0.12); color: #5b8cd4; }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 140 140">
+<circle cx="70" cy="70" r="60" fill="none" stroke="#cf7272" stroke-width="0.5" opacity="0.3"/>
+<circle cx="70" cy="70" r="45" fill="none" stroke="#cf7272" stroke-width="0.5" opacity="0.4"/>
+<circle cx="70" cy="70" r="30" fill="none" stroke="#cf7272" stroke-width="0.5" opacity="0.5"/>
+<polygon points="70,15 120,95 20,95" fill="none" stroke="#cf7272" stroke-width="0.8" opacity="0.4"/>
+<polygon points="70,125 20,45 120,45" fill="none" stroke="#cf7272" stroke-width="0.8" opacity="0.4"/>
+</svg>
+</div>
+<h1>Sophie Germain</h1>
+<p class="subtitle">Pioneer of Elasticity Theory &amp; Number Theory (1776&ndash;1831)</p>
+<div class="separator"></div>
+<p style="max-width:70%;margin:0.4em auto;text-align:center;">A self-taught mathematician who defied 18th-century conventions, corresponding under pseudonym and reshaping our understanding of primes and vibrating surfaces.</p>
+<div style="margin-top:0.8em;">
+<span class="tag rose">Number Theory</span>
+<span class="tag amber">Elasticity</span>
+<span class="tag green">Physics</span>
+<span class="tag blue">Fermat's Last Theorem</span>
+</div>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+<span class="section-number">01 &mdash; ORIGINS</span>
+<h2>Early Life</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Born <strong class="accent">April 1, 1776</strong> in Paris to a prosperous silk merchant, Ambroise-Fran&ccedil;ois Germain. The French Revolution erupted when she was 13, confining her to her father's library.</p>
+<p>There she discovered mathematics through the story of <strong>Archimedes</strong>&mdash;killed by a Roman soldier because he refused to abandon a geometric diagram. If geometry could so captivate a mind, she reasoned, it must be worth studying.</p>
+<p>Her parents initially opposed her studies, confiscating her candles and clothes at night. She wrapped herself in quilts, working by smuggled candlelight in freezing rooms until they relented.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.45em;">
+<h4 class="accent">Family Context</h4>
+<p>Father later served in the Constituent Assembly and helped finance her education indirectly through his library.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Self-Education</h4>
+<p>Mastered Latin and Greek to read Euler and Newton. No tutor, no school&mdash;entirely self-taught from her father's books.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 3: Career -->
+<section>
+<span class="section-number">02 &mdash; CAREER</span>
+<h2>The Path of &ldquo;M. LeBlanc&rdquo;</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>In <strong class="accent">1794</strong>, the &Eacute;cole Polytechnique opened&mdash;but barred women. Germain obtained lecture notes under the pseudonym <strong>&ldquo;Monsieur Antoine-Auguste LeBlanc&rdquo;</strong>, a former student who had left Paris.</p>
+<p>She submitted a paper to <strong>Joseph-Louis Lagrange</strong>, who was so impressed he sought out the author. Upon discovering her identity, he became her mentor and publicly praised her work.</p>
+<p>In <strong>1804</strong>, she began corresponding with <strong>Carl Friedrich Gauss</strong>&mdash;again as M. LeBlanc. Gauss discovered her true identity in 1807 when she intervened through a French general to protect him during Napoleon's invasion of Brunswick.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.45em;">
+<h4 class="accent-purple">Gauss's Response</h4>
+<p>&ldquo;When a person of the sex which, according to our customs and prejudices, must encounter infinitely more difficulties than men to familiarize herself with these thorny researches, succeeds nevertheless&hellip; then without doubt she must have the noblest courage and extraordinary talent.&rdquo;</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Key Correspondents</h4>
+<p>Lagrange, Gauss, Legendre, Fourier, Poisson, Navier&mdash;the leading mathematicians and physicists of her era.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>Revolutionary-Era Mathematics</h2>
+<div class="separator"></div>
+<p style="max-width:80%;margin:0.3em auto;">Germain worked during a golden age of French mathematics, yet one that systematically excluded women from institutions.</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Political Upheaval</h4>
+<p>The Revolution (1789), Terror, Directory, and Napoleonic era reshaped French institutions. The &Eacute;cole Polytechnique and Institut de France were founded during this period.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">French Mathematical School</h4>
+<p>Lagrange, Laplace, Legendre, Fourier, Cauchy, Poisson&mdash;Paris was the undisputed center of world mathematics from 1790 to 1840.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Gender Barriers</h4>
+<p>Women could not enroll in universities, join learned societies, or attend sessions at the Institut. Germain was barred from the very academy that awarded her its grand prize.</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.4em;">
+<div class="card">
+<h4 class="accent-green">Chladni's Visit to Paris (1808)</h4>
+<p>Ernst Chladni demonstrated his vibrating plate experiments before Napoleon, who offered a prize for a mathematical explanation&mdash;catalyzing Germain's greatest work.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Number Theory Renaissance</h4>
+<p>Gauss's <em>Disquisitiones Arithmeticae</em> (1801) transformed number theory. Germain was among the first to seriously engage with its contents on Fermat's Last Theorem.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 5: Contribution #1 — Germain Primes + SVG -->
+<section>
+<span class="section-number">04 &mdash; CONTRIBUTION I</span>
+<h2>Germain Primes</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>A <strong class="accent">Germain prime</strong> is a prime <em>p</em> such that <em>2p + 1</em> is also prime. The prime <em>2p + 1</em> is called a <strong>safe prime</strong>.</p>
+<p>Examples: <code>2, 3, 5, 11, 23, 29, 41, 53, 83, 89...</code></p>
+<p>These primes arose from her attack on <strong>Fermat's Last Theorem</strong>. She proved that if <em>p</em> is an odd Germain prime, then there are no integer solutions to <em>x<sup>p</sup> + y<sup>p</sup> = z<sup>p</sup></em> where <em>p</em> does not divide <em>xyz</em> (Case 1 of FLT).</p>
+<p>It remains an open question whether infinitely many Germain primes exist.</p>
+</div>
+<div class="diagram-container">
+<svg viewBox="0 0 380 320" xmlns="http://www.w3.org/2000/svg">
+<text x="190" y="20" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="11">Germain Primes &amp; Their Safe Prime Partners</text>
+<!-- p column header -->
+<text x="100" y="50" text-anchor="middle" fill="#cf7272" font-family="JetBrains Mono" font-size="12" font-weight="700">p</text>
+<!-- 2p+1 column header -->
+<text x="280" y="50" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="12" font-weight="700">2p + 1</text>
+<!-- Pairs -->
+<g font-family="JetBrains Mono" font-size="14">
+<rect x="60" y="60" width="80" height="28" rx="4" fill="rgba(207,114,114,0.12)" stroke="#cf7272" stroke-width="0.5"/>
+<text x="100" y="79" text-anchor="middle" fill="#cf7272">2</text>
+<line x1="140" y1="74" x2="230" y2="74" stroke="#2a2a3a" stroke-width="1.5" stroke-dasharray="4,3"/>
+<polygon points="228,70 236,74 228,78" fill="#2a2a3a"/>
+<rect x="240" y="60" width="80" height="28" rx="4" fill="rgba(212,160,83,0.12)" stroke="#d4a053" stroke-width="0.5"/>
+<text x="280" y="79" text-anchor="middle" fill="#d4a053">5</text>
+
+<rect x="60" y="96" width="80" height="28" rx="4" fill="rgba(207,114,114,0.12)" stroke="#cf7272" stroke-width="0.5"/>
+<text x="100" y="115" text-anchor="middle" fill="#cf7272">3</text>
+<line x1="140" y1="110" x2="230" y2="110" stroke="#2a2a3a" stroke-width="1.5" stroke-dasharray="4,3"/>
+<polygon points="228,106 236,110 228,114" fill="#2a2a3a"/>
+<rect x="240" y="96" width="80" height="28" rx="4" fill="rgba(212,160,83,0.12)" stroke="#d4a053" stroke-width="0.5"/>
+<text x="280" y="115" text-anchor="middle" fill="#d4a053">7</text>
+
+<rect x="60" y="132" width="80" height="28" rx="4" fill="rgba(207,114,114,0.12)" stroke="#cf7272" stroke-width="0.5"/>
+<text x="100" y="151" text-anchor="middle" fill="#cf7272">5</text>
+<line x1="140" y1="146" x2="230" y2="146" stroke="#2a2a3a" stroke-width="1.5" stroke-dasharray="4,3"/>
+<polygon points="228,142 236,146 228,150" fill="#2a2a3a"/>
+<rect x="240" y="132" width="80" height="28" rx="4" fill="rgba(212,160,83,0.12)" stroke="#d4a053" stroke-width="0.5"/>
+<text x="280" y="151" text-anchor="middle" fill="#d4a053">11</text>
+
+<rect x="60" y="168" width="80" height="28" rx="4" fill="rgba(207,114,114,0.12)" stroke="#cf7272" stroke-width="0.5"/>
+<text x="100" y="187" text-anchor="middle" fill="#cf7272">11</text>
+<line x1="140" y1="182" x2="230" y2="182" stroke="#2a2a3a" stroke-width="1.5" stroke-dasharray="4,3"/>
+<polygon points="228,178 236,182 228,186" fill="#2a2a3a"/>
+<rect x="240" y="168" width="80" height="28" rx="4" fill="rgba(212,160,83,0.12)" stroke="#d4a053" stroke-width="0.5"/>
+<text x="280" y="187" text-anchor="middle" fill="#d4a053">23</text>
+
+<rect x="60" y="204" width="80" height="28" rx="4" fill="rgba(207,114,114,0.12)" stroke="#cf7272" stroke-width="0.5"/>
+<text x="100" y="223" text-anchor="middle" fill="#cf7272">23</text>
+<line x1="140" y1="218" x2="230" y2="218" stroke="#2a2a3a" stroke-width="1.5" stroke-dasharray="4,3"/>
+<polygon points="228,214 236,218 228,222" fill="#2a2a3a"/>
+<rect x="240" y="204" width="80" height="28" rx="4" fill="rgba(212,160,83,0.12)" stroke="#d4a053" stroke-width="0.5"/>
+<text x="280" y="223" text-anchor="middle" fill="#d4a053">47</text>
+
+<rect x="60" y="240" width="80" height="28" rx="4" fill="rgba(207,114,114,0.12)" stroke="#cf7272" stroke-width="0.5"/>
+<text x="100" y="259" text-anchor="middle" fill="#cf7272">29</text>
+<line x1="140" y1="254" x2="230" y2="254" stroke="#2a2a3a" stroke-width="1.5" stroke-dasharray="4,3"/>
+<polygon points="228,250 236,254 228,258" fill="#2a2a3a"/>
+<rect x="240" y="240" width="80" height="28" rx="4" fill="rgba(212,160,83,0.12)" stroke="#d4a053" stroke-width="0.5"/>
+<text x="280" y="259" text-anchor="middle" fill="#d4a053">59</text>
+
+<rect x="60" y="276" width="80" height="28" rx="4" fill="rgba(207,114,114,0.12)" stroke="#cf7272" stroke-width="0.5"/>
+<text x="100" y="295" text-anchor="middle" fill="#cf7272">41</text>
+<line x1="140" y1="290" x2="230" y2="290" stroke="#2a2a3a" stroke-width="1.5" stroke-dasharray="4,3"/>
+<polygon points="228,286 236,290 228,294" fill="#2a2a3a"/>
+<rect x="240" y="276" width="80" height="28" rx="4" fill="rgba(212,160,83,0.12)" stroke="#d4a053" stroke-width="0.5"/>
+<text x="280" y="295" text-anchor="middle" fill="#d4a053">83</text>
+</g>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 6: Deeper on Germain Primes / FLT -->
+<section>
+<span class="section-number">05 &mdash; DEEPER DIVE</span>
+<h2>Germain's Theorem &amp; Fermat's Last Theorem</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<h3>The Grand Strategy</h3>
+<p>Fermat's Last Theorem states: for <em>n &ge; 3</em>, there are no positive integers <em>x, y, z</em> with <em>x<sup>n</sup> + y<sup>n</sup> = z<sup>n</sup></em>.</p>
+<p>Germain divided the problem into two cases:</p>
+<ul>
+<li><strong>Case 1:</strong> <em>p</em> does not divide any of <em>x, y, z</em></li>
+<li><strong>Case 2:</strong> <em>p</em> divides exactly one of <em>x, y, z</em></li>
+</ul>
+<p><strong class="accent">Germain's Theorem:</strong> If <em>p</em> is an odd prime and there exists an auxiliary prime <em>&theta;</em> such that (i) <em>x<sup>p</sup> + y<sup>p</sup> + z<sup>p</sup> &equiv; 0 (mod &theta;)</em> implies <em>&theta; | x</em> or <em>&theta; | y</em> or <em>&theta; | z</em>, and (ii) <em>a<sup>p</sup> &not;&equiv; p (mod &theta;)</em> for any <em>a</em>, then Case 1 of FLT holds for <em>p</em>.</p>
+<p>When <em>&theta; = 2p + 1</em> is prime (i.e., <em>p</em> is a Germain prime), both conditions are satisfied. This proved Case 1 for all primes <em>p &lt; 100</em>.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.45em;">
+<h4 class="accent">Scope of Her Work</h4>
+<p>Germain's manuscripts, rediscovered in the 20th century, show she had a far grander plan than what was published. She developed a general strategy to prove FLT for infinitely many primes, not just individual cases.</p>
+</div>
+<div class="card" style="margin-bottom:0.45em;">
+<h4 class="accent-purple">Published by Legendre</h4>
+<p>Legendre included her theorem in a footnote of his 1823 memoir. For over a century, her contribution was underestimated&mdash;she had proved much more than Legendre reported.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Modern Applications</h4>
+<p>Germain primes are now central in cryptography. Safe primes (2p+1) are used in Diffie-Hellman key exchange and RSA to ensure strong group structure.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 7: Contribution #2 — Elasticity Theory + SVG Chladni Patterns -->
+<section>
+<span class="section-number">06 &mdash; CONTRIBUTION II</span>
+<h2>Elasticity Theory &amp; Chladni Patterns</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>In <strong class="accent">1808</strong>, Ernst Chladni demonstrated vibrating metal plates before Napoleon. Sand sprinkled on the plates settled along <strong>nodal lines</strong>&mdash;regions of zero displacement&mdash;forming beautiful symmetric patterns.</p>
+<p>Napoleon offered a <strong>prix extraordinaire</strong> (1 kg gold medal) for a mathematical theory explaining these patterns. Germain was the only person to attempt it.</p>
+<p>After two rejected submissions (1811, 1813), she won the prize in <strong>1816</strong> with her theory describing the vibration of elastic surfaces using a fourth-order partial differential equation:</p>
+<p style="text-align:center;font-size:0.7em;color:var(--accent);font-family:'Playfair Display',serif;margin:0.5em 0;">
+N<sup>2</sup> &nabla;<sup>4</sup> w + &rho; &part;<sup>2</sup>w / &part;t<sup>2</sup> = 0
+</p>
+</div>
+<div class="diagram-container">
+<svg viewBox="0 0 360 340" xmlns="http://www.w3.org/2000/svg">
+<text x="180" y="18" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="11">Chladni Nodal Patterns on Vibrating Plates</text>
+<!-- Plate 1: Mode (1,1) - cross pattern -->
+<rect x="20" y="35" width="100" height="100" rx="3" fill="none" stroke="#2a2a3a" stroke-width="1"/>
+<line x1="70" y1="35" x2="70" y2="135" stroke="#cf7272" stroke-width="2" opacity="0.9"/>
+<line x1="20" y1="85" x2="120" y2="85" stroke="#cf7272" stroke-width="2" opacity="0.9"/>
+<text x="70" y="155" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="10">Mode (1,1)</text>
+<!-- + and - regions -->
+<text x="45" y="65" text-anchor="middle" fill="#cf7272" font-family="JetBrains Mono" font-size="12" opacity="0.5">+</text>
+<text x="95" y="65" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="12" opacity="0.5">&minus;</text>
+<text x="45" y="115" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="12" opacity="0.5">&minus;</text>
+<text x="95" y="115" text-anchor="middle" fill="#cf7272" font-family="JetBrains Mono" font-size="12" opacity="0.5">+</text>
+
+<!-- Plate 2: Mode (2,1) - three vertical lines -->
+<rect x="135" y="35" width="100" height="100" rx="3" fill="none" stroke="#2a2a3a" stroke-width="1"/>
+<line x1="160" y1="35" x2="160" y2="135" stroke="#cf7272" stroke-width="2" opacity="0.9"/>
+<line x1="185" y1="35" x2="185" y2="135" stroke="#cf7272" stroke-width="2" opacity="0.9"/>
+<line x1="210" y1="35" x2="210" y2="135" stroke="#cf7272" stroke-width="2" opacity="0.9"/>
+<text x="185" y="155" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="10">Mode (3,0)</text>
+
+<!-- Plate 3: Mode (2,2) - grid pattern -->
+<rect x="250" y="35" width="100" height="100" rx="3" fill="none" stroke="#2a2a3a" stroke-width="1"/>
+<line x1="283" y1="35" x2="283" y2="135" stroke="#cf7272" stroke-width="2" opacity="0.9"/>
+<line x1="317" y1="35" x2="317" y2="135" stroke="#cf7272" stroke-width="2" opacity="0.9"/>
+<line x1="250" y1="68" x2="350" y2="68" stroke="#cf7272" stroke-width="2" opacity="0.9"/>
+<line x1="250" y1="102" x2="350" y2="102" stroke="#cf7272" stroke-width="2" opacity="0.9"/>
+<text x="300" y="155" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="10">Mode (2,2)</text>
+
+<!-- Plate 4: Diagonal pattern -->
+<rect x="20" y="175" width="100" height="100" rx="3" fill="none" stroke="#2a2a3a" stroke-width="1"/>
+<line x1="20" y1="175" x2="120" y2="275" stroke="#cf7272" stroke-width="2" opacity="0.9"/>
+<line x1="120" y1="175" x2="20" y2="275" stroke="#cf7272" stroke-width="2" opacity="0.9"/>
+<text x="70" y="295" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="10">Mode (1,1) rot.</text>
+
+<!-- Plate 5: Circle + cross -->
+<rect x="135" y="175" width="100" height="100" rx="3" fill="none" stroke="#2a2a3a" stroke-width="1"/>
+<circle cx="185" cy="225" r="30" fill="none" stroke="#cf7272" stroke-width="2" opacity="0.9"/>
+<line x1="185" y1="175" x2="185" y2="275" stroke="#cf7272" stroke-width="1.5" opacity="0.6"/>
+<line x1="135" y1="225" x2="235" y2="225" stroke="#cf7272" stroke-width="1.5" opacity="0.6"/>
+<text x="185" y="295" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="10">Mode (2,0)</text>
+
+<!-- Plate 6: Star pattern -->
+<rect x="250" y="175" width="100" height="100" rx="3" fill="none" stroke="#2a2a3a" stroke-width="1"/>
+<line x1="250" y1="225" x2="350" y2="225" stroke="#cf7272" stroke-width="2" opacity="0.9"/>
+<line x1="300" y1="175" x2="300" y2="275" stroke="#cf7272" stroke-width="2" opacity="0.9"/>
+<line x1="257" y1="182" x2="343" y2="268" stroke="#cf7272" stroke-width="1.5" opacity="0.7"/>
+<line x1="343" y1="182" x2="257" y2="268" stroke="#cf7272" stroke-width="1.5" opacity="0.7"/>
+<text x="300" y="295" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="10">Mode (2,2) rot.</text>
+
+<text x="180" y="330" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="9" font-style="italic">Lines show nodal regions where displacement = 0; sand accumulates here</text>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 8: Deeper on Elasticity -->
+<section>
+<span class="section-number">07 &mdash; DEEPER DIVE</span>
+<h2>The Three Submissions</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent-rose">1811 &mdash; First Attempt</h4>
+<p>Germain derived the correct equation for plate vibration using variational methods, but made an error in the derivation. Lagrange, on the jury, corrected her approach and noted the correct form of the equation. Rejected.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">1813 &mdash; Second Attempt</h4>
+<p>Incorporated Lagrange's correction but the jury (including Poisson and Laplace) found the physical reasoning insufficient. Received an honorable mention. Poisson then used her insights in his own competing work&mdash;without credit.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">1816 &mdash; Victory</h4>
+<p>Third submission finally won the <em>prix extraordinaire</em>. The jury still expressed reservations, and Germain did not attend the ceremony&mdash;possibly in protest of the judges' condescension.</p>
+</div>
+</div>
+<div class="quote-box" style="margin-top:0.6em;">
+<p>The equation she derived, N<sup>2</sup>&nabla;<sup>4</sup>w + &rho; &part;<sup>2</sup>w/&part;t<sup>2</sup> = 0, correctly describes the vibration of thin elastic plates and remains the foundation of plate theory in engineering.</p>
+<span class="attribution">&mdash; Modern formulation of the Germain-Lagrange plate equation</span>
+</div>
+<p style="max-width:80%;margin:0.5em auto;text-align:center;">Her work was the first mathematical treatment of two-dimensional elastic surfaces, predating Kirchhoff's rigorous formulation by several decades and directly inspiring it.</p>
+</section>
+
+<!-- SLIDE 9: Contribution #3 — Philosophy of Mathematics -->
+<section>
+<span class="section-number">08 &mdash; CONTRIBUTION III</span>
+<h2>Philosophy of Science</h2>
+<div class="separator"></div>
+<div class="two-col wide-left">
+<div>
+<p>Beyond her technical work, Germain wrote extensively on the <strong class="accent">philosophy of science and mathematics</strong>. Her posthumously published <em>Pens&eacute;es diverses</em> and <em>Consid&eacute;rations g&eacute;n&eacute;rales sur l'&eacute;tat des sciences et des lettres</em> (1833) argued for the <strong>unity of knowledge</strong>.</p>
+<h3 style="margin-top:0.5em;">Key Philosophical Ideas</h3>
+<ul>
+<li>Mathematics, natural science, and the humanities are governed by the same <strong>cognitive principles</strong>&mdash;pattern recognition, analogy, and generalization.</li>
+<li>The artificial separation between &ldquo;science&rdquo; and &ldquo;letters&rdquo; impoverishes both fields.</li>
+<li>True understanding requires <strong>synthesis</strong>: seeing how particular results connect to general truths.</li>
+<li>The history of science shows a progressive unification of previously disparate phenomena under common laws.</li>
+</ul>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.45em;">
+<h4 class="accent-purple">Ahead of Her Time</h4>
+<p>Her vision of unified science anticipated Auguste Comte's positivism and the modern push toward interdisciplinary thinking by decades.</p>
+</div>
+<div class="card" style="margin-bottom:0.45em;">
+<h4 class="accent-blue">Published Posthumously</h4>
+<p>Her philosophical works were edited and published by her nephew after her death. They received praise from Comte and other thinkers.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">The Creative Mind</h4>
+<p>She argued that the same imagination that produces great art produces great mathematics&mdash;a radical claim in an era that separated the two.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 10: Methodology -->
+<section>
+<span class="section-number">09 &mdash; METHOD</span>
+<h2>Working Methods</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Epistolary Collaboration</h4>
+<p>Germain's primary mode of mathematical exchange was through letters. Her correspondence with Gauss (1804&ndash;1809) and with Legendre ran to dozens of detailed mathematical letters. She developed and refined ideas through this written dialogue.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Variational Methods</h4>
+<p>In her elasticity work, she applied variational principles&mdash;minimizing energy functionals to derive equations of motion for elastic surfaces. This approach, drawn from Euler and Lagrange, was innovative for two-dimensional problems.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Experimental Grounding</h4>
+<p>Unlike many pure mathematicians, Germain conducted physical experiments with vibrating plates. She compared her theoretical nodal patterns against Chladni's experimental observations to validate her equations.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Modular Arithmetic</h4>
+<p>Her number theory work leveraged Gauss's theory of congruences extensively. She developed criteria based on residues modulo auxiliary primes&mdash;a technique that foreshadowed modern algebraic number theory.</p>
+</div>
+</div>
+<div class="quote-box" style="margin-top:0.5em;">
+<p>She worked in isolation without access to the seminars, libraries, and discussions that her male contemporaries enjoyed&mdash;making her achievements all the more remarkable.</p>
+</div>
+</section>
+
+<!-- SLIDE 11: Connections (SVG) -->
+<section>
+<span class="section-number">10 &mdash; CONNECTIONS</span>
+<h2>Intellectual Network</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg">
+<!-- Connection lines (drawn first, behind nodes) -->
+<!-- Germain to others -->
+<line x1="350" y1="190" x2="120" y2="80" stroke="#2a2a3a" stroke-width="1.5"/>
+<line x1="350" y1="190" x2="350" y2="55" stroke="#cf7272" stroke-width="2"/>
+<line x1="350" y1="190" x2="580" y2="80" stroke="#cf7272" stroke-width="2"/>
+<line x1="350" y1="190" x2="120" y2="300" stroke="#2a2a3a" stroke-width="1.5"/>
+<line x1="350" y1="190" x2="350" y2="340" stroke="#2a2a3a" stroke-width="1.5"/>
+<line x1="350" y1="190" x2="580" y2="300" stroke="#2a2a3a" stroke-width="1.5"/>
+<!-- Cross connections -->
+<line x1="120" y1="80" x2="350" y2="55" stroke="#2a2a3a" stroke-width="0.8" stroke-dasharray="4,3"/>
+<line x1="350" y1="55" x2="580" y2="80" stroke="#2a2a3a" stroke-width="0.8" stroke-dasharray="4,3"/>
+<line x1="120" y1="300" x2="350" y2="340" stroke="#2a2a3a" stroke-width="0.8" stroke-dasharray="4,3"/>
+<line x1="350" y1="340" x2="580" y2="300" stroke="#2a2a3a" stroke-width="0.8" stroke-dasharray="4,3"/>
+
+<!-- Germain (center) -->
+<circle cx="350" cy="190" r="32" fill="#161622" stroke="#cf7272" stroke-width="2.5"/>
+<text x="350" y="186" text-anchor="middle" fill="#cf7272" font-family="Playfair Display" font-size="11" font-weight="700">Sophie</text>
+<text x="350" y="200" text-anchor="middle" fill="#cf7272" font-family="Playfair Display" font-size="11" font-weight="700">Germain</text>
+
+<!-- Lagrange -->
+<circle cx="120" cy="80" r="26" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+<text x="120" y="76" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="10" font-weight="700">Lagrange</text>
+<text x="120" y="90" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">Mentor</text>
+
+<!-- Gauss -->
+<circle cx="350" cy="55" r="26" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+<text x="350" y="51" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="10" font-weight="700">Gauss</text>
+<text x="350" y="65" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">Correspondent</text>
+
+<!-- Legendre -->
+<circle cx="580" cy="80" r="26" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
+<text x="580" y="76" text-anchor="middle" fill="#9b72cf" font-family="DM Sans" font-size="10" font-weight="700">Legendre</text>
+<text x="580" y="90" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">Collaborator</text>
+
+<!-- Fourier -->
+<circle cx="120" cy="300" r="26" fill="#161622" stroke="#5b8cd4" stroke-width="1.5"/>
+<text x="120" y="296" text-anchor="middle" fill="#5b8cd4" font-family="DM Sans" font-size="10" font-weight="700">Fourier</text>
+<text x="120" y="310" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">Ally</text>
+
+<!-- Poisson -->
+<circle cx="350" cy="340" r="26" fill="#161622" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="350" y="336" text-anchor="middle" fill="#cf7272" font-family="DM Sans" font-size="10" font-weight="700">Poisson</text>
+<text x="350" y="350" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">Rival</text>
+
+<!-- Navier -->
+<circle cx="580" cy="300" r="26" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+<text x="580" y="296" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="10" font-weight="700">Navier</text>
+<text x="580" y="310" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">Successor</text>
+
+<!-- Labels on key edges -->
+<text x="230" y="120" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="8" font-style="italic">corrected her plate eq.</text>
+<text x="360" y="115" text-anchor="start" fill="#6a6a7a" font-family="DM Sans" font-size="8" font-style="italic">letters on FLT</text>
+<text x="480" y="120" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="8" font-style="italic">published her theorem</text>
+</svg>
+</div>
+<p style="text-align:center;">Solid lines indicate direct collaboration or mentorship. Dashed lines indicate indirect influence. The dashed border on Poisson reflects the contentious relationship&mdash;he used her insights without proper attribution.</p>
+</section>
+
+<!-- SLIDE 12: Controversy -->
+<section>
+<span class="section-number">11 &mdash; CONTROVERSY</span>
+<h2>Battles &amp; Barriers</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent-rose">Poisson's Appropriation</h4>
+<p>After reviewing Germain's second prize submission (1813), Poisson published his own memoir on elastic surfaces in 1814 using a different method but arriving at results clearly inspired by hers. He gave her no credit. The episode embittered Germain and is considered one of the earliest documented cases of academic misappropriation in mathematics.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Institutional Exclusion</h4>
+<p>Even after winning the prix extraordinaire in 1816&mdash;the most prestigious prize the French Academy could offer&mdash;Germain was not allowed to attend Academy sessions. Fourier eventually arranged for her attendance, but she was never elected a member.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Minimized Contributions</h4>
+<p>For over a century, Germain's number theory work was reduced to a single footnote in Legendre's 1823 paper. It was only in the late 20th century that scholars like Dora Musielak and Andrea Del Centina showed her manuscripts contained far deeper results than Legendre had reported.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Death Certificate</h4>
+<p>When Sophie Germain died of breast cancer in 1831, her death certificate listed her not as a mathematician or scientist but as a <em>renti&egrave;re</em>&mdash;a woman of independent means. Even in death, her intellectual identity was erased.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 13: Legacy -->
+<section>
+<span class="section-number">12 &mdash; LEGACY</span>
+<h2>Enduring Impact</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Germain Primes in Cryptography</h4>
+<p>Safe primes (2p+1 where p is a Germain prime) are essential in Diffie-Hellman key exchange, ensuring the multiplicative group has a large prime-order subgroup resistant to Pohlig-Hellman attacks.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Structural Engineering</h4>
+<p>The Germain-Lagrange plate equation is foundational in civil and mechanical engineering for analyzing stress and vibration in thin structural elements&mdash;from aircraft wings to bridges.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Sophie Germain Prize</h4>
+<p>The French Academy of Sciences awards the annual <em>Prix Sophie Germain</em> in mathematics, established in her honor. Past recipients include leading figures in number theory and algebra.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Symbol of Perseverance</h4>
+<p>Germain is widely recognized as a pioneer for women in mathematics. A street in Paris, a school, and a hotel bear her name. She appeared on a French postage stamp in 2016.</p>
+</div>
+</div>
+<div class="quote-box" style="margin-top:0.5em;">
+<p>The largest known Germain prime (as of recent records) has hundreds of thousands of digits, found through distributed computing projects&mdash;a fitting legacy for someone who worked in isolation.</p>
+</div>
+</section>
+
+<!-- SLIDE 14: Modern Applications -->
+<section>
+<span class="section-number">13 &mdash; APPLICATIONS</span>
+<h2>Modern Applications</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Cybersecurity</h4>
+<p>Safe primes derived from Germain primes protect billions of encrypted communications daily. TLS, SSH, and VPN protocols all rely on Diffie-Hellman groups constructed from safe primes.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Acoustic Engineering</h4>
+<p>Chladni pattern analysis, mathematized by Germain, is used to tune violin plates, design concert halls, and analyze structural resonance in buildings and aircraft.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Seismology</h4>
+<p>Plate vibration theory descending from Germain's work helps model how seismic waves propagate through tectonic plates and affect structures during earthquakes.</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.4em;">
+<div class="card">
+<h4 class="accent-green">Random Number Generation</h4>
+<p>Germain primes are used in cryptographically secure pseudorandom number generators (CSPRNGs), ensuring unpredictability in simulations, gaming, and financial modeling.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">MEMS Technology</h4>
+<p>Micro-electromechanical systems (MEMS) use plate vibration models directly descended from Germain's equation to design sensors, actuators, and resonators at microscale.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 15: Timeline + SVG -->
+<section>
+<span class="section-number">14 &mdash; TIMELINE</span>
+<h2>Life &amp; Works</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<div class="timeline-item">
+<span class="year">1776</span>
+<div class="event"><strong>Born in Paris</strong>Daughter of Ambroise-Fran&ccedil;ois Germain, silk merchant.</div>
+</div>
+<div class="timeline-item">
+<span class="year">1789</span>
+<div class="event"><strong>Revolution begins</strong>Confined to home; discovers mathematics in father's library.</div>
+</div>
+<div class="timeline-item">
+<span class="year">1794</span>
+<div class="event"><strong>&Eacute;cole Polytechnique</strong>Obtains lecture notes as "M. LeBlanc"; impresses Lagrange.</div>
+</div>
+<div class="timeline-item">
+<span class="year">1804</span>
+<div class="event"><strong>Writes to Gauss</strong>Begins correspondence on number theory as M. LeBlanc.</div>
+</div>
+<div class="timeline-item">
+<span class="year">1807</span>
+<div class="event"><strong>Identity revealed</strong>Gauss learns her true identity; praises her courage.</div>
+</div>
+<div class="timeline-item">
+<span class="year">1808</span>
+<div class="event"><strong>Chladni's demonstration</strong>Napoleon offers prize for elasticity theory.</div>
+</div>
+<div class="timeline-item">
+<span class="year">1811</span>
+<div class="event"><strong>First submission</strong>Derives correct equation but with errors. Rejected.</div>
+</div>
+<div class="timeline-item">
+<span class="year">1816</span>
+<div class="event"><strong>Wins the prize</strong>Third submission accepted; wins 1 kg gold medal.</div>
+</div>
+<div class="timeline-item">
+<span class="year">1831</span>
+<div class="event"><strong>Dies in Paris</strong>Of breast cancer, aged 55. Listed as "renti&egrave;re."</div>
+</div>
+</div>
+<div class="diagram-container">
+<svg viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg">
+<text x="140" y="15" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="10">Life Trajectory</text>
+<!-- Vertical timeline line -->
+<line x1="40" y1="30" x2="40" y2="400" stroke="#2a2a3a" stroke-width="2"/>
+<!-- Year markers and bars -->
+<circle cx="40" cy="45" r="4" fill="#cf7272"/>
+<text x="30" y="49" text-anchor="end" fill="#cf7272" font-family="JetBrains Mono" font-size="9">1776</text>
+<rect x="52" y="38" width="30" height="14" rx="2" fill="rgba(207,114,114,0.2)"/>
+<text x="58" y="49" fill="#9a9a9a" font-family="DM Sans" font-size="8">Born</text>
+
+<circle cx="40" cy="90" r="4" fill="#d4a053"/>
+<text x="30" y="94" text-anchor="end" fill="#d4a053" font-family="JetBrains Mono" font-size="9">1789</text>
+<rect x="52" y="83" width="100" height="14" rx="2" fill="rgba(212,160,83,0.15)"/>
+<text x="58" y="94" fill="#9a9a9a" font-family="DM Sans" font-size="8">Revolution &amp; self-study</text>
+
+<circle cx="40" cy="135" r="4" fill="#4ecca3"/>
+<text x="30" y="139" text-anchor="end" fill="#4ecca3" font-family="JetBrains Mono" font-size="9">1794</text>
+<rect x="52" y="128" width="120" height="14" rx="2" fill="rgba(78,204,163,0.15)"/>
+<text x="58" y="139" fill="#9a9a9a" font-family="DM Sans" font-size="8">&Eacute;cole Polytechnique notes</text>
+
+<circle cx="40" cy="180" r="4" fill="#9b72cf"/>
+<text x="30" y="184" text-anchor="end" fill="#9b72cf" font-family="JetBrains Mono" font-size="9">1804</text>
+<rect x="52" y="173" width="140" height="14" rx="2" fill="rgba(155,114,207,0.15)"/>
+<text x="58" y="184" fill="#9a9a9a" font-family="DM Sans" font-size="8">Correspondence with Gauss</text>
+
+<circle cx="40" cy="225" r="4" fill="#5b8cd4"/>
+<text x="30" y="229" text-anchor="end" fill="#5b8cd4" font-family="JetBrains Mono" font-size="9">1808</text>
+<rect x="52" y="218" width="160" height="14" rx="2" fill="rgba(91,140,212,0.15)"/>
+<text x="58" y="229" fill="#9a9a9a" font-family="DM Sans" font-size="8">Chladni &amp; elasticity prize</text>
+
+<circle cx="40" cy="270" r="4" fill="#cf7272"/>
+<text x="30" y="274" text-anchor="end" fill="#cf7272" font-family="JetBrains Mono" font-size="9">1811</text>
+<rect x="52" y="263" width="80" height="14" rx="2" fill="rgba(207,114,114,0.15)"/>
+<text x="58" y="274" fill="#9a9a9a" font-family="DM Sans" font-size="8">First attempt</text>
+
+<circle cx="40" cy="315" r="4" fill="#4ecca3"/>
+<text x="30" y="319" text-anchor="end" fill="#4ecca3" font-family="JetBrains Mono" font-size="9">1816</text>
+<rect x="52" y="308" width="190" height="14" rx="2" fill="rgba(78,204,163,0.25)"/>
+<text x="58" y="319" fill="#e8e6e3" font-family="DM Sans" font-size="8" font-weight="700">Wins prix extraordinaire</text>
+
+<circle cx="40" cy="360" r="4" fill="#d4a053"/>
+<text x="30" y="364" text-anchor="end" fill="#d4a053" font-family="JetBrains Mono" font-size="9">1823</text>
+<rect x="52" y="353" width="150" height="14" rx="2" fill="rgba(212,160,83,0.15)"/>
+<text x="58" y="364" fill="#9a9a9a" font-family="DM Sans" font-size="8">Legendre publishes her FLT work</text>
+
+<circle cx="40" cy="395" r="4" fill="#cf7272"/>
+<text x="30" y="399" text-anchor="end" fill="#cf7272" font-family="JetBrains Mono" font-size="9">1831</text>
+<rect x="52" y="388" width="50" height="14" rx="2" fill="rgba(207,114,114,0.2)"/>
+<text x="58" y="399" fill="#9a9a9a" font-family="DM Sans" font-size="8">Death</text>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 16: Further Reading -->
+<section>
+<span class="section-number">15 &mdash; FURTHER READING</span>
+<h2>Recommended Reading</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Primary Sources</h4>
+<ul>
+<li>Germain, S. <em>Recherches sur la th&eacute;orie des surfaces &eacute;lastiques</em> (1821)</li>
+<li>Germain, S. <em>Consid&eacute;rations g&eacute;n&eacute;rales sur l'&eacute;tat des sciences et des lettres</em> (1833, posthumous)</li>
+<li>Germain&ndash;Gauss correspondence, Nieders&auml;chsische Staats- und Universit&auml;tsbibliothek G&ouml;ttingen</li>
+</ul>
+</div>
+<div class="card">
+<h4 class="accent-amber">Biographies</h4>
+<ul>
+<li>Musielak, D. <em>Sophie's Diary: A Mathematical Novel</em> (2012)</li>
+<li>Bucciarelli, L. &amp; Dworsky, N. <em>Sophie Germain: An Essay in the History of the Theory of Elasticity</em> (1980)</li>
+<li>Laubenbacher, R. &amp; Pengelley, D. "Voici ce que j'ai trouv&eacute;" &mdash; analysis of Germain's FLT manuscripts</li>
+</ul>
+</div>
+<div class="card">
+<h4 class="accent-green">Modern Scholarship</h4>
+<ul>
+<li>Del Centina, A. "Unpublished manuscripts of Sophie Germain and a revaluation of her work on Fermat's Last Theorem" (2008)</li>
+<li>Dahan-Dalm&eacute;dico, A. "Sophie Germain" in <em>Scientific American</em> (1991)</li>
+</ul>
+</div>
+<div class="card">
+<h4 class="accent-purple">Accessible Introductions</h4>
+<ul>
+<li>Singh, S. <em>Fermat's Last Theorem</em> &mdash; Chapter on early attempts, including Germain's</li>
+<li>Osen, L. <em>Women in Mathematics</em> (MIT Press, 1974)</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 17: Closing Quote -->
+<section>
+<div style="max-width:75%;margin:2em auto;text-align:center;">
+<div class="mandala-container">
+<svg viewBox="0 0 140 140">
+<circle cx="70" cy="70" r="55" fill="none" stroke="#cf7272" stroke-width="0.5" opacity="0.3"/>
+<circle cx="70" cy="70" r="40" fill="none" stroke="#cf7272" stroke-width="0.5" opacity="0.4"/>
+<path d="M70,20 L95,60 L120,70 L95,80 L70,120 L45,80 L20,70 L45,60 Z" fill="none" stroke="#cf7272" stroke-width="0.8" opacity="0.5"/>
+</svg>
+</div>
+<div class="quote-box" style="border-left-width:3px;max-width:90%;">
+<p style="font-size:0.55em !important;">&ldquo;Algebra is but written geometry and geometry is but figured algebra.&rdquo;</p>
+<span class="attribution">&mdash; Sophie Germain</span>
+</div>
+<div class="separator" style="margin:1em auto;"></div>
+<p style="color:var(--text-muted);font-size:0.5em;">Sophie Germain (1776&ndash;1831)</p>
+<p style="color:var(--text-muted);font-size:0.42em;">She asked for no recognition, only the right to think.</p>
+<div style="margin-top:1em;">
+<span class="tag rose">Number Theory</span>
+<span class="tag amber">Elasticity</span>
+<span class="tag green">Philosophy</span>
+</div>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

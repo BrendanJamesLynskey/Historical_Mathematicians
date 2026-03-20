@@ -4,7 +4,9 @@ Interactive presentations exploring the lives, discoveries, and lasting influenc
 mathematicians — from Pythagoras's theorem through the fractal geometry of Mandelbrot. The series
 covers every mathematician featured in E.T. Bell's *Men of Mathematics*, Dirk J. Struik's
 *A Concise History of Mathematics*, and John Stillwell's *Mathematics and Its History*, alongside
-selected twentieth-century figures who reshaped the foundations.
+selected figures from the British, French, German, and Dutch traditions whose names are
+attached to concepts every student encounters — Taylor series, Bayes' theorem, Venn diagrams,
+Stokes' theorem, and more.
 
 **Live site:** [brendanjameslynskey.github.io/Historical_Mathematicians](https://brendanjameslynskey.github.io/Historical_Mathematicians)
 
@@ -37,85 +39,104 @@ selected twentieth-century figures who reshaped the foundations.
 |---|-------|--------|--------|
 | 12 | [Fibonacci — The Liber Abaci & the Hindu-Arabic Revolution](Fibonacci/) | 17 | Complete |
 
-### Renaissance — The Algebraists
+### Renaissance & Early Modern
 
 | # | Topic | Slides | Status |
 |---|-------|--------|--------|
 | 13 | [Cardano — The Ars Magna & the Cubic Solution](Cardano/) | 17 | Complete |
 | 14 | [Viète — The Birth of Symbolic Algebra](Viete/) | 17 | Complete |
+| 15 | [Stevin — Decimal Fractions & the Democratisation of Arithmetic](Stevin/) | 17 | Complete |
+| 16 | [Napier — Logarithms & the Art of Computation](Napier/) | 17 | Complete |
+| 17 | [Harriot — Inequality, Notation & the New World](Harriot/) | 17 | Complete |
 
 ### 17th Century — The Birth of Modern Mathematics
 
 | # | Topic | Slides | Status |
 |---|-------|--------|--------|
-| 15 | [Descartes — Coordinates, Curves & La Géométrie](Descartes/) | 17 | Complete |
-| 16 | [Fermat — The Prince of Amateurs & the Last Theorem](Fermat/) | 17 | Complete |
-| 17 | [Pascal — The Triangle, the Wager & the Cycloid](Pascal/) | 17 | Complete |
-| 18 | [Wallis — The Arithmetica Infinitorum & the Road to Calculus](Wallis/) | 17 | Complete |
-| 19 | [Huygens — Pendulums, Probability & the Wave Theory](Huygens/) | 17 | Complete |
-| 20 | [Newton — Fluxions, the Principia & Universal Gravitation](Newton/) | 17 | Complete |
-| 21 | [Leibniz — The Calculus, Binary & the Universal Characteristic](Leibniz/) | 17 | Complete |
+| 18 | [Descartes — Coordinates, Curves & La Géométrie](Descartes/) | 17 | Complete |
+| 19 | [Fermat — The Prince of Amateurs & the Last Theorem](Fermat/) | 17 | Complete |
+| 20 | [Pascal — The Triangle, the Wager & the Cycloid](Pascal/) | 17 | Complete |
+| 21 | [Wallis — The Arithmetica Infinitorum & the Road to Calculus](Wallis/) | 17 | Complete |
+| 22 | [Huygens — Pendulums, Probability & the Wave Theory](Huygens/) | 17 | Complete |
+| 23 | [Newton — Fluxions, the Principia & Universal Gravitation](Newton/) | 17 | Complete |
+| 24 | [Leibniz — The Calculus, Binary & the Universal Characteristic](Leibniz/) | 17 | Complete |
 
 ### 18th Century — The Age of Analysis
 
 | # | Topic | Slides | Status |
 |---|-------|--------|--------|
-| 22 | [The Bernoullis — A Dynasty of Mathematicians](Bernoulli/) | 17 | Complete |
-| 23 | [Euler — The Master of Us All](Euler/) | 17 | Complete |
-| 24 | [d'Alembert — Waves, Mechanics & the Encyclopédie](DAlembert/) | 17 | Complete |
-| 25 | [Lagrange — Analytical Mechanics & the Calculus of Variations](Lagrange/) | 17 | Complete |
-| 26 | [Laplace — The Celestial Mechanician & the Probability Theorist](Laplace/) | 17 | Complete |
-| 27 | [Monge — Descriptive Geometry & the École Polytechnique](Monge/) | 17 | Complete |
-| 28 | [Fourier — Heat, Series & the Analysis of Everything](Fourier/) | 17 | Complete |
+| 25 | [De Moivre — The Formula, the Normal Curve & the Doctrine of Chances](DeMoivre/) | 17 | Complete |
+| 26 | [Taylor — Taylor Series & the Calculus of Finite Differences](Taylor/) | 17 | Complete |
+| 27 | [Stirling — The Approximation & the Methodus Differentialis](Stirling/) | 17 | Complete |
+| 28 | [Maclaurin — Series, Fluxions & the Defence of Newton](Maclaurin/) | 17 | Complete |
+| 29 | [The Bernoullis — A Dynasty of Mathematicians](Bernoulli/) | 17 | Complete |
+| 30 | [Euler — The Master of Us All](Euler/) | 17 | Complete |
+| 31 | [d'Alembert — Waves, Mechanics & the Encyclopédie](DAlembert/) | 17 | Complete |
+| 32 | [Bayes — Inverse Probability & the Foundations of Bayesian Inference](Bayes/) | 17 | Complete |
+| 33 | [Lambert — The Irrationality of π & Hyperbolic Functions](Lambert/) | 17 | Complete |
+| 34 | [Lagrange — Analytical Mechanics & the Calculus of Variations](Lagrange/) | 17 | Complete |
+| 35 | [Laplace — The Celestial Mechanician & the Probability Theorist](Laplace/) | 17 | Complete |
+| 36 | [Legendre — Polynomials, Least Squares & Elliptic Integrals](Legendre/) | 17 | Complete |
+| 37 | [Monge — Descriptive Geometry & the École Polytechnique](Monge/) | 17 | Complete |
+| 38 | [Fourier — Heat, Series & the Analysis of Everything](Fourier/) | 17 | Complete |
 
 ### Early 19th Century
 
 | # | Topic | Slides | Status |
 |---|-------|--------|--------|
-| 29 | [Poncelet — Projective Geometry & the Prisoner's Notebooks](Poncelet/) | 17 | Complete |
-| 30 | [Gauss — The Prince of Mathematicians](Gauss/) | 17 | Complete |
-| 31 | [Cauchy — Rigour, Sequences & Complex Analysis](Cauchy/) | 17 | Complete |
-| 32 | [Lobachevsky — The Copernicus of Geometry](Lobachevsky/) | 17 | Complete |
-| 33 | [Bolyai — The Absolute Science of Space](Bolyai/) | 17 | Complete |
-| 34 | [Abel — The Quintic, Elliptic Functions & a Short Life](Abel/) | 17 | Complete |
-| 35 | [Jacobi — Elliptic Functions & the Jacobian](Jacobi/) | 17 | Complete |
-| 36 | [Hamilton — Quaternions, Mechanics & Brougham Bridge](Hamilton/) | 17 | Complete |
-| 37 | [Galois — Group Theory, Solvability & the Duel](Galois/) | 17 | Complete |
+| 39 | [Germain — Primes, Elasticity & the Pseudonym](Germain/) | 17 | Complete |
+| 40 | [Poncelet — Projective Geometry & the Prisoner's Notebooks](Poncelet/) | 17 | Complete |
+| 41 | [Gauss — The Prince of Mathematicians](Gauss/) | 17 | Complete |
+| 42 | [Poisson — The Distribution, the Equation & the Bracket](Poisson/) | 17 | Complete |
+| 43 | [Green — Green's Theorem, Green's Functions & the Self-Taught Miller](Green/) | 17 | Complete |
+| 44 | [Cauchy — Rigour, Sequences & Complex Analysis](Cauchy/) | 17 | Complete |
+| 45 | [Lobachevsky — The Copernicus of Geometry](Lobachevsky/) | 17 | Complete |
+| 46 | [Bolyai — The Absolute Science of Space](Bolyai/) | 17 | Complete |
+| 47 | [Abel — The Quintic, Elliptic Functions & a Short Life](Abel/) | 17 | Complete |
+| 48 | [Dirichlet — Primes in Progressions & the Pigeonhole Principle](Dirichlet/) | 17 | Complete |
+| 49 | [Jacobi — Elliptic Functions & the Jacobian](Jacobi/) | 17 | Complete |
+| 50 | [De Morgan — De Morgan's Laws & the London Mathematical Society](DeMorgan/) | 17 | Complete |
+| 51 | [Hamilton — Quaternions, Mechanics & Brougham Bridge](Hamilton/) | 17 | Complete |
+| 52 | [Galois — Group Theory, Solvability & the Duel](Galois/) | 17 | Complete |
+| 53 | [Liouville — Transcendental Numbers & the Journal](Liouville/) | 17 | Complete |
 
 ### Mid-Late 19th Century
 
 | # | Topic | Slides | Status |
 |---|-------|--------|--------|
-| 38 | [Kummer — Ideal Numbers & the Restoration of Unique Factorisation](Kummer/) | 17 | Complete |
-| 39 | [Sylvester — Matrices, Invariants & the American School](Sylvester/) | 17 | Complete |
-| 40 | [Cayley — Matrix Algebra & Higher-Dimensional Geometry](Cayley/) | 17 | Complete |
-| 41 | [Weierstrass — Epsilon-Delta & the Pathological Function](Weierstrass/) | 17 | Complete |
-| 42 | [Boole — The Laws of Thought & Mathematical Logic](Boole/) | 17 | Complete |
-| 43 | [Hermite — Transcendence, Polynomials & the Quintic](Hermite/) | 17 | Complete |
-| 44 | [Kronecker — Constructivism & the God-Given Integers](Kronecker/) | 17 | Complete |
-| 45 | [Riemann — Geometry, the Zeta Function & the Hypothesis](Riemann/) | 17 | Complete |
-| 46 | [Dedekind — Cuts, Ideals & the Foundations of Number](Dedekind/) | 17 | Complete |
-| 47 | [Lie — Continuous Symmetry & the Algebra of Transformations](Lie/) | 17 | Complete |
-| 48 | [Klein — The Erlangen Programme & the Unification of Geometry](Klein/) | 17 | Complete |
-| 49 | [Kovalevskaya — The Spinning Top & the First Woman Doctorate](Kovalevskaya/) | 17 | Complete |
-| 50 | [Cantor — The Infinite, Diagonal Arguments & Set Theory](Cantor/) | 17 | Complete |
-| 51 | [Poincaré — Topology, Chaos & the Last Universalist](Poincare/) | 17 | Complete |
+| 54 | [Kummer — Ideal Numbers & the Restoration of Unique Factorisation](Kummer/) | 17 | Complete |
+| 55 | [Sylvester — Matrices, Invariants & the American School](Sylvester/) | 17 | Complete |
+| 56 | [Stokes — Stokes' Theorem, Navier-Stokes & Fluid Dynamics](Stokes/) | 17 | Complete |
+| 57 | [Cayley — Matrix Algebra & Higher-Dimensional Geometry](Cayley/) | 17 | Complete |
+| 58 | [Weierstrass — Epsilon-Delta & the Pathological Function](Weierstrass/) | 17 | Complete |
+| 59 | [Boole — The Laws of Thought & Mathematical Logic](Boole/) | 17 | Complete |
+| 60 | [Hermite — Transcendence, Polynomials & the Quintic](Hermite/) | 17 | Complete |
+| 61 | [Kronecker — Constructivism & the God-Given Integers](Kronecker/) | 17 | Complete |
+| 62 | [Venn — Venn Diagrams & Symbolic Logic](Venn/) | 17 | Complete |
+| 63 | [Riemann — Geometry, the Zeta Function & the Hypothesis](Riemann/) | 17 | Complete |
+| 64 | [Dedekind — Cuts, Ideals & the Foundations of Number](Dedekind/) | 17 | Complete |
+| 65 | [Lie — Continuous Symmetry & the Algebra of Transformations](Lie/) | 17 | Complete |
+| 66 | [Klein — The Erlangen Programme & the Unification of Geometry](Klein/) | 17 | Complete |
+| 67 | [Heaviside — The Step Function, Operational Calculus & Maxwell Reformulated](Heaviside/) | 17 | Complete |
+| 68 | [Kovalevskaya — The Spinning Top & the First Woman Doctorate](Kovalevskaya/) | 17 | Complete |
+| 69 | [Cantor — The Infinite, Diagonal Arguments & Set Theory](Cantor/) | 17 | Complete |
+| 70 | [Poincaré — Topology, Chaos & the Last Universalist](Poincare/) | 17 | Complete |
 
 ### 20th Century & Beyond
 
 | # | Topic | Slides | Status |
 |---|-------|--------|--------|
-| 52 | [Hilbert — The 23 Problems & the Formalist Programme](Hilbert/) | 17 | Complete |
-| 53 | [Lebesgue — The Integral Reimagined & Measure Theory](Lebesgue/) | 17 | Complete |
-| 54 | [Ramanujan — The Man Who Knew Infinity](Ramanujan/) | 17 | Complete |
-| 55 | [Noether — Symmetry, Conservation & Abstract Algebra](Noether/) | 17 | Complete |
-| 56 | [Von Neumann — Game Theory, Quantum Mechanics & the Computer](VonNeumann/) | 17 | Complete |
-| 57 | [Gödel — Incompleteness & the Limits of Formal Systems](Godel/) | 17 | Complete |
-| 58 | [Turing — Computability, Enigma & the Foundations of AI](Turing/) | 17 | Complete |
-| 59 | [Erdős — The Wandering Mathematician & the Book of Proofs](Erdos/) | 17 | Complete |
-| 60 | [Grothendieck — Schemes, Topoi & the Revolution in Algebraic Geometry](Grothendieck/) | 17 | Complete |
-| 61 | [Mandelbrot — Fractals, Self-Similarity & the Geometry of Nature](Mandelbrot/) | 17 | Complete |
-| 62 | [Conway — The Game of Life, Surreal Numbers & Moonshine](Conway/) | 17 | Complete |
+| 71 | [Hilbert — The 23 Problems & the Formalist Programme](Hilbert/) | 17 | Complete |
+| 72 | [Lebesgue — The Integral Reimagined & Measure Theory](Lebesgue/) | 17 | Complete |
+| 73 | [Ramanujan — The Man Who Knew Infinity](Ramanujan/) | 17 | Complete |
+| 74 | [Noether — Symmetry, Conservation & Abstract Algebra](Noether/) | 17 | Complete |
+| 75 | [Von Neumann — Game Theory, Quantum Mechanics & the Computer](VonNeumann/) | 17 | Complete |
+| 76 | [Gödel — Incompleteness & the Limits of Formal Systems](Godel/) | 17 | Complete |
+| 77 | [Turing — Computability, Enigma & the Foundations of AI](Turing/) | 17 | Complete |
+| 78 | [Erdős — The Wandering Mathematician & the Book of Proofs](Erdos/) | 17 | Complete |
+| 79 | [Grothendieck — Schemes, Topoi & the Revolution in Algebraic Geometry](Grothendieck/) | 17 | Complete |
+| 80 | [Mandelbrot — Fractals, Self-Similarity & the Geometry of Nature](Mandelbrot/) | 17 | Complete |
+| 81 | [Conway — The Game of Life, Surreal Numbers & Moonshine](Conway/) | 17 | Complete |
 
 ## Historical Lineages
 
@@ -213,9 +234,12 @@ Historical_Mathematicians/
 │   ── MEDIEVAL EUROPE ──
 ├── Fibonacci/index.html
 │
-│   ── RENAISSANCE ──
+│   ── RENAISSANCE & EARLY MODERN ──
 ├── Cardano/index.html
 ├── Viete/index.html
+├── Stevin/index.html
+├── Napier/index.html
+├── Harriot/index.html
 │
 │   ── 17TH CENTURY ──
 ├── Descartes/index.html
@@ -227,37 +251,53 @@ Historical_Mathematicians/
 ├── Leibniz/index.html
 │
 │   ── 18TH CENTURY ──
+├── DeMoivre/index.html
+├── Taylor/index.html
+├── Stirling/index.html
+├── Maclaurin/index.html
 ├── Bernoulli/index.html
 ├── Euler/index.html
 ├── DAlembert/index.html
+├── Bayes/index.html
+├── Lambert/index.html
 ├── Lagrange/index.html
 ├── Laplace/index.html
+├── Legendre/index.html
 ├── Monge/index.html
 ├── Fourier/index.html
 │
 │   ── EARLY 19TH CENTURY ──
+├── Germain/index.html
 ├── Poncelet/index.html
 ├── Gauss/index.html
+├── Poisson/index.html
+├── Green/index.html
 ├── Cauchy/index.html
 ├── Lobachevsky/index.html
 ├── Bolyai/index.html
 ├── Abel/index.html
+├── Dirichlet/index.html
 ├── Jacobi/index.html
+├── DeMorgan/index.html
 ├── Hamilton/index.html
 ├── Galois/index.html
+├── Liouville/index.html
 │
 │   ── MID-LATE 19TH CENTURY ──
 ├── Kummer/index.html
 ├── Sylvester/index.html
+├── Stokes/index.html
 ├── Cayley/index.html
 ├── Weierstrass/index.html
 ├── Boole/index.html
 ├── Hermite/index.html
 ├── Kronecker/index.html
+├── Venn/index.html
 ├── Riemann/index.html
 ├── Dedekind/index.html
 ├── Lie/index.html
 ├── Klein/index.html
+├── Heaviside/index.html
 ├── Kovalevskaya/index.html
 ├── Cantor/index.html
 ├── Poincare/index.html
@@ -278,7 +318,7 @@ Historical_Mathematicians/
 
 ## Design
 
-Dark theme with consistent visual language across all 62 presentations:
+Dark theme with consistent visual language across all 81 presentations:
 
 - **Fonts:** Playfair Display (headings) · DM Sans (body) · JetBrains Mono (code/labels)
 - **Background:** `#0a0a0f`

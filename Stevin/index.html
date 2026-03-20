@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simon Stevin — Champion of Decimal Fractions</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #5b8cd4;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Decimal point motif with concentric rings -->
+            <circle cx="100" cy="100" r="8" fill="#5b8cd4" opacity="0.8"/>
+            <circle cx="100" cy="100" r="25" fill="none" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+            <circle cx="100" cy="100" r="45" fill="none" stroke="#5b8cd4" stroke-width="0.8" opacity="0.4"/>
+            <circle cx="100" cy="100" r="65" fill="none" stroke="#5b8cd4" stroke-width="0.6" opacity="0.3"/>
+            <circle cx="100" cy="100" r="85" fill="none" stroke="#5b8cd4" stroke-width="0.4" opacity="0.2"/>
+            <!-- Radial decimal digits -->
+            <text x="100" y="55" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="10" opacity="0.5">0.1</text>
+            <text x="145" y="78" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="10" opacity="0.4">0.01</text>
+            <text x="155" y="105" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="10" opacity="0.3">0.001</text>
+            <text x="55" y="78" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="10" opacity="0.4">1/10</text>
+            <text x="45" y="105" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="10" opacity="0.3">1/100</text>
+            <!-- Hexagonal structure -->
+            <polygon points="100,30 161,65 161,135 100,170 39,135 39,65" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.2"/>
+        </svg>
+    </div>
+    <h1>Simon Stevin</h1>
+    <p class="subtitle">1548 &ndash; 1620 &nbsp;|&nbsp; Champion of Decimal Fractions</p>
+    <div class="separator"></div>
+    <p style="max-width:60%;margin:0.5em auto;text-align:center;">The Flemish polymath who democratised arithmetic and laid foundations for modern engineering science.</p>
+    <div style="margin-top:0.8em;">
+        <span class="tag blue">Decimal Fractions</span>
+        <span class="tag green">Hydrostatics</span>
+        <span class="tag amber">Inclined Plane</span>
+        <span class="tag rose">Military Engineering</span>
+    </div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; ORIGINS</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Birth &amp; Background</h3>
+            <ul>
+                <li>Born in 1548 in <span class="accent">Bruges</span>, then part of the Spanish Netherlands</li>
+                <li>Illegitimate birth &mdash; details of his parents are sparse, though his mother may have been from a prosperous family</li>
+                <li>Worked as a bookkeeper and cashier in Antwerp before turning to scholarship</li>
+                <li>Travelled through Poland, Prussia, and Norway before settling in Leiden</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Education &amp; Transition</h3>
+            <ul>
+                <li>Enrolled at the University of <span class="accent">Leiden</span> in 1583, at the age of 35</li>
+                <li>His practical experience in commerce shaped his mathematical sensibility &mdash; he valued <em>utility</em> above abstraction</li>
+                <li>Met <span class="accent-amber">Prince Maurice of Nassau</span>, who became his patron and lifelong collaborator</li>
+                <li>The Dutch Revolt against Spain was the backdrop of his entire career</li>
+            </ul>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"The practical man needs practical arithmetic."</p>
+        <span class="attribution">&mdash; Paraphrasing Stevin's philosophy throughout De Thiende</span>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 &mdash; CAREER</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Adviser to Prince Maurice</h4>
+            <p>Became mathematical tutor and quartermaster-general to Maurice of Nassau. Designed fortifications, sluice systems, and military camps. His engineering shaped the Dutch war effort.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">De Thiende (1585)</h4>
+            <p>Published his 36-page pamphlet introducing decimal fractions to Europe. Called it "The Art of Tenths" &mdash; argued that decimals should replace all common fractions in commerce, surveying, and science.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">De Beghinselen der Weeghconst (1586)</h4>
+            <p>His masterwork on statics and hydrostatics. Contains the famous inclined plane proof (the "clootcrans" or wreath of spheres) and Stevin's law of hydrostatic pressure.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Advocate for Dutch</h4>
+            <p>Insisted on writing in Dutch rather than Latin. Coined Dutch scientific terms still used today. Believed the vernacular could express science as precisely as any classical language.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>The State of Arithmetic c. 1580</h3>
+            <ul>
+                <li>European arithmetic still used unwieldy common fractions: <code>3/8</code>, <code>7/16</code>, <code>23/64</code></li>
+                <li>No standard notation for non-integer quantities &mdash; every trade had its own system</li>
+                <li>Monetary systems were non-decimal (pounds/shillings/pence, livres/sous/deniers)</li>
+                <li>Chinese and Islamic mathematicians had used decimal fractions for centuries, but Europe had not adopted them</li>
+            </ul>
+            <h3 style="margin-top:0.4em;">The Dutch Golden Age Begins</h3>
+            <ul>
+                <li>The Dutch Revolt (1568&ndash;1648) was creating an independent, commercially dynamic republic</li>
+                <li>Navigation, trade, and military engineering demanded better computational tools</li>
+                <li>Leiden University (founded 1575) became a hub for practical science</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Why Decimals Mattered</h3>
+            <div class="card" style="margin-top:0.3em;">
+                <h4 class="accent-rose">The Merchant's Problem</h4>
+                <p>Adding <code>3/8 + 5/12 + 7/16</code> requires finding a common denominator (48), converting each fraction, adding, then simplifying. With decimals: <code>0.375 + 0.4167 + 0.4375 = 1.229</code> &mdash; straightforward column addition.</p>
+            </div>
+            <div class="card" style="margin-top:0.3em;">
+                <h4 class="accent">Stevin's Radical Proposal</h4>
+                <p>Stevin didn't just present decimals as a curiosity. He argued that <em>all measurement systems</em> should be decimalised &mdash; coinage, weights, and measures. This was two centuries before the metric system.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Decimal Fractions + SVG -->
+<section>
+    <span class="section-number">04 &mdash; CONTRIBUTION I</span>
+    <h2>De Thiende: Decimal Fractions</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>In <em>De Thiende</em> (1585), Stevin introduced a systematic notation for decimal fractions and demonstrated their use in all four arithmetic operations.</p>
+            <ul>
+                <li>Used circled digits to indicate place value: the circle number showed the power of ten in the denominator</li>
+                <li>Demonstrated addition, subtraction, multiplication, and division of decimal numbers</li>
+                <li>Argued for universal adoption in commerce, astronomy, and surveying</li>
+            </ul>
+            <p><span class="accent-rose">Stevin's bold claim:</span> "This invention is so simple that it hardly deserves the name invention."</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 440 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+                    <text x="220" y="22" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="12">Evolution of Decimal Notation</text>
+                    <!-- Stevin's original notation -->
+                    <rect x="30" y="40" width="380" height="70" rx="6" fill="#161622" stroke="#5b8cd4" stroke-width="1"/>
+                    <text x="50" y="62" fill="#5b8cd4" font-family="DM Sans" font-size="10" font-weight="700">Stevin's Notation (1585)</text>
+                    <text x="50" y="82" fill="#9a9a9a" font-family="DM Sans" font-size="9">The number 27.847 written as:</text>
+                    <!-- Stevin circles notation -->
+                    <text x="80" y="100" fill="#e8e6e3" font-family="JetBrains Mono" font-size="16">2 7</text>
+                    <circle cx="125" cy="96" r="8" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <text x="125" y="100" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="10">0</text>
+                    <text x="145" y="100" fill="#e8e6e3" font-family="JetBrains Mono" font-size="16">8</text>
+                    <circle cx="168" cy="96" r="8" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <text x="168" y="100" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="10">1</text>
+                    <text x="185" y="100" fill="#e8e6e3" font-family="JetBrains Mono" font-size="16">4</text>
+                    <circle cx="208" cy="96" r="8" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <text x="208" y="100" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="10">2</text>
+                    <text x="225" y="100" fill="#e8e6e3" font-family="JetBrains Mono" font-size="16">7</text>
+                    <circle cx="248" cy="96" r="8" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <text x="248" y="100" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="10">3</text>
+                    <!-- Meaning -->
+                    <text x="280" y="100" fill="#6a6a7a" font-family="DM Sans" font-size="9">= 27 + 8/10 + 4/100 + 7/1000</text>
+                    <!-- Arrow down -->
+                    <line x1="220" y1="115" x2="220" y2="140" stroke="#5b8cd4" stroke-width="1" marker-end="url(#arrowBlue)"/>
+                    <defs><marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#5b8cd4"/></marker></defs>
+                    <!-- Transitional notations -->
+                    <rect x="30" y="145" width="380" height="55" rx="6" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+                    <text x="50" y="165" fill="#d4a053" font-family="DM Sans" font-size="10" font-weight="700">Transitional Forms</text>
+                    <text x="50" y="185" fill="#9a9a9a" font-family="JetBrains Mono" font-size="11">Clavius (1593):  27.847</text>
+                    <text x="260" y="185" fill="#9a9a9a" font-family="JetBrains Mono" font-size="11">Napier (1617):  27.847</text>
+                    <!-- Arrow down -->
+                    <line x1="220" y1="205" x2="220" y2="225" stroke="#5b8cd4" stroke-width="1" marker-end="url(#arrowBlue)"/>
+                    <!-- Modern notation -->
+                    <rect x="30" y="230" width="380" height="50" rx="6" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <text x="50" y="250" fill="#5b8cd4" font-family="DM Sans" font-size="10" font-weight="700">Modern Notation</text>
+                    <text x="50" y="270" fill="#e8e6e3" font-family="JetBrains Mono" font-size="16">27.847</text>
+                    <text x="160" y="268" fill="#6a6a7a" font-family="DM Sans" font-size="9">(or 27,847 in continental Europe)</text>
+                    <!-- Comparison: common fractions vs decimal -->
+                    <text x="220" y="310" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="11">Stevin's Key Argument: Decimal Arithmetic is Simpler</text>
+                    <rect x="30" y="320" width="175" height="65" rx="6" fill="#161622" stroke="#cf7272" stroke-width="1"/>
+                    <text x="118" y="340" text-anchor="middle" fill="#cf7272" font-family="DM Sans" font-size="9" font-weight="700">Common Fractions</text>
+                    <text x="118" y="358" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="10">3/8 + 7/12 = 9/24 + 14/24</text>
+                    <text x="118" y="375" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="10">= 23/24</text>
+                    <rect x="235" y="320" width="175" height="65" rx="6" fill="#161622" stroke="#4ecca3" stroke-width="1"/>
+                    <text x="322" y="340" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="9" font-weight="700">Decimal Fractions</text>
+                    <text x="322" y="358" text-anchor="middle" fill="#e8e6e3" font-family="JetBrains Mono" font-size="10">0.375 + 0.583</text>
+                    <text x="322" y="375" text-anchor="middle" fill="#e8e6e3" font-family="JetBrains Mono" font-size="10">= 0.958</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: Decimal Fractions Deeper Dive -->
+<section>
+    <span class="section-number">04b &mdash; DEEPER DIVE</span>
+    <h2>The Decimal Revolution</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>What De Thiende Actually Said</h3>
+            <p>The pamphlet is only 36 pages, divided into two parts:</p>
+            <ul>
+                <li><span class="accent">Part I &mdash; Definitions:</span> Explains the notation. Each digit after the "integer" is marked with a circled number showing its decimal position.</li>
+                <li><span class="accent-amber">Part II &mdash; Operations:</span> Shows how to add, subtract, multiply, and divide decimal numbers, with worked examples.</li>
+            </ul>
+            <p>Stevin also proposed a <span class="accent-green">decimal system of weights, measures, and coinage</span> &mdash; anticipating the metric system by two hundred years.</p>
+        </div>
+        <div>
+            <h3>Why Europe Had Resisted</h3>
+            <ul>
+                <li>Roman numeral tradition made positional notation unfamiliar</li>
+                <li>Common fractions were "exact" &mdash; 1/3 is exact, 0.333... is not</li>
+                <li>Guild systems had entrenched non-decimal measures</li>
+                <li>Stevin's counter-argument: <em>practicality trumps theoretical purity</em></li>
+            </ul>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-purple">Stevin's Vision Realised</h4>
+                <p>France adopted the metric system in 1795. Decimal currency followed across Europe. Today, virtually all scientific computation uses decimal (or binary) fractions &mdash; Stevin's insight proved prophetic.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Hydrostatics + SVG -->
+<section>
+    <span class="section-number">05 &mdash; CONTRIBUTION II</span>
+    <h2>Hydrostatics &amp; the Inclined Plane</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>In <em>De Beghinselen der Weeghconst</em> (1586), Stevin proved two landmark results:</p>
+            <ul>
+                <li><span class="accent">Stevin's Law:</span> Hydrostatic pressure depends only on depth and fluid density, not on the shape of the container</li>
+                <li><span class="accent-amber">The Inclined Plane:</span> Proved the law of equilibrium on an inclined plane using a brilliant thought experiment &mdash; the "wreath of spheres" (clootcrans)</li>
+                <li>The inclined plane proof is considered one of the most elegant arguments in the history of physics</li>
+            </ul>
+            <p>Stevin was so proud of this proof that he used the clootcrans diagram as his personal emblem, with the motto <span class="accent-green">"Wonder en is gheen wonder"</span> (What appears a wonder is not a wonder).</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+                    <text x="200" y="18" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="11">Stevin's Clootcrans (Wreath of Spheres)</text>
+                    <!-- Triangle -->
+                    <polygon points="60,280 340,280 340,100" fill="none" stroke="#5b8cd4" stroke-width="2"/>
+                    <!-- Labels for sides -->
+                    <text x="190" y="298" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="10">Base (horizontal)</text>
+                    <text x="355" y="195" text-anchor="start" fill="#9a9a9a" font-family="DM Sans" font-size="10" transform="rotate(90,355,195)">Height</text>
+                    <!-- Hypotenuse label -->
+                    <text x="175" y="175" fill="#5b8cd4" font-family="DM Sans" font-size="10" transform="rotate(-33,175,175)">Inclined Plane</text>
+                    <!-- Chain of spheres along the triangle -->
+                    <!-- Along hypotenuse (longer side = more spheres) -->
+                    <circle cx="80" cy="273" r="8" fill="rgba(91,140,212,0.3)" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <circle cx="110" cy="258" r="8" fill="rgba(91,140,212,0.3)" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <circle cx="140" cy="243" r="8" fill="rgba(91,140,212,0.3)" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <circle cx="170" cy="228" r="8" fill="rgba(91,140,212,0.3)" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <circle cx="200" cy="213" r="8" fill="rgba(91,140,212,0.3)" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <circle cx="230" cy="198" r="8" fill="rgba(91,140,212,0.3)" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <circle cx="260" cy="183" r="8" fill="rgba(91,140,212,0.3)" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <circle cx="290" cy="168" r="8" fill="rgba(91,140,212,0.3)" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <circle cx="320" cy="153" r="8" fill="rgba(91,140,212,0.3)" stroke="#5b8cd4" stroke-width="1.5"/>
+                    <!-- Along vertical side (shorter = fewer spheres) -->
+                    <circle cx="335" cy="130" r="8" fill="rgba(212,160,83,0.3)" stroke="#d4a053" stroke-width="1.5"/>
+                    <circle cx="335" cy="160" r="8" fill="rgba(212,160,83,0.3)" stroke="#d4a053" stroke-width="1.5"/>
+                    <circle cx="335" cy="190" r="8" fill="rgba(212,160,83,0.3)" stroke="#d4a053" stroke-width="1.5"/>
+                    <circle cx="335" cy="220" r="8" fill="rgba(212,160,83,0.3)" stroke="#d4a053" stroke-width="1.5"/>
+                    <circle cx="335" cy="250" r="8" fill="rgba(212,160,83,0.3)" stroke="#d4a053" stroke-width="1.5"/>
+                    <!-- Hanging chain below -->
+                    <path d="M60,280 Q100,310 140,305 Q180,300 220,305 Q260,310 300,305 Q320,300 340,280" fill="none" stroke="#4ecca3" stroke-width="1.5" stroke-dasharray="3,3"/>
+                    <text x="200" y="325" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="9">Symmetric chain below (cancels out)</text>
+                    <!-- Explanation -->
+                    <rect x="30" y="335" width="340" height="20" rx="3" fill="rgba(91,140,212,0.08)"/>
+                    <text x="200" y="349" text-anchor="middle" fill="#5b8cd4" font-family="DM Sans" font-size="9">Equilibrium: 9 spheres on slope balance 5 on vertical (ratio = lengths)</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: Hydrostatics Deeper Dive -->
+<section>
+    <span class="section-number">05b &mdash; DEEPER DIVE</span>
+    <h2>The Hydrostatic Paradox</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Stevin's Law of Hydrostatic Pressure</h3>
+            <p>Stevin proved that the pressure at any point in a fluid depends only on:</p>
+            <ul>
+                <li>The <span class="accent">depth</span> below the surface</li>
+                <li>The <span class="accent-amber">density</span> of the fluid</li>
+                <li><strong>Not</strong> on the shape or width of the container</li>
+            </ul>
+            <p>This means a narrow tube of water 10m tall exerts the same pressure at its base as a vast lake 10m deep. This "hydrostatic paradox" astonished contemporaries.</p>
+            <p><code>P = &rho;gh</code> &mdash; where &rho; is fluid density, g is gravitational acceleration, h is depth.</p>
+        </div>
+        <div>
+            <h3>The Clootcrans Argument</h3>
+            <p>Stevin's inclined plane proof is a masterpiece of physical reasoning:</p>
+            <ul>
+                <li>Imagine a chain of equally-spaced spheres draped over a triangular prism</li>
+                <li>The chain hangs symmetrically below the base, so that part contributes no net force</li>
+                <li>The chain cannot move perpetually (perpetual motion is impossible)</li>
+                <li>Therefore the spheres on the slope and the spheres on the vertical must be in equilibrium</li>
+                <li>The ratio of forces equals the ratio of the lengths of the sides</li>
+            </ul>
+            <div class="card" style="margin-top:0.3em;">
+                <h4 class="accent-green">Why It Matters</h4>
+                <p>This proof uses a physical impossibility (no perpetual motion) to derive a mathematical result &mdash; an early example of a "symmetry argument" in physics, predating Newton by a century.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9: Core Contribution #3 -->
+<section>
+    <span class="section-number">06 &mdash; CONTRIBUTION III</span>
+    <h2>Dutch Scientific Language &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Writing Science in Dutch</h4>
+            <p>Stevin deliberately wrote in Dutch, coining terms like <em>wiskunde</em> (mathematics), <em>scheikunde</em> (chemistry), <em>natuurkunde</em> (physics), and <em>meetkunde</em> (geometry). These terms are still used in Dutch today. He argued that Dutch was a superior language for science because of its capacity for compound words.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Military Engineering</h4>
+            <p>Stevin designed the fortification system used by Prince Maurice during the Dutch Revolt. His <em>Castrametatio</em> (1617) described the layout of military camps. He also devised land-sailing vehicles &mdash; wind-powered carriages that could carry 28 passengers along the beach at remarkable speed.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Navigation &amp; Geography</h4>
+            <p>Published <em>De Havenvinding</em> (1599), a treatise on determining longitude by measuring the variation of a compass needle. Also proposed improvements to the method of dead reckoning used by Dutch sailors.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Music Theory</h4>
+            <p>Proposed equal temperament for musical tuning &mdash; dividing the octave into 12 equal semitones using the twelfth root of 2. This anticipated the standard tuning system by over a century.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">07 &mdash; THE METHOD</span>
+    <h2>How Stevin Thought</h2>
+    <div class="separator"></div>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Observe Practice</h4>
+            <p>Merchants, sailors, engineers have problems</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-amber">Simplify</h4>
+            <p>Strip away unnecessary complexity</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-purple">Systematise</h4>
+            <p>Create a universal notation or method</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-rose">Publish in Dutch</h4>
+            <p>Make it accessible to practitioners</p>
+        </div>
+    </div>
+    <div class="two-col" style="margin-top:0.6em;">
+        <div>
+            <h3>The Practical Polymath</h3>
+            <p>Stevin's approach was radically utilitarian. He saw mathematics not as a philosophical pursuit but as a tool for solving real problems. His commercial background gave him a merchant's eye for efficiency.</p>
+            <p>His motto, <span class="accent">"Wonder en is gheen wonder"</span>, encapsulates his philosophy: natural phenomena may seem miraculous, but they follow rational, discoverable laws.</p>
+        </div>
+        <div>
+            <h3>Breadth Over Depth</h3>
+            <p>Unlike many mathematicians who pursued a single area deeply, Stevin contributed to an extraordinary range of fields: arithmetic, geometry, mechanics, hydrostatics, fortification, navigation, music theory, and bookkeeping.</p>
+            <p>His unifying theme was always <span class="accent-amber">practical simplification</span> &mdash; finding the most efficient way to do things that needed doing.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 11: Connections & Collaborations + SVG -->
+<section>
+    <span class="section-number">08 &mdash; CONNECTIONS</span>
+    <h2>Connections &amp; Collaborations</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+            <!-- Stevin center -->
+            <circle cx="350" cy="150" r="40" fill="rgba(91,140,212,0.15)" stroke="#5b8cd4" stroke-width="2"/>
+            <text x="350" y="146" text-anchor="middle" fill="#5b8cd4" font-family="Playfair Display" font-size="12" font-weight="700">Simon</text>
+            <text x="350" y="162" text-anchor="middle" fill="#5b8cd4" font-family="Playfair Display" font-size="12" font-weight="700">Stevin</text>
+            <!-- Prince Maurice -->
+            <circle cx="140" cy="70" r="32" fill="rgba(212,160,83,0.12)" stroke="#d4a053" stroke-width="1.5"/>
+            <text x="140" y="66" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="9" font-weight="700">Prince</text>
+            <text x="140" y="78" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="9" font-weight="700">Maurice</text>
+            <line x1="172" y1="85" x2="315" y2="135" stroke="#d4a053" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="230" y="100" fill="#6a6a7a" font-family="DM Sans" font-size="8">Patron, student,</text>
+            <text x="230" y="110" fill="#6a6a7a" font-family="DM Sans" font-size="8">military collaborator</text>
+            <!-- Napier -->
+            <circle cx="560" cy="60" r="32" fill="rgba(78,204,163,0.12)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="560" y="56" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="9" font-weight="700">John</text>
+            <text x="560" y="68" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="9" font-weight="700">Napier</text>
+            <line x1="385" y1="130" x2="530" y2="75" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="465" y="90" fill="#6a6a7a" font-family="DM Sans" font-size="8">Decimal notation</text>
+            <text x="465" y="100" fill="#6a6a7a" font-family="DM Sans" font-size="8">influence</text>
+            <!-- Archimedes -->
+            <circle cx="140" cy="230" r="32" fill="rgba(155,114,207,0.12)" stroke="#9b72cf" stroke-width="1.5"/>
+            <text x="140" y="228" text-anchor="middle" fill="#9b72cf" font-family="DM Sans" font-size="9" font-weight="700">Archimedes</text>
+            <line x1="172" y1="215" x2="315" y2="165" stroke="#9b72cf" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="225" y="198" fill="#6a6a7a" font-family="DM Sans" font-size="8">Hydrostatics</text>
+            <text x="225" y="208" fill="#6a6a7a" font-family="DM Sans" font-size="8">inspiration</text>
+            <!-- Galileo -->
+            <circle cx="560" cy="240" r="32" fill="rgba(207,114,114,0.12)" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="560" y="238" text-anchor="middle" fill="#cf7272" font-family="DM Sans" font-size="9" font-weight="700">Galileo</text>
+            <line x1="385" y1="170" x2="530" y2="225" stroke="#cf7272" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="465" y="205" fill="#6a6a7a" font-family="DM Sans" font-size="8">Parallel work on</text>
+            <text x="465" y="215" fill="#6a6a7a" font-family="DM Sans" font-size="8">statics &amp; inclined planes</text>
+            <!-- Metric System -->
+            <circle cx="350" cy="280" r="28" fill="rgba(78,204,163,0.08)" stroke="#6a6a7a" stroke-width="1"/>
+            <text x="350" y="276" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="8" font-weight="700">French Metric</text>
+            <text x="350" y="288" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="8" font-weight="700">System (1795)</text>
+            <line x1="350" y1="190" x2="350" y2="252" stroke="#6a6a7a" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="365" y="230" fill="#6a6a7a" font-family="DM Sans" font-size="8">Inspired decimal</text>
+            <text x="365" y="240" fill="#6a6a7a" font-family="DM Sans" font-size="8">measurement</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 12: Rivalry/Controversy -->
+<section>
+    <span class="section-number">09 &mdash; CONTROVERSY</span>
+    <h2>Struggles &amp; Obscurity</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Writing in Dutch: Principled but Costly</h3>
+            <ul>
+                <li>Stevin's insistence on writing in Dutch meant his work was <span class="accent-rose">largely unknown</span> outside the Netherlands</li>
+                <li>Latin was the international language of science &mdash; by rejecting it, Stevin limited his own influence</li>
+                <li>Many of his results were independently rediscovered by others who received the credit</li>
+                <li>His hydrostatics was largely unknown to Pascal, who independently proved similar results decades later</li>
+            </ul>
+            <h3 style="margin-top:0.4em;">The Decimal Adoption Struggle</h3>
+            <p>Despite Stevin's passionate advocacy, decimal fractions took over a century to become standard. England didn't decimalise its currency until <span class="accent">1971</span>.</p>
+        </div>
+        <div>
+            <h3>The Forgotten Polymath</h3>
+            <div class="quote-box">
+                <p>"Stevin is one of the most unjustly neglected figures in the history of science. His range was extraordinary, and his contributions to mathematics, physics, and engineering were profound."</p>
+                <span class="attribution">&mdash; E.J. Dijksterhuis, Simon Stevin: Science in the Netherlands around 1600</span>
+            </div>
+            <div class="card" style="margin-top:0.5em;">
+                <h4 class="accent-amber">Illegitimate Birth</h4>
+                <p>Stevin's status as a "natural son" (born out of wedlock) may have limited his social standing. Unlike Napier (a laird) or Galileo (from a patrician family), Stevin had no family name to open doors. His rise was entirely on merit.</p>
+            </div>
+            <div class="card" style="margin-top:0.3em;">
+                <h4 class="accent-purple">The "Wijsentijd" Myth</h4>
+                <p>Stevin believed in a lost "Age of Wisdom" when all knowledge had been known and was subsequently lost. This proto-primitivism seems odd alongside his forward-looking mathematics, but reflects the complex intellectual landscape of the late Renaissance.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Legacy in Modern Mathematics -->
+<section>
+    <span class="section-number">10 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Decimal System</h4>
+            <p>Every calculator, computer, and spreadsheet works with decimal fractions. Stevin's "trivial" invention underpins the entire modern numerical world.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Metric System</h4>
+            <p>Stevin's call for decimal measurement was realised in 1795 with the French metric system. Today, SI units are the global standard &mdash; fulfilling Stevin's vision.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Fluid Mechanics</h4>
+            <p>Stevin's law P = &rho;gh is still taught in every physics course. It's fundamental to hydraulic engineering, submarine design, and atmospheric science.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Equal Temperament</h4>
+            <p>Stevin's proposal for equal temperament tuning eventually became the standard for Western music. Every piano is tuned according to his mathematical division of the octave.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Symmetry Arguments</h4>
+            <p>The clootcrans proof introduced a style of reasoning &mdash; deriving physical laws from symmetry and impossibility &mdash; that became central to modern theoretical physics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Scientific Vernacular</h4>
+            <p>Stevin's insistence on native-language science influenced the broader movement away from Latin, making science accessible beyond the university-educated elite.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Applications in Science & Engineering -->
+<section>
+    <span class="section-number">11 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Hydraulic Engineering</h3>
+            <ul>
+                <li>Stevin's hydrostatic principles are fundamental to <span class="accent">dam design</span> in the Netherlands</li>
+                <li>The Dutch water management system &mdash; polders, dikes, and sluices &mdash; relies on his pressure calculations</li>
+                <li>Modern hydraulic presses, braking systems, and water towers all apply Stevin's law</li>
+            </ul>
+            <h3 style="margin-top:0.4em;">Finance &amp; Commerce</h3>
+            <ul>
+                <li>Decimal currency (dollars and cents, euros and centimes) follows Stevin's proposal exactly</li>
+                <li>Double-entry bookkeeping with decimal notation became standard practice</li>
+                <li>Stock markets quote prices in decimals (NYSE switched from fractions in 2001)</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Military &amp; Civil Engineering</h3>
+            <ul>
+                <li>Stevin's fortification designs influenced military architecture across Europe</li>
+                <li>The inclined plane analysis applies to road design, ramp construction, and structural engineering</li>
+                <li>His land-sailing vehicles anticipated modern wind-powered transportation</li>
+            </ul>
+            <h3 style="margin-top:0.4em;">Music Technology</h3>
+            <ul>
+                <li>Equal temperament tuning (12th root of 2) is used in electronic instruments, digital audio, and synthesisers</li>
+                <li>MIDI standard divides the octave into 12 equal semitones &mdash; exactly Stevin's proposal</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15: Timeline SVG -->
+<section>
+    <span class="section-number">12 &mdash; TIMELINE</span>
+    <h2>Life &amp; Works</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+            <line x1="60" y1="170" x2="760" y2="170" stroke="#2a2a3a" stroke-width="2"/>
+            <!-- 1548 -->
+            <circle cx="80" cy="170" r="5" fill="#5b8cd4"/>
+            <text x="80" y="195" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="10">1548</text>
+            <text x="80" y="155" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="9">Born in Bruges</text>
+            <!-- 1571 -->
+            <circle cx="180" cy="170" r="4" fill="#d4a053"/>
+            <text x="180" y="195" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="10">1571</text>
+            <text x="180" y="215" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Bookkeeper</text>
+            <text x="180" y="225" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">in Antwerp</text>
+            <!-- 1583 -->
+            <circle cx="290" cy="170" r="4" fill="#9b72cf"/>
+            <text x="290" y="195" text-anchor="middle" fill="#9b72cf" font-family="JetBrains Mono" font-size="10">1583</text>
+            <text x="290" y="155" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Enters Leiden</text>
+            <text x="290" y="145" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">University</text>
+            <!-- 1585 -->
+            <circle cx="370" cy="170" r="6" fill="#5b8cd4"/>
+            <text x="370" y="195" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="10" font-weight="700">1585</text>
+            <text x="370" y="215" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="9" font-weight="700">De Thiende</text>
+            <text x="370" y="227" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="8">published</text>
+            <!-- 1586 -->
+            <circle cx="430" cy="170" r="5" fill="#4ecca3"/>
+            <text x="430" y="195" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="10">1586</text>
+            <text x="430" y="155" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="9">Weeghconst</text>
+            <text x="430" y="145" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">(Statics)</text>
+            <!-- 1600 -->
+            <circle cx="550" cy="170" r="4" fill="#cf7272"/>
+            <text x="550" y="195" text-anchor="middle" fill="#cf7272" font-family="JetBrains Mono" font-size="10">~1600</text>
+            <text x="550" y="215" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Quartermaster to</text>
+            <text x="550" y="225" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Prince Maurice</text>
+            <!-- 1608 -->
+            <circle cx="640" cy="170" r="4" fill="#d4a053"/>
+            <text x="640" y="155" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Mathematical</text>
+            <text x="640" y="145" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">curriculum for</text>
+            <text x="640" y="135" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Leiden</text>
+            <text x="640" y="195" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="10">1608</text>
+            <!-- 1620 -->
+            <circle cx="740" cy="170" r="5" fill="#cf7272"/>
+            <text x="740" y="195" text-anchor="middle" fill="#cf7272" font-family="JetBrains Mono" font-size="10">1620</text>
+            <text x="740" y="155" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="9">Death</text>
+            <!-- Era labels -->
+            <rect x="80" y="260" width="200" height="25" rx="4" fill="rgba(91,140,212,0.08)" stroke="#5b8cd4" stroke-width="0.5"/>
+            <text x="180" y="277" text-anchor="middle" fill="#5b8cd4" font-family="DM Sans" font-size="9">Commerce &amp; Travel</text>
+            <rect x="290" y="260" width="200" height="25" rx="4" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="0.5"/>
+            <text x="390" y="277" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="9">Major Publications</text>
+            <rect x="500" y="260" width="250" height="25" rx="4" fill="rgba(212,160,83,0.08)" stroke="#d4a053" stroke-width="0.5"/>
+            <text x="625" y="277" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="9">Service to Prince Maurice</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">13 &mdash; READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Simon Stevin: Science in the Netherlands around 1600</h4>
+            <p><strong>E.J. Dijksterhuis</strong> (1970)<br>The definitive scholarly study of Stevin's life and work. Covers all his contributions with mathematical detail and historical context.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">A History of Mathematics</h4>
+            <p><strong>Victor Katz</strong> (3rd ed., 2009)<br>Contains excellent coverage of Stevin's decimal fractions within the broader context of Renaissance mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">The Principal Works of Simon Stevin</h4>
+            <p><strong>Eds. Crone, Dijksterhuis, et al.</strong> (5 vols., 1955&ndash;1966)<br>Complete scholarly edition of Stevin's works in Dutch with English translation and commentary. The primary source.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">The Nothing That Is: A Natural History of Zero</h4>
+            <p><strong>Robert Kaplan</strong> (1999)<br>Places Stevin's decimal notation in the broader history of numerical representation, from Babylon to the present.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="margin-top:2em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="60" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="100" cy="100" r="40" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.4"/>
+            <circle cx="100" cy="100" r="6" fill="#5b8cd4" opacity="0.6"/>
+            <text x="100" y="80" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="14" opacity="0.5">0.1</text>
+            <text x="130" y="105" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="11" opacity="0.4">0.01</text>
+            <text x="100" y="130" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="9" opacity="0.3">0.001</text>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%;margin-top:1em;">
+        <p>"Wonder en is gheen wonder."</p>
+        <p style="font-style:normal;font-size:0.38em !important;color:var(--text-secondary);margin-top:0.4em;">(What appears a wonder is not a wonder.)</p>
+        <span class="attribution">&mdash; Simon Stevin's personal motto and emblem</span>
+    </div>
+    <div class="separator" style="margin-top:1em;"></div>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.48em;margin-top:0.5em;">Simon Stevin (1548&ndash;1620) &mdash; The man who taught Europe to count in tenths.</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

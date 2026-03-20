@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Napier — Inventor of Logarithms</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #4ecca3;
+    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
+    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="logGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#4ecca3;stop-opacity:0.8"/>
+                    <stop offset="100%" style="stop-color:#4ecca3;stop-opacity:0.2"/>
+                </linearGradient>
+            </defs>
+            <!-- Logarithmic spiral -->
+            <path d="M100,100 Q105,80 120,75 Q140,70 145,90 Q150,115 130,125 Q105,140 95,120 Q80,95 95,80 Q115,60 135,65 Q160,70 160,100 Q160,135 130,145 Q95,155 80,130 Q65,100 80,75 Q100,45 130,50 Q170,55 175,100 Q175,150 130,165" fill="none" stroke="url(#logGrad)" stroke-width="2"/>
+            <!-- Radial marks -->
+            <circle cx="100" cy="100" r="15" fill="none" stroke="#4ecca3" stroke-width="0.5" opacity="0.4"/>
+            <circle cx="100" cy="100" r="35" fill="none" stroke="#4ecca3" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="100" cy="100" r="60" fill="none" stroke="#4ecca3" stroke-width="0.5" opacity="0.2"/>
+            <circle cx="100" cy="100" r="85" fill="none" stroke="#4ecca3" stroke-width="0.5" opacity="0.15"/>
+            <!-- Tick marks on spiral -->
+            <circle cx="120" cy="75" r="2.5" fill="#4ecca3" opacity="0.7"/>
+            <circle cx="145" cy="90" r="2.5" fill="#4ecca3" opacity="0.6"/>
+            <circle cx="130" cy="125" r="2.5" fill="#4ecca3" opacity="0.5"/>
+            <circle cx="95" cy="120" r="2.5" fill="#4ecca3" opacity="0.5"/>
+            <circle cx="80" cy="75" r="2.5" fill="#4ecca3" opacity="0.4"/>
+        </svg>
+    </div>
+    <h1>John Napier</h1>
+    <p class="subtitle">1550 &ndash; 1617 &nbsp;|&nbsp; Inventor of Logarithms</p>
+    <div class="separator"></div>
+    <p style="max-width:60%;margin:0.5em auto;text-align:center;">The Scottish baron who transformed computation and gave astronomers the gift of simplified calculation.</p>
+    <div style="margin-top:0.8em;">
+        <span class="tag green">Logarithms</span>
+        <span class="tag amber">Napier's Bones</span>
+        <span class="tag">Decimal Point</span>
+        <span class="tag rose">Astronomy</span>
+    </div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01 &mdash; ORIGINS</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Birth &amp; Family</h3>
+            <ul>
+                <li>Born in 1550 at <span class="accent">Merchiston Castle</span>, Edinburgh, Scotland</li>
+                <li>Son of Sir Archibald Napier, 7th Laird of Merchiston, and Janet Bothwell</li>
+                <li>Father was just 16 at John's birth &mdash; a landed but not wealthy family</li>
+                <li>Deeply Protestant family during Scotland's turbulent Reformation era</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Education</h3>
+            <ul>
+                <li>Entered the University of <span class="accent">St Andrews</span> in 1563, at age 13</li>
+                <li>Left without a degree &mdash; common for sons of nobility</li>
+                <li>Likely studied abroad in continental Europe (Paris, Netherlands, or Italy)</li>
+                <li>Returned to Scotland by 1571, already fascinated by mathematics and theology</li>
+            </ul>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"Seeing there is nothing that is so troublesome to mathematical practice, nor that doth more molest and hinder calculators, than the multiplications, divisions, square and cubical extractions of great numbers..."</p>
+        <span class="attribution">&mdash; John Napier, Mirifici Logarithmorum Canonis Descriptio (1614)</span>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 &mdash; CAREER</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">The Theologian</h4>
+            <p>Published <em>A Plaine Discovery of the Whole Revelation of Saint John</em> (1593) &mdash; his first published work, a commentary on the Book of Revelation that he considered his most important achievement.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent">The Inventor</h4>
+            <p>Designed military inventions including a prototype tank, burning mirrors, and an artillery piece. None were built, but they reveal his engineering mind.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent">The Agricultural Innovator</h4>
+            <p>Experimented extensively with fertilisers and soil improvement at Merchiston. Devised new methods for salting and manuring land &mdash; a practical polymath.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent">The Mathematical Revolutionary</h4>
+            <p>Spent <strong>20 years</strong> developing logarithms, publishing <em>Mirifici Logarithmorum Canonis Descriptio</em> in 1614, just three years before his death.</p>
+        </div>
+    </div>
+    <p style="text-align:center;margin-top:0.5em;"><span class="accent-amber">Key insight:</span> Napier's logarithms were motivated entirely by the desire to reduce the computational burden on astronomers and navigators.</p>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03 &mdash; CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>The State of Calculation c. 1600</h3>
+            <ul>
+                <li>Astronomical tables (Copernicus, Tycho Brahe) required enormous multiplications of sines and cosines</li>
+                <li>Errors in planetary tables cascaded &mdash; navigation depended on accuracy</li>
+                <li>Prosthaphaeresis: converting multiplication to addition via trig identities was the best available shortcut</li>
+                <li>No mechanical calculators yet &mdash; all computation was by hand</li>
+            </ul>
+            <h3 style="margin-top:0.5em;">Contemporary Figures</h3>
+            <ul>
+                <li><span class="accent-amber">Tycho Brahe</span> (1546&ndash;1601) &mdash; amassing observational data</li>
+                <li><span class="accent-blue">Johannes Kepler</span> (1571&ndash;1630) &mdash; eagerly adopted logarithms</li>
+                <li><span class="accent-purple">Henry Briggs</span> (1561&ndash;1630) &mdash; collaborated with Napier on common logarithms</li>
+            </ul>
+        </div>
+        <div>
+            <h3>The Problem</h3>
+            <div class="card" style="margin-top:0.3em;">
+                <h4 class="accent-rose">A Typical Astronomical Calculation</h4>
+                <p>To solve a spherical triangle, an astronomer might need to compute:<br><br>
+                <code>sin(a) &times; sin(B) / sin(A)</code><br><br>
+                Each sine looked up in tables to 7 digits, then multiplied by hand &mdash; a single problem could take hours. Multiply that by thousands of observations, and the need for Napier's invention becomes clear.</p>
+            </div>
+            <div class="card" style="margin-top:0.3em;">
+                <h4 class="accent">Napier's Promise</h4>
+                <p>"By use of this book, tedious multiplication and division can be replaced by simple addition and subtraction."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Core Contribution #1 — Logarithms + SVG -->
+<section>
+    <span class="section-number">04 &mdash; CONTRIBUTION I</span>
+    <h2>The Invention of Logarithms</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-right">
+        <div>
+            <p>Napier's key insight: there is a correspondence between an <span class="accent">arithmetic</span> progression and a <span class="accent-amber">geometric</span> progression.</p>
+            <ul>
+                <li>If <code>log(a) + log(b) = log(a &times; b)</code>, then multiplication reduces to addition</li>
+                <li>Napier defined his logarithm kinematically: two points moving along lines, one with constant velocity, the other with velocity proportional to remaining distance</li>
+                <li>Published tables of logarithms of sines for every minute of arc</li>
+            </ul>
+            <p><span class="accent-rose">Impact:</span> Kepler said Napier's logarithms "doubled the life of astronomers" by halving their labour.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 500 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+                    <text x="250" y="22" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="12">Logarithmic Scale: Multiplication becomes Addition</text>
+                    <!-- Geometric scale (top) -->
+                    <text x="30" y="55" fill="#d4a053" font-family="JetBrains Mono" font-size="10">GEOMETRIC</text>
+                    <line x1="100" y1="60" x2="480" y2="60" stroke="#2a2a3a" stroke-width="1"/>
+                    <line x1="100" y1="55" x2="100" y2="65" stroke="#d4a053" stroke-width="2"/>
+                    <text x="100" y="80" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="10">1</text>
+                    <line x1="195" y1="55" x2="195" y2="65" stroke="#d4a053" stroke-width="2"/>
+                    <text x="195" y="80" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="10">2</text>
+                    <line x1="290" y1="55" x2="290" y2="65" stroke="#d4a053" stroke-width="2"/>
+                    <text x="290" y="80" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="10">4</text>
+                    <line x1="385" y1="55" x2="385" y2="65" stroke="#d4a053" stroke-width="2"/>
+                    <text x="385" y="80" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="10">8</text>
+                    <line x1="480" y1="55" x2="480" y2="65" stroke="#d4a053" stroke-width="2"/>
+                    <text x="480" y="80" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="10">16</text>
+                    <!-- Arrows showing x2 -->
+                    <path d="M115,50 Q147,35 180,50" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+                    <text x="148" y="40" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="8">&times;2</text>
+                    <path d="M210,50 Q242,35 275,50" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+                    <text x="243" y="40" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="8">&times;2</text>
+                    <!-- Arithmetic scale (bottom) -->
+                    <text x="30" y="120" fill="#4ecca3" font-family="JetBrains Mono" font-size="10">ARITHMETIC</text>
+                    <line x1="100" y1="125" x2="480" y2="125" stroke="#2a2a3a" stroke-width="1"/>
+                    <line x1="100" y1="120" x2="100" y2="130" stroke="#4ecca3" stroke-width="2"/>
+                    <text x="100" y="145" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="10">0</text>
+                    <line x1="195" y1="120" x2="195" y2="130" stroke="#4ecca3" stroke-width="2"/>
+                    <text x="195" y="145" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="10">1</text>
+                    <line x1="290" y1="120" x2="290" y2="130" stroke="#4ecca3" stroke-width="2"/>
+                    <text x="290" y="145" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="10">2</text>
+                    <line x1="385" y1="120" x2="385" y2="130" stroke="#4ecca3" stroke-width="2"/>
+                    <text x="385" y="145" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="10">3</text>
+                    <line x1="480" y1="120" x2="480" y2="130" stroke="#4ecca3" stroke-width="2"/>
+                    <text x="480" y="145" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="10">4</text>
+                    <!-- Arrows showing +1 -->
+                    <path d="M115,115 Q147,100 180,115" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+                    <text x="148" y="105" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="8">+1</text>
+                    <path d="M210,115 Q242,100 275,115" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+                    <text x="243" y="105" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="8">+1</text>
+                    <!-- Mapping lines -->
+                    <line x1="100" y1="68" x2="100" y2="118" stroke="#9a9a9a" stroke-width="0.5" stroke-dasharray="3,3"/>
+                    <line x1="195" y1="68" x2="195" y2="118" stroke="#9a9a9a" stroke-width="0.5" stroke-dasharray="3,3"/>
+                    <line x1="290" y1="68" x2="290" y2="118" stroke="#9a9a9a" stroke-width="0.5" stroke-dasharray="3,3"/>
+                    <line x1="385" y1="68" x2="385" y2="118" stroke="#9a9a9a" stroke-width="0.5" stroke-dasharray="3,3"/>
+                    <line x1="480" y1="68" x2="480" y2="118" stroke="#9a9a9a" stroke-width="0.5" stroke-dasharray="3,3"/>
+                    <!-- Example box -->
+                    <rect x="110" y="170" width="370" height="80" rx="6" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+                    <text x="295" y="192" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="11">Example: 4 &times; 8 = ?</text>
+                    <text x="295" y="212" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="10">log(4) + log(8) = 2 + 3 = 5</text>
+                    <text x="295" y="232" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="10">antilog(5) = 2^5 = 32   &#x2713;</text>
+                    <!-- Logarithmic curve -->
+                    <text x="130" y="280" fill="#6a6a7a" font-family="DM Sans" font-size="10">y = log(x)</text>
+                    <line x1="130" y1="330" x2="470" y2="330" stroke="#2a2a3a" stroke-width="1"/>
+                    <line x1="130" y1="290" x2="130" y2="330" stroke="#2a2a3a" stroke-width="1"/>
+                    <path d="M130,330 Q180,305 230,295 Q300,282 370,275 Q430,270 470,268" fill="none" stroke="#4ecca3" stroke-width="2"/>
+                    <circle cx="130" cy="330" r="3" fill="#4ecca3"/>
+                    <circle cx="230" cy="295" r="3" fill="#4ecca3"/>
+                    <circle cx="370" cy="275" r="3" fill="#4ecca3"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: Logarithms Deeper Dive -->
+<section>
+    <span class="section-number">04b &mdash; DEEPER DIVE</span>
+    <h2>Napierian Logarithms in Detail</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>The Kinematic Definition</h3>
+            <p>Napier conceived of two particles in motion:</p>
+            <ul>
+                <li><span class="accent">Particle A</span> moves along a line from 0 to infinity at constant velocity</li>
+                <li><span class="accent-amber">Particle B</span> moves from a fixed distance toward a point, with velocity proportional to the remaining distance</li>
+                <li>When B has covered a fraction of the distance, A's position gives the "Napierian logarithm" of B's remaining distance</li>
+            </ul>
+            <p>This is essentially the relationship <code>NapLog(x) = 10<sup>7</sup> &middot; ln(10<sup>7</sup>/x)</code></p>
+            <p><span class="accent-rose">Note:</span> Napierian logarithms are <strong>not</strong> natural logarithms, though they are closely related. The base of natural logarithms (e) was not yet known.</p>
+        </div>
+        <div>
+            <h3>From Napier to Briggs</h3>
+            <ul>
+                <li>Henry Briggs visited Napier in Edinburgh in 1615</li>
+                <li>Together they agreed to redesign: <code>log(1) = 0</code> and <code>log(10) = 1</code></li>
+                <li>Briggs published <em>Arithmetica Logarithmica</em> (1624) with common (base-10) logarithms</li>
+                <li>These "Briggsian logarithms" became the standard for 350 years</li>
+            </ul>
+            <h3 style="margin-top:0.5em;">The 20-Year Computation</h3>
+            <p>Napier computed his tables by hand, starting from the insight that subtracting a tiny fraction repeatedly generates a geometric sequence. He built tables of <code>10<sup>7</sup>(1 - 10<sup>-7</sup>)<sup>n</sup></code> for millions of values.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Core Contribution #2 — Napier's Bones + SVG -->
+<section>
+    <span class="section-number">05 &mdash; CONTRIBUTION II</span>
+    <h2>Napier's Bones</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <p>Published in <em>Rabdologiae</em> (1617), Napier's Bones were a set of numbered rods that mechanised multiplication.</p>
+            <ul>
+                <li>Each "bone" is a strip with a column of the multiplication table for one digit</li>
+                <li>To multiply, place the rods side by side and read the diagonals</li>
+                <li>Reduces multi-digit multiplication to simple single-digit additions</li>
+                <li>Forerunner of the slide rule and mechanical calculator</li>
+            </ul>
+            <p><span class="accent-purple">Also in <em>Rabdologiae</em>:</span> the "promptuary" &mdash; a more advanced device using engraved strips for even faster multiplication, capable of multiplying numbers with many digits.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 340 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+                    <text x="170" y="18" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="11">Napier's Bones: Computing 4 &times; 327</text>
+                    <!-- Index column -->
+                    <rect x="20" y="30" width="40" height="35" rx="3" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+                    <text x="40" y="52" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="12">idx</text>
+                    <!-- Bone headers: 3, 2, 7 -->
+                    <rect x="65" y="30" width="55" height="35" rx="3" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+                    <text x="92" y="52" text-anchor="middle" fill="#d4a053" font-family="Playfair Display" font-size="16" font-weight="700">3</text>
+                    <rect x="125" y="30" width="55" height="35" rx="3" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+                    <text x="152" y="52" text-anchor="middle" fill="#d4a053" font-family="Playfair Display" font-size="16" font-weight="700">2</text>
+                    <rect x="185" y="30" width="55" height="35" rx="3" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+                    <text x="212" y="52" text-anchor="middle" fill="#d4a053" font-family="Playfair Display" font-size="16" font-weight="700">7</text>
+                    <!-- Row 4 (highlighted) -->
+                    <rect x="20" y="70" width="40" height="40" rx="3" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1.5"/>
+                    <text x="40" y="95" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="14" font-weight="700">4</text>
+                    <!-- Bone cells with diagonal -->
+                    <!-- 3x4=12 -->
+                    <rect x="65" y="70" width="55" height="40" rx="3" fill="rgba(78,204,163,0.08)" stroke="#2a2a3a" stroke-width="1"/>
+                    <line x1="65" y1="70" x2="120" y2="110" stroke="#2a2a3a" stroke-width="0.5"/>
+                    <text x="80" y="88" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="11">1</text>
+                    <text x="107" y="105" text-anchor="middle" fill="#e8e6e3" font-family="JetBrains Mono" font-size="11">2</text>
+                    <!-- 2x4=08 -->
+                    <rect x="125" y="70" width="55" height="40" rx="3" fill="rgba(78,204,163,0.08)" stroke="#2a2a3a" stroke-width="1"/>
+                    <line x1="125" y1="70" x2="180" y2="110" stroke="#2a2a3a" stroke-width="0.5"/>
+                    <text x="140" y="88" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="11">0</text>
+                    <text x="167" y="105" text-anchor="middle" fill="#e8e6e3" font-family="JetBrains Mono" font-size="11">8</text>
+                    <!-- 7x4=28 -->
+                    <rect x="185" y="70" width="55" height="40" rx="3" fill="rgba(78,204,163,0.08)" stroke="#2a2a3a" stroke-width="1"/>
+                    <line x1="185" y1="70" x2="240" y2="110" stroke="#2a2a3a" stroke-width="0.5"/>
+                    <text x="200" y="88" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono" font-size="11">2</text>
+                    <text x="227" y="105" text-anchor="middle" fill="#e8e6e3" font-family="JetBrains Mono" font-size="11">8</text>
+                    <!-- Diagonal reading arrows -->
+                    <text x="170" y="140" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="10">Read diagonals right to left:</text>
+                    <!-- Result illustration -->
+                    <rect x="40" y="155" width="260" height="55" rx="6" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+                    <text x="55" y="175" fill="#9a9a9a" font-family="JetBrains Mono" font-size="9">Diagonal 1:</text>
+                    <text x="175" y="175" fill="#e8e6e3" font-family="JetBrains Mono" font-size="9">8 = 8</text>
+                    <text x="55" y="190" fill="#9a9a9a" font-family="JetBrains Mono" font-size="9">Diagonal 2:</text>
+                    <text x="175" y="190" fill="#e8e6e3" font-family="JetBrains Mono" font-size="9">2+8+0 = 10 (write 0, carry 1)</text>
+                    <text x="55" y="205" fill="#9a9a9a" font-family="JetBrains Mono" font-size="9">Diagonal 3:</text>
+                    <text x="175" y="205" fill="#e8e6e3" font-family="JetBrains Mono" font-size="9">1+2+1 = 3 (carry: +1 = 3)</text>
+                    <!-- Final answer -->
+                    <rect x="80" y="225" width="180" height="35" rx="6" fill="rgba(78,204,163,0.12)" stroke="#4ecca3" stroke-width="1.5"/>
+                    <text x="170" y="247" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="14" font-weight="700">4 &times; 327 = 1308</text>
+                    <!-- Additional note -->
+                    <text x="170" y="285" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="9">The bones could be made of ivory, bone, wood, or metal.</text>
+                    <text x="170" y="300" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="9">Sets were widely manufactured across Europe after 1617.</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: Napier's Bones Deeper Dive -->
+<section>
+    <span class="section-number">05b &mdash; DEEPER DIVE</span>
+    <h2>Rabdologiae &amp; the Promptuary</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Napier's Bones</h4>
+            <p>A set of 10 rods (one for each digit 0&ndash;9), each divided into 9 cells. Each cell contains the product of the rod's digit and the cell's row number, split by a diagonal. For multi-digit multiplication, the rods are placed side by side and the diagonals are summed.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">The Promptuary</h4>
+            <p>A more advanced device described in the same book. Uses a grid of numbered strips (horizontal and vertical) with windows cut into them. Could multiply numbers with up to 10 digits almost instantaneously. Far more complex to build, but also far faster.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Location Arithmetic</h4>
+            <p>Also in <em>Rabdologiae</em>: a method of performing arithmetic using a checkerboard and counters, based on <strong>binary representation</strong>. Napier essentially described binary arithmetic 150 years before Leibniz.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Legacy of the Bones</h4>
+            <p>Napier's Bones inspired the development of the slide rule (by William Oughtred, 1622) and mechanical calculators (Blaise Pascal's Pascaline, 1642). The principle of reducing multiplication to addition became foundational to computation.</p>
+        </div>
+    </div>
+    <p style="text-align:center;margin-top:0.5em;font-size:0.52em;color:var(--text-muted);"><em>Rabdologiae</em> was published in 1617, the year of Napier's death &mdash; his final gift to computation.</p>
+</section>
+
+<!-- Slide 9: Core Contribution #3 — Decimal Point -->
+<section>
+    <span class="section-number">06 &mdash; CONTRIBUTION III</span>
+    <h2>Decimal Point Notation</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Standardising Decimal Fractions</h3>
+            <p>While Simon Stevin introduced decimal fractions in 1585, his notation was cumbersome. Napier popularised the use of a <span class="accent">single point</span> (or comma) to separate the integer and fractional parts.</p>
+            <ul>
+                <li>In <em>Constructio</em> (published posthumously, 1619), Napier consistently used a decimal point in his logarithmic tables</li>
+                <li>This simple notational choice spread rapidly across Europe</li>
+                <li>Before Napier: <code>25(0)3(1)7(2)</code> (Stevin's notation for 25.37)</li>
+                <li>After Napier: <code>25.37</code></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Impact on Mathematics</h3>
+            <ul>
+                <li>Made decimal calculations accessible to non-specialists</li>
+                <li>Facilitated the rise of practical mathematics in navigation, surveying, and commerce</li>
+                <li>Combined with logarithmic tables, created a complete system for rapid calculation</li>
+            </ul>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-green">The Notational Revolution</h4>
+                <p>The decimal point seems trivial now, but notation determines thought. By making fractions easy to write, Napier made them easy to use &mdash; a deceptively profound contribution.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: The Method -->
+<section>
+    <span class="section-number">07 &mdash; THE METHOD</span>
+    <h2>How Napier Thought</h2>
+    <div class="separator"></div>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Identify Pain</h4>
+            <p>Astronomical calculation was unbearably slow</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-amber">Abstract</h4>
+            <p>Recognise the arithmetic-geometric correspondence</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-purple">Compute</h4>
+            <p>20 years of patient tabulation</p>
+        </div>
+        <span class="process-arrow">&rarr;</span>
+        <div class="process-step">
+            <h4 class="accent-rose">Publish</h4>
+            <p>Tables usable by any practitioner</p>
+        </div>
+    </div>
+    <div class="two-col" style="margin-top:0.6em;">
+        <div>
+            <h3>Practical Motivation</h3>
+            <p>Unlike many mathematicians, Napier was driven by <em>practical need</em>, not abstract curiosity. Every innovation &mdash; logarithms, bones, decimal point &mdash; aimed to make calculation faster and less error-prone.</p>
+        </div>
+        <div>
+            <h3>The Gentleman Scholar</h3>
+            <p>As a laird (landowner), Napier had no academic position. He worked in isolation at Merchiston Castle, corresponding with mathematicians by letter. His theological work consumed as much of his energy as mathematics &mdash; he considered the <em>Plaine Discovery</em> his masterpiece.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 11: Connections & Collaborations + SVG -->
+<section>
+    <span class="section-number">08 &mdash; CONNECTIONS</span>
+    <h2>Connections &amp; Collaborations</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+            <!-- Napier center -->
+            <circle cx="350" cy="160" r="40" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="2"/>
+            <text x="350" y="156" text-anchor="middle" fill="#4ecca3" font-family="Playfair Display" font-size="12" font-weight="700">John</text>
+            <text x="350" y="172" text-anchor="middle" fill="#4ecca3" font-family="Playfair Display" font-size="12" font-weight="700">Napier</text>
+            <!-- Briggs -->
+            <circle cx="150" cy="80" r="32" fill="rgba(155,114,207,0.12)" stroke="#9b72cf" stroke-width="1.5"/>
+            <text x="150" y="76" text-anchor="middle" fill="#9b72cf" font-family="DM Sans" font-size="10" font-weight="700">Henry</text>
+            <text x="150" y="90" text-anchor="middle" fill="#9b72cf" font-family="DM Sans" font-size="10" font-weight="700">Briggs</text>
+            <line x1="182" y1="95" x2="315" y2="145" stroke="#9b72cf" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="240" y="108" fill="#6a6a7a" font-family="DM Sans" font-size="8">Collaborated on</text>
+            <text x="240" y="118" fill="#6a6a7a" font-family="DM Sans" font-size="8">common logarithms</text>
+            <!-- Kepler -->
+            <circle cx="560" cy="70" r="32" fill="rgba(212,160,83,0.12)" stroke="#d4a053" stroke-width="1.5"/>
+            <text x="560" y="66" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="10" font-weight="700">Johannes</text>
+            <text x="560" y="80" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="10" font-weight="700">Kepler</text>
+            <line x1="385" y1="140" x2="530" y2="85" stroke="#d4a053" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="470" y="100" fill="#6a6a7a" font-family="DM Sans" font-size="8">Used logarithms for</text>
+            <text x="470" y="110" fill="#6a6a7a" font-family="DM Sans" font-size="8">planetary orbits</text>
+            <!-- Stevin -->
+            <circle cx="140" cy="240" r="32" fill="rgba(91,140,212,0.12)" stroke="#5b8cd4" stroke-width="1.5"/>
+            <text x="140" y="236" text-anchor="middle" fill="#5b8cd4" font-family="DM Sans" font-size="10" font-weight="700">Simon</text>
+            <text x="140" y="250" text-anchor="middle" fill="#5b8cd4" font-family="DM Sans" font-size="10" font-weight="700">Stevin</text>
+            <line x1="172" y1="225" x2="320" y2="180" stroke="#5b8cd4" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="230" y="210" fill="#6a6a7a" font-family="DM Sans" font-size="8">Decimal fractions</text>
+            <text x="230" y="220" fill="#6a6a7a" font-family="DM Sans" font-size="8">influence</text>
+            <!-- Oughtred -->
+            <circle cx="560" cy="250" r="32" fill="rgba(207,114,114,0.12)" stroke="#cf7272" stroke-width="1.5"/>
+            <text x="560" y="246" text-anchor="middle" fill="#cf7272" font-family="DM Sans" font-size="10" font-weight="700">William</text>
+            <text x="560" y="260" text-anchor="middle" fill="#cf7272" font-family="DM Sans" font-size="10" font-weight="700">Oughtred</text>
+            <line x1="385" y1="180" x2="530" y2="235" stroke="#cf7272" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="465" y="215" fill="#6a6a7a" font-family="DM Sans" font-size="8">Invented slide rule</text>
+            <text x="465" y="225" fill="#6a6a7a" font-family="DM Sans" font-size="8">from Napier's logs</text>
+            <!-- Tycho Brahe -->
+            <circle cx="350" cy="290" r="28" fill="rgba(155,114,207,0.08)" stroke="#6a6a7a" stroke-width="1"/>
+            <text x="350" y="286" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="9" font-weight="700">Tycho</text>
+            <text x="350" y="298" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="9" font-weight="700">Brahe</text>
+            <line x1="350" y1="200" x2="350" y2="262" stroke="#6a6a7a" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="365" y="240" fill="#6a6a7a" font-family="DM Sans" font-size="8">Motivated by</text>
+            <text x="365" y="250" fill="#6a6a7a" font-family="DM Sans" font-size="8">astronomical data</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 12: Rivalry/Controversy -->
+<section>
+    <span class="section-number">09 &mdash; CONTROVERSY</span>
+    <h2>The Wizard of Merchiston</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Rumours of Sorcery</h3>
+            <ul>
+                <li>Napier's neighbours believed he practised <span class="accent-rose">black magic</span></li>
+                <li>He reportedly used a jet-black rooster to detect which servants were stealing from him</li>
+                <li>His mechanical inventions and mathematical skill seemed supernatural to contemporaries</li>
+                <li>His theological obsession with apocalyptic prophecy added to his mystique</li>
+            </ul>
+            <h3 style="margin-top:0.4em;">The Priority Question</h3>
+            <p>Jobst Burgi, a Swiss clockmaker, independently developed a system of logarithms around the same time. His <em>Progress Tabulen</em> was computed by 1588 but not published until 1620. Napier published first (1614) and receives the credit.</p>
+        </div>
+        <div>
+            <h3>Napier vs. Briggs?</h3>
+            <p>There was no rivalry &mdash; the collaboration was remarkably amicable. The famous story:</p>
+            <div class="quote-box">
+                <p>"Almost one quarter of an hour was spent, each beholding the other with admiration, before one word was spoken."</p>
+                <span class="attribution">&mdash; Account of Briggs' first meeting with Napier, 1615</span>
+            </div>
+            <p>They agreed together that logarithms would be more useful with <code>log(1) = 0</code> and <code>log(10) = 1</code>. Napier, already ill, left the computation to Briggs.</p>
+            <div class="card" style="margin-top:0.4em;">
+                <h4 class="accent-amber">The Real Controversy</h4>
+                <p>Napier's own family considered his mathematical work a waste of time. His theological writings were what mattered to his contemporaries. History reversed the judgement completely.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Legacy in Modern Mathematics -->
+<section>
+    <span class="section-number">10 &mdash; LEGACY</span>
+    <h2>Legacy in Modern Mathematics</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Logarithmic Scales</h4>
+            <p>The Richter scale, decibel scale, pH scale, and stellar magnitude all use logarithmic measurement &mdash; direct descendants of Napier's insight.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Information Theory</h4>
+            <p>Shannon's entropy formula <code>H = -&Sigma; p log p</code> is built on logarithms. Every bit of digital information is measured in Napier's creation.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Computational Complexity</h4>
+            <p>O(log n) and O(n log n) are fundamental complexity classes. Binary search, merge sort, and FFT all have logarithmic structure.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Calculus</h4>
+            <p>The natural logarithm is the integral of 1/x &mdash; it appears everywhere in calculus, from differential equations to series expansions.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">The Slide Rule Era</h4>
+            <p>For 350 years (1622&ndash;1972), engineers and scientists used slide rules &mdash; physical logarithmic scales. Every bridge, building, and spacecraft before 1970 was designed with Napier's tool.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">The Natural Logarithm</h4>
+            <p>The number <em>e</em> = 2.71828... emerged from Napier's work. It was later identified as the base of "natural" logarithms and became one of the most important constants in mathematics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Applications in Science & Engineering -->
+<section>
+    <span class="section-number">11 &mdash; APPLICATIONS</span>
+    <h2>Applications in Science &amp; Engineering</h2>
+    <div class="separator"></div>
+    <div class="two-col">
+        <div>
+            <h3>Navigation &amp; Astronomy</h3>
+            <ul>
+                <li>Logarithmic tables were standard equipment on every ship from the 1620s onward</li>
+                <li>Kepler used them to compute the orbits in <em>Rudolphine Tables</em> (1627)</li>
+                <li>Without logarithms, the calculations for Kepler's laws would have taken decades longer</li>
+            </ul>
+            <h3 style="margin-top:0.4em;">Acoustics &amp; Signal Processing</h3>
+            <ul>
+                <li>Decibel scale (dB) is logarithmic &mdash; describes sound intensity, signal strength</li>
+                <li>Fourier analysis relies on logarithmic frequency scales</li>
+                <li>Music theory: pitch perception is logarithmic (octaves are doublings)</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Modern Computing</h3>
+            <ul>
+                <li>Binary logarithms underpin data structures (binary trees, hash tables)</li>
+                <li>Logarithmic number systems used in specialised hardware for fast multiplication</li>
+                <li>Machine learning: log-likelihood, cross-entropy loss, softmax</li>
+            </ul>
+            <h3 style="margin-top:0.4em;">Chemistry &amp; Biology</h3>
+            <ul>
+                <li><span class="accent">pH scale</span>: pH = -log[H+] &mdash; measures acidity logarithmically</li>
+                <li>Pharmacokinetics: drug dose-response curves are logarithmic</li>
+                <li>Population growth: exponential growth is linear on a log scale</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15: Timeline SVG -->
+<section>
+    <span class="section-number">12 &mdash; TIMELINE</span>
+    <h2>Life &amp; Works</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+            <!-- Main timeline line -->
+            <line x1="80" y1="190" x2="750" y2="190" stroke="#2a2a3a" stroke-width="2"/>
+            <!-- 1550 -->
+            <circle cx="100" cy="190" r="5" fill="#4ecca3"/>
+            <text x="100" y="215" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="10">1550</text>
+            <text x="100" y="175" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="9">Born at</text>
+            <text x="100" y="165" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="9">Merchiston</text>
+            <!-- 1563 -->
+            <circle cx="195" cy="190" r="4" fill="#9b72cf"/>
+            <text x="195" y="215" text-anchor="middle" fill="#9b72cf" font-family="JetBrains Mono" font-size="10">1563</text>
+            <text x="195" y="235" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Enters</text>
+            <text x="195" y="245" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">St Andrews</text>
+            <!-- 1572 -->
+            <circle cx="280" cy="190" r="4" fill="#d4a053"/>
+            <text x="280" y="215" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="10">1572</text>
+            <text x="280" y="175" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Returns to</text>
+            <text x="280" y="165" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Scotland</text>
+            <!-- 1593 -->
+            <circle cx="400" cy="190" r="4" fill="#cf7272"/>
+            <text x="400" y="215" text-anchor="middle" fill="#cf7272" font-family="JetBrains Mono" font-size="10">1593</text>
+            <text x="400" y="235" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Plaine</text>
+            <text x="400" y="245" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Discovery</text>
+            <!-- 1594 -->
+            <circle cx="440" cy="190" r="3" fill="#5b8cd4"/>
+            <text x="440" y="175" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Begins work</text>
+            <text x="440" y="165" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">on logarithms</text>
+            <!-- 1614 -->
+            <circle cx="600" cy="190" r="6" fill="#4ecca3"/>
+            <text x="600" y="215" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="10" font-weight="700">1614</text>
+            <text x="600" y="235" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="9" font-weight="700">Descriptio</text>
+            <text x="600" y="247" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="9">published</text>
+            <!-- 1615 -->
+            <circle cx="640" cy="190" r="4" fill="#9b72cf"/>
+            <text x="640" y="175" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Briggs visits</text>
+            <text x="640" y="165" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Edinburgh</text>
+            <!-- 1617 -->
+            <circle cx="720" cy="190" r="5" fill="#cf7272"/>
+            <text x="720" y="215" text-anchor="middle" fill="#cf7272" font-family="JetBrains Mono" font-size="10">1617</text>
+            <text x="720" y="175" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="9">Rabdologiae</text>
+            <text x="720" y="165" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="9">&amp; Death</text>
+            <!-- Era labels -->
+            <rect x="100" y="280" width="170" height="25" rx="4" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="0.5"/>
+            <text x="185" y="297" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="9">Youth &amp; Education</text>
+            <rect x="280" y="280" width="200" height="25" rx="4" fill="rgba(212,160,83,0.08)" stroke="#d4a053" stroke-width="0.5"/>
+            <text x="380" y="297" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="9">Theology &amp; Agriculture</text>
+            <rect x="490" y="280" width="240" height="25" rx="4" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="0.5"/>
+            <text x="610" y="297" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="9">Mathematical Publications</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">13 &mdash; READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Napier: Life, Logarithms, and Legacy</h4>
+            <p><strong>Julian Havil</strong> (2014)<br>The definitive modern biography. Covers both the mathematical and personal aspects of Napier's life with clarity and depth.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">e: The Story of a Number</h4>
+            <p><strong>Eli Maor</strong> (1994)<br>Places Napier's logarithms in the broader story of the number <em>e</em> and its central role in mathematics. Excellent context for the development of logarithms.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">The Great Mathematicians</h4>
+            <p><strong>Raymond Flood &amp; Robin Wilson</strong> (2011)<br>Includes a strong chapter on Napier within the Scottish mathematical tradition. Good for understanding his historical position.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">An Introduction to the History of Mathematics</h4>
+            <p><strong>Howard Eves</strong> (6th ed., 1990)<br>Classic textbook covering Napier's contributions within the broader development of Renaissance mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Mirifici Logarithmorum Canonis Descriptio</h4>
+            <p><strong>John Napier</strong> (1614, trans. 1889)<br>The original work. Available in English translation. Surprisingly readable and reveals Napier's careful pedagogical approach.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Rabdologiae</h4>
+            <p><strong>John Napier</strong> (1617, trans. W.F. Richardson, 1990)<br>Napier's final work, describing his calculating devices. The translation includes helpful commentary and illustrations.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="margin-top:2em;"></div>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="60" fill="none" stroke="#4ecca3" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="100" cy="100" r="40" fill="none" stroke="#4ecca3" stroke-width="0.5" opacity="0.4"/>
+            <circle cx="100" cy="100" r="20" fill="none" stroke="#4ecca3" stroke-width="0.5" opacity="0.5"/>
+            <path d="M100,40 L100,160" stroke="#4ecca3" stroke-width="0.5" opacity="0.3"/>
+            <path d="M40,100 L160,100" stroke="#4ecca3" stroke-width="0.5" opacity="0.3"/>
+            <path d="M58,58 L142,142" stroke="#4ecca3" stroke-width="0.5" opacity="0.3"/>
+            <path d="M142,58 L58,142" stroke="#4ecca3" stroke-width="0.5" opacity="0.3"/>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width:70%;margin-top:1em;">
+        <p>"Seeing there is nothing that is so troublesome to mathematical practice, nor that doth more molest and hinder calculators, than the multiplications, divisions, square and cubical extractions of great numbers, which besides the tedious expense of time are for the most part subject to many slippery errors, I began therefore to consider in my mind by what certain and ready art I might remove those hindrances."</p>
+        <span class="attribution">&mdash; John Napier, Mirifici Logarithmorum Canonis Descriptio (1614)</span>
+    </div>
+    <div class="separator" style="margin-top:1em;"></div>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.48em;margin-top:0.5em;">John Napier (1550&ndash;1617) &mdash; The man who simplified the universe's arithmetic.</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

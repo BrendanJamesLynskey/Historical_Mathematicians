@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Venn — Logic Made Visible</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622; --accent: #d4a053; --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf; --accent-rose: #cf7272; --accent-blue: #5b8cd4; --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a; }
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); } .reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); } .accent-amber { color: #d4a053; } .accent-green { color: #4ecca3; } .accent-purple { color: #9b72cf; } .accent-rose { color: #cf7272; } .accent-blue { color: #5b8cd4; }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; } .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: #d4a053; } .tag.green { background: rgba(78,204,163,0.12); color: #4ecca3; } .tag.rose { background: rgba(207,114,114,0.12); color: #cf7272; } .tag.blue { background: rgba(91,140,212,0.12); color: #5b8cd4; }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 140 140">
+<circle cx="55" cy="65" r="35" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.4"/>
+<circle cx="85" cy="65" r="35" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.4"/>
+<circle cx="70" cy="90" r="35" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.4"/>
+</svg>
+</div>
+<h1>John Venn</h1>
+<p class="subtitle">1834 &ndash; 1923 &nbsp;|&nbsp; Logic Made Visible</p>
+<div class="separator"></div>
+<p style="max-width:70%;margin:0.4em auto;text-align:center;">Logician, philosopher, and ordained priest who gave the world its most recognisable diagram &mdash; and bowled out the Australians with a machine he built himself.</p>
+<div style="margin-top:0.8em;">
+<span class="tag amber">Set Theory</span>
+<span class="tag green">Symbolic Logic</span>
+<span class="tag">Probability</span>
+<span class="tag rose">Philosophy</span>
+</div>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+<span class="section-number">01 &mdash; ORIGINS</span>
+<h2>A Dynasty of Clergymen</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>John Venn was born on <strong class="accent">4 August 1834</strong> in Hull, Yorkshire, into a prominent <strong class="accent">Evangelical Anglican</strong> family. His grandfather, father, and great-grandfather were all clergymen &mdash; a dynasty stretching back generations in the Church of England.</p>
+<p>Educated at Highgate School in London, young Venn showed an aptitude for mathematics but was expected to follow the family tradition into the clergy. In <strong class="accent">1853</strong>, he entered Gonville and Caius College, Cambridge, where he would spend most of his long life.</p>
+<p>He graduated as <strong class="accent">sixth Wrangler</strong> in the Mathematical Tripos of 1857 &mdash; a strong but not spectacular result that gave little hint of the iconic contribution to come.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Born</h4>
+<p>4 August 1834, Hull, Yorkshire, England</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Family</h4>
+<p>Son of Rev. Henry Venn; grandson of Rev. John Venn (Clapham Sect). Deeply rooted Evangelical Anglican dynasty</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Education</h4>
+<p>Gonville and Caius College, Cambridge (1853&ndash;1857). Sixth Wrangler in the Mathematical Tripos</p>
+</div>
+<div class="card">
+<h4 class="accent">Ordination</h4>
+<p>Ordained deacon (1858) and priest (1859). Served as curate before returning to Cambridge as a lecturer</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 3: Career -->
+<section>
+<span class="section-number">02 &mdash; CAREER</span>
+<h2>From Pulpit to Logic</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>After ordination in 1859, Venn served briefly as a curate in Mortlake, Surrey, before returning to Cambridge in <strong class="accent">1862</strong> as a lecturer in Moral Science at Gonville and Caius College. He would remain at Caius for the rest of his life.</p>
+<p>Venn's intellectual journey took him from theology through philosophy to logic and probability. He became a <strong class="accent">Fellow of the Royal Society</strong> in 1883, primarily on the strength of his logical work.</p>
+<p>In later life, he became the college's historian, compiling the monumental <em>Alumni Cantabrigienses</em> &mdash; a biographical register of every known Cambridge student from the earliest times to 1900. He also designed the <strong class="accent">stained glass window</strong> in Caius College hall commemorating notable members.</p>
+<p>Venn gave up his clerical orders in <strong class="accent">1883</strong>, finding them incompatible with his philosophical development, though he retained deep personal faith.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-amber">Key Roles</h4>
+<p>Lecturer in Moral Science, Caius College (1862&ndash;1923). Fellow of the Royal Society (1883). President of Caius College (1903&ndash;1923)</p>
+</div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-green">Major Works</h4>
+<p>The Logic of Chance (1866), Symbolic Logic (1881, 2nd ed. 1894), The Principles of Empirical or Inductive Logic (1889)</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">The Bowling Machine</h4>
+<p>Venn built a cricket-ball bowling machine that, during a demonstration for the visiting Australian cricket team in 1909, bowled out one of their top batsmen four times in succession</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>The Revolution in Logic</h2>
+<div class="separator"></div>
+<p style="max-width:80%;margin:0.3em auto;text-align:center;">Venn worked during the <strong class="accent">golden age of symbolic logic</strong>, when thinkers were transforming Aristotelian syllogisms into rigorous algebraic systems.</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Boole's Algebra</h4>
+<p>George Boole's The Laws of Thought (1854) created the algebra of logic. Venn was one of the first to deeply engage with Boole's system, extending and clarifying it with diagrammatic methods.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">De Morgan &amp; Jevons</h4>
+<p>Augustus De Morgan formalised relations; Stanley Jevons built a "logical piano." Venn's diagrams offered a more elegant and intuitive visual approach to the same problems of logical deduction.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Towards Set Theory</h4>
+<p>Cantor was developing set theory in Germany (1870s&ndash;80s). Venn's diagrams, though conceived for logic, became the standard visual language for Cantor's sets &mdash; a connection Venn did not foresee.</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.3em;">
+<div class="card">
+<h4 class="accent-rose">Probability Debates</h4>
+<p>The nature of probability was fiercely contested. Venn's Logic of Chance (1866) championed the frequentist view: probability is the long-run frequency of events, not a degree of belief. This opposed Laplace's classical approach.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Victorian Cambridge</h4>
+<p>Cambridge was still deeply tied to the Church of England. Venn navigated both worlds &mdash; ordained priest and analytical logician &mdash; before eventually choosing logic over orders.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 5: Contribution #1 + SVG (2-set Venn diagram) -->
+<section>
+<span class="section-number">04 &mdash; CONTRIBUTION</span>
+<h2>Venn Diagrams &mdash; Two Sets</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>In his 1880 paper "On the Diagrammatic and Mechanical Representation of Propositions and Reasonings" (published in the <em>Philosophical Magazine</em>), Venn introduced his famous <strong class="accent">overlapping circle diagrams</strong>.</p>
+<p>For two sets A and B, the diagram partitions the universe into <strong class="accent">four regions</strong>:</p>
+<ul>
+<li><strong class="accent">A &cap; B</strong> &mdash; elements in both sets (the overlap)</li>
+<li><strong class="accent-green">A &cap; B'</strong> &mdash; elements in A only</li>
+<li><strong class="accent-purple">A' &cap; B</strong> &mdash; elements in B only</li>
+<li><strong class="accent-rose">A' &cap; B'</strong> &mdash; elements in neither (the exterior)</li>
+</ul>
+<p>Venn's innovation over Euler diagrams was to <strong>always draw all circles</strong>, shading empty regions rather than omitting them. This made the diagrams systematic and complete for any logical proposition.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
+<!-- Universe rectangle -->
+<rect x="20" y="20" width="320" height="260" rx="8" fill="none" stroke="#2a2a3a" stroke-width="1.5"/>
+<text x="30" y="40" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="11">U (Universe)</text>
+<!-- Set A circle -->
+<circle cx="145" cy="150" r="85" fill="rgba(212,160,83,0.1)" stroke="#d4a053" stroke-width="2"/>
+<!-- Set B circle -->
+<circle cx="215" cy="150" r="85" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="2"/>
+<!-- Intersection highlight -->
+<clipPath id="clipA2">
+<circle cx="145" cy="150" r="85"/>
+</clipPath>
+<circle cx="215" cy="150" r="85" fill="rgba(155,114,207,0.15)" clip-path="url(#clipA2)"/>
+<!-- Labels -->
+<text x="105" y="145" text-anchor="middle" fill="#d4a053" font-family="Playfair Display,serif" font-size="15" font-style="italic">A&cap;B'</text>
+<text x="105" y="162" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="10">only A</text>
+<text x="180" y="145" text-anchor="middle" fill="#9b72cf" font-family="Playfair Display,serif" font-size="15" font-style="italic">A&cap;B</text>
+<text x="180" y="162" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="10">both</text>
+<text x="255" y="145" text-anchor="middle" fill="#4ecca3" font-family="Playfair Display,serif" font-size="15" font-style="italic">A'&cap;B</text>
+<text x="255" y="162" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="10">only B</text>
+<!-- Set labels -->
+<text x="100" y="72" fill="#d4a053" font-family="Playfair Display,serif" font-size="18" font-weight="700">A</text>
+<text x="250" y="72" fill="#4ecca3" font-family="Playfair Display,serif" font-size="18" font-weight="700">B</text>
+<!-- Exterior label -->
+<text x="310" y="268" text-anchor="end" fill="#cf7272" font-family="Playfair Display,serif" font-size="12" font-style="italic">A'&cap;B'</text>
+<!-- Caption -->
+<text x="180" y="305" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="11">2-set Venn diagram: 4 distinct regions</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 6: Deeper on Venn Diagrams -->
+<section>
+<span class="section-number">05 &mdash; DEEPER DIVE</span>
+<h2>Why Venn Diagrams Endure</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Venn vs. Euler</h4>
+<p>Euler diagrams (1768) only show existing relationships &mdash; if A and B don't intersect, no overlap is drawn. Venn diagrams always show all possible regions, making them systematic. You shade or mark regions to encode propositions, ensuring no case is overlooked.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Boolean Algebra Visualised</h4>
+<p>Each region corresponds to a minterm of Boolean algebra: AB, AB', A'B, A'B'. Venn diagrams make Boolean operations visible: union is "colour both circles," intersection is "colour the overlap," complement is "colour everything outside."</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Universal Adoption</h4>
+<p>Venn diagrams are taught in primary schools worldwide. They appear in mathematics, biology (taxonomy), linguistics, business analysis, UX design, and even internet memes. Few mathematical inventions have achieved such cultural penetration.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Limitations</h4>
+<p>For more than 3 sets, circles no longer suffice &mdash; you need ellipses or more complex shapes. For n sets, a Venn diagram must have 2^n regions. Constructing symmetric Venn diagrams for prime n &gt; 3 is a deep combinatorial problem solved only in 2004 (for n = 7).</p>
+</div>
+</div>
+<div class="quote-box" style="margin-top:0.5em;">
+<p>"I began at once somewhat more boldly to use geometrical figures for the illustration of logical and mathematical processes."</p>
+<span class="attribution">&mdash; John Venn, Symbolic Logic (1881)</span>
+</div>
+</section>
+
+<!-- SLIDE 7: Contribution #2 + SVG (3-set Venn diagram) -->
+<section>
+<span class="section-number">06 &mdash; CONTRIBUTION</span>
+<h2>Three-Set Venn Diagrams</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>The iconic three-set Venn diagram partitions the universe into <strong class="accent">eight regions</strong> (2&sup3;), representing every possible combination of membership in sets A, B, and C.</p>
+<p>The eight regions are:</p>
+<ul>
+<li><strong class="accent">A&cap;B&cap;C</strong> &mdash; all three</li>
+<li><strong class="accent-green">A&cap;B&cap;C'</strong> &mdash; A and B only</li>
+<li><strong class="accent-purple">A&cap;B'&cap;C</strong> &mdash; A and C only</li>
+<li><strong class="accent-blue">A'&cap;B&cap;C</strong> &mdash; B and C only</li>
+<li><strong class="accent-amber">A&cap;B'&cap;C'</strong> &mdash; A only</li>
+<li><strong class="accent-rose">A'&cap;B&cap;C'</strong> &mdash; B only</li>
+<li>A'&cap;B'&cap;C &mdash; C only</li>
+<li>A'&cap;B'&cap;C' &mdash; none (exterior)</li>
+</ul>
+<p>This is the <strong>most-recognised mathematical diagram in the world</strong>, appearing on everything from textbooks to T-shirts.</p>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+<!-- Universe -->
+<rect x="15" y="10" width="330" height="340" rx="8" fill="none" stroke="#2a2a3a" stroke-width="1.5"/>
+<text x="25" y="30" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="10">U</text>
+<!-- Set A -->
+<circle cx="150" cy="140" r="85" fill="rgba(212,160,83,0.08)" stroke="#d4a053" stroke-width="2"/>
+<!-- Set B -->
+<circle cx="210" cy="140" r="85" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="2"/>
+<!-- Set C -->
+<circle cx="180" cy="205" r="85" fill="rgba(155,114,207,0.08)" stroke="#9b72cf" stroke-width="2"/>
+<!-- Set labels -->
+<text x="95" y="75" fill="#d4a053" font-family="Playfair Display,serif" font-size="18" font-weight="700">A</text>
+<text x="255" y="75" fill="#4ecca3" font-family="Playfair Display,serif" font-size="18" font-weight="700">B</text>
+<text x="180" y="305" text-anchor="middle" fill="#9b72cf" font-family="Playfair Display,serif" font-size="18" font-weight="700">C</text>
+<!-- Region labels -->
+<!-- A only -->
+<text x="110" y="128" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono,monospace" font-size="9">A only</text>
+<!-- B only -->
+<text x="250" y="128" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono,monospace" font-size="9">B only</text>
+<!-- C only -->
+<text x="180" y="258" text-anchor="middle" fill="#9b72cf" font-family="JetBrains Mono,monospace" font-size="9">C only</text>
+<!-- A&B -->
+<text x="180" y="112" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono,monospace" font-size="9">A&cap;B</text>
+<!-- A&C -->
+<text x="142" y="198" text-anchor="middle" fill="#cf7272" font-family="JetBrains Mono,monospace" font-size="9">A&cap;C</text>
+<!-- B&C -->
+<text x="218" y="198" text-anchor="middle" fill="#cf7272" font-family="JetBrains Mono,monospace" font-size="9">B&cap;C</text>
+<!-- A&B&C center -->
+<circle cx="180" cy="165" r="16" fill="rgba(212,160,83,0.2)" stroke="#d4a053" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="180" y="168" text-anchor="middle" fill="#e8e6e3" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700">A&cap;B&cap;C</text>
+<!-- Caption -->
+<text x="180" y="340" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="11">3-set Venn diagram: 8 distinct regions (2&sup3;)</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 8: Deeper on 3-set -->
+<section>
+<span class="section-number">07 &mdash; DEEPER DIVE</span>
+<h2>Beyond Three Sets</h2>
+<div class="separator"></div>
+<p style="max-width:80%;margin:0.3em auto;text-align:center;">For <strong class="accent">n &gt; 3</strong> sets, circles cannot form a Venn diagram because three circles can create at most 8 regions, but 4 sets require 16. More complex shapes are needed.</p>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Four Sets: Ellipses</h4>
+<p>Venn himself showed that four overlapping ellipses can create all 16 required regions. The construction is elegant but harder to read. John Edwards (1880s) later found symmetric solutions.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">The Combinatorial Challenge</h4>
+<p>For n sets, a Venn diagram must have exactly 2^n regions, each corresponding to a unique intersection pattern. For n = 7, this means 128 regions. Constructing such diagrams symmetrically is a deep problem in combinatorics.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Symmetric Venn Diagrams</h4>
+<p>A symmetric Venn diagram for n sets has n-fold rotational symmetry. In 2004, Griggs, Killian, and Savage proved that symmetric Venn diagrams exist for all prime n, constructing one for n = 7 called "Victoria" with stunning visual beauty.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Modern Variants</h4>
+<p>Today, area-proportional Venn diagrams (where region sizes represent magnitudes) are used in bioinformatics for gene set overlaps. Tools like BioVenn and InteractiVenn generate them automatically from genomic data.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 9: Contribution #3 (Logic of Chance) -->
+<section>
+<span class="section-number">08 &mdash; CONTRIBUTION</span>
+<h2>The Logic of Chance (1866)</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card" style="padding:0.7em;">
+<h4 class="accent">Frequentist Probability</h4>
+<p>In <em>The Logic of Chance</em>, Venn argued that <strong>probability is the limiting frequency</strong> of an event in a long series of trials. This was a radical departure from the classical Laplacian view of probability as a measure of rational expectation.</p>
+<p>Venn's key claims:</p>
+<ul>
+<li>Probability applies to <strong>series of events</strong>, not individual cases</li>
+<li>The "probability of a single event" is meaningless outside a reference class</li>
+<li>Objective frequencies, not subjective beliefs, ground probability</li>
+<li>The law of large numbers provides empirical justification</li>
+</ul>
+<p>This work profoundly influenced 20th-century statistics through Richard von Mises and Jerzy Neyman, forming the basis of the <strong class="accent">frequentist school</strong> that dominates experimental science.</p>
+</div>
+<div class="card" style="padding:0.7em;">
+<h4 class="accent-green">Symbolic Logic (1881)</h4>
+<p>Venn's second major work systematised and extended <strong>Boole's algebraic logic</strong>. It was here that the Venn diagram method was fully developed as a practical tool for testing the validity of syllogisms.</p>
+<p>Key contributions:</p>
+<ul>
+<li>Systematic method for representing <strong>any</strong> categorical proposition diagrammatically</li>
+<li>Shading to indicate empty regions (existential import)</li>
+<li>Testing validity: shade premises, check if conclusion is already shown</li>
+<li>Extended to handle more complex logical forms than traditional syllogisms</li>
+</ul>
+<p>The second edition (1894) expanded the diagrams to handle propositions with up to five terms, pushing the method to its practical limits.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 10: Methodology -->
+<section>
+<span class="section-number">09 &mdash; METHOD</span>
+<h2>Venn's Intellectual Method</h2>
+<div class="separator"></div>
+<p style="max-width:80%;margin:0.3em auto;text-align:center;">Venn combined the <strong class="accent">empiricism of a natural philosopher</strong> with the <strong class="accent">rigour of a logician</strong> and the curiosity of a Victorian polymath.</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Visual Reasoning</h4>
+<p>Venn believed that spatial intuition could aid logical reasoning. His diagrams externalise abstract set relationships into visible geometry, making errors immediately apparent. He called this "thinking with the eyes."</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Systematic Completeness</h4>
+<p>Unlike Euler, who drew only what was needed, Venn insisted on drawing all possible regions and then marking which were empty or occupied. This systematic approach prevents the omission of logical cases.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Empirical Philosophy</h4>
+<p>Venn approached probability empirically: theory must be grounded in observable frequencies. He rejected a priori probability assignments, insisting that only repeated trials could establish probabilistic claims.</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.3em;">
+<div class="card">
+<h4 class="accent-amber">Historical Scholarship</h4>
+<p>Venn was a meticulous historian. His Alumni Cantabrigienses documented 150,000+ Cambridge alumni. He brought the same exhaustive thoroughness to his logical analyses &mdash; no case left unexamined.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Mechanical Ingenuity</h4>
+<p>His cricket bowling machine showed a practical, engineering mindset. Venn was comfortable building physical devices to test ideas &mdash; a trait he shared with contemporaries like Jevons and his "logical piano."</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 11: Connections + SVG -->
+<section>
+<span class="section-number">10 &mdash; CONNECTIONS</span>
+<h2>Venn's Intellectual Network</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
+<!-- Connection lines -->
+<line x1="350" y1="110" x2="130" y2="55" stroke="#2a2a3a" stroke-width="2"/>
+<line x1="350" y1="110" x2="570" y2="55" stroke="#2a2a3a" stroke-width="2"/>
+<line x1="350" y1="110" x2="120" y2="190" stroke="#2a2a3a" stroke-width="2"/>
+<line x1="350" y1="110" x2="580" y2="190" stroke="#2a2a3a" stroke-width="2"/>
+<line x1="350" y1="110" x2="190" y2="290" stroke="#2a2a3a" stroke-width="2"/>
+<line x1="350" y1="110" x2="350" y2="290" stroke="#2a2a3a" stroke-width="2"/>
+<line x1="350" y1="110" x2="520" y2="290" stroke="#2a2a3a" stroke-width="2"/>
+<!-- Central node: Venn -->
+<circle cx="350" cy="110" r="38" fill="#161622" stroke="#d4a053" stroke-width="2.5"/>
+<text x="350" y="107" text-anchor="middle" fill="#d4a053" font-family="Playfair Display,serif" font-size="13" font-weight="700">Venn</text>
+<text x="350" y="122" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="9">1834&ndash;1923</text>
+<!-- Boole -->
+<circle cx="130" cy="55" r="30" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+<text x="130" y="52" text-anchor="middle" fill="#4ecca3" font-family="DM Sans,sans-serif" font-size="11" font-weight="700">Boole</text>
+<text x="130" y="65" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="8">Boolean algebra</text>
+<!-- De Morgan -->
+<circle cx="570" cy="55" r="30" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
+<text x="570" y="52" text-anchor="middle" fill="#cf7272" font-family="DM Sans,sans-serif" font-size="11" font-weight="700">De Morgan</text>
+<text x="570" y="65" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="8">formal relations</text>
+<!-- Euler -->
+<circle cx="120" cy="190" r="30" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
+<text x="120" y="187" text-anchor="middle" fill="#9b72cf" font-family="DM Sans,sans-serif" font-size="11" font-weight="700">Euler</text>
+<text x="120" y="200" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="8">Euler diagrams</text>
+<!-- Jevons -->
+<circle cx="580" cy="190" r="30" fill="#161622" stroke="#5b8cd4" stroke-width="1.5"/>
+<text x="580" y="187" text-anchor="middle" fill="#5b8cd4" font-family="DM Sans,sans-serif" font-size="11" font-weight="700">Jevons</text>
+<text x="580" y="200" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="8">logical piano</text>
+<!-- Cantor -->
+<circle cx="190" cy="290" r="30" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+<text x="190" y="287" text-anchor="middle" fill="#4ecca3" font-family="DM Sans,sans-serif" font-size="11" font-weight="700">Cantor</text>
+<text x="190" y="300" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="8">set theory</text>
+<!-- Peirce -->
+<circle cx="350" cy="290" r="30" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+<text x="350" y="287" text-anchor="middle" fill="#d4a053" font-family="DM Sans,sans-serif" font-size="11" font-weight="700">Peirce</text>
+<text x="350" y="300" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="8">pragmatic logic</text>
+<!-- von Mises -->
+<circle cx="520" cy="290" r="30" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
+<text x="520" y="287" text-anchor="middle" fill="#cf7272" font-family="DM Sans,sans-serif" font-size="11" font-weight="700">von Mises</text>
+<text x="520" y="300" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans,sans-serif" font-size="8">frequentism</text>
+</svg>
+</div>
+<p style="text-align:center;max-width:75%;margin:0.2em auto;">Venn stood at the intersection of Boolean logic, diagrammatic reasoning, and frequentist probability &mdash; connecting 18th-century Euler to 20th-century set theory.</p>
+</section>
+
+<!-- SLIDE 12: Controversy -->
+<section>
+<span class="section-number">11 &mdash; CONTROVERSY</span>
+<h2>Debates &amp; Criticisms</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent-rose">Originality of the Diagrams</h4>
+<p>Euler had used overlapping circles a century earlier (1768). Leibniz used similar diagrams even before Euler. Critics have questioned whether Venn diagrams are truly novel, or merely a refinement of Euler's idea. Venn's key innovation &mdash; always drawing all regions &mdash; is real but incremental.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Scalability Problem</h4>
+<p>Venn diagrams become unwieldy beyond 3&ndash;4 sets. For real-world problems with many categories, they are impractical. Critics argue this fundamental limitation undermines their usefulness for serious logic, confining them to pedagogy.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Frequentism's Limits</h4>
+<p>Venn's frequentist probability faces the "reference class problem": the probability of an event depends on which series you consider it part of. Bayesian critics argue this makes frequentism incoherent for single-case reasoning &mdash; the very situations we most need probability.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Leaving the Clergy</h4>
+<p>Venn's decision to resign his clerical orders in 1883 was controversial within his family's Evangelical tradition. His ancestors had helped found the Church Missionary Society. Some saw his philosophical work as incompatible with faith; Venn himself denied this.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 13: Legacy -->
+<section>
+<span class="section-number">12 &mdash; LEGACY</span>
+<h2>Enduring Legacy</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Cultural Icon</h4>
+<p>The Venn diagram is one of the most widely recognised mathematical images on Earth. It appears in primary school classrooms, corporate boardrooms, internet memes, T-shirts, and tattoos. Google honoured Venn with an interactive Doodle on his 180th birthday (2014).</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Set Theory Standard</h4>
+<p>Every introduction to set theory, from primary school to university, uses Venn diagrams. They are the universal visual language for unions, intersections, complements, and symmetric differences.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Frequentism</h4>
+<p>Venn's Logic of Chance laid groundwork for the frequentist school that dominates scientific statistics. Hypothesis testing, confidence intervals, and p-values all trace philosophical lineage to Venn's frequency interpretation.</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.3em;">
+<div class="card">
+<h4 class="accent-amber">Caius College</h4>
+<p>Venn's stained glass window in Caius College hall, which he designed himself, commemorates the college's history. The college displays his bowling machine. He served as President of Caius from 1903 until his death in 1923.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Alumni Cantabrigienses</h4>
+<p>Venn's biographical register of Cambridge alumni (co-authored with his son J. A. Venn) remains an indispensable reference for historians of British intellectual life. It documents over 150,000 individuals.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 14: Modern Applications -->
+<section>
+<span class="section-number">13 &mdash; APPLICATIONS</span>
+<h2>Venn Diagrams in the Modern World</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Bioinformatics</h4>
+<p>Venn diagrams visualise overlaps between gene sets, protein families, and experimental conditions. Tools like BioVenn, Venny, and InteractiVenn generate area-proportional diagrams for genomic data analysis.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Database Queries</h4>
+<p>SQL JOIN operations (INNER, LEFT, RIGHT, FULL OUTER) are universally taught using Venn diagrams. Every database textbook uses them to visualise how tables combine &mdash; Venn's most practical legacy.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Digital Logic</h4>
+<p>Karnaugh maps, used to simplify Boolean circuits, are closely related to Venn diagrams. Electronics engineers use Venn-style reasoning daily when designing logic gates and digital circuits.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Education</h4>
+<p>Venn diagrams are a staple of primary and secondary education worldwide. They teach children to classify, compare, and contrast &mdash; developing analytical thinking skills from an early age.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Data Visualisation</h4>
+<p>UpSet plots, a modern alternative to Venn diagrams for many-set intersections, were developed because Venn diagrams don't scale. But for 2&ndash;3 sets, Venn diagrams remain the clearest visualisation available.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Internet Culture</h4>
+<p>The Venn diagram meme format &mdash; "things I like" overlapping with "things that like me" &mdash; is one of the most enduring visual jokes online. Venn's creation has achieved a rare form of mathematical immortality.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 15: Timeline + SVG -->
+<section>
+<span class="section-number">14 &mdash; TIMELINE</span>
+<h2>Life &amp; Milestones</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<div class="timeline-item">
+<span class="year">1834</span>
+<div class="event"><strong>Born in Hull, Yorkshire</strong>Into a prominent Evangelical clergy family</div>
+</div>
+<div class="timeline-item">
+<span class="year">1853</span>
+<div class="event"><strong>Enters Gonville and Caius College</strong>Cambridge University</div>
+</div>
+<div class="timeline-item">
+<span class="year">1857</span>
+<div class="event"><strong>Sixth Wrangler</strong>Mathematical Tripos</div>
+</div>
+<div class="timeline-item">
+<span class="year">1859</span>
+<div class="event"><strong>Ordained priest</strong>Church of England</div>
+</div>
+<div class="timeline-item">
+<span class="year">1862</span>
+<div class="event"><strong>Returns to Cambridge</strong>Lecturer in Moral Science, Caius College</div>
+</div>
+<div class="timeline-item">
+<span class="year">1866</span>
+<div class="event"><strong>The Logic of Chance</strong>Frequentist probability</div>
+</div>
+<div class="timeline-item">
+<span class="year">1880</span>
+<div class="event"><strong>Venn diagrams published</strong>Philosophical Magazine paper</div>
+</div>
+</div>
+<div>
+<div class="diagram-container">
+<svg viewBox="0 0 280 400" xmlns="http://www.w3.org/2000/svg">
+<!-- Vertical timeline line -->
+<line x1="30" y1="20" x2="30" y2="380" stroke="#d4a053" stroke-width="2" opacity="0.4"/>
+<!-- Timeline dots and labels -->
+<circle cx="30" cy="30" r="5" fill="#d4a053"/>
+<text x="45" y="34" fill="#e8e6e3" font-family="JetBrains Mono,monospace" font-size="10">1881</text>
+<text x="100" y="34" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="9">Symbolic Logic published</text>
+
+<circle cx="30" cy="80" r="5" fill="#4ecca3"/>
+<text x="45" y="84" fill="#e8e6e3" font-family="JetBrains Mono,monospace" font-size="10">1883</text>
+<text x="100" y="84" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="9">FRS; resigns holy orders</text>
+
+<circle cx="30" cy="130" r="5" fill="#9b72cf"/>
+<text x="45" y="134" fill="#e8e6e3" font-family="JetBrains Mono,monospace" font-size="10">1889</text>
+<text x="100" y="134" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="9">Principles of Logic</text>
+
+<circle cx="30" cy="180" r="5" fill="#cf7272"/>
+<text x="45" y="184" fill="#e8e6e3" font-family="JetBrains Mono,monospace" font-size="10">1894</text>
+<text x="100" y="184" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="9">Symbolic Logic 2nd ed.</text>
+
+<circle cx="30" cy="230" r="5" fill="#5b8cd4"/>
+<text x="45" y="234" fill="#e8e6e3" font-family="JetBrains Mono,monospace" font-size="10">1897</text>
+<text x="100" y="234" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="9">Alumni Cantabrigienses</text>
+
+<circle cx="30" cy="280" r="5" fill="#d4a053"/>
+<text x="45" y="284" fill="#e8e6e3" font-family="JetBrains Mono,monospace" font-size="10">1903</text>
+<text x="100" y="284" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="9">President of Caius College</text>
+
+<circle cx="30" cy="330" r="5" fill="#4ecca3"/>
+<text x="45" y="334" fill="#e8e6e3" font-family="JetBrains Mono,monospace" font-size="10">1909</text>
+<text x="100" y="334" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="9">Bowling machine triumph</text>
+
+<circle cx="30" cy="380" r="5" fill="#cf7272"/>
+<text x="45" y="384" fill="#e8e6e3" font-family="JetBrains Mono,monospace" font-size="10">1923</text>
+<text x="100" y="384" fill="#9a9a9a" font-family="DM Sans,sans-serif" font-size="9">Dies in Cambridge, age 88</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 16: Further Reading -->
+<section>
+<span class="section-number">15 &mdash; FURTHER READING</span>
+<h2>Recommended Reading</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Primary Works</h4>
+<ul>
+<li><em>The Logic of Chance</em> (1866, 3rd ed. 1888) &mdash; frequentist probability</li>
+<li><em>Symbolic Logic</em> (1881, 2nd ed. 1894) &mdash; the definitive Venn diagrams text</li>
+<li><em>The Principles of Empirical or Inductive Logic</em> (1889)</li>
+<li>"On the Diagrammatic Representation of Propositions and Reasonings" (1880)</li>
+</ul>
+</div>
+<div class="card">
+<h4 class="accent-green">About Venn Diagrams</h4>
+<ul>
+<li>A. W. F. Edwards, <em>Cogwheels of the Mind: The Story of Venn Diagrams</em> (2004)</li>
+<li>Sun-Joo Shin, <em>The Logical Status of Diagrams</em> (1994) &mdash; philosophical foundations</li>
+<li>Frank Ruskey &amp; Mark Weston, "A Survey of Venn Diagrams" (2005)</li>
+</ul>
+</div>
+<div class="card">
+<h4 class="accent-purple">Probability &amp; Logic</h4>
+<ul>
+<li>Ian Hacking, <em>The Emergence of Probability</em> (1975) &mdash; context for Venn's frequentism</li>
+<li>Dale Jacquette, <em>A Companion to Philosophical Logic</em> &mdash; Venn's place in logic's history</li>
+<li>Richard von Mises, <em>Probability, Statistics and Truth</em> &mdash; extends Venn's frequentism</li>
+</ul>
+</div>
+<div class="card">
+<h4 class="accent-amber">Online Resources</h4>
+<ul>
+<li>MacTutor History of Mathematics &mdash; John Venn biography</li>
+<li>Google Venn Doodle (2014) &mdash; interactive Venn diagram game</li>
+<li>Cambridge Digital Library &mdash; Venn's personal papers and correspondence</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 17: Closing Quote -->
+<section>
+<div style="margin-top:2em;"></div>
+<div class="mandala-container">
+<svg viewBox="0 0 140 140">
+<circle cx="55" cy="65" r="35" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.4"/>
+<circle cx="85" cy="65" r="35" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.4"/>
+<circle cx="70" cy="90" r="35" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.4"/>
+</svg>
+</div>
+<div class="quote-box" style="max-width:70%;">
+<p>"Every science which has thriven has thriven upon its own symbols: logic, the only science which is admitted to have made no improvements in centuries, is the only one which has grown no new symbols."</p>
+<span class="attribution">&mdash; John Venn, Symbolic Logic (1881)</span>
+</div>
+<div class="separator" style="margin-top:1em;"></div>
+<h3 style="text-align:center;margin-top:0.5em;"><span class="accent">John Venn</span></h3>
+<p style="text-align:center;color:var(--text-muted);font-size:0.48em !important;">1834 &ndash; 1923 &nbsp;&bull;&nbsp; Logician &nbsp;&bull;&nbsp; The Man Who Made Sets Visible</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>
