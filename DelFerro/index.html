@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scipione del Ferro — The Secret Solver of the Cubic</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622; --accent: #e8b84b; --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf; --accent-rose: #cf7272; --accent-blue: #5b8cd4; --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a; }
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); } .reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); } .accent-amber { color: var(--accent-amber); } .accent-green { color: var(--accent-green); } .accent-purple { color: var(--accent-purple); } .accent-rose { color: var(--accent-rose); } .accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; } .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; } .card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); } .tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); } .tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); } .tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<circle cx="100" cy="100" r="90" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.3"/>
+<circle cx="100" cy="100" r="70" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.4"/>
+<circle cx="100" cy="100" r="50" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.5"/>
+<circle cx="100" cy="100" r="30" fill="none" stroke="#e8b84b" stroke-width="1" opacity="0.6"/>
+<!-- Cubic curve motif -->
+<path d="M 30 140 Q 60 40, 100 100 Q 140 160, 170 60" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.7"/>
+<path d="M 60 170 Q 80 50, 100 100 Q 120 150, 140 30" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+<!-- Geometric petals -->
+<g opacity="0.4">
+<ellipse cx="100" cy="40" rx="12" ry="30" fill="none" stroke="#e8b84b" stroke-width="0.7" transform="rotate(0,100,100)"/>
+<ellipse cx="100" cy="40" rx="12" ry="30" fill="none" stroke="#e8b84b" stroke-width="0.7" transform="rotate(60,100,100)"/>
+<ellipse cx="100" cy="40" rx="12" ry="30" fill="none" stroke="#e8b84b" stroke-width="0.7" transform="rotate(120,100,100)"/>
+<ellipse cx="100" cy="40" rx="12" ry="30" fill="none" stroke="#e8b84b" stroke-width="0.7" transform="rotate(180,100,100)"/>
+<ellipse cx="100" cy="40" rx="12" ry="30" fill="none" stroke="#e8b84b" stroke-width="0.7" transform="rotate(240,100,100)"/>
+<ellipse cx="100" cy="40" rx="12" ry="30" fill="none" stroke="#e8b84b" stroke-width="0.7" transform="rotate(300,100,100)"/>
+</g>
+<circle cx="100" cy="100" r="5" fill="#e8b84b" opacity="0.6"/>
+</svg>
+</div>
+<h1>Scipione del Ferro</h1>
+<p class="subtitle">1465 – 1526 CE &nbsp;|&nbsp; The Secret Solver of the Cubic</p>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+<span class="section-number">01 — BIOGRAPHY</span>
+<h2>Early Life</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Scipione del Ferro was born on <span class="accent">6 February 1465</span> in Bologna, then part of the Papal States. His father, Floriano del Ferro, worked in the paper industry — a trade that placed the family at the intersection of commerce and the emerging world of printed knowledge.</p>
+<p>Bologna in the late fifteenth century was one of Europe's great intellectual centres. The <span class="accent-blue">University of Bologna</span>, founded in 1088 and the oldest university in continuous operation in the Western world, provided a natural home for a mathematically gifted young man.</p>
+<p>Little is known of del Ferro's childhood or early education, but he almost certainly studied at the University of Bologna, absorbing the mathematical traditions that had flowed into Italy from the Arab world and ancient Greece.</p>
+</div>
+<div>
+<div class="card">
+<h4 class="accent">Key Details</h4>
+<p><strong class="accent-amber">Born:</strong> 6 February 1465, Bologna, Papal States</p>
+<p><strong class="accent-amber">Father:</strong> Floriano del Ferro (paper industry)</p>
+<p><strong class="accent-amber">Education:</strong> University of Bologna</p>
+<p><strong class="accent-amber">Era:</strong> Italian Renaissance</p>
+</div>
+<div class="card" style="margin-top: 0.45em;">
+<h4 class="accent-green">Renaissance Bologna</h4>
+<p>A thriving city of scholars, artists, and merchants. Its university attracted students from across Europe, making it a crucible for the exchange of mathematical ideas inherited from antiquity and the Islamic golden age.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 3: Career & Key Moments -->
+<section>
+<span class="section-number">02 — BIOGRAPHY</span>
+<h2>Career &amp; Key Moments</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>In <span class="accent">1496</span>, del Ferro was appointed lecturer in arithmetic and geometry at the University of Bologna — a position he would hold for <span class="accent-amber">30 years</span> until his death in 1526.</p>
+<p>During this long tenure, he became one of the most respected mathematicians in Italy. Around <span class="accent">1515</span>, he achieved his greatest breakthrough: the solution of the depressed cubic equation, a problem that had defeated mathematicians for millennia.</p>
+<p>Crucially, del Ferro kept his solution <span class="accent-rose">secret</span>. In Renaissance Italy, university positions were not permanent — professors could be challenged to public problem-solving contests, and losing meant losing one's livelihood. Possessing an unsolvable weapon gave del Ferro an unassailable advantage.</p>
+<p>He died on <span class="accent">5 November 1526</span> in Bologna, having revealed his method only on his deathbed to his student <span class="accent-purple">Antonio Maria Fior</span> and his son-in-law <span class="accent-blue">Annibale della Nave</span>.</p>
+</div>
+<div>
+<div class="card">
+<h4 class="accent">Career Summary</h4>
+<p><strong>1496:</strong> Appointed lecturer at University of Bologna</p>
+<p><strong>c. 1515:</strong> Solves the depressed cubic equation</p>
+<p><strong>1526:</strong> Dies; reveals secret to Fior and della Nave</p>
+</div>
+<div class="card" style="margin-top: 0.45em;">
+<h4 class="accent-rose">The Culture of Secrecy</h4>
+<p>Renaissance mathematicians treated discoveries as intellectual capital. Public challenges (disputationes) determined academic careers. A secret method for solving "impossible" problems was the ultimate professional insurance.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+<span class="section-number">03 — CONTEXT</span>
+<h2>Historical Context</h2>
+<div class="separator"></div>
+<p style="max-width: 80%; margin: 0.3em auto;">Del Ferro worked during a <span class="accent">golden age of Bolognese mathematics</span>, at the heart of the Italian Renaissance.</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Mathematical Inheritance</h4>
+<p>By 1465, Europe had absorbed the algebraic works of al-Khwarizmi, Omar Khayyam, and Fibonacci. Quadratic equations were well understood, but the cubic remained unsolved — a frontier that had resisted all attempts since antiquity.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Renaissance Universities</h4>
+<p>Italian universities like Bologna, Padua, and Pisa were Europe's intellectual powerhouses. Professors held their chairs through public demonstrations of skill, creating a fiercely competitive environment that both drove and concealed discovery.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">The Printing Revolution</h4>
+<p>Gutenberg's press (c. 1440) was transforming how knowledge spread. Luca Pacioli's <em>Summa de Arithmetica</em> (1494) — which declared the cubic unsolvable — was widely read. Del Ferro would prove Pacioli wrong.</p>
+</div>
+</div>
+<div class="quote-box">
+<p>"The equation x&sup3; + px = q cannot be solved by any general method."</p>
+<span class="attribution">— Luca Pacioli, Summa de Arithmetica (1494), before del Ferro's refutation</span>
+</div>
+</section>
+
+<!-- SLIDE 5: Contribution 1 — The Depressed Cubic -->
+<section>
+<span class="section-number">04 — CONTRIBUTION</span>
+<h2>Solution of the Depressed Cubic</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Del Ferro's crowning achievement was finding a general algebraic solution to the <span class="accent">depressed cubic equation</span>:</p>
+<p style="text-align: center; font-size: 0.72em !important; color: var(--accent); font-family: 'Playfair Display', serif; margin: 0.5em 0;">x&sup3; + px = q</p>
+<p>This is called "depressed" because it lacks an x&sup2; term. Del Ferro showed that any such equation could be solved by an explicit formula involving cube roots and square roots — the first time anyone had extended algebraic solution techniques beyond the quadratic.</p>
+<p>This was not merely an incremental advance. The <span class="accent-green">quadratic formula</span> had been known since Babylonian times (c. 2000 BCE). For over <span class="accent-amber">3,500 years</span>, no one had managed to go further. Del Ferro broke through that barrier around 1515.</p>
+<p>His method handled the specific case x&sup3; + px = q where p and q are positive. In the notation of his era, negative coefficients were avoided, so the cases x&sup3; = px + q and x&sup3; + q = px required separate treatment.</p>
+</div>
+<div>
+<div class="card">
+<h4 class="accent">Why "Depressed"?</h4>
+<p>Any general cubic ax&sup3; + bx&sup2; + cx + d = 0 can be transformed into a depressed cubic (no x&sup2; term) by a simple substitution. Thus solving the depressed cubic effectively solves all cubics.</p>
+</div>
+<div class="card" style="margin-top: 0.45em;">
+<h4 class="accent-green">The Three Cases</h4>
+<p><code>x&sup3; + px = q</code> &mdash; del Ferro's case</p>
+<p><code>x&sup3; = px + q</code> &mdash; required separate method</p>
+<p><code>x&sup3; + q = px</code> &mdash; required separate method</p>
+<p style="margin-top: 0.3em;">Renaissance mathematicians could not use negative numbers freely, so each arrangement of terms constituted a distinct problem.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 6: Deeper Dive — Cubic Diagram -->
+<section>
+<span class="section-number">05 — DEEPER DIVE</span>
+<h2>Anatomy of the Cubic Solution</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto;">
+<!-- Background boxes -->
+<rect x="20" y="10" width="860" height="80" rx="8" fill="#161622" stroke="#2a2a3a"/>
+<text x="450" y="40" text-anchor="middle" fill="#e8b84b" font-family="Playfair Display, serif" font-size="18" font-style="italic">Del Ferro's Equation</text>
+<text x="450" y="68" text-anchor="middle" fill="#e8e6e3" font-family="JetBrains Mono, monospace" font-size="22">x&sup3; + px = q</text>
+
+<!-- Solution formula box -->
+<rect x="20" y="110" width="860" height="90" rx="8" fill="#161622" stroke="#2a2a3a"/>
+<text x="450" y="138" text-anchor="middle" fill="#4ecca3" font-family="Playfair Display, serif" font-size="16">Del Ferro's Solution (modern notation)</text>
+<text x="450" y="175" text-anchor="middle" fill="#e8e6e3" font-family="JetBrains Mono, monospace" font-size="18">x = &sup3;&radic;( q/2 + &radic;(q&sup2;/4 + p&sup3;/27) ) + &sup3;&radic;( q/2 - &radic;(q&sup2;/4 + p&sup3;/27) )</text>
+
+<!-- Step boxes -->
+<rect x="20" y="220" width="270" height="100" rx="8" fill="#161622" stroke="#e8b84b" stroke-width="1"/>
+<text x="155" y="248" text-anchor="middle" fill="#e8b84b" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Step 1: Substitution</text>
+<text x="155" y="272" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="11">Let x = u + v, then expand</text>
+<text x="155" y="292" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="11">x&sup3; = u&sup3; + v&sup3; + 3uv(u+v)</text>
+
+<text x="310" y="270" text-anchor="middle" fill="#e8b84b" font-size="22">&rarr;</text>
+
+<rect x="320" y="220" width="260" height="100" rx="8" fill="#161622" stroke="#d4a053" stroke-width="1"/>
+<text x="450" y="248" text-anchor="middle" fill="#d4a053" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Step 2: System of Equations</text>
+<text x="450" y="272" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="11">Set 3uv = -p and</text>
+<text x="450" y="292" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="11">u&sup3; + v&sup3; = q</text>
+
+<text x="600" y="270" text-anchor="middle" fill="#e8b84b" font-size="22">&rarr;</text>
+
+<rect x="610" y="220" width="270" height="100" rx="8" fill="#161622" stroke="#4ecca3" stroke-width="1"/>
+<text x="745" y="248" text-anchor="middle" fill="#4ecca3" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Step 3: Solve via Quadratic</text>
+<text x="745" y="272" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="11">u&sup3; and v&sup3; are roots of</text>
+<text x="745" y="292" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="11">t&sup2; - qt - p&sup3;/27 = 0</text>
+</svg>
+</div>
+<p style="text-align: center; max-width: 75%; margin: 0.4em auto;">The key insight was to decompose x into a sum of two unknowns (u + v), reducing the cubic to a quadratic in u&sup3; and v&sup3;. This technique — now called <span class="accent">Cardano's formula</span> due to its later publication — originated with del Ferro.</p>
+</section>
+
+<!-- SLIDE 7: Contribution 2 — Rationalising Denominators -->
+<section>
+<span class="section-number">06 — CONTRIBUTION</span>
+<h2>Rationalising Fractions with Cube Roots</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Beyond the cubic, del Ferro also made contributions to the problem of <span class="accent">rationalising fractions</span> whose denominators contain cube roots.</p>
+<p>Just as one can rationalise 1/&radic;2 by multiplying by &radic;2/&radic;2 to get &radic;2/2, del Ferro developed techniques to eliminate cube roots from denominators such as:</p>
+<p style="text-align: center; font-size: 0.68em !important; color: var(--accent-green); font-family: 'JetBrains Mono', monospace;">1 / (&sup3;&radic;a + &sup3;&radic;b)</p>
+<p>This work was practical as well as theoretical — it simplified calculations and demonstrated mastery over irrational quantities that many contemporaries found deeply unsettling.</p>
+<p>His approach exploited the algebraic identity for the sum of cubes, foreshadowing techniques that would become standard in later algebra.</p>
+</div>
+<div>
+<div class="card">
+<h4 class="accent-purple">The Identity</h4>
+<p>a&sup3; + b&sup3; = (a + b)(a&sup2; - ab + b&sup2;)</p>
+<p style="margin-top: 0.3em;">By multiplying numerator and denominator by (&sup3;&radic;a&sup2; - &sup3;&radic;(ab) + &sup3;&radic;b&sup2;), one can eliminate cube roots from the denominator.</p>
+</div>
+<div class="card" style="margin-top: 0.45em;">
+<h4 class="accent-amber">Significance</h4>
+<p>This technique showed that irrational expressions could be systematically tamed — a key conceptual step toward the modern algebraic manipulation of radicals.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 8: Deeper Dive — Rationalisation -->
+<section>
+<span class="section-number">07 — DEEPER DIVE</span>
+<h2>Rationalisation in Practice</h2>
+<div class="separator"></div>
+<div class="diagram-container">
+<svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto;">
+<rect x="20" y="10" width="860" height="70" rx="8" fill="#161622" stroke="#2a2a3a"/>
+<text x="450" y="35" text-anchor="middle" fill="#9b72cf" font-family="Playfair Display, serif" font-size="16">Goal: Rationalise the denominator</text>
+<text x="450" y="60" text-anchor="middle" fill="#e8e6e3" font-family="JetBrains Mono, monospace" font-size="18">1 / (&sup3;&radic;a + &sup3;&radic;b)</text>
+
+<rect x="20" y="100" width="420" height="70" rx="8" fill="#161622" stroke="#9b72cf" stroke-width="1"/>
+<text x="230" y="125" text-anchor="middle" fill="#9b72cf" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Multiply by conjugate factor</text>
+<text x="230" y="150" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono, monospace" font-size="12">&sup3;&radic;a&sup2; - &sup3;&radic;(ab) + &sup3;&radic;b&sup2;</text>
+
+<rect x="460" y="100" width="420" height="70" rx="8" fill="#161622" stroke="#4ecca3" stroke-width="1"/>
+<text x="670" y="125" text-anchor="middle" fill="#4ecca3" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Result</text>
+<text x="670" y="150" text-anchor="middle" fill="#9a9a9a" font-family="JetBrains Mono, monospace" font-size="12">(&sup3;&radic;a&sup2; - &sup3;&radic;(ab) + &sup3;&radic;b&sup2;) / (a + b)</text>
+
+<rect x="20" y="190" width="860" height="55" rx="8" fill="#161622" stroke="#e8b84b" stroke-width="1"/>
+<text x="450" y="215" text-anchor="middle" fill="#e8b84b" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Key Identity Used</text>
+<text x="450" y="235" text-anchor="middle" fill="#e8e6e3" font-family="JetBrains Mono, monospace" font-size="14">(&sup3;&radic;a + &sup3;&radic;b)(&sup3;&radic;a&sup2; - &sup3;&radic;(ab) + &sup3;&radic;b&sup2;) = a + b</text>
+</svg>
+</div>
+<p style="text-align: center; max-width: 75%; margin: 0.4em auto;">Del Ferro's rationalisation technique extended the classical method (used for square roots since Euclid) to the more challenging realm of cube roots. The denominator becomes a simple sum of rational numbers — <span class="accent">a + b</span> — free of any radicals.</p>
+</section>
+
+<!-- SLIDE 9: Contribution 3 — Sparking the Chain -->
+<section>
+<span class="section-number">08 — CONTRIBUTION</span>
+<h2>Sparking the Cubic Equation Chain</h2>
+<div class="separator"></div>
+<p style="max-width: 80%; margin: 0.3em auto;">Del Ferro's deathbed revelation set off the most dramatic sequence of events in the history of algebra — a chain of transmission, rivalry, and discovery that would ultimately solve both the cubic and the quartic.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto;">
+<!-- Chain of inheritance -->
+<rect x="10" y="60" width="150" height="80" rx="8" fill="#161622" stroke="#e8b84b" stroke-width="1.5"/>
+<text x="85" y="90" text-anchor="middle" fill="#e8b84b" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Del Ferro</text>
+<text x="85" y="108" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="10">Solves depressed</text>
+<text x="85" y="122" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="10">cubic (c. 1515)</text>
+
+<line x1="160" y1="100" x2="190" y2="100" stroke="#e8b84b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<rect x="190" y="60" width="140" height="80" rx="8" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
+<text x="260" y="90" text-anchor="middle" fill="#d4a053" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Fior</text>
+<text x="260" y="108" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="10">Inherits method</text>
+<text x="260" y="122" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="10">(1526)</text>
+
+<line x1="330" y1="100" x2="360" y2="100" stroke="#e8b84b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<rect x="360" y="60" width="150" height="80" rx="8" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
+<text x="435" y="90" text-anchor="middle" fill="#4ecca3" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Tartaglia</text>
+<text x="435" y="108" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="10">Independently solves</text>
+<text x="435" y="122" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="10">cubic (1535)</text>
+
+<line x1="510" y1="100" x2="540" y2="100" stroke="#e8b84b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<rect x="540" y="60" width="150" height="80" rx="8" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
+<text x="615" y="90" text-anchor="middle" fill="#cf7272" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Cardano</text>
+<text x="615" y="108" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="10">Publishes in</text>
+<text x="615" y="122" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="10">Ars Magna (1545)</text>
+
+<line x1="690" y1="100" x2="720" y2="100" stroke="#e8b84b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<rect x="720" y="60" width="160" height="80" rx="8" fill="#161622" stroke="#5b8cd4" stroke-width="1.5"/>
+<text x="800" y="90" text-anchor="middle" fill="#5b8cd4" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Ferrari</text>
+<text x="800" y="108" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="10">Solves the quartic</text>
+<text x="800" y="122" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="10">(c. 1540)</text>
+
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#e8b84b"/></marker></defs>
+</svg>
+</div>
+<p style="text-align: center; max-width: 80%; margin: 0.3em auto;">Without del Ferro's initial breakthrough, this entire chain — arguably the most important algebraic achievement of the Renaissance — might never have occurred. His secret was the spark that ignited a revolution.</p>
+</section>
+
+<!-- SLIDE 10: Method -->
+<section>
+<span class="section-number">09 — METHOD</span>
+<h2>Del Ferro's Method</h2>
+<div class="separator"></div>
+<div class="two-col wide-left">
+<div>
+<p>Del Ferro's approach to mathematics was shaped by the constraints and incentives of his era. His <span class="accent">method</span> combined several characteristics:</p>
+<ul>
+<li><span class="accent-amber">Geometric intuition married to algebraic manipulation</span> — like his predecessors, del Ferro likely thought of x&sup3; as a literal cube and px as a rectangular prism, visualising the algebra in three dimensions</li>
+<li><span class="accent-green">Rhetorical algebra</span> — working without modern symbolic notation, he expressed equations and solutions entirely in words and abbreviations</li>
+<li><span class="accent-purple">Case-by-case analysis</span> — unable to use negative numbers freely, he treated each arrangement of positive terms as a separate problem</li>
+<li><span class="accent-blue">Strategic secrecy</span> — deliberately withholding results from publication, sharing only when absolutely necessary</li>
+</ul>
+<p>His original working has not survived in his own hand, but his notebooks were preserved by Annibale della Nave at the University of Bologna, where they were rediscovered centuries later by <span class="accent">Ettore Bortolotti</span> in the 20th century.</p>
+</div>
+<div>
+<div class="card">
+<h4 class="accent-rose">No Symbolic Notation</h4>
+<p>Where we write x&sup3; + 6x = 20, del Ferro would write something like: "a cube and 6 things equal to 20." The absence of symbols made algebraic reasoning far more laborious and error-prone.</p>
+</div>
+<div class="card" style="margin-top: 0.45em;">
+<h4 class="accent-green">Geometric Thinking</h4>
+<p>Renaissance mathematicians often justified algebraic manipulations by constructing physical volumes. Del Ferro's substitution x = u + v can be visualised as decomposing a cube into smaller pieces.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 11: Connections -->
+<section>
+<span class="section-number">10 — CONNECTIONS</span>
+<h2>Connections</h2>
+<div class="separator"></div>
+<p style="max-width: 80%; margin: 0.3em auto;">Del Ferro's work sits at a critical node in the network of mathematical history, connecting ancient traditions to modern algebra.</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent-purple">Predecessors</h4>
+<p><strong>Omar Khayyam</strong> (1048–1131) solved cubics geometrically using conic sections but could not find algebraic solutions.</p>
+<p style="margin-top:0.3em;"><strong>Fibonacci</strong> (c. 1170–1250) brought Arabic algebra to Italy and solved specific cubic cases numerically.</p>
+<p style="margin-top:0.3em;"><strong>Luca Pacioli</strong> (1447–1517) declared the cubic unsolvable — a challenge del Ferro silently answered.</p>
+</div>
+<div class="card">
+<h4 class="accent">Contemporaries</h4>
+<p><strong>Tartaglia</strong> (1499–1557) independently solved the cubic around 1535, prompted by Fior's challenge using del Ferro's problems.</p>
+<p style="margin-top:0.3em;"><strong>Cardano</strong> (1501–1576) obtained the solution from Tartaglia and published it in <em>Ars Magna</em> (1545), crediting del Ferro.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Successors</h4>
+<p><strong>Ferrari</strong> (1522–1565) extended the cubic method to solve the quartic equation.</p>
+<p style="margin-top:0.3em;"><strong>Bombelli</strong> (1526–1572) resolved the "casus irreducibilis" by introducing complex numbers.</p>
+<p style="margin-top:0.3em;"><strong>Galois</strong> (1811–1832) ultimately proved no such formula exists for degree five and above.</p>
+</div>
+</div>
+<div style="text-align: center; margin-top: 0.5em;">
+<span class="tag amber">Algebra</span>
+<span class="tag green">Cubic Equations</span>
+<span class="tag">Renaissance Mathematics</span>
+<span class="tag rose">Bologna School</span>
+<span class="tag blue">Polynomial Solutions</span>
+</div>
+</section>
+
+<!-- SLIDE 12: Controversy -->
+<section>
+<span class="section-number">11 — CONTROVERSY</span>
+<h2>Secrecy &amp; the Mathematical Duel</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Del Ferro's decision to keep his cubic solution secret for over a decade was not mere paranoia — it was <span class="accent-rose">rational strategy</span> in an era when mathematical knowledge was a weapon.</p>
+<p>Renaissance Italian mathematicians regularly engaged in public <span class="accent">disputationes</span> — formal contests where each side posed problems for the other. Victory brought fame, students, and continued employment; defeat could mean professional ruin.</p>
+<p>By possessing a method to solve cubic equations — problems that no rival could crack — del Ferro held an <span class="accent-amber">unbeatable hand</span>. He could always pose cubic problems to challengers while being immune to being stumped himself.</p>
+<p>The consequences of his deathbed revelation were dramatic: his student <span class="accent-purple">Antonio Maria Fior</span>, a mediocre mathematician, challenged <span class="accent-green">Niccol&ograve; Tartaglia</span> to a public contest in 1535, posing 30 cubic equations. But Tartaglia, under pressure, independently discovered the solution and solved all 30 — while Fior solved none of Tartaglia's problems.</p>
+</div>
+<div>
+<div class="card">
+<h4 class="accent-rose">The 1535 Duel</h4>
+<p><strong>Fior:</strong> Posed 30 depressed cubic equations using del Ferro's method</p>
+<p><strong>Tartaglia:</strong> Solved all 30 in two hours</p>
+<p><strong>Tartaglia's problems:</strong> Fior could solve none</p>
+<p style="margin-top:0.3em;"><strong>Result:</strong> Tartaglia's triumph, Fior's humiliation</p>
+</div>
+<div class="card" style="margin-top: 0.45em;">
+<h4 class="accent">Ethical Questions</h4>
+<p>Was del Ferro right to keep his discovery secret? The culture of secrecy delayed mathematical progress but also motivated intense personal effort. Tartaglia's independent discovery might never have happened without the pressure of Fior's challenge.</p>
+</div>
+<div class="card" style="margin-top: 0.45em;">
+<h4 class="accent-blue">Cardano's Dilemma</h4>
+<p>Cardano later obtained the solution from Tartaglia under an oath of secrecy. When Cardano learned of del Ferro's prior discovery via della Nave, he felt justified in publishing — a decision that enraged Tartaglia and sparked years of bitter dispute.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 13: Legacy -->
+<section>
+<span class="section-number">12 — LEGACY</span>
+<h2>Legacy</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Breaking the Cubic Barrier</h4>
+<p>Del Ferro's solution of the depressed cubic was the first major advance in the theory of equations beyond what the ancient Babylonians, Greeks, and medieval Arabs had achieved. It proved that algebraic solutions to higher-degree polynomials were possible, opening the door to centuries of further research.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Catalyst for the Quartic</h4>
+<p>Without the cubic solution, Ferrari could never have solved the quartic (fourth-degree equation). The quartic solution reduces to a cubic — so del Ferro's breakthrough was a necessary precondition for solving fourth-degree equations as well.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Inspiring Galois Theory</h4>
+<p>The successful solution of cubics and quartics naturally raised the question: can fifth-degree (quintic) equations be solved similarly? The eventual proof that they cannot — by Abel and Galois — gave birth to group theory and modern abstract algebra.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">The Lost Notebooks</h4>
+<p>Del Ferro's original notebooks survived in the University of Bologna library, but their significance was only recognised in the 20th century when Ettore Bortolotti rediscovered them, confirming del Ferro's priority over Tartaglia and Cardano in solving the cubic.</p>
+</div>
+</div>
+<div class="quote-box">
+<p>"Del Ferro's solution of the cubic equation was arguably the most important algebraic advance between Diophantus and Descartes — a span of over a thousand years."</p>
+<span class="attribution">— Victor Katz, A History of Mathematics</span>
+</div>
+</section>
+
+<!-- SLIDE 14: Applications -->
+<section>
+<span class="section-number">13 — APPLICATIONS</span>
+<h2>Applications</h2>
+<div class="separator"></div>
+<p style="max-width: 80%; margin: 0.3em auto;">While del Ferro worked in pure algebra, the cubic formula he discovered has found applications across mathematics, science, and engineering.</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">Engineering</h4>
+<p>Cubic equations arise naturally in problems of structural engineering, fluid dynamics, and thermodynamics. Calculating volumes, pressures, and material stresses often leads to third-degree polynomials that require exact solutions.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Physics</h4>
+<p>Kepler's equation for planetary motion, equations of state for gases (van der Waals), and problems in optics all involve cubic equations. Del Ferro's formula provides closed-form solutions where numerical methods would otherwise be required.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Complex Numbers</h4>
+<p>The cubic formula sometimes produces square roots of negative numbers even when all three roots are real (the <em>casus irreducibilis</em>). This paradox forced mathematicians to accept complex numbers — one of the most important concepts in all of mathematics.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Computer Graphics</h4>
+<p>Cubic B&eacute;zier curves and splines are fundamental to modern computer graphics, font rendering, and CAD systems. Understanding cubic equations is essential for computing intersections and solving geometric problems.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Cryptography</h4>
+<p>Elliptic curve cryptography relies on cubic equations over finite fields. The algebraic theory that began with del Ferro's solution underpins modern secure communications.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Abstract Algebra</h4>
+<p>The study of polynomial solvability — inspired by the cubic and quartic solutions — led directly to Galois theory, group theory, and the entire edifice of modern abstract algebra.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 15: Timeline -->
+<section>
+<span class="section-number">14 — TIMELINE</span>
+<h2>Timeline</h2>
+<div class="separator"></div>
+<div style="max-width: 80%; margin: 0.5em auto;">
+<div class="timeline-item">
+<div class="year">1465</div>
+<div class="event"><strong>Born in Bologna</strong>Scipione del Ferro is born on 6 February in Bologna, Papal States, son of Floriano del Ferro.</div>
+</div>
+<div class="timeline-item">
+<div class="year">1494</div>
+<div class="event"><strong>Pacioli Declares Cubic Unsolvable</strong>Luca Pacioli publishes <em>Summa de Arithmetica</em>, asserting that no general solution exists for cubic equations.</div>
+</div>
+<div class="timeline-item">
+<div class="year">1496</div>
+<div class="event"><strong>Appointed at Bologna</strong>Del Ferro becomes lecturer in arithmetic and geometry at the University of Bologna, beginning a 30-year tenure.</div>
+</div>
+<div class="timeline-item">
+<div class="year">c.1515</div>
+<div class="event"><strong>Solves the Depressed Cubic</strong>Del Ferro discovers a general algebraic solution to x&sup3; + px = q — the first such solution in history — but keeps it secret.</div>
+</div>
+<div class="timeline-item">
+<div class="year">1526</div>
+<div class="event"><strong>Death and Revelation</strong>Del Ferro dies on 5 November. On his deathbed, he reveals his cubic method to his student Fior and son-in-law della Nave.</div>
+</div>
+<div class="timeline-item">
+<div class="year">1535</div>
+<div class="event"><strong>The Fior–Tartaglia Duel</strong>Fior challenges Tartaglia using del Ferro's cubic problems. Tartaglia independently solves the cubic and wins decisively.</div>
+</div>
+<div class="timeline-item">
+<div class="year">1545</div>
+<div class="event"><strong>Ars Magna Published</strong>Cardano publishes the cubic solution in <em>Ars Magna</em>, crediting del Ferro with priority. Ferrari's quartic solution is also included.</div>
+</div>
+<div class="timeline-item">
+<div class="year">20th c.</div>
+<div class="event"><strong>Notebooks Rediscovered</strong>Ettore Bortolotti finds del Ferro's original notebooks in the University of Bologna library, confirming his independent discovery.</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 16: Reading -->
+<section>
+<span class="section-number">15 — READING</span>
+<h2>Further Reading</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Primary &amp; Archival Sources</h4>
+<p><strong>Del Ferro's Notebooks</strong> — Manuscripts held at the University of Bologna library, rediscovered by Ettore Bortolotti in the early 20th century.</p>
+<p style="margin-top:0.3em;"><strong>Gerolamo Cardano, <em>Ars Magna</em> (1545)</strong> — The first published account of the cubic solution, with Cardano's attribution of priority to del Ferro.</p>
+<p style="margin-top:0.3em;"><strong>Ettore Bortolotti, "I contributi del Ferro" (1925)</strong> — Bortolotti's analysis of del Ferro's manuscripts and his role in the cubic solution.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Modern Histories</h4>
+<p><strong>Victor Katz, <em>A History of Mathematics</em></strong> — Comprehensive treatment of del Ferro's place in the history of algebra.</p>
+<p style="margin-top:0.3em;"><strong>Tobias Dantzig, <em>Number: The Language of Science</em></strong> — Accessible account of the cubic saga and its implications.</p>
+<p style="margin-top:0.3em;"><strong>Mario Livio, <em>The Equation That Couldn't Be Solved</em></strong> — The story from del Ferro through Galois, tracing how the cubic led to modern algebra.</p>
+<p style="margin-top:0.3em;"><strong>Paolo Rossini, "The Emergence of Negative Numbers in Renaissance Algebra"</strong> — Context for the mathematical conventions del Ferro navigated.</p>
+</div>
+</div>
+<div style="text-align: center; margin-top: 0.6em;">
+<span class="tag amber">History of Algebra</span>
+<span class="tag green">Renaissance Mathematics</span>
+<span class="tag">Cubic Equations</span>
+<span class="tag rose">Italian Mathematics</span>
+</div>
+</section>
+
+<!-- SLIDE 17: Closing Quote -->
+<section>
+<div style="display: flex; align-items: center; justify-content: center; min-height: 60vh;">
+<div>
+<div class="quote-box" style="max-width: 70%; border-left-color: var(--accent);">
+<p style="font-size: 0.54em !important;">"He who first solved the cubic equation deserves to be remembered not merely as a clever algebraist, but as the man who proved that human ingenuity could surpass the ancients — that mathematics was not a closed book but an endless frontier."</p>
+<span class="attribution">— On del Ferro's legacy</span>
+</div>
+<div class="separator" style="margin: 1em auto;"></div>
+<p style="text-align: center; color: var(--accent); font-family: 'Playfair Display', serif; font-size: 0.7em;">Scipione del Ferro</p>
+<p style="text-align: center; color: var(--text-muted); font-size: 0.45em;">6 February 1465 – 5 November 1526</p>
+<p style="text-align: center; color: var(--text-muted); font-size: 0.40em; margin-top: 0.3em;">The man who broke a 3,500-year silence in algebra</p>
+</div>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body></html>

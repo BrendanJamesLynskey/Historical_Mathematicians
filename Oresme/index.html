@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nicole Oresme — The Medieval Pioneer of Graphs and Infinite Series</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #161622;
+    --accent: #e8b84b;
+    --accent-amber: #d4a053;
+    --accent-green: #4ecca3;
+    --accent-purple: #9b72cf;
+    --accent-rose: #cf7272;
+    --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3;
+    --text-secondary: #9a9a9a;
+    --text-muted: #6a6a7a;
+    --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); }
+.accent-amber { color: var(--accent-amber); }
+.accent-green { color: var(--accent-green); }
+.accent-purple { color: var(--accent-purple); }
+.accent-rose { color: var(--accent-rose); }
+.accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
+.two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="70" cy="70" r="65" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="70" cy="70" r="50" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.25"/>
+            <circle cx="70" cy="70" r="35" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.2"/>
+            <polygon points="70,10 125,47.5 110,110 30,110 15,47.5" fill="none" stroke="#e8b84b" stroke-width="0.7" opacity="0.35"/>
+            <polygon points="70,130 15,92.5 30,30 110,30 125,92.5" fill="none" stroke="#d4a053" stroke-width="0.7" opacity="0.25"/>
+            <line x1="70" y1="5" x2="70" y2="135" stroke="#e8b84b" stroke-width="0.3" opacity="0.2"/>
+            <line x1="5" y1="70" x2="135" y2="70" stroke="#e8b84b" stroke-width="0.3" opacity="0.2"/>
+            <line x1="20" y1="20" x2="120" y2="120" stroke="#e8b84b" stroke-width="0.3" opacity="0.15"/>
+            <line x1="120" y1="20" x2="20" y2="120" stroke="#e8b84b" stroke-width="0.3" opacity="0.15"/>
+            <circle cx="70" cy="70" r="8" fill="none" stroke="#e8b84b" stroke-width="1" opacity="0.5"/>
+            <circle cx="70" cy="70" r="3" fill="#e8b84b" opacity="0.4"/>
+        </svg>
+    </div>
+    <h1>Nicole Oresme</h1>
+    <p class="subtitle">c. 1323 – 1382 &nbsp;·&nbsp; Normandy, France</p>
+    <div class="separator"></div>
+    <p style="text-align:center; color: var(--text-muted); font-size: 0.52em;">The Medieval Pioneer of Graphs, Infinite Series, and Fractional Exponents</p>
+    <div style="margin-top: 1em; text-align: center;">
+        <span class="tag amber">Mathematics</span>
+        <span class="tag green">Natural Philosophy</span>
+        <span class="tag">Cosmology</span>
+        <span class="tag blue">Translation</span>
+    </div>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01 — BIOGRAPHY</span>
+    <h2>Early Life</h2>
+    <div class="two-col">
+        <div>
+            <div class="card" style="margin-bottom: 0.45em;">
+                <h4 class="accent">Origins in Normandy</h4>
+                <p>Nicole Oresme was born around 1323 near Caen in the Duchy of Normandy. Little is known of his family, though he likely came from modest peasant origins — a background that made his later rise through the Church and royal court all the more remarkable.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-green">University of Paris</h4>
+                <p>By the early 1340s, Oresme was studying at the prestigious College of Navarre at the University of Paris, the foremost intellectual institution in medieval Europe. He earned his Master of Arts and later his doctorate in theology (1356).</p>
+            </div>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom: 0.45em;">
+                <h4 class="accent-purple">Student of Jean Buridan</h4>
+                <p>At Paris, Oresme studied under <strong style="color:var(--text-primary)">Jean Buridan</strong>, the great natural philosopher known for his impetus theory of motion. Buridan's empirical approach deeply influenced Oresme's own scientific thinking and willingness to challenge Aristotelian orthodoxy.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-blue">Intellectual Climate</h4>
+                <p>The University of Paris in the 14th century was a crucible of new ideas. Scholars like Buridan, Albert of Saxony, and the Oxford Calculators were rethinking Aristotelian physics — a milieu that shaped Oresme's revolutionary work.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 — BIOGRAPHY</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Grand Master of Navarre</h4>
+            <p>In 1356, Oresme became Grand Master of the College of Navarre, one of the most prestigious positions at the University of Paris. He held this role until 1362, overseeing the education of future scholars and clerics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Royal Advisor</h4>
+            <p>Oresme became a trusted advisor and tutor to the Dauphin, later <strong style="color:var(--text-primary)">King Charles V of France</strong>. The king commissioned him to translate Aristotle's major works — <em>Ethics</em>, <em>Politics</em>, <em>Economics</em>, and <em>De Caelo</em> — into French.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Bishop of Lisieux</h4>
+            <p>In 1377, Charles V appointed Oresme as Bishop of Lisieux in Normandy, a position he held until his death on July 11, 1382. Even as bishop, he continued his scholarly work on mathematics and natural philosophy.</p>
+        </div>
+    </div>
+    <div class="quote-box">
+        <p>"I indeed know nothing except that I know that I know nothing." — a sentiment Oresme echoed in his insistence on questioning received wisdom.</p>
+        <span class="attribution">— Oresme's intellectual humility, in the Socratic tradition</span>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03 — CONTEXT</span>
+    <h2>Historical Context</h2>
+    <p style="text-align:center; max-width:80%; margin: 0.3em auto 0.5em;">Oresme lived during one of Europe's most turbulent centuries — yet also one of its most intellectually fertile.</p>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent-rose">The Black Death (1347–1351)</h4>
+            <p>The plague killed roughly a third of Europe's population. Oresme survived and continued his work at the University of Paris, which itself suffered devastating losses among its scholars.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">The Hundred Years' War</h4>
+            <p>France was embroiled in a protracted war with England. Oresme advised Charles V on monetary policy, writing <em>De Moneta</em> (c. 1355), one of the earliest treatises arguing against currency debasement by rulers.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">The Oxford Calculators</h4>
+            <p>At Merton College, Oxford, scholars like Thomas Bradwardine and Richard Swineshead developed the mean speed theorem and studied the "latitude of forms." Oresme built upon and extended their work with his graphical methods.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Scholastic Philosophy</h4>
+            <p>The dominant intellectual framework was Aristotelian scholasticism. Oresme worked within this tradition but pushed its boundaries, using mathematical reasoning to challenge ancient authorities — prefiguring the Scientific Revolution.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Contribution 1 — Latitude of Forms -->
+<section>
+    <span class="section-number">04 — CONTRIBUTION</span>
+    <h2>The Latitude of Forms</h2>
+    <p style="text-align:center; max-width:80%; margin: 0.3em auto;">In his masterwork <em>De configurationibus qualitatum et motuum</em> (c. 1350s), Oresme invented a graphical method for representing how qualities vary — essentially creating the coordinate graph centuries before Descartes.</p>
+    <div class="two-col">
+        <div>
+            <div class="card" style="margin-bottom: 0.45em;">
+                <h4 class="accent">Longitudo &amp; Latitudo</h4>
+                <p>Oresme used a horizontal axis (<strong style="color:var(--accent-green)">longitudo</strong>) to represent the subject or extension (e.g., a line segment or time), and a vertical axis (<strong style="color:var(--accent-purple)">latitudo</strong>) to represent the intensity of a quality (e.g., velocity, heat, density).</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-amber">Geometric Configurations</h4>
+                <p>A uniform quality produced a rectangle. A uniformly varying quality (uniformly difform) produced a triangle or trapezoid. Irregular variations produced curved figures. The <em>area</em> under the curve represented the total quantity — anticipating integral calculus.</p>
+            </div>
+        </div>
+        <div>
+            <div class="card">
+                <h4 class="accent-green">Mean Speed Theorem</h4>
+                <p>Using his graphical method, Oresme provided an elegant geometric proof of the mean speed theorem: a body undergoing uniform acceleration covers the same distance as one moving at the mean velocity for the same time. The triangle and rectangle have equal area.</p>
+            </div>
+            <div style="text-align:center; margin-top:0.4em;">
+                <span class="tag amber">Proto-Cartesian</span>
+                <span class="tag green">Geometry</span>
+                <span class="tag rose">Kinematics</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: Deeper Dive — Graphing with SVG -->
+<section>
+    <span class="section-number">05 — DEEPER DIVE</span>
+    <h2>Visualizing the Latitude of Forms</h2>
+    <p style="text-align:center; max-width:80%; margin: 0.3em auto 0.5em;">Oresme's diagrams mapped qualities onto geometric shapes — the birth of functional graphing.</p>
+    <div class="diagram-container">
+        <svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:800px; display:block; margin:0 auto;">
+            <!-- Uniform Quality (Rectangle) -->
+            <text x="120" y="22" fill="#e8b84b" font-family="Playfair Display, serif" font-size="14" text-anchor="middle" font-weight="700">Uniform Quality</text>
+            <line x1="40" y1="240" x2="200" y2="240" stroke="#6a6a7a" stroke-width="1.5"/>
+            <line x1="40" y1="240" x2="40" y2="60" stroke="#6a6a7a" stroke-width="1.5"/>
+            <rect x="40" y="120" width="160" height="120" fill="rgba(78,204,163,0.12)" stroke="#4ecca3" stroke-width="1.5"/>
+            <text x="120" y="190" fill="#4ecca3" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Area = total quantity</text>
+            <text x="120" y="260" fill="#6a6a7a" font-family="DM Sans, sans-serif" font-size="11" text-anchor="middle">longitudo (subject)</text>
+            <text x="25" y="155" fill="#6a6a7a" font-family="DM Sans, sans-serif" font-size="10" text-anchor="middle" transform="rotate(-90, 25, 155)">latitudo (intensity)</text>
+
+            <!-- Uniformly Difform (Triangle) -->
+            <text x="400" y="22" fill="#e8b84b" font-family="Playfair Display, serif" font-size="14" text-anchor="middle" font-weight="700">Uniformly Difform</text>
+            <line x1="300" y1="240" x2="500" y2="240" stroke="#6a6a7a" stroke-width="1.5"/>
+            <line x1="300" y1="240" x2="300" y2="60" stroke="#6a6a7a" stroke-width="1.5"/>
+            <polygon points="300,240 500,240 500,80" fill="rgba(155,114,207,0.12)" stroke="#9b72cf" stroke-width="1.5"/>
+            <text x="420" y="200" fill="#9b72cf" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">v = at</text>
+            <line x1="300" y1="160" x2="500" y2="160" stroke="#e8b84b" stroke-width="1" stroke-dasharray="5,4" opacity="0.6"/>
+            <text x="510" y="163" fill="#e8b84b" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="start">mean speed</text>
+            <text x="400" y="260" fill="#6a6a7a" font-family="DM Sans, sans-serif" font-size="11" text-anchor="middle">longitudo (time)</text>
+            <text x="285" y="155" fill="#6a6a7a" font-family="DM Sans, sans-serif" font-size="10" text-anchor="middle" transform="rotate(-90, 285, 155)">latitudo (velocity)</text>
+
+            <!-- Difformly Difform (Curve) -->
+            <text x="670" y="22" fill="#e8b84b" font-family="Playfair Display, serif" font-size="14" text-anchor="middle" font-weight="700">Difformly Difform</text>
+            <line x1="580" y1="240" x2="760" y2="240" stroke="#6a6a7a" stroke-width="1.5"/>
+            <line x1="580" y1="240" x2="580" y2="60" stroke="#6a6a7a" stroke-width="1.5"/>
+            <path d="M580,240 Q620,230 640,180 Q660,120 690,140 Q720,160 740,90 L760,240 Z" fill="rgba(207,114,114,0.12)" stroke="#cf7272" stroke-width="1.5"/>
+            <path d="M580,240 Q620,230 640,180 Q660,120 690,140 Q720,160 740,90" fill="none" stroke="#cf7272" stroke-width="2"/>
+            <text x="670" y="200" fill="#cf7272" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">irregular</text>
+            <text x="670" y="260" fill="#6a6a7a" font-family="DM Sans, sans-serif" font-size="11" text-anchor="middle">longitudo (subject)</text>
+            <text x="565" y="155" fill="#6a6a7a" font-family="DM Sans, sans-serif" font-size="10" text-anchor="middle" transform="rotate(-90, 565, 155)">latitudo (intensity)</text>
+
+            <!-- Legend -->
+            <text x="400" y="300" fill="#9a9a9a" font-family="DM Sans, sans-serif" font-size="12" text-anchor="middle">Oresme classified qualities by their geometric "configuration" — the shape of the graph reveals the nature of change.</text>
+            <text x="400" y="320" fill="#6a6a7a" font-family="DM Sans, sans-serif" font-size="11" text-anchor="middle">The area under each figure represents the total accumulated quantity (distance, heat, etc.).</text>
+        </svg>
+    </div>
+</section>
+
+<!-- Slide 7: Contribution 2 — Fractional Exponents -->
+<section>
+    <span class="section-number">06 — CONTRIBUTION</span>
+    <h2>Fractional Exponents</h2>
+    <p style="text-align:center; max-width:80%; margin: 0.3em auto 0.5em;">In his <em>De proportionibus proportionum</em> (c. 1351), Oresme was the first mathematician to conceive of and use <strong style="color:var(--accent)">fractional exponents</strong> — extending the notion of powers beyond whole numbers.</p>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent-green">The Key Insight</h4>
+            <p>Oresme proposed that ratios of ratios could be expressed as fractional powers. For example, if <code>4&sup1; = 4</code> and <code>4&sup2; = 16</code>, then <code>4<sup>1/2</sup> = 2</code> — the square root. He systematically explored the arithmetic of these fractional powers, writing rules equivalent to <code>a<sup>p/q</sup> = (a<sup>p</sup>)<sup>1/q</sup></code>.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Beyond Integers</h4>
+            <p>Before Oresme, exponents were understood only as repeated multiplication — strictly whole numbers. His extension to fractions was a profound conceptual leap that would not be fully appreciated until the work of Stevin, Napier, and eventually Newton in the 17th century.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Irrational Exponents</h4>
+            <p>Oresme went even further, contemplating <strong style="color:var(--text-primary)">irrational exponents</strong> — powers that cannot be expressed as any fraction. He argued that most ratios of ratios are in fact irrational, an extraordinarily modern insight for the 14th century.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Notation</h4>
+            <p>Though Oresme lacked modern algebraic notation, he expressed these ideas in careful Latin prose and geometric proportions. His concept that <code>a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup></code> holds for fractional m and n was fully correct and predated the formal "law of exponents" by centuries.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: Deeper Dive — Exponents -->
+<section>
+    <span class="section-number">07 — DEEPER DIVE</span>
+    <h2>The Algebra of Ratios</h2>
+    <p style="text-align:center; max-width:80%; margin: 0.3em auto 0.5em;">Oresme's treatment of proportions as a continuous spectrum — from integer to fractional to irrational — was revolutionary.</p>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Integer Powers</h4>
+            <p><code>2&sup1;, 2&sup2;, 2&sup3;</code><br/>Known since antiquity</p>
+        </div>
+        <div class="process-arrow">&#8594;</div>
+        <div class="process-step">
+            <h4 class="accent-green">Fractional Powers</h4>
+            <p><code>2<sup>1/2</sup>, 2<sup>2/3</sup></code><br/>Oresme's innovation</p>
+        </div>
+        <div class="process-arrow">&#8594;</div>
+        <div class="process-step">
+            <h4 class="accent-purple">Irrational Powers</h4>
+            <p><code>2<sup>&radic;2</sup></code><br/>Oresme's conjecture</p>
+        </div>
+        <div class="process-arrow">&#8594;</div>
+        <div class="process-step">
+            <h4 class="accent-rose">Real Exponents</h4>
+            <p><code>2<sup>x</sup></code> for any x<br/>Modern generalization</p>
+        </div>
+    </div>
+    <div class="two-col" style="margin-top:0.5em;">
+        <div class="card">
+            <h4 class="accent-amber">Commensurability Problem</h4>
+            <p>In <em>De proportionibus proportionum</em>, Oresme asked: given two ratios, is their ratio of ratios itself rational? He argued that among all possible ratios, <strong style="color:var(--text-primary)">irrational ratios are "more probable"</strong> — an astonishing early encounter with the concept of measure and probability on the continuum.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Celestial Application</h4>
+            <p>Oresme applied this insight to astronomy in <em>De commensurabilitate vel incommensurabilitate motuum celi</em>. If celestial periods are incommensurable (irrationally related), then exact planetary conjunctions never repeat — undermining the astrological doctrine of the "Great Year."</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9: Contribution 3 — Harmonic Series -->
+<section>
+    <span class="section-number">08 — CONTRIBUTION</span>
+    <h2>Divergence of the Harmonic Series</h2>
+    <p style="text-align:center; max-width:80%; margin: 0.3em auto 0.5em;">Oresme gave the first known proof that the harmonic series diverges — a result that would not be rediscovered until the 17th century.</p>
+    <div class="card" style="max-width:85%; margin: 0.5em auto;">
+        <h4 class="accent">The Harmonic Series</h4>
+        <p style="text-align:center; font-size:0.52em !important; color:var(--text-primary); margin: 0.4em 0;">
+            <code>1 + 1/2 + 1/3 + 1/4 + 1/5 + 1/6 + 1/7 + 1/8 + ... = &infin;</code>
+        </p>
+    </div>
+    <div class="two-col" style="margin-top:0.4em;">
+        <div class="card">
+            <h4 class="accent-green">Oresme's Grouping Proof</h4>
+            <p>Oresme's method was elegantly simple. He grouped terms after the first:</p>
+            <p style="color:var(--text-primary); margin-top:0.3em;">
+                <code>1/3 + 1/4 &gt; 1/4 + 1/4 = 1/2</code><br/>
+                <code>1/5 + 1/6 + 1/7 + 1/8 &gt; 4 &times; 1/8 = 1/2</code><br/>
+                <code>1/9 + ... + 1/16 &gt; 8 &times; 1/16 = 1/2</code>
+            </p>
+            <p style="margin-top:0.3em;">Each group sums to more than <code>1/2</code>, and there are infinitely many groups. Therefore the series surpasses any finite bound.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.45em;">
+                <h4 class="accent-purple">Why It Matters</h4>
+                <p>This was the first rigorous proof that an infinite series of positive decreasing terms can still diverge. It challenged the intuition that "small enough" terms must produce a finite sum — a subtle point that would perplex mathematicians for centuries.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-rose">Historical Priority</h4>
+                <p>This result is sometimes attributed to Pietro Mengoli (1647) or Jakob Bernoulli (1689), but Oresme's proof in his <em>Quaestiones super geometriam Euclidis</em> (c. 1350s) predates them by roughly 300 years.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: His Method / Approach -->
+<section>
+    <span class="section-number">09 — METHOD</span>
+    <h2>Oresme's Intellectual Method</h2>
+    <p style="text-align:center; max-width:80%; margin: 0.3em auto 0.5em;">Oresme combined the tools of scholastic logic with bold mathematical innovation and a willingness to reason by analogy.</p>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Geometric Reasoning</h4>
+            <p>Rather than relying purely on verbal argument, Oresme translated physical problems into geometric figures. His "configurations" turned abstract qualities into visible, measurable shapes — making the invisible legible.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Thought Experiments</h4>
+            <p>Oresme frequently used <em>imaginationes</em> — thought experiments that pushed ideas to extremes. He imagined infinite velocities, infinitely divided intervals, and other limiting cases to test the coherence of theories.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Probabilistic Thinking</h4>
+            <p>His argument that irrational ratios are "more numerous" than rational ones shows a proto-probabilistic sensibility. He reasoned about the relative likelihood of mathematical properties — a mode of thought far ahead of his time.</p>
+        </div>
+    </div>
+    <div class="quote-box" style="margin-top:0.5em;">
+        <p>"I say that it is possible to propose the notion that the Earth moves and the heavens stand still, and that one cannot by any observation determine which of these is the case."</p>
+        <span class="attribution">— Nicole Oresme, <em>Le Livre du ciel et du monde</em> (1377)</span>
+    </div>
+</section>
+
+<!-- Slide 11: Connections to Other Mathematicians -->
+<section>
+    <span class="section-number">10 — CONNECTIONS</span>
+    <h2>Connections &amp; Influence</h2>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Jean Buridan <span class="tag amber">Teacher</span></h4>
+            <p>Oresme's teacher at the University of Paris. Buridan's impetus theory — the idea that a projectile continues moving because of an internal "impetus" — influenced Oresme's work on motion and his willingness to question Aristotle.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">The Oxford Calculators <span class="tag green">Contemporaries</span></h4>
+            <p>Bradwardine, Heytesbury, Swineshead, and Dumbleton at Merton College developed the mean speed theorem algebraically. Oresme's contribution was to give it a powerful geometric proof using his graphical method.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Ren&eacute; Descartes <span class="tag">Successor</span></h4>
+            <p>Descartes' analytic geometry (1637) is often seen as the birth of coordinate graphing. But Oresme's latitude-of-forms diagrams, with their horizontal and vertical axes representing different quantities, were a clear precursor nearly 300 years earlier.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Galileo Galilei <span class="tag rose">Successor</span></h4>
+            <p>Galileo's work on uniformly accelerated motion and the law of falling bodies built directly on the mean speed theorem that Oresme had proved geometrically. The intellectual chain ran from the Oxford Calculators through Oresme to the Italian Renaissance.</p>
+        </div>
+    </div>
+    <p style="text-align:center; margin-top:0.4em; color:var(--text-muted);">
+        <span class="tag blue">Copernicus</span> drew on Oresme's arguments for Earth's rotation &nbsp;·&nbsp;
+        <span class="tag amber">Newton</span> formalized the exponent laws Oresme pioneered
+    </p>
+</section>
+
+<!-- Slide 12: Controversy — Earth's Rotation -->
+<section>
+    <span class="section-number">11 — CONTROVERSY</span>
+    <h2>Did the Earth Rotate?</h2>
+    <p style="text-align:center; max-width:80%; margin: 0.3em auto 0.5em;">In <em>Le Livre du ciel et du monde</em> (1377), his French commentary on Aristotle's <em>De Caelo</em>, Oresme mounted a remarkable argument for the daily rotation of the Earth.</p>
+    <div class="two-col wide-left">
+        <div>
+            <div class="card" style="margin-bottom:0.45em;">
+                <h4 class="accent-rose">The Argument</h4>
+                <p>Oresme systematically refuted every objection to Earth's rotation. An arrow shot upward would still land at its base because it shares the Earth's motion. The apparent movement of the stars could equally be explained by a rotating Earth. He argued that observation alone could not distinguish a rotating Earth from a rotating heavens.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-amber">The Retreat</h4>
+                <p>Despite his compelling arguments, Oresme ultimately retreated to the orthodox position, concluding that the Earth does not move — citing faith and Scripture. Scholars debate whether this was genuine conviction, prudent self-censorship, or a rhetorical strategy to make his arguments more palatable.</p>
+            </div>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.45em;">
+                <h4 class="accent-blue">Before Copernicus</h4>
+                <p>Copernicus published <em>De revolutionibus</em> in 1543 — over 160 years later. While there is no direct evidence Copernicus read Oresme, the arguments are strikingly similar. Oresme's reasoning circulated in manuscript and influenced later thinkers.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-green">Relative Motion</h4>
+                <p>Oresme's analysis anticipated the modern principle of relativity of motion: no mechanical experiment performed within a system can determine whether the system is at rest or in uniform motion.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Legacy -->
+<section>
+    <span class="section-number">12 — LEGACY</span>
+    <h2>Legacy</h2>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Proto-Cartesian Graphs</h4>
+            <p>Oresme's graphical method laid the conceptual groundwork for coordinate geometry. His insight that geometric shapes could represent functional relationships was one of the most important ideas in the history of mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Foundation for Calculus</h4>
+            <p>By interpreting the area under a curve as a total accumulated quantity, Oresme anticipated the fundamental idea of integration. His work on infinite series also foreshadowed the tools that would be central to calculus.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Scientific Vernacular</h4>
+            <p>His translations of Aristotle into French helped establish French as a language of learning and created scientific vocabulary that persists to this day. He coined French terms for concepts that had only existed in Latin.</p>
+        </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.4em;">
+        <div class="card">
+            <h4 class="accent-amber">Monetary Theory</h4>
+            <p>His <em>De Moneta</em> argued that currency belongs to the public, not the king — an early assertion of economic rights. Joseph Schumpeter called it "perhaps the most remarkable work on money written before the seventeenth century."</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Under-Recognition</h4>
+            <p>Despite his extraordinary contributions, Oresme remains far less known than Descartes, Galileo, or Copernicus — in part because his work circulated in manuscript, not print, and because the medieval period is often unfairly dismissed as an intellectual dark age.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Modern Applications -->
+<section>
+    <span class="section-number">13 — APPLICATIONS</span>
+    <h2>Modern Applications</h2>
+    <p style="text-align:center; max-width:80%; margin: 0.3em auto 0.5em;">Oresme's innovations are woven into the fabric of modern science and mathematics, often without attribution.</p>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent-blue">Data Visualization</h4>
+            <p>Every graph, chart, and plot descends conceptually from Oresme's latitude of forms. The idea of mapping one quantity against another on perpendicular axes is the foundation of modern data visualization, from spreadsheets to scientific papers.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Analysis &amp; Calculus</h4>
+            <p>The harmonic series and its divergence remain a cornerstone of mathematical analysis. Oresme's grouping argument is still taught in introductory courses as one of the most elegant proofs in mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Exponent Laws</h4>
+            <p>Fractional and real exponents are fundamental to modern algebra, exponential functions, logarithms, and their applications in physics, engineering, finance, and computer science.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Economics</h4>
+            <p>Oresme's <em>De Moneta</em> anticipated concepts in monetary economics. His argument that inflation and currency debasement harm the public good resonates with modern debates about central banking and fiscal policy.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Kinematics</h4>
+            <p>The mean speed theorem, proven geometrically by Oresme, is now a standard formula in physics: <code>d = &frac12;at&sup2;</code> for uniformly accelerated motion. Every physics student encounters his result.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent">Celestial Mechanics</h4>
+            <p>Oresme's work on the incommensurability of celestial periods connects to modern questions in dynamical systems, quasi-periodic motion, and the KAM theorem in Hamiltonian mechanics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15: Timeline -->
+<section>
+    <span class="section-number">14 — TIMELINE</span>
+    <h2>Timeline</h2>
+    <div style="max-width:80%; margin: 0.5em auto;">
+        <div class="timeline-item">
+            <div class="year">c.1323</div>
+            <div class="event"><strong>Born in Normandy</strong>Nicole Oresme is born near Caen in the Duchy of Normandy, France.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">c.1340</div>
+            <div class="event"><strong>University of Paris</strong>Enters the College of Navarre; studies under Jean Buridan.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">c.1350</div>
+            <div class="event"><strong>Major Mathematical Works</strong>Writes <em>De configurationibus qualitatum</em>, <em>De proportionibus proportionum</em>, and proves harmonic series divergence.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">c.1355</div>
+            <div class="event"><strong>De Moneta</strong>Composes his influential treatise on monetary policy, arguing against currency debasement.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">1356</div>
+            <div class="event"><strong>Grand Master of Navarre</strong>Appointed Grand Master of the College of Navarre at the University of Paris.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">c.1370</div>
+            <div class="event"><strong>Translations for Charles V</strong>Translates Aristotle's <em>Ethics</em>, <em>Politics</em>, <em>Economics</em>, and <em>De Caelo</em> into French at the king's commission.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">1377</div>
+            <div class="event"><strong>Bishop of Lisieux &amp; Le Livre du ciel</strong>Appointed Bishop of Lisieux; completes his commentary arguing for Earth's possible rotation.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">1382</div>
+            <div class="event"><strong>Death in Lisieux</strong>Dies on July 11, 1382, in Lisieux, Normandy. His manuscripts circulate and influence later scholars.</div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">15 — READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Primary Sources</h4>
+            <p><strong style="color:var(--text-primary)"><em>De proportionibus proportionum</em> &amp; <em>Ad pauca respicientes</em></strong><br/>Edited and translated by Edward Grant (1966). The critical edition of Oresme's work on ratios and fractional exponents.</p>
+            <p style="margin-top:0.3em;"><strong style="color:var(--text-primary)"><em>De configurationibus qualitatum et motuum</em></strong><br/>Edited by Marshall Clagett (1968). The treatise that introduced graphical representation of varying quantities.</p>
+            <p style="margin-top:0.3em;"><strong style="color:var(--text-primary)"><em>Le Livre du ciel et du monde</em></strong><br/>Edited by Albert D. Menut and Alexander J. Denomy (1968). Oresme's French commentary on Aristotle's <em>De Caelo</em>.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Secondary Sources</h4>
+            <p><strong style="color:var(--text-primary)">Marshall Clagett, <em>Nicole Oresme and the Medieval Geometry of Qualities and Motions</em> (1968)</strong><br/>The definitive scholarly study of Oresme's graphical method and its historical significance.</p>
+            <p style="margin-top:0.3em;"><strong style="color:var(--text-primary)">Edward Grant, <em>A Source Book in Medieval Science</em> (1974)</strong><br/>Contains translated excerpts from Oresme and contextualizes his work within medieval natural philosophy.</p>
+            <p style="margin-top:0.3em;"><strong style="color:var(--text-primary)">Stefano Caroti, ed., <em>Studies on Nicole Oresme</em> (Vivarium, 2004)</strong><br/>A collection of modern scholarly essays examining various aspects of Oresme's thought and legacy.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="display:flex; align-items:center; justify-content:center; min-height:60vh; flex-direction:column;">
+        <div class="mandala-container" style="width:100px; height:100px; margin-bottom:1em;">
+            <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="70" cy="70" r="60" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.25"/>
+                <circle cx="70" cy="70" r="40" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.2"/>
+                <circle cx="70" cy="70" r="20" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.3"/>
+                <polygon points="70,15 115,47 100,100 40,100 25,47" fill="none" stroke="#d4a053" stroke-width="0.6" opacity="0.25"/>
+                <circle cx="70" cy="70" r="5" fill="#e8b84b" opacity="0.35"/>
+            </svg>
+        </div>
+        <div class="quote-box" style="max-width:70%;">
+            <p>"The configurations of qualities and motions may be imagined as figures, and through such figures their ratios and properties can be investigated with clarity and delight."</p>
+            <span class="attribution">— Nicole Oresme, <em>De configurationibus qualitatum et motuum</em>, c. 1350s</span>
+        </div>
+        <div class="separator" style="margin-top:1em;"></div>
+        <p style="text-align:center; color:var(--text-muted); font-size:0.44em; margin-top:0.6em;">Nicole Oresme &nbsp;·&nbsp; c. 1323–1382 &nbsp;·&nbsp; Bishop, Scholar, Pioneer</p>
+    </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });
+</script>
+<script>
+(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();
+</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

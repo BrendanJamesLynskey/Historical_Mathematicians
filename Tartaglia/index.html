@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niccolò Tartaglia — The Stammerer Who Solved the Cubic</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #e8b84b; --accent-amber: #d4a053; --accent-green: #4ecca3;
+    --accent-purple: #9b72cf; --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a;
+    --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); } .accent-amber { color: var(--accent-amber); } .accent-green { color: var(--accent-green); } .accent-purple { color: var(--accent-purple); } .accent-rose { color: var(--accent-rose); } .accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; } .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; } .card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); } .tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); } .tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); } .tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Slide 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#e8b84b" stroke-width="0.8" opacity="0.7">
+                <circle cx="100" cy="100" r="90"/>
+                <circle cx="100" cy="100" r="70"/>
+                <circle cx="100" cy="100" r="50"/>
+                <circle cx="100" cy="100" r="30"/>
+                <!-- Cubic curve motif -->
+                <path d="M100,10 Q130,50 100,100 Q70,150 100,190" stroke-width="1.2"/>
+                <path d="M10,100 Q50,70 100,100 Q150,130 190,100" stroke-width="1.2"/>
+                <!-- Petal pattern -->
+                <path d="M100,10 Q140,60 100,100 Q60,60 100,10"/>
+                <path d="M190,100 Q140,140 100,100 Q140,60 190,100"/>
+                <path d="M100,190 Q60,140 100,100 Q140,140 100,190"/>
+                <path d="M10,100 Q60,60 100,100 Q60,140 10,100"/>
+                <!-- Diagonal petals -->
+                <path d="M163,37 Q130,80 100,100 Q120,70 163,37"/>
+                <path d="M163,163 Q120,130 100,100 Q130,120 163,163"/>
+                <path d="M37,163 Q70,120 100,100 Q80,130 37,163"/>
+                <path d="M37,37 Q80,70 100,100 Q70,80 37,37"/>
+                <!-- Inner star -->
+                <polygon points="100,40 112,75 150,75 120,95 130,130 100,110 70,130 80,95 50,75 88,75"/>
+            </g>
+        </svg>
+    </div>
+    <h1>Niccolò Tartaglia</h1>
+    <p class="subtitle">c. 1500 – 1557 CE | The Stammerer Who Solved the Cubic</p>
+    <div class="separator"></div>
+    <p style="font-size:0.40em; color:var(--text-muted); margin-top:0.6em;">Self-taught genius of Renaissance mathematics who unlocked the secret of the cubic equation,<br>founded the science of ballistics, and brought Euclid to the people</p>
+</section>
+
+<!-- Slide 2: Early Life -->
+<section>
+    <span class="section-number">01 — BIOGRAPHY</span>
+    <h2>Early Life</h2>
+    <div class="two-col wide-left">
+        <div>
+            <p>Niccolò Fontana was born around <span class="accent">1499/1500</span> in <span class="accent">Brescia</span>, in the Republic of Venice, to a humble family. His father was a postal courier who died when Niccolò was just six years old, plunging the family into poverty.</p>
+            <p>In <span class="accent-rose">1512</span>, during the brutal French sack of Brescia under Gaston de Foix, the twelve-year-old Niccolò suffered terrible <span class="accent-rose">sabre wounds</span> to his jaw and palate. Left for dead, he was nursed back to health by his mother, but the injuries left him with a severe speech impediment — earning him the nickname <span class="accent">"Tartaglia"</span> (the stammerer).</p>
+            <p>Too poor to afford formal schooling, the young Tartaglia was <span class="accent-green">entirely self-taught</span>. According to legend, he learned the alphabet by studying inscriptions on <span class="accent-amber">tombstones</span> in cemeteries, as he could not afford paper or a tutor. He taught himself mathematics from borrowed and discarded texts.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.45em;">
+                <h4 class="accent">Born</h4>
+                <p>c. 1499/1500, Brescia, Republic of Venice</p>
+            </div>
+            <div class="card" style="margin-bottom:0.45em;">
+                <h4 class="accent-rose">The Wound</h4>
+                <p>Sabre cuts to jaw and palate during the 1512 French massacre at Brescia — over 45,000 civilians were killed</p>
+            </div>
+            <div class="card" style="margin-bottom:0.45em;">
+                <h4 class="accent-green">Self-Education</h4>
+                <p>Learned letters from tombstones; mastered mathematics without any formal instruction</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-amber">Real Name</h4>
+                <p>Niccolò Fontana — he later adopted "Tartaglia" permanently</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 — BIOGRAPHY</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="two-col">
+        <div>
+            <p>Tartaglia moved to <span class="accent">Verona</span> around 1516, where he began teaching mathematics privately. By the 1530s he had relocated to <span class="accent">Venice</span>, where he spent most of his professional life as a teacher, author, and mathematical consultant.</p>
+            <p>In <span class="accent-green">1535</span>, he achieved fame by winning a public mathematical contest against <span class="accent-amber">Antonio Maria Fior</span>, solving all 30 depressed cubic equations posed to him in just two hours. This triumph established his reputation across Italy.</p>
+            <p>He published <span class="accent-purple">Nova Scientia</span> in 1537, served as a lecturer in Venice, and worked as an engineering consultant on fortification design. Despite his brilliance, he died in relative poverty on <span class="accent-rose">13 December 1557</span> in Venice.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.45em;">
+                <h4 class="accent-green">1535 — The Contest</h4>
+                <p>Defeated Fior by solving 30 cubic equations in two hours; Fior solved none of Tartaglia's problems</p>
+            </div>
+            <div class="card" style="margin-bottom:0.45em;">
+                <h4 class="accent-purple">1537 — Nova Scientia</h4>
+                <p>Published his groundbreaking work on ballistics and projectile motion</p>
+            </div>
+            <div class="card" style="margin-bottom:0.45em;">
+                <h4 class="accent-amber">1543 — Euclid</h4>
+                <p>Published the first Italian translation of Euclid's Elements</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-rose">1557 — Death</h4>
+                <p>Died 13 December 1557 in Venice, largely impoverished</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4: Historical Context -->
+<section>
+    <span class="section-number">03 — CONTEXT</span>
+    <h2>Historical Context</h2>
+    <p style="max-width:85%; margin:0.3em auto;">Tartaglia lived during the <span class="accent">Italian Renaissance</span>, an era of extraordinary intellectual ferment, artistic achievement, and brutal warfare.</p>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Renaissance Italy</h4>
+            <p>The Italian peninsula was fragmented into competing city-states — Venice, Milan, Florence, Rome — each vying for power, prestige, and cultural supremacy.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">The Italian Wars</h4>
+            <p>From 1494 to 1559, France, Spain, and the Holy Roman Empire fought devastating wars across Italy. The 1512 sack of Brescia that scarred Tartaglia was one of the worst atrocities.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Mathematical Revolution</h4>
+            <p>The 16th century saw the first solutions to cubic and quartic equations — the greatest algebraic advances since antiquity. Italian mathematicians led this revolution.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Printing Press</h4>
+            <p>Gutenberg's invention (c. 1440) transformed the diffusion of knowledge. Venice was Europe's printing capital — Tartaglia published prolifically there.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Artillery Age</h4>
+            <p>Gunpowder weapons were transforming warfare. Military commanders urgently needed mathematical methods to aim cannons accurately — Tartaglia answered the call.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Vernacular Learning</h4>
+            <p>A movement to publish scientific works in Italian rather than Latin democratized knowledge. Tartaglia's Euclid translation was part of this broader shift.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Contribution 1 — Cubic Equation -->
+<section>
+    <span class="section-number">04 — CONTRIBUTION</span>
+    <h2>Solution of the Cubic Equation</h2>
+    <div class="two-col wide-left">
+        <div>
+            <p>The <span class="accent">depressed cubic</span> — an equation of the form <code>x³ + px = q</code> — had resisted solution for millennia. Ancient Greek, Arab, and medieval European mathematicians all failed to find a general algebraic solution.</p>
+            <p>Around <span class="accent-green">1530</span>, Tartaglia discovered a method to solve the depressed cubic by an ingenious substitution and "completing the cube" technique. He kept his method secret, recognizing its immense value in the contest culture of Renaissance mathematics.</p>
+            <p>His formula expresses the solution as:</p>
+            <p style="text-align:center; font-size:0.55em !important; color:var(--accent); font-family:'JetBrains Mono',monospace; margin:0.5em 0;">
+                x = ∛(q/2 + √(q²/4 + p³/27)) − ∛(−q/2 + √(q²/4 + p³/27))
+            </p>
+            <p>This was the first time anyone had solved a <span class="accent-purple">polynomial equation of degree higher than two</span> using radicals — a milestone in the history of algebra that would not be surpassed until the quartic solution by Ferrari.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.45em;">
+                <h4 class="accent">The Problem</h4>
+                <p>Solve x³ + px = q for general coefficients p and q — the "depressed cubic" with no x² term</p>
+            </div>
+            <div class="card" style="margin-bottom:0.45em;">
+                <h4 class="accent-green">The Breakthrough</h4>
+                <p>Tartaglia's method: substitute x = u − v, set 3uv = p, then derive u³ and v³ from a quadratic in disguise</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Historical First</h4>
+                <p>First algebraic solution to any polynomial equation beyond the quadratic — a 4,000-year barrier broken</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: Deeper Dive — Cubic with SVG Diagram -->
+<section>
+    <span class="section-number">05 — DEEPER DIVE</span>
+    <h2>Inside the Cubic Solution</h2>
+    <div class="two-col">
+        <div>
+            <p>Tartaglia's insight was geometric: he imagined <span class="accent">splitting a cube</span> into pieces. Given x³ + px = q, he set x = u − v, expanding to get:</p>
+            <p style="font-family:'JetBrains Mono',monospace; font-size:0.50em !important; color:var(--accent-green); margin:0.4em 0;">
+                u³ − v³ − 3uv(u − v) + p(u − v) = q
+            </p>
+            <p>By choosing <span class="accent-amber">3uv = p</span>, the middle terms cancel, leaving <span class="accent">u³ − v³ = q</span>. Combined with uv = p/3, this yields a quadratic in u³:</p>
+            <p style="font-family:'JetBrains Mono',monospace; font-size:0.50em !important; color:var(--accent-green); margin:0.4em 0;">
+                u³ = q/2 + √(q²/4 + p³/27)
+            </p>
+            <p>The solution then follows as x = u − v, each expressed as a cube root. Tartaglia encoded his method in a famous <span class="accent-purple">poem</span> (in tercets) to help him memorize and guard it.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 360 340" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Cube decomposition diagram -->
+                    <!-- Large cube outline -->
+                    <rect x="30" y="30" width="160" height="160" fill="none" stroke="#e8b84b" stroke-width="2" rx="3"/>
+                    <text x="110" y="20" fill="#e8b84b" font-family="JetBrains Mono" font-size="13" text-anchor="middle">x = u − v</text>
+                    <!-- u section -->
+                    <rect x="30" y="30" width="110" height="110" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5" rx="2"/>
+                    <text x="85" y="90" fill="#4ecca3" font-family="JetBrains Mono" font-size="14" text-anchor="middle">u³</text>
+                    <!-- v section -->
+                    <rect x="140" y="140" width="50" height="50" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1.5" rx="2"/>
+                    <text x="165" y="170" fill="#cf7272" font-family="JetBrains Mono" font-size="12" text-anchor="middle">v³</text>
+                    <!-- Cross terms -->
+                    <rect x="140" y="30" width="50" height="110" fill="rgba(155,114,207,0.08)" stroke="#9b72cf" stroke-width="1" stroke-dasharray="4,3" rx="2"/>
+                    <rect x="30" y="140" width="110" height="50" fill="rgba(155,114,207,0.08)" stroke="#9b72cf" stroke-width="1" stroke-dasharray="4,3" rx="2"/>
+                    <text x="165" y="85" fill="#9b72cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">3u²v</text>
+                    <text x="85" y="170" fill="#9b72cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">3uv²</text>
+                    <!-- Labels -->
+                    <text x="85" y="210" fill="#9a9a9a" font-family="DM Sans" font-size="10" text-anchor="middle">u</text>
+                    <text x="165" y="210" fill="#9a9a9a" font-family="DM Sans" font-size="10" text-anchor="middle">v</text>
+                    <line x1="30" y1="200" x2="140" y2="200" stroke="#9a9a9a" stroke-width="0.8"/>
+                    <line x1="140" y1="200" x2="190" y2="200" stroke="#9a9a9a" stroke-width="0.8"/>
+                    <!-- Arrow and formula below -->
+                    <text x="110" y="240" fill="#e8b84b" font-family="JetBrains Mono" font-size="11" text-anchor="middle">Key Identity:</text>
+                    <text x="110" y="258" fill="#e8e6e3" font-family="JetBrains Mono" font-size="10" text-anchor="middle">(u−v)³ = u³ − v³ − 3uv(u−v)</text>
+                    <text x="110" y="280" fill="#4ecca3" font-family="JetBrains Mono" font-size="10" text-anchor="middle">Set 3uv = p ⟹ cancel with px</text>
+                    <text x="110" y="298" fill="#d4a053" font-family="JetBrains Mono" font-size="10" text-anchor="middle">Then u³ − v³ = q</text>
+                    <text x="110" y="320" fill="#9b72cf" font-family="JetBrains Mono" font-size="10" text-anchor="middle">Solve quadratic in u³ → done!</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: Contribution 2 — Nova Scientia & Ballistics -->
+<section>
+    <span class="section-number">06 — CONTRIBUTION</span>
+    <h2>Nova Scientia &amp; the Birth of Ballistics</h2>
+    <div class="two-col wide-left">
+        <div>
+            <p>In <span class="accent">1537</span>, Tartaglia published <em>Nova Scientia</em> ("New Science"), the first systematic mathematical treatment of <span class="accent-green">projectile motion</span> and artillery science. This work is considered the founding text of <span class="accent">ballistics</span>.</p>
+            <p>Before Tartaglia, the prevailing Aristotelian view held that a cannonball traveled in a <span class="accent-rose">straight line</span> until its "impetus" ran out, then fell vertically. Tartaglia demonstrated that projectile trajectories are <span class="accent-green">continuously curved</span> — an insight that anticipated Galileo's parabolic analysis by nearly a century.</p>
+            <p>He proved that the maximum range of a cannon is achieved at an elevation of <span class="accent-amber">45 degrees</span>, a result that was both theoretically elegant and immediately useful to military commanders.</p>
+            <p>Tartaglia was also the first to apply mathematics to <span class="accent-purple">gunners' tables</span> — providing practical firing tables that related elevation angles to range. He was consulted by the Venetian military on fortification design.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.45em;">
+                <h4 class="accent">Nova Scientia (1537)</h4>
+                <p>First mathematical treatment of projectile motion — founded the science of ballistics</p>
+            </div>
+            <div class="card" style="margin-bottom:0.45em;">
+                <h4 class="accent-rose">Overturned Aristotle</h4>
+                <p>Showed trajectories are curved, not straight-then-vertical as Aristotelian physics claimed</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-amber">45° Rule</h4>
+                <p>Proved maximum cannon range occurs at 45° elevation — still taught in physics today</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: Deeper Dive — Ballistics -->
+<section>
+    <span class="section-number">07 — DEEPER DIVE</span>
+    <h2>Projectile Trajectories</h2>
+    <div class="two-col">
+        <div>
+            <p>Tartaglia's key insight was that <span class="accent">no part of a projectile's path is truly straight</span>. Gravity acts continuously from the moment of launch, bending the trajectory into a curve.</p>
+            <p>While he did not arrive at the exact <span class="accent-green">parabolic</span> description (that would come with Galileo in 1638), his qualitative understanding was revolutionary. He described three phases:</p>
+            <ul>
+                <li><span class="accent-amber">Violent motion</span> — dominated by the initial impulse of the cannon</li>
+                <li><span class="accent-purple">Mixed motion</span> — where gravity increasingly curves the path</li>
+                <li><span class="accent-rose">Natural motion</span> — the steep descent as gravity dominates</li>
+            </ul>
+            <p>His practical contribution — <span class="accent">elevation tables</span> for artillerymen — made him invaluable to the Venetian Republic's military establishment.</p>
+        </div>
+        <div>
+            <div class="diagram-container">
+                <svg viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Ground line -->
+                    <line x1="30" y1="250" x2="360" y2="250" stroke="#2a2a3a" stroke-width="1.5"/>
+                    <!-- Cannon -->
+                    <rect x="30" y="235" width="25" height="15" fill="#6a6a7a" rx="2"/>
+                    <line x1="55" y1="242" x2="75" y2="225" stroke="#9a9a9a" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Aristotelian path (wrong) -->
+                    <line x1="75" y1="225" x2="230" y2="120" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.7"/>
+                    <line x1="230" y1="120" x2="230" y2="250" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.7"/>
+                    <text x="200" y="108" fill="#cf7272" font-family="DM Sans" font-size="10" text-anchor="middle">Aristotelian (wrong)</text>
+                    <!-- Tartaglia's curved path (correct) -->
+                    <path d="M75,225 Q130,100 200,120 Q270,140 340,250" fill="none" stroke="#4ecca3" stroke-width="2.5"/>
+                    <text x="280" y="155" fill="#4ecca3" font-family="DM Sans" font-size="10" text-anchor="middle">Tartaglia's curve</text>
+                    <!-- True parabola (Galileo later) -->
+                    <path d="M75,225 Q200,40 340,250" fill="none" stroke="#e8b84b" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.6"/>
+                    <text x="200" y="55" fill="#e8b84b" font-family="DM Sans" font-size="10" text-anchor="middle">True parabola (Galileo, 1638)</text>
+                    <!-- 45° angle indicator -->
+                    <path d="M55,242 A20,20 0 0,0 69,228" fill="none" stroke="#d4a053" stroke-width="1"/>
+                    <text x="72" y="248" fill="#d4a053" font-family="JetBrains Mono" font-size="9">45°</text>
+                    <!-- Phase labels -->
+                    <text x="105" y="190" fill="#d4a053" font-family="DM Sans" font-size="9" transform="rotate(-40,105,190)">Violent</text>
+                    <text x="195" y="135" fill="#9b72cf" font-family="DM Sans" font-size="9">Mixed</text>
+                    <text x="310" y="210" fill="#cf7272" font-family="DM Sans" font-size="9" transform="rotate(55,310,210)">Natural</text>
+                    <!-- Legend -->
+                    <rect x="30" y="270" width="340" height="25" fill="var(--bg-card)" rx="4" opacity="0.5"/>
+                    <text x="195" y="286" fill="#9a9a9a" font-family="DM Sans" font-size="9" text-anchor="middle">Tartaglia showed the trajectory is continuously curved — gravity never stops acting</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9: Contribution 3 — Euclid & General Trattato -->
+<section>
+    <span class="section-number">08 — CONTRIBUTION</span>
+    <h2>Euclid Translation &amp; General Trattato</h2>
+    <div class="two-col">
+        <div>
+            <h3 class="accent" style="margin-top:0;">Euclid's Elements in Italian (1543)</h3>
+            <p>Tartaglia produced the <span class="accent">first vernacular translation</span> of Euclid's <em>Elements</em> — rendering all thirteen books from Latin into Italian. This was a landmark in the democratization of mathematical knowledge.</p>
+            <p>Before this translation, Euclid was accessible only to those who read Latin or Greek. By publishing in <span class="accent-green">Italian</span>, Tartaglia made the foundations of geometry available to engineers, architects, artisans, and merchants who lacked classical education.</p>
+            <p>His translation included extensive <span class="accent-purple">commentary and annotations</span>, clarifying difficult propositions and adding practical applications — making it far more than a mere translation.</p>
+        </div>
+        <div>
+            <h3 class="accent-amber" style="margin-top:0;">General Trattato (1556–60)</h3>
+            <p>The <em>General Trattato di Numeri et Misure</em> was Tartaglia's magnum opus — a massive, encyclopedic work on <span class="accent-amber">arithmetic, geometry, and practical mathematics</span>.</p>
+            <p>Published in six parts (the last posthumously), it covered:</p>
+            <ul>
+                <li>Commercial arithmetic and bookkeeping</li>
+                <li>Practical geometry and surveying</li>
+                <li>Weights, measures, and coinage</li>
+                <li>Algebra and equation solving</li>
+                <li>Applications to architecture and engineering</li>
+            </ul>
+            <p>It became one of the most widely used mathematical references in <span class="accent-blue">16th-century Italy</span>.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 10: Method / Approach -->
+<section>
+    <span class="section-number">09 — METHOD</span>
+    <h2>Tartaglia's Mathematical Method</h2>
+    <p style="max-width:85%; margin:0.3em auto;">Tartaglia's approach combined <span class="accent">geometric intuition</span>, <span class="accent-green">algebraic ingenuity</span>, and a deep commitment to <span class="accent-amber">practical application</span>.</p>
+    <div class="process-flow">
+        <div class="process-step">
+            <h4 class="accent">Geometric<br>Visualization</h4>
+            <p>Think of equations as shapes — cubes, rectangles, volumes</p>
+        </div>
+        <span class="process-arrow">›</span>
+        <div class="process-step">
+            <h4 class="accent-green">Algebraic<br>Substitution</h4>
+            <p>Introduce new variables to simplify the structure</p>
+        </div>
+        <span class="process-arrow">›</span>
+        <div class="process-step">
+            <h4 class="accent-purple">Reduce to<br>Known Forms</h4>
+            <p>Transform cubics into quadratics via clever identities</p>
+        </div>
+        <span class="process-arrow">›</span>
+        <div class="process-step">
+            <h4 class="accent-amber">Practical<br>Verification</h4>
+            <p>Test results against real-world problems and contests</p>
+        </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top:0.6em;">
+        <div class="card">
+            <h4 class="accent">Self-Taught Originality</h4>
+            <p>Without formal training, Tartaglia developed unconventional approaches. He thought in terms of concrete geometric objects rather than abstract symbolism — visualizing x³ as an actual cube to be decomposed. This "outsider" perspective let him see solutions that eluded university-trained scholars.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Secrecy as Strategy</h4>
+            <p>In Renaissance Italy, mathematical knowledge was intellectual capital. Tartaglia guarded his cubic solution for years, using it to win contests and build his reputation. He encoded his method in verse form — a mnemonic poem in Italian tercets — to keep it safe yet memorable.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 11: Connections -->
+<section>
+    <span class="section-number">10 — CONNECTIONS</span>
+    <h2>Connections to Other Mathematicians</h2>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Gerolamo Cardano <span class="tag rose">Rival</span></h4>
+            <p>The Milan physician and polymath who extracted Tartaglia's cubic solution under an oath of secrecy in 1539, then published it in <em>Ars Magna</em> (1545). Their dispute became one of the most famous feuds in the history of mathematics. Cardano credited Tartaglia but broke his oath nonetheless.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Lodovico Ferrari <span class="tag rose">Adversary</span></h4>
+            <p>Cardano's brilliant young student who solved the quartic equation. Ferrari challenged Tartaglia to a public mathematical duel in Milan in 1548 to defend Cardano's honor. Tartaglia accepted but lost the contest, damaging his reputation severely.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Scipione del Ferro <span class="tag green">Predecessor</span></h4>
+            <p>The Bologna professor who first solved the depressed cubic around 1515 but kept it secret. His student Fior inherited the method and challenged Tartaglia in 1535 — prompting Tartaglia to independently discover his own solution.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Antonio Maria Fior <span class="tag amber">Defeated</span></h4>
+            <p>Del Ferro's student who challenged Tartaglia to a public contest in 1535, armed with del Ferro's cubic solution. Tartaglia solved all 30 of Fior's problems; Fior solved none of Tartaglia's — a decisive victory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Galileo Galilei <span class="tag">Successor</span></h4>
+            <p>Built upon Tartaglia's ballistics work nearly a century later, proving in 1638 that projectile trajectories are exactly parabolic under uniform gravity. Galileo acknowledged Tartaglia's foundational contributions to the science of motion.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Euclid <span class="tag blue">Translated</span></h4>
+            <p>The ancient Greek geometer whose <em>Elements</em> Tartaglia translated into Italian in 1543 — making the foundational text of Western mathematics accessible to non-Latin readers for the first time.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 12: Controversy -->
+<section>
+    <span class="section-number">11 — CONTROVERSY</span>
+    <h2>The Great Cubic Equation Dispute</h2>
+    <div class="two-col wide-left">
+        <div>
+            <p>In <span class="accent">1539</span>, Gerolamo Cardano — a prominent physician and mathematician in Milan — repeatedly begged Tartaglia to share his cubic solution. After much persuasion, Tartaglia revealed his method, but only after Cardano swore a <span class="accent-rose">solemn oath</span> never to publish it.</p>
+            <p>Cardano honored the oath for six years. But when he learned that <span class="accent-green">Scipione del Ferro</span> had discovered the same solution independently around 1515, he felt released from his promise. In <span class="accent">1545</span>, Cardano published the solution in his masterwork <em>Ars Magna</em>, crediting Tartaglia but breaking the oath.</p>
+            <p>Tartaglia was <span class="accent-rose">furious</span>. He published bitter attacks on Cardano in his <em>Quesiti et Inventioni Diverse</em> (1546). Cardano's student <span class="accent-purple">Lodovico Ferrari</span> stepped in to defend his master, challenging Tartaglia to a public debate in <span class="accent-amber">Milan, 1548</span>.</p>
+            <p>The contest went badly for Tartaglia — Ferrari was mathematically formidable and had the home crowd's support. Tartaglia left Milan humiliated, and his reputation never fully recovered. The formula is today known as the <span class="accent">"Cardano-Tartaglia formula"</span> or sometimes just "Cardano's formula."</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:0.4em; border-color:var(--accent-rose);">
+                <h4 class="accent-rose">The Oath (1539)</h4>
+                <p>"I swear to you, by the Sacred Gospel, and as a true man of honor... I will never publish your discoveries." — Cardano's oath to Tartaglia</p>
+            </div>
+            <div class="card" style="margin-bottom:0.4em; border-color:var(--accent);">
+                <h4 class="accent">Ars Magna (1545)</h4>
+                <p>Cardano published the cubic solution, claiming del Ferro's prior discovery freed him from the oath. The book transformed algebra forever.</p>
+            </div>
+            <div class="card" style="border-color:var(--accent-purple);">
+                <h4 class="accent-purple">The Duel (1548)</h4>
+                <p>Ferrari defeated Tartaglia in a public mathematical contest in Milan. Tartaglia lost both the debate and much of his professional standing.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 13: Legacy -->
+<section>
+    <span class="section-number">12 — LEGACY</span>
+    <h2>Legacy</h2>
+    <p style="max-width:85%; margin:0.3em auto;">Despite the bitter controversy, Tartaglia's contributions fundamentally shaped mathematics, physics, and engineering.</p>
+    <div class="card-grid cols-3">
+        <div class="card">
+            <h4 class="accent">Algebra</h4>
+            <p>His cubic solution (with Cardano's publication) opened the door to solving all polynomial equations by radicals — a quest that would drive algebra for the next three centuries, culminating in Galois theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Ballistics</h4>
+            <p>Nova Scientia founded an entirely new scientific discipline. His work was the starting point for Galileo, Newton, and all subsequent physics of projectile motion.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Democratization</h4>
+            <p>His Euclid translation and vernacular publications helped break the Latin monopoly on scientific knowledge, inspiring generations of practical mathematicians.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Pascal's Triangle</h4>
+            <p>In Italy, the arrangement of binomial coefficients is called "Tartaglia's Triangle" (Triangolo di Tartaglia) in his honor, recognizing his work with combinatorial numbers.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Symbol of Resilience</h4>
+            <p>A child maimed by war, too poor for school, who taught himself from tombstones and became one of the greatest mathematicians of his age — Tartaglia's story remains profoundly inspiring.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Military Science</h4>
+            <p>He was the first to treat warfare as a subject amenable to mathematical analysis, laying groundwork for operations research and mathematical modeling in defense.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 14: Modern Applications -->
+<section>
+    <span class="section-number">13 — APPLICATIONS</span>
+    <h2>Modern Applications</h2>
+    <p style="max-width:85%; margin:0.3em auto;">Tartaglia's work continues to resonate across mathematics, science, and engineering.</p>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Computer Algebra Systems</h4>
+            <p>The Cardano-Tartaglia formula is implemented in every modern CAS (Mathematica, Maple, MATLAB). When you ask a computer to solve a cubic symbolically, it uses a direct descendant of Tartaglia's 1530s method. The formula handles all cases including the <em>casus irreducibilis</em> where real solutions require complex intermediate values.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Ballistic Engineering</h4>
+            <p>Tartaglia's insight that trajectories are curved — and that 45° yields maximum range in a vacuum — remains the foundation of modern ballistic calculations. Military fire-control systems, sports physics (golf, baseball), and space launch trajectories all build on principles he first articulated.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Algebraic Geometry</h4>
+            <p>The cubic equation's solution led directly to the discovery of complex numbers (through the <em>casus irreducibilis</em>), which are indispensable in quantum mechanics, electrical engineering, signal processing, and virtually all of modern physics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Structural Engineering</h4>
+            <p>Cubic equations arise naturally in beam deflection calculations, stress analysis, and material science. Engineers solving these problems use methods descended from Tartaglia's original approach. The General Trattato's practical geometry influenced surveying and construction for centuries.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 15: Timeline -->
+<section>
+    <span class="section-number">14 — TIMELINE</span>
+    <h2>Timeline of Tartaglia's Life</h2>
+    <div style="max-width:85%; margin:0.5em auto;">
+        <div class="timeline-item">
+            <div class="year">c.1500</div>
+            <div class="event"><strong>Born in Brescia</strong>Niccolò Fontana born to a humble family in the Republic of Venice; father is a postal courier.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">1506</div>
+            <div class="event"><strong>Father's Death</strong>His father dies, leaving the family in extreme poverty. Niccolò receives almost no formal education.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">1512</div>
+            <div class="event"><strong>Sack of Brescia</strong>French soldiers sack the city; 12-year-old Niccolò suffers sabre wounds to his face, causing a lifelong stammer. He earns the nickname "Tartaglia."</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">c.1516</div>
+            <div class="event"><strong>Moves to Verona</strong>Begins teaching mathematics privately; builds a reputation as a skilled problem-solver.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">c.1530</div>
+            <div class="event"><strong>Discovers Cubic Solution</strong>Independently develops a method to solve the depressed cubic equation x³ + px = q.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">1535</div>
+            <div class="event"><strong>Defeats Fior</strong>Wins a public mathematical contest against Antonio Maria Fior, solving all 30 cubic problems in two hours.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">1537</div>
+            <div class="event"><strong>Nova Scientia Published</strong>Publishes the founding work of ballistics, demonstrating curved projectile trajectories.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">1539</div>
+            <div class="event"><strong>Reveals Secret to Cardano</strong>After much persuasion, shares his cubic solution with Cardano under oath of secrecy.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">1543</div>
+            <div class="event"><strong>Euclid in Italian</strong>Publishes the first Italian translation of Euclid's Elements — a landmark in vernacular science.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">1545</div>
+            <div class="event"><strong>Ars Magna Published</strong>Cardano publishes Tartaglia's cubic solution, claiming del Ferro's priority releases him from the oath.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">1546</div>
+            <div class="event"><strong>Quesiti et Inventioni</strong>Tartaglia publishes bitter attacks on Cardano; Ferrari issues a public challenge in response.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">1548</div>
+            <div class="event"><strong>The Milan Duel</strong>Ferrari defeats Tartaglia in a public mathematical debate; Tartaglia's reputation suffers greatly.</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">1556</div>
+            <div class="event"><strong>General Trattato Begins</strong>Begins publishing his encyclopedic work on arithmetic and geometry (completed posthumously, 1560).</div>
+        </div>
+        <div class="timeline-item">
+            <div class="year">1557</div>
+            <div class="event"><strong>Death in Venice</strong>Dies on 13 December 1557, largely impoverished, in the city where he spent most of his career.</div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 16: Recommended Reading -->
+<section>
+    <span class="section-number">15 — READING</span>
+    <h2>Recommended Reading</h2>
+    <div class="card-grid cols-2">
+        <div class="card">
+            <h4 class="accent">Primary Sources</h4>
+            <p><strong>Nova Scientia</strong> (1537) — Tartaglia's founding work on ballistics and projectile motion. Available in modern Italian editions and partial English translations.</p>
+            <p style="margin-top:0.3em;"><strong>Quesiti et Inventioni Diverse</strong> (1546) — Contains Tartaglia's own account of his dispute with Cardano, his cubic solution in verse, and dialogues on mathematics and military science.</p>
+            <p style="margin-top:0.3em;"><strong>General Trattato di Numeri et Misure</strong> (1556–60) — His encyclopedic masterwork on practical mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Secondary Sources</h4>
+            <p><strong>"The Equation That Couldn't Be Solved"</strong> by Mario Livio — Accessible account of the cubic solution and its place in the history of algebra, from Tartaglia to Galois.</p>
+            <p style="margin-top:0.3em;"><strong>"Cardano's Cosmos"</strong> by Anthony Grafton — Scholarly biography of Cardano that provides detailed context on the Tartaglia dispute.</p>
+            <p style="margin-top:0.3em;"><strong>"A History of Mathematics"</strong> by Victor Katz — Comprehensive textbook with excellent coverage of Italian Renaissance algebra.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Specialized Studies</h4>
+            <p><strong>"The Unfinished Game"</strong> by Keith Devlin — Explores the mathematical culture of Renaissance Italy and the contest tradition.</p>
+            <p style="margin-top:0.3em;"><strong>"Unknown Quantity: A Real and Imaginary History of Algebra"</strong> by John Derbyshire — Traces the cubic solution's role in the emergence of complex numbers.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Online Resources</h4>
+            <p><strong>MacTutor History of Mathematics</strong> — University of St Andrews biographical entry with detailed mathematical analysis.</p>
+            <p style="margin-top:0.3em;"><strong>Convergence (MAA)</strong> — Mathematical Association of America's journal on the history of mathematics; multiple articles on the cubic equation story.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 17: Closing Quote -->
+<section>
+    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:60vh;">
+        <div class="quote-box" style="max-width:75%;">
+            <p>"When the cube and the things together<br>
+            Are equal to some discrete number,<br>
+            Find two other numbers differing in this.<br>
+            Then you will keep this as a habit<br>
+            That their product should always be equal<br>
+            Exactly to the cube of a third of the things."</p>
+            <span class="attribution">— Niccolò Tartaglia, from his poem encoding the cubic solution (1539)</span>
+        </div>
+        <div class="separator" style="margin:1em auto;"></div>
+        <p style="font-size:0.50em; color:var(--text-muted); text-align:center; max-width:70%;">A child who learned his letters from tombstones, scarred by war, silenced by injury — yet whose voice, through mathematics, echoes across five centuries.</p>
+        <div style="margin-top:1em;">
+            <span class="tag">algebra</span>
+            <span class="tag amber">ballistics</span>
+            <span class="tag green">cubic equation</span>
+            <span class="tag rose">Renaissance</span>
+            <span class="tag blue">Brescia</span>
+        </div>
+    </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });
+</script>
+<script>
+(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();
+</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

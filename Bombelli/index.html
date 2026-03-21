@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rafael Bombelli — The Father of Complex Numbers</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
+    --accent: #e8b84b; --accent-amber: #d4a053; --accent-green: #4ecca3;
+    --accent-purple: #9b72cf; --accent-rose: #cf7272; --accent-blue: #5b8cd4;
+    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a;
+    --border-subtle: #2a2a3a;
+}
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); }
+.reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); } .accent-amber { color: var(--accent-amber); } .accent-green { color: var(--accent-green); } .accent-purple { color: var(--accent-purple); } .accent-rose { color: var(--accent-rose); } .accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; } .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; } .card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); } .tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); } .tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); } .tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+    <div class="mandala-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.4"/>
+            <circle cx="100" cy="100" r="50" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.5"/>
+            <circle cx="100" cy="100" r="30" fill="none" stroke="#e8b84b" stroke-width="0.8" opacity="0.6"/>
+            <!-- Petals outer -->
+            <g opacity="0.35">
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(0 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(30 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(60 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(90 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(120 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(150 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(180 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(210 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(240 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(270 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(300 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(330 100 100)"/>
+            </g>
+            <!-- Inner star -->
+            <polygon points="100,20 108,45 135,45 113,60 121,85 100,70 79,85 87,60 65,45 92,45" fill="none" stroke="#e8b84b" stroke-width="0.7" opacity="0.5"/>
+            <!-- i symbol at center -->
+            <text x="100" y="106" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" font-style="italic" fill="#e8b84b" opacity="0.8">i</text>
+        </svg>
+    </div>
+    <h1>Rafael Bombelli</h1>
+    <p class="subtitle">1526 – 1572 CE &nbsp;|&nbsp; The Father of Complex Numbers</p>
+    <div class="separator"></div>
+    <div style="margin-top: 0.5em;">
+        <span class="tag amber">Algebra</span>
+        <span class="tag green">Complex Numbers</span>
+        <span class="tag">Renaissance Mathematics</span>
+    </div>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+    <span class="section-number">01 — BIOGRAPHY</span>
+    <h2>Early Life</h2>
+    <div class="separator"></div>
+    <div class="two-col" style="margin-top: 0.6em;">
+        <div>
+            <p>Rafael Bombelli was born in <span class="accent">January 1526</span> in Bologna, within the Papal States of Renaissance Italy. His father, Antonio Mazzoli, was a wool merchant; the family had changed their surname to Bombelli after earlier political troubles involving their ancestors' exile from Bologna.</p>
+            <p style="margin-top: 0.4em;">Bombelli received no university education. Instead, he was trained as an <span class="accent-green">engineer-architect</span> under the patronage of Pier Antonio Ghislieri, a Roman nobleman. This practical background in hydraulic engineering would shape his remarkably concrete, example-driven approach to mathematics.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom: 0.45em;">
+                <h4 class="accent">Born</h4>
+                <p>January 1526, Bologna, Papal States</p>
+            </div>
+            <div class="card" style="margin-bottom: 0.45em;">
+                <h4 class="accent-green">Family</h4>
+                <p>Son of Antonio Mazzoli (wool merchant). Family originally named Mazzoli, changed to Bombelli.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Education</h4>
+                <p>No formal university training. Self-taught in mathematics; apprenticed as an engineer-architect.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 3: Career & Key Moments -->
+<section>
+    <span class="section-number">02 — BIOGRAPHY</span>
+    <h2>Career &amp; Key Moments</h2>
+    <div class="separator"></div>
+    <div class="two-col wide-left" style="margin-top: 0.6em;">
+        <div>
+            <p>Bombelli's primary profession was as a <span class="accent">hydraulic engineer</span>. His most significant engineering project was the reclamation of the <span class="accent-green">Val di Chiana marshes</span> in Tuscany, an enormous undertaking to drain swampland and convert it to arable territory. When this project was suspended, Bombelli turned his attention fully to algebra.</p>
+            <p style="margin-top: 0.4em;">A pivotal moment came when Bombelli visited the <span class="accent-purple">Vatican Library</span> in Rome, where he discovered a manuscript of Diophantus's <em>Arithmetica</em> — a Greek text that had been largely unknown in the Latin West. He incorporated 143 of Diophantus's problems into his own masterwork.</p>
+            <p style="margin-top: 0.4em;">He died in <span class="accent-rose">1572 in Rome</span>, the same year the first three books of <em>L'Algebra</em> were finally published.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom: 0.45em;">
+                <h4 class="accent-green">Val di Chiana</h4>
+                <p>Major hydraulic engineering project to drain marshes in Tuscany. Its suspension freed Bombelli to pursue mathematics.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Vatican Discovery</h4>
+                <p>With Antonio Maria Pazzi, Bombelli studied a manuscript of Diophantus's Arithmetica, inspiring a major revision of L'Algebra.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+    <span class="section-number">03 — CONTEXT</span>
+    <h2>Historical Context</h2>
+    <div class="separator"></div>
+    <p style="max-width: 85%; margin: 0.3em auto;">Bombelli worked at the climax of the Italian algebraic revolution — the era when cubic and quartic equations were first solved.</p>
+    <div class="card-grid cols-3" style="margin-top: 0.5em;">
+        <div class="card">
+            <h4 class="accent">Scipione del Ferro</h4>
+            <p>c. 1515 — First discovered the solution to the depressed cubic x³ + px = q, but kept it secret.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Tartaglia &amp; Cardano</h4>
+            <p>1535–1545 — Tartaglia rediscovered the cubic formula; Cardano published it in Ars Magna (1545), sparking bitter priority disputes.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Lodovico Ferrari</h4>
+            <p>1540s — Cardano's student solved the general quartic equation, reducing it to a cubic.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">The Crisis</h4>
+            <p>Cardano's formula sometimes produced expressions involving √(−1) even when all three roots were real — the "casus irreducibilis."</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Bombelli's Answer</h4>
+            <p>1572 — L'Algebra showed how to work with these "impossible" quantities systematically, resolving the crisis.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">After Bombelli</h4>
+            <p>Viète (1591) and Descartes (1637) would build the symbolic framework, but Bombelli had laid the conceptual groundwork.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 5: Contribution 1 — Complex Number Arithmetic -->
+<section>
+    <span class="section-number">04 — CONTRIBUTION</span>
+    <h2>Complex Number Arithmetic</h2>
+    <div class="separator"></div>
+    <div class="two-col" style="margin-top: 0.5em;">
+        <div>
+            <p>Bombelli was the first mathematician to define <span class="accent">explicit rules for arithmetic with complex numbers</span>. He introduced the terms <em>"più di meno"</em> (plus of minus, i.e. +√(−1)) and <em>"meno di meno"</em> (minus of minus, i.e. −√(−1)).</p>
+            <p style="margin-top: 0.4em;">His multiplication rules, stated in modern notation:</p>
+            <div class="card" style="margin-top: 0.4em; margin-bottom: 0.4em;">
+                <p><code>(+i) × (+i) = −1</code></p>
+                <p><code>(+i) × (−i) = +1</code></p>
+                <p><code>(−i) × (+i) = +1</code></p>
+                <p><code>(−i) × (−i) = −1</code></p>
+            </div>
+            <p>These rules made √(−1) a <span class="accent-green">consistent algebraic object</span> for the first time, not merely an embarrassing anomaly to be dismissed.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom: 0.45em;">
+                <h4 class="accent-amber">Bombelli's Terminology</h4>
+                <p><strong style="color: var(--text-primary);">più di meno</strong> = +√(−1) = +i</p>
+                <p style="margin-top: 0.2em;"><strong style="color: var(--text-primary);">meno di meno</strong> = −√(−1) = −i</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-green">Why It Mattered</h4>
+                <p>Before Bombelli, mathematicians either ignored or rejected square roots of negative numbers. He showed they follow consistent rules and yield valid results — the conceptual birth of complex numbers.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 6: Deeper Dive — Complex Plane SVG -->
+<section>
+    <span class="section-number">05 — DEEPER DIVE</span>
+    <h2>Visualising Complex Numbers</h2>
+    <div class="separator"></div>
+    <p style="max-width: 85%; margin: 0.3em auto;">Though Bombelli never drew a complex plane (that came with Argand in 1806), his arithmetic rules implicitly defined the structure we now visualise as follows:</p>
+    <div class="diagram-container">
+        <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 600px; display: block; margin: 0 auto;">
+            <!-- Grid -->
+            <defs>
+                <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#9a9a9a"/>
+                </marker>
+            </defs>
+            <!-- Axes -->
+            <line x1="50" y1="190" x2="550" y2="190" stroke="#9a9a9a" stroke-width="1" marker-end="url(#arrowhead)"/>
+            <line x1="300" y1="350" x2="300" y2="20" stroke="#9a9a9a" stroke-width="1" marker-end="url(#arrowhead)"/>
+            <!-- Grid lines -->
+            <line x1="175" y1="30" x2="175" y2="350" stroke="#2a2a3a" stroke-width="0.5"/>
+            <line x1="425" y1="30" x2="425" y2="350" stroke="#2a2a3a" stroke-width="0.5"/>
+            <line x1="50" y1="95" x2="550" y2="95" stroke="#2a2a3a" stroke-width="0.5"/>
+            <line x1="50" y1="285" x2="550" y2="285" stroke="#2a2a3a" stroke-width="0.5"/>
+            <!-- Axis labels -->
+            <text x="545" y="210" font-family="DM Sans, sans-serif" font-size="13" fill="#9a9a9a">Real</text>
+            <text x="310" y="32" font-family="DM Sans, sans-serif" font-size="13" fill="#9a9a9a">Imaginary</text>
+            <!-- Tick labels -->
+            <text x="420" y="210" font-family="JetBrains Mono, monospace" font-size="11" fill="#6a6a7a">2</text>
+            <text x="170" y="210" font-family="JetBrains Mono, monospace" font-size="11" fill="#6a6a7a">−2</text>
+            <text x="308" y="100" font-family="JetBrains Mono, monospace" font-size="11" fill="#6a6a7a">i</text>
+            <text x="305" y="295" font-family="JetBrains Mono, monospace" font-size="11" fill="#6a6a7a">−i</text>
+            <!-- Point: 2+i -->
+            <circle cx="425" cy="95" r="6" fill="#e8b84b" opacity="0.9"/>
+            <line x1="300" y1="190" x2="425" y2="95" stroke="#e8b84b" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="435" y="90" font-family="JetBrains Mono, monospace" font-size="12" fill="#e8b84b">2 + i</text>
+            <!-- Point: 2-i -->
+            <circle cx="425" cy="285" r="6" fill="#4ecca3" opacity="0.9"/>
+            <line x1="300" y1="190" x2="425" y2="285" stroke="#4ecca3" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="435" y="295" font-family="JetBrains Mono, monospace" font-size="12" fill="#4ecca3">2 − i</text>
+            <!-- Conjugate line -->
+            <line x1="425" y1="95" x2="425" y2="285" stroke="#9b72cf" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+            <text x="440" y="195" font-family="DM Sans, sans-serif" font-size="10" fill="#9b72cf" opacity="0.7">conjugates</text>
+            <!-- Bombelli's key pair annotation -->
+            <rect x="60" y="30" width="180" height="55" rx="6" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+            <text x="70" y="50" font-family="DM Sans, sans-serif" font-size="11" fill="#e8e6e3">Bombelli's key pair:</text>
+            <text x="70" y="70" font-family="JetBrains Mono, monospace" font-size="11" fill="#e8b84b">(2+√−1)³ + (2−√−1)³ = 4</text>
+        </svg>
+    </div>
+    <p style="max-width: 80%; margin: 0.3em auto; text-align: center;">The conjugate pair <code>2 + √(−1)</code> and <code>2 − √(−1)</code> was central to Bombelli's most famous demonstration.</p>
+</section>
+
+<!-- SLIDE 7: Contribution 2 — Casus Irreducibilis -->
+<section>
+    <span class="section-number">06 — CONTRIBUTION</span>
+    <h2>Resolving the Casus Irreducibilis</h2>
+    <div class="separator"></div>
+    <div class="two-col" style="margin-top: 0.5em;">
+        <div>
+            <p>The <span class="accent">casus irreducibilis</span> ("irreducible case") occurs when Cardano's formula for a cubic equation with <em>three real roots</em> inevitably produces expressions containing square roots of negative numbers.</p>
+            <p style="margin-top: 0.4em;">Consider: <code>x³ = 15x + 4</code></p>
+            <p style="margin-top: 0.3em;">Cardano's formula gives:</p>
+            <p style="margin-top: 0.2em;"><code>x = ³√(2 + √(−121)) + ³√(2 − √(−121))</code></p>
+            <p style="margin-top: 0.3em;">This looks meaningless — yet the equation clearly has the real root <span class="accent-green">x = 4</span>. Mathematicians before Bombelli were baffled. How could "impossible" numbers lead to a perfectly real answer?</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom: 0.45em;">
+                <h4 class="accent-rose">The Paradox</h4>
+                <p>Three real roots exist, but every path through Cardano's formula passes through √(−1). You cannot avoid complex numbers — this was later proved rigorously.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-green">Bombelli's Insight</h4>
+                <p>Rather than reject these expressions, Bombelli boldly assumed they could be manipulated using his new arithmetic rules. He guessed that ³√(2 + 11i) might equal (2 + i), and verified it by cubing.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 8: Deeper Dive — Worked Example -->
+<section>
+    <span class="section-number">07 — DEEPER DIVE</span>
+    <h2>Worked Example: x³ = 15x + 4</h2>
+    <div class="separator"></div>
+    <div class="diagram-container">
+        <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 700px; display: block; margin: 0 auto;">
+            <!-- Step boxes -->
+            <!-- Step 1 -->
+            <rect x="10" y="10" width="220" height="70" rx="8" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+            <text x="20" y="32" font-family="DM Sans, sans-serif" font-size="11" fill="#e8b84b" font-weight="700">Step 1: Cardano's Formula</text>
+            <text x="20" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#e8e6e3">x = ³√(2+√−121)</text>
+            <text x="20" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="#e8e6e3">  + ³√(2−√−121)</text>
+            <!-- Arrow -->
+            <text x="240" y="50" font-family="DM Sans, sans-serif" font-size="18" fill="#e8b84b">&#8594;</text>
+            <!-- Step 2 -->
+            <rect x="265" y="10" width="200" height="70" rx="8" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+            <text x="275" y="32" font-family="DM Sans, sans-serif" font-size="11" fill="#4ecca3" font-weight="700">Step 2: Bombelli's Guess</text>
+            <text x="275" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#e8e6e3">Suppose ³√(2+11i) = 2+i</text>
+            <text x="275" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="#e8e6e3">and     ³√(2−11i) = 2−i</text>
+            <!-- Arrow -->
+            <text x="475" y="50" font-family="DM Sans, sans-serif" font-size="18" fill="#e8b84b">&#8594;</text>
+            <!-- Step 3 -->
+            <rect x="495" y="10" width="195" height="70" rx="8" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+            <text x="505" y="32" font-family="DM Sans, sans-serif" font-size="11" fill="#9b72cf" font-weight="700">Step 3: Verify</text>
+            <text x="505" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#e8e6e3">(2+i)³ = 8+12i−6−i</text>
+            <text x="505" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="#e8e6e3">      = 2 + 11i  ✓</text>
+
+            <!-- Detailed expansion -->
+            <rect x="10" y="100" width="680" height="110" rx="8" fill="#161622" stroke="#e8b84b" stroke-width="1" opacity="0.8"/>
+            <text x="25" y="125" font-family="DM Sans, sans-serif" font-size="12" fill="#e8b84b" font-weight="700">Detailed Verification: (2 + i)³</text>
+            <text x="25" y="150" font-family="JetBrains Mono, monospace" font-size="11" fill="#9a9a9a">(2+i)² = 4 + 4i + i² = 4 + 4i − 1 = 3 + 4i</text>
+            <text x="25" y="172" font-family="JetBrains Mono, monospace" font-size="11" fill="#9a9a9a">(2+i)³ = (3+4i)(2+i) = 6 + 3i + 8i + 4i² = 6 + 11i − 4 = <tspan fill="#4ecca3" font-weight="700">2 + 11i</tspan></text>
+            <text x="25" y="198" font-family="JetBrains Mono, monospace" font-size="11" fill="#e8e6e3">Therefore: x = (2+i) + (2−i) = <tspan fill="#e8b84b" font-weight="700" font-size="13">4</tspan></text>
+
+            <!-- Result box -->
+            <rect x="10" y="230" width="680" height="70" rx="8" fill="rgba(78,204,163,0.06)" stroke="#4ecca3" stroke-width="1"/>
+            <text x="25" y="258" font-family="Playfair Display, serif" font-size="14" fill="#4ecca3" font-style="italic">The imaginary parts cancel, leaving the real root x = 4.</text>
+            <text x="25" y="282" font-family="DM Sans, sans-serif" font-size="11" fill="#9a9a9a">Complex numbers were not a dead end — they were a tunnel through which real solutions could be reached.</text>
+        </svg>
+    </div>
+</section>
+
+<!-- SLIDE 9: Contribution 3 — L'Algebra & Diophantus -->
+<section>
+    <span class="section-number">08 — CONTRIBUTION</span>
+    <h2>L'Algebra &amp; Diophantus</h2>
+    <div class="separator"></div>
+    <div class="two-col" style="margin-top: 0.5em;">
+        <div>
+            <p>Bombelli's masterwork, <span class="accent"><em>L'Algebra</em></span> (1572), was planned in five books. Only the first three were published during his lifetime; Books IV and V survived in manuscript and were rediscovered in the 20th century.</p>
+            <p style="margin-top: 0.4em;">The work represented a <span class="accent-green">complete, self-contained algebra textbook</span> — starting from basic arithmetic and progressing through linear, quadratic, and cubic equations to the new theory of complex numbers.</p>
+            <p style="margin-top: 0.4em;">After discovering the <span class="accent-purple">Diophantus manuscript</span> in the Vatican Library with Antonio Maria Pazzi, Bombelli incorporated 143 problems from the <em>Arithmetica</em>, giving many Italian readers their first encounter with Greek number theory.</p>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom: 0.45em;">
+                <h4 class="accent">Books I–III (Published 1572)</h4>
+                <p>Arithmetic of real and complex numbers, systematic treatment of equations up to degree four.</p>
+            </div>
+            <div class="card" style="margin-bottom: 0.45em;">
+                <h4 class="accent-amber">Books IV–V (Manuscript)</h4>
+                <p>Applications of algebra to geometry, including Diophantine problems. Rediscovered in the Biblioteca dell'Archiginnasio, Bologna.</p>
+            </div>
+            <div class="card">
+                <h4 class="accent-purple">Notation Innovation</h4>
+                <p>Bombelli used ¹, ², ³ for powers of the unknown — a concise notation that anticipated modern exponential notation.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 10: Method -->
+<section>
+    <span class="section-number">09 — METHOD</span>
+    <h2>Bombelli's Method</h2>
+    <div class="separator"></div>
+    <p style="max-width: 85%; margin: 0.3em auto;">Bombelli's approach was distinctive: practical, example-driven, and remarkably clear. He built understanding from the ground up.</p>
+    <div class="process-flow" style="margin-top: 0.6em;">
+        <div class="process-step">
+            <h4 class="accent">Define Rules</h4>
+            <p>State arithmetic rules for new quantities explicitly</p>
+        </div>
+        <span class="process-arrow">&#8594;</span>
+        <div class="process-step">
+            <h4 class="accent-green">Compute</h4>
+            <p>Apply rules mechanically without philosophical worry</p>
+        </div>
+        <span class="process-arrow">&#8594;</span>
+        <div class="process-step">
+            <h4 class="accent-purple">Verify</h4>
+            <p>Check that the result satisfies the original equation</p>
+        </div>
+        <span class="process-arrow">&#8594;</span>
+        <div class="process-step">
+            <h4 class="accent-amber">Generalize</h4>
+            <p>Extend the technique to families of problems</p>
+        </div>
+    </div>
+    <div class="card-grid cols-2" style="margin-top: 0.6em;">
+        <div class="card">
+            <h4 class="accent-blue">Continued Fractions</h4>
+            <p>Bombelli developed algorithms using continued fractions to approximate square roots — an innovative numerical method that prefigured later work by Euler and others.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Pedagogical Clarity</h4>
+            <p>L'Algebra was written in Italian (not Latin), with patient step-by-step explanations. Bombelli wanted practical engineers and merchants — not just scholars — to understand algebra.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 11: Connections -->
+<section>
+    <span class="section-number">10 — CONNECTIONS</span>
+    <h2>Connections</h2>
+    <div class="separator"></div>
+    <p style="max-width: 85%; margin: 0.3em auto;">Bombelli stands as a bridge between the Italian algebraists and the birth of modern symbolic mathematics.</p>
+    <div class="card-grid cols-3" style="margin-top: 0.5em;">
+        <div class="card">
+            <h4 class="accent">Cardano</h4>
+            <p>Bombelli built directly on Cardano's Ars Magna (1545), resolving the paradox that Cardano himself could not explain — the appearance of √(−1) in formulas for real roots.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Tartaglia &amp; Ferrari</h4>
+            <p>The cubic and quartic solutions of Tartaglia and Ferrari provided the raw material. Bombelli systematised their results and extended the theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Diophantus</h4>
+            <p>By incorporating problems from the Arithmetica, Bombelli connected Renaissance algebra back to the Hellenistic tradition of number theory.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Viète</h4>
+            <p>François Viète (1591) introduced systematic symbolic notation. Bombelli's power notation (¹, ², ³) was a crucial stepping stone toward Viète's innovations.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Descartes &amp; Euler</h4>
+            <p>Descartes coined the term "imaginary" (1637). Euler introduced the symbol i (1777). Both built on the conceptual foundation Bombelli had established.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Gauss &amp; Hamilton</h4>
+            <p>Gauss gave complex numbers geometric meaning (1799). Hamilton extended them to quaternions (1843). Bombelli's arithmetic rules were the seed.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 12: Controversy -->
+<section>
+    <span class="section-number">11 — CONTROVERSY</span>
+    <h2>Controversy &amp; Reception</h2>
+    <div class="separator"></div>
+    <div class="two-col" style="margin-top: 0.5em;">
+        <div>
+            <p>Bombelli's work with complex numbers was met with <span class="accent-rose">deep skepticism</span>. Even he initially described the manipulation of √(−1) as proceeding in a manner that could only be called <em>"wild"</em> (he used the Italian word <em>"selvaggio"</em>).</p>
+            <p style="margin-top: 0.4em;">Descartes later dismissed these quantities as <span class="accent">"imaginary"</span> — a name that stuck and still misleads students today. The philosophical objection was profound: how could a quantity that doesn't correspond to any magnitude or measurement be legitimate?</p>
+            <p style="margin-top: 0.4em;">It took over <span class="accent-green">two centuries</span> before complex numbers were fully accepted, culminating in Gauss's geometric interpretation and Cauchy's rigorous analysis.</p>
+        </div>
+        <div>
+            <div class="quote-box">
+                <p>"This kind of square root has a different nature from the others... it might justly be called 'wild'."</p>
+                <span class="attribution">— Rafael Bombelli, L'Algebra (1572)</span>
+            </div>
+            <div class="card" style="margin-top: 0.5em;">
+                <h4 class="accent-amber">Leibniz's Amazement (1702)</h4>
+                <p>"The Divine Spirit found a sublime outlet in that wonder of analysis, that portent of the ideal world, that amphibian between being and non-being, which we call the imaginary root of negative unity."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 13: Legacy -->
+<section>
+    <span class="section-number">12 — LEGACY</span>
+    <h2>Legacy</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2" style="margin-top: 0.5em;">
+        <div class="card">
+            <h4 class="accent">Father of Complex Numbers</h4>
+            <p>Bombelli gave complex numbers their first systematic arithmetic treatment. His rules for multiplication of "più di meno" and "meno di meno" are exactly the rules we use today for i and −i.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Proof by Computation</h4>
+            <p>By showing that complex intermediaries yield correct real answers, Bombelli demonstrated a powerful principle: mathematical objects can be justified by their results, not just their intuitive "reality."</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Algebraic Pedagogy</h4>
+            <p>L'Algebra set a new standard for mathematical exposition — systematic, accessible, and written in the vernacular rather than Latin.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Continued Fractions</h4>
+            <p>His method for computing square roots via continued fractions was an early and influential contribution to numerical analysis.</p>
+        </div>
+    </div>
+    <div class="quote-box" style="margin-top: 0.5em;">
+        <p>"Bombelli was the first to free complex numbers from the shadows and give them the full light of algebraic day."</p>
+        <span class="attribution">— Morris Kline, Mathematical Thought from Ancient to Modern Times</span>
+    </div>
+</section>
+
+<!-- SLIDE 14: Applications -->
+<section>
+    <span class="section-number">13 — APPLICATIONS</span>
+    <h2>Modern Applications</h2>
+    <div class="separator"></div>
+    <p style="max-width: 85%; margin: 0.3em auto;">The complex numbers Bombelli legitimised are now indispensable across science and engineering.</p>
+    <div class="card-grid cols-3" style="margin-top: 0.5em;">
+        <div class="card">
+            <h4 class="accent">Electrical Engineering</h4>
+            <p>AC circuit analysis relies entirely on complex impedance. Voltage and current are represented as complex phasors.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">Quantum Mechanics</h4>
+            <p>The Schrödinger equation is inherently complex-valued. Complex numbers are not optional in quantum theory — they are fundamental.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Signal Processing</h4>
+            <p>The Fourier transform decomposes signals into complex exponentials. Every digital audio file depends on this mathematics.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">Control Theory</h4>
+            <p>Stability analysis of feedback systems uses poles and zeros in the complex plane — directly descended from Bombelli's arithmetic.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">Fluid Dynamics</h4>
+            <p>Conformal mapping (complex function theory) solves 2D potential flow problems, enabling airfoil design and weather modeling.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Fractal Geometry</h4>
+            <p>The Mandelbrot set and Julia sets are defined by iteration of complex functions — stunning visual mathematics born from Bombelli's "wild" numbers.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 15: Timeline -->
+<section>
+    <span class="section-number">14 — TIMELINE</span>
+    <h2>Timeline</h2>
+    <div class="separator"></div>
+    <div style="max-width: 85%; margin: 0.5em auto;">
+        <div class="timeline-item">
+            <span class="year">1526</span>
+            <div class="event"><strong>Born in Bologna</strong>Son of Antonio Mazzoli (Bombelli), a wool merchant in the Papal States.</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">c.1548</span>
+            <div class="event"><strong>Engineering career begins</strong>Works as a hydraulic engineer under Pier Antonio Ghislieri; begins draining the Val di Chiana marshes.</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">c.1557</span>
+            <div class="event"><strong>Begins writing L'Algebra</strong>Project suspended at Val di Chiana frees Bombelli to focus on mathematics.</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">c.1560</span>
+            <div class="event"><strong>Discovers Diophantus manuscript</strong>With Antonio Maria Pazzi, studies a copy of Diophantus's Arithmetica at the Vatican Library.</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1560s</span>
+            <div class="event"><strong>Revises L'Algebra</strong>Incorporates 143 Diophantine problems; develops systematic complex number arithmetic.</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1572</span>
+            <div class="event"><strong>L'Algebra published (Books I–III)</strong>First systematic treatment of complex numbers. Resolves the casus irreducibilis.</div>
+        </div>
+        <div class="timeline-item">
+            <span class="year">1572</span>
+            <div class="event"><strong>Dies in Rome</strong>Books IV and V remain in manuscript. Rediscovered in the 20th century.</div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 16: Reading -->
+<section>
+    <span class="section-number">15 — READING</span>
+    <h2>Further Reading</h2>
+    <div class="separator"></div>
+    <div class="card-grid cols-2" style="margin-top: 0.5em;">
+        <div class="card">
+            <h4 class="accent">Primary Source</h4>
+            <p><strong style="color: var(--text-primary);">L'Algebra</strong> (1572) by Rafael Bombelli. A modern critical edition was published by Ettore Bortolotti (1966), including the unpublished Books IV and V.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-green">An Imaginary Tale</h4>
+            <p><strong style="color: var(--text-primary);">An Imaginary Tale: The Story of √−1</strong> by Paul J. Nahin (1998). An accessible history of complex numbers with detailed coverage of Bombelli's contributions.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-purple">Mathematical Thought</h4>
+            <p><strong style="color: var(--text-primary);">Mathematical Thought from Ancient to Modern Times</strong> by Morris Kline (1972). Chapter 12 provides excellent context on Renaissance algebra and Bombelli's role.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-amber">A History of Algebra</h4>
+            <p><strong style="color: var(--text-primary);">A History of Algebra: From al-Khwārizmī to Emmy Noether</strong> by B.L. van der Waerden (1985). Places Bombelli within the broader narrative of algebraic development.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-blue">The Italian Algebraists</h4>
+            <p><strong style="color: var(--text-primary);">The Equation That Couldn't Be Solved</strong> by Mario Livio (2005). A lively account of the cubic equation drama involving Cardano, Tartaglia, and Bombelli.</p>
+        </div>
+        <div class="card">
+            <h4 class="accent-rose">Visual Complex Analysis</h4>
+            <p><strong style="color: var(--text-primary);">Visual Complex Analysis</strong> by Tristan Needham (1997). A geometric approach to complex numbers that Bombelli would have appreciated.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 17: Closing Quote -->
+<section>
+    <div style="margin-top: 2em;"></div>
+    <div class="mandala-container" style="width: 100px; height: 100px;">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#e8b84b" stroke-width="0.6" opacity="0.3"/>
+            <circle cx="100" cy="100" r="55" fill="none" stroke="#e8b84b" stroke-width="0.6" opacity="0.4"/>
+            <circle cx="100" cy="100" r="30" fill="none" stroke="#e8b84b" stroke-width="0.8" opacity="0.5"/>
+            <g opacity="0.3">
+                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(0 100 100)"/>
+                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(45 100 100)"/>
+                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(90 100 100)"/>
+                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(135 100 100)"/>
+                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(180 100 100)"/>
+                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(225 100 100)"/>
+                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(270 100 100)"/>
+                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(315 100 100)"/>
+            </g>
+            <text x="100" y="106" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" font-style="italic" fill="#e8b84b" opacity="0.8">i</text>
+        </svg>
+    </div>
+    <div class="quote-box" style="max-width: 70%; margin: 1em auto;">
+        <p>"I have found another kind of cubic radical which behaves in a very different way from the others... the whole matter seemed to rest on sophistry rather than on truth. Yet I sought so long until I actually proved this to be the case."</p>
+        <span class="attribution">— Rafael Bombelli, L'Algebra (1572)</span>
+    </div>
+    <div class="separator" style="margin: 0.8em auto;"></div>
+    <h3 style="text-align: center; font-size: 0.7em; color: var(--text-muted); font-weight: 400;">Rafael Bombelli &nbsp; · &nbsp; 1526–1572</h3>
+    <p style="text-align: center; font-size: 0.48em; color: var(--text-muted); margin-top: 0.3em;">The man who dared to compute with the impossible — and proved it was real all along.</p>
+</section>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>

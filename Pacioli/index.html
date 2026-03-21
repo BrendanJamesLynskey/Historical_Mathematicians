@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luca Pacioli — The Father of Accounting &amp; Friend of Leonardo</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622; --accent: #e8b84b; --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf; --accent-rose: #cf7272; --accent-blue: #5b8cd4; --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a; }
+.reveal-viewport { background: var(--bg-primary); }
+.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
+.reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
+.reveal h3 { font-size: 1.15em; font-weight: 700; }
+.reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
+.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal .controls { color: var(--accent); } .reveal .progress span { background: var(--accent); }
+.accent { color: var(--accent); } .accent-amber { color: var(--accent-amber); } .accent-green { color: var(--accent-green); } .accent-purple { color: var(--accent-purple); } .accent-rose { color: var(--accent-rose); } .accent-blue { color: var(--accent-blue); }
+.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; } .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; } .card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
+.card:hover { border-color: var(--accent); }
+.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+.timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
+.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
+.timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
+.diagram-container { margin: 0.6em auto; max-width: 85%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
+.two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
+.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); } .tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); } .tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); } .tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
+.mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
+.mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
+@keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
+.process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
+.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step p { font-size: 0.40em !important; margin: 0; }
+.process-arrow { color: var(--accent); font-size: 1.0em; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul li { padding-left: 0.5em; position: relative; margin-bottom: 0.3em; }
+.reveal ul li::before { content: '\203A'; color: var(--accent); font-weight: bold; position: absolute; left: -0.3em; }
+.reveal .slides > section { overflow-y: auto !important; align-items: flex-start !important; justify-content: flex-start !important; }
+.fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
+.fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+<div class="mandala-container">
+<svg viewBox="0 0 200 200">
+  <defs><linearGradient id="pg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#e8b84b;stop-opacity:0.9"/><stop offset="100%" style="stop-color:#d4a053;stop-opacity:0.3"/></linearGradient></defs>
+  <!-- Golden ratio spiral and pentagram motif -->
+  <polygon points="100,10 127,75 195,75 140,115 160,185 100,145 40,185 60,115 5,75 73,75" fill="none" stroke="url(#pg1)" stroke-width="1.5"/>
+  <polygon points="100,35 117,80 170,80 127,108 143,160 100,132 57,160 73,108 30,80 83,80" fill="none" stroke="#e8b84b" stroke-width="1" opacity="0.4"/>
+  <circle cx="100" cy="100" r="85" fill="none" stroke="#e8b84b" stroke-width="1" opacity="0.3"/>
+  <circle cx="100" cy="100" r="60" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.25"/>
+  <!-- Golden spiral approximation -->
+  <path d="M 100,100 Q 130,100 130,70 Q 130,50 110,50 Q 95,50 95,65 Q 95,73 103,73 Q 108,73 108,68" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.6"/>
+  <!-- Ledger line accents -->
+  <line x1="15" y1="180" x2="55" y2="180" stroke="#e8b84b" stroke-width="0.8" opacity="0.3"/>
+  <line x1="15" y1="185" x2="55" y2="185" stroke="#e8b84b" stroke-width="0.8" opacity="0.3"/>
+  <line x1="145" y1="180" x2="185" y2="180" stroke="#e8b84b" stroke-width="0.8" opacity="0.3"/>
+  <line x1="145" y1="185" x2="185" y2="185" stroke="#e8b84b" stroke-width="0.8" opacity="0.3"/>
+</svg>
+</div>
+<h1>Luca Pacioli</h1>
+<p class="subtitle">c. 1447 &ndash; 1517 CE &bull; The Father of Accounting &amp; Friend of Leonardo</p>
+<div class="separator"></div>
+<p style="max-width:70%; margin:0.5em auto;">Franciscan friar, mathematician, and author of the most comprehensive mathematical text of the Renaissance&mdash;whose systematic account of double-entry bookkeeping transformed commerce forever.</p>
+<div style="margin-top:0.8em;">
+<span class="tag amber">Accounting</span>
+<span class="tag green">Arithmetic</span>
+<span class="tag">Golden Ratio</span>
+<span class="tag blue">Geometry</span>
+</div>
+</section>
+
+<!-- SLIDE 2: Early Life -->
+<section>
+<span class="section-number">01 &mdash; BIOGRAPHY</span>
+<h2>Early Life</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Luca Pacioli was born around 1447 in Borgo Sansepolcro, a small town in the Duchy of Urbino (present-day Tuscany, Italy). The town was also the birthplace of the painter Piero della Francesca, who became an important early influence on the young Pacioli.</p>
+<p>As a youth, Pacioli received instruction in mathematics from Piero della Francesca and from Domenico Bragadino in Venice. He moved to Venice around 1464, where he served as tutor to the three sons of the merchant Antonio de Rompiasi while studying mathematics and theology.</p>
+<p>In Venice, Pacioli was exposed to the practical world of mercantile arithmetic and bookkeeping&mdash;a foundation that would shape his life&rsquo;s work. He composed his first mathematical text, a treatise on arithmetic, for his pupils in 1470.</p>
+</div>
+<div>
+<ul>
+<li>Born c. 1447 in Borgo Sansepolcro, Duchy of Urbino</li>
+<li>Early mathematical training from Piero della Francesca</li>
+<li>Moved to Venice c. 1464 as a tutor</li>
+<li>Studied under Domenico Bragadino</li>
+<li>Immersed in Venetian mercantile culture</li>
+<li>Took Franciscan vows c. 1470&ndash;1475</li>
+<li>Became a Franciscan friar, Order of Friars Minor</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 3: Career & Key Moments -->
+<section>
+<span class="section-number">02 &mdash; BIOGRAPHY</span>
+<h2>Career &amp; Key Moments</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>After taking Franciscan vows, Pacioli embarked on a distinguished teaching career that spanned decades. He held professorships in mathematics at the universities of Perugia (1477&ndash;1480), Zara, Naples, Rome, and later at the University of Bologna.</p>
+<p>In 1494, while in Venice, he published his monumental <em>Summa de Arithmetica, Geometria, Proportioni et Proportionalita</em>&mdash;a 615-page encyclopaedia of all known mathematics. The work made him famous across Europe.</p>
+<p>In 1496, Ludovico Sforza, Duke of Milan, invited Pacioli to his court, where Pacioli met and befriended Leonardo da Vinci. The two collaborated closely until the fall of Milan in 1499, when French forces invaded. They fled together to Florence.</p>
+</div>
+<div>
+<ul>
+<li>Professor at Perugia, Zara, Naples, Rome, Bologna</li>
+<li>Published the <em>Summa</em> in Venice, 1494</li>
+<li>Invited to Milan by Ludovico Sforza, 1496</li>
+<li>Close collaboration with Leonardo da Vinci (1496&ndash;1499)</li>
+<li>Published <em>Divina Proportione</em> in 1509</li>
+<li>Returned to teach in Rome and Florence</li>
+<li>Died 19 June 1517 in Rome</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 4: Historical Context -->
+<section>
+<span class="section-number">03 &mdash; CONTEXT</span>
+<h2>Historical Context</h2>
+<div class="separator"></div>
+<p style="max-width:80%; margin:0.3em auto;">Pacioli lived at the zenith of the Italian Renaissance&mdash;an era when art, commerce, and learning converged in unprecedented ways.</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent-amber">Commerce &amp; Banking</h4>
+<p>Italian city-states&mdash;Venice, Florence, Genoa&mdash;dominated European trade. The Medici bank and Venetian merchant houses required sophisticated financial record-keeping, creating demand for mathematical literacy among merchants.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">The Printing Revolution</h4>
+<p>Gutenberg&rsquo;s press (c. 1440) had transformed knowledge dissemination. Pacioli&rsquo;s <em>Summa</em> (1494) was among the first printed mathematics textbooks, reaching a far wider audience than any manuscript could.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Art &amp; Mathematics Converge</h4>
+<p>Renaissance artists sought mathematical precision: Brunelleschi codified perspective, Piero della Francesca wrote on geometry, and Leonardo da Vinci studied proportion&mdash;making Pacioli&rsquo;s work on ratio and geometry directly relevant to art.</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.3em;">
+<div class="card">
+<h4 class="accent-blue">University Culture</h4>
+<p>Italian universities were the intellectual centres of Europe. Pacioli&rsquo;s itinerant teaching career at Perugia, Rome, Naples, Zara, and Milan reflected the mobility and prestige of Renaissance scholars.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Hindu-Arabic Numerals</h4>
+<p>Although introduced to Europe by Fibonacci in 1202, Hindu-Arabic numerals were still displacing Roman numerals in Pacioli&rsquo;s day. The <em>Summa</em> helped standardise their use in commercial arithmetic.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 5: Contribution 1 — Summa de Arithmetica -->
+<section>
+<span class="section-number">04 &mdash; CONTRIBUTION</span>
+<h2>Summa de Arithmetica</h2>
+<div class="separator"></div>
+<div class="two-col wide-left">
+<div>
+<p>Published in Venice in 1494, the <em>Summa de Arithmetica, Geometria, Proportioni et Proportionalita</em> was the most comprehensive mathematical encyclopaedia of the Renaissance. At 615 printed pages, it synthesised virtually all known arithmetic, algebra, and geometry into a single reference.</p>
+<p>The <em>Summa</em> covered: arithmetic operations with Hindu-Arabic numerals, commercial mathematics (currency exchange, profit calculation, barter), algebra (including methods for solving quadratic equations), Euclidean geometry, and the famous section on double-entry bookkeeping.</p>
+<p>Pacioli introduced the notation <code>p&#x0303;</code> for plus and <code>m&#x0303;</code> for minus&mdash;among the earliest algebraic symbols in print. He also popularised the method of solving quadratic equations, though he acknowledged he did not invent it.</p>
+<p>Written in vernacular Italian rather than Latin, the <em>Summa</em> was accessible to merchants and practitioners, not just scholars.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent">Key Features</h4>
+<p>615 pages &bull; Written in Italian &bull; Printed in Venice by Paganino de Paganini &bull; Dedicated to Duke Guidobaldo of Urbino</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Topics Covered</h4>
+<p>Arithmetic &bull; Algebra &bull; Geometry &bull; Proportion &bull; Currency exchange &bull; Bookkeeping &bull; Commercial mathematics &bull; Magic squares</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 6: Deeper Dive on the Summa -->
+<section>
+<span class="section-number">05 &mdash; DEEPER DIVE</span>
+<h2>Inside the Summa</h2>
+<div class="separator"></div>
+<p style="max-width:80%; margin:0.3em auto;">The <em>Summa</em> was not primarily original research&mdash;its genius lay in its comprehensive synthesis of existing knowledge into an accessible, practical form.</p>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent-amber">Algebra &amp; Equations</h4>
+<p>Pacioli catalogued all known methods for solving linear and quadratic equations. He stated (incorrectly) that the general cubic equation could not be solved algebraically&mdash;a claim later disproved by del Ferro and Tartaglia. His discussion of probability in dice games predates Cardano&rsquo;s <em>Liber de Ludo Aleae</em> by decades.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Notation</h4>
+<p>Pacioli used <code>p&#x0303;</code> (p with tilde) for addition and <code>m&#x0303;</code> (m with tilde) for subtraction&mdash;abbreviations of the Italian <em>pi&ugrave;</em> and <em>meno</em>. While not modern symbolic notation, these were important steps toward algebraic symbolism.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Geometry &amp; Proportion</h4>
+<p>The geometric sections drew heavily on Euclid and included practical applications: surveying, architecture, and the calculation of areas and volumes. Pacioli&rsquo;s treatment of proportion anticipated his later work on the golden ratio in <em>Divina Proportione</em>.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Recreational Mathematics</h4>
+<p>The <em>Summa</em> included sections on magic squares, puzzles, and mathematical recreations&mdash;evidence of Pacioli&rsquo;s broader interest in mathematics as both a practical tool and an intellectual delight.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 7: Contribution 2 — Double-Entry Bookkeeping -->
+<section>
+<span class="section-number">06 &mdash; CONTRIBUTION</span>
+<h2>Double-Entry Bookkeeping</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>The most influential section of the <em>Summa</em> was &ldquo;Particularis de Computis et Scripturis&rdquo; (&ldquo;Details of Calculation and Recording&rdquo;)&mdash;a 27-page treatise describing the Venetian method of double-entry bookkeeping.</p>
+<p>Pacioli did not invent double-entry bookkeeping&mdash;Venetian and Florentine merchants had used variations of it for over a century. But his systematic, printed description was the first widely available account of the method, earning him the title <strong>&ldquo;Father of Accounting.&rdquo;</strong></p>
+<p>He described three essential books: the <em>memoriale</em> (day book), the <em>giornale</em> (journal), and the <em>quaderno</em> (ledger). Every transaction was recorded as both a debit and a credit, ensuring that the books always balanced.</p>
+</div>
+<div>
+<!-- T-Account SVG Diagram -->
+<div class="diagram-container">
+<svg viewBox="0 0 320 220" style="width:100%; max-width:320px;">
+  <text x="160" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="14" fill="#e8b84b">Double-Entry T-Accounts</text>
+  <!-- Left T-Account: Cash -->
+  <text x="80" y="42" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#e8e6e3">Cash</text>
+  <line x1="15" y1="48" x2="145" y2="48" stroke="#e8b84b" stroke-width="1.5"/>
+  <line x1="80" y1="48" x2="80" y2="140" stroke="#e8b84b" stroke-width="1.5"/>
+  <text x="25" y="44" font-family="DM Sans, sans-serif" font-size="9" fill="#9a9a9a">Debit</text>
+  <text x="115" y="44" font-family="DM Sans, sans-serif" font-size="9" fill="#9a9a9a">Credit</text>
+  <text x="25" y="68" font-family="JetBrains Mono, monospace" font-size="9" fill="#4ecca3">1,000</text>
+  <text x="115" y="68" font-family="JetBrains Mono, monospace" font-size="9" fill="#cf7272">200</text>
+  <text x="25" y="85" font-family="JetBrains Mono, monospace" font-size="9" fill="#4ecca3">500</text>
+  <line x1="15" y1="95" x2="75" y2="95" stroke="#6a6a7a" stroke-width="0.5" stroke-dasharray="3,2"/>
+  <text x="25" y="110" font-family="JetBrains Mono, monospace" font-size="9" fill="#e8b84b" font-weight="bold">1,300</text>
+  <!-- Right T-Account: Revenue -->
+  <text x="240" y="42" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#e8e6e3">Revenue</text>
+  <line x1="175" y1="48" x2="305" y2="48" stroke="#e8b84b" stroke-width="1.5"/>
+  <line x1="240" y1="48" x2="240" y2="140" stroke="#e8b84b" stroke-width="1.5"/>
+  <text x="185" y="44" font-family="DM Sans, sans-serif" font-size="9" fill="#9a9a9a">Debit</text>
+  <text x="275" y="44" font-family="DM Sans, sans-serif" font-size="9" fill="#9a9a9a">Credit</text>
+  <text x="270" y="68" font-family="JetBrains Mono, monospace" font-size="9" fill="#4ecca3">1,000</text>
+  <text x="270" y="85" font-family="JetBrains Mono, monospace" font-size="9" fill="#4ecca3">500</text>
+  <line x1="245" y1="95" x2="305" y2="95" stroke="#6a6a7a" stroke-width="0.5" stroke-dasharray="3,2"/>
+  <text x="270" y="110" font-family="JetBrains Mono, monospace" font-size="9" fill="#e8b84b" font-weight="bold">1,500</text>
+  <!-- Balance equation -->
+  <rect x="40" y="155" width="240" height="30" rx="6" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+  <text x="160" y="174" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#e8b84b">Assets = Liabilities + Equity</text>
+  <!-- Arrow connecting -->
+  <text x="160" y="145" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#9a9a9a">Every debit has a matching credit</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 8: Deeper Dive on Bookkeeping -->
+<section>
+<span class="section-number">07 &mdash; DEEPER DIVE</span>
+<h2>The Venetian Method</h2>
+<div class="separator"></div>
+<p style="max-width:80%; margin:0.3em auto;">Pacioli&rsquo;s system described a complete accounting cycle that remained the standard for centuries.</p>
+<div class="process-flow">
+<div class="process-step">
+<h4 class="accent-amber">Memoriale</h4>
+<p>Day book: record every transaction as it happens</p>
+</div>
+<span class="process-arrow">&rarr;</span>
+<div class="process-step">
+<h4 class="accent-green">Giornale</h4>
+<p>Journal: classify entries as debits and credits</p>
+</div>
+<span class="process-arrow">&rarr;</span>
+<div class="process-step">
+<h4 class="accent-purple">Quaderno</h4>
+<p>Ledger: post to individual accounts</p>
+</div>
+<span class="process-arrow">&rarr;</span>
+<div class="process-step">
+<h4 class="accent-rose">Summa</h4>
+<p>Trial balance: verify debits equal credits</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.4em;">
+<div class="card">
+<h4 class="accent">Pacioli&rsquo;s Principles</h4>
+<p>Pacioli insisted that a merchant should not sleep until debits equalled credits. He recommended closing the books annually and described the process of preparing a trial balance. He also advised merchants to mark each entry with a cross, invoking divine blessing on the business.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Enduring Impact</h4>
+<p>The double-entry system Pacioli described is still the foundation of modern accounting. The fundamental equation <code>Assets = Liabilities + Equity</code> and the practice of recording each transaction in two accounts remain universal in business today.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 9: Contribution 3 — Divina Proportione -->
+<section>
+<span class="section-number">08 &mdash; CONTRIBUTION</span>
+<h2>Divina Proportione</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Published in 1509, <em>Divina Proportione</em> (&ldquo;The Divine Proportion&rdquo;) was a treatise on the golden ratio and its appearance in art, architecture, and nature. Pacioli considered the golden ratio a reflection of divine perfection.</p>
+<p>The book contained 60 stunning illustrations of polyhedra drawn by Leonardo da Vinci&mdash;skeletal and solid renderings of the five Platonic solids and several Archimedean solids. These are among Leonardo&rsquo;s finest geometric drawings.</p>
+<p>The work comprised three parts: the mathematical properties of the golden ratio, its application to architecture (drawing on Vitruvius), and a section on the Platonic solids. Pacioli identified thirteen properties of the golden ratio that he likened to divine attributes.</p>
+</div>
+<div>
+<!-- Golden Ratio / Pentagram SVG -->
+<div class="diagram-container">
+<svg viewBox="0 0 280 280" style="width:100%; max-width:280px;">
+  <text x="140" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" fill="#e8b84b">The Golden Ratio in a Pentagram</text>
+  <!-- Outer circle -->
+  <circle cx="140" cy="155" r="100" fill="none" stroke="#2a2a3a" stroke-width="1"/>
+  <!-- Pentagon -->
+  <polygon points="140,55 234.5,123.6 198.4,233.6 81.6,233.6 45.5,123.6" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.6"/>
+  <!-- Pentagram (star) -->
+  <polygon points="140,55 81.6,233.6 234.5,123.6 45.5,123.6 198.4,233.6" fill="none" stroke="#e8b84b" stroke-width="1.2"/>
+  <!-- phi labels -->
+  <text x="140" y="45" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" fill="#d4a053" font-style="italic">&phi;</text>
+  <!-- Ratio annotation -->
+  <line x1="140" y1="55" x2="198.4" y2="233.6" stroke="#4ecca3" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.5"/>
+  <text x="180" y="148" font-family="JetBrains Mono, monospace" font-size="9" fill="#4ecca3">a</text>
+  <line x1="140" y1="55" x2="234.5" y2="123.6" stroke="#9b72cf" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.5"/>
+  <text x="195" y="82" font-family="JetBrains Mono, monospace" font-size="9" fill="#9b72cf">b</text>
+  <!-- Golden ratio value -->
+  <rect x="75" y="258" width="130" height="18" rx="4" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+  <text x="140" y="271" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#e8b84b">&phi; = a/b = 1.6180...</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 10: Method -->
+<section>
+<span class="section-number">09 &mdash; METHOD</span>
+<h2>Pacioli&rsquo;s Method</h2>
+<div class="separator"></div>
+<p style="max-width:80%; margin:0.3em auto;">Pacioli was not primarily an original researcher but a brilliant systematiser, educator, and populariser of mathematics.</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent-amber">Synthesis</h4>
+<p>Pacioli&rsquo;s great talent was gathering scattered mathematical knowledge&mdash;from Euclid, Fibonacci, merchants&rsquo; practice, and contemporaries&mdash;and weaving it into coherent, comprehensive textbooks accessible to a wide audience.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Vernacular Writing</h4>
+<p>By writing in Italian rather than Latin, Pacioli made advanced mathematics available to merchants, artisans, and artists who lacked classical education&mdash;a radical democratisation of knowledge.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Practical Focus</h4>
+<p>His work consistently bridged theory and practice: algebra was linked to mercantile calculation, geometry to architecture, proportion to art. This made abstract mathematics tangible and useful.</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.3em;">
+<div class="card">
+<h4 class="accent-blue">Pedagogy</h4>
+<p>As a professor at six universities, Pacioli was above all an educator. His books were structured as teaching texts, building from fundamentals to advanced topics, with worked examples throughout.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Collaboration</h4>
+<p>Pacioli&rsquo;s willingness to collaborate across disciplines&mdash;with merchants, artists like Leonardo, and architects&mdash;exemplified the interdisciplinary spirit of the Renaissance.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 11: Connections -->
+<section>
+<span class="section-number">10 &mdash; CONNECTIONS</span>
+<h2>Connections</h2>
+<div class="separator"></div>
+<p style="max-width:80%; margin:0.3em auto;">Pacioli sat at the intersection of art, commerce, and mathematics&mdash;connected to the greatest minds of the Renaissance.</p>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Leonardo da Vinci</h4>
+<p>Pacioli&rsquo;s most famous friendship. They met at the court of Ludovico Sforza in Milan (1496) and remained close for years. Leonardo illustrated <em>Divina Proportione</em> with 60 drawings of polyhedra. Pacioli in turn tutored Leonardo in mathematics. Jacopo de&rsquo; Barbari&rsquo;s famous portrait (c. 1500) depicts Pacioli teaching geometry, possibly with Leonardo looking on.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Piero della Francesca</h4>
+<p>The great painter of Borgo Sansepolcro was Pacioli&rsquo;s early teacher and fellow townsman. Piero wrote <em>Trattato d&rsquo;abaco</em> and <em>De Prospectiva Pingendi</em> on mathematical perspective. Pacioli drew extensively on Piero&rsquo;s unpublished mathematical manuscripts&mdash;a source of later controversy.</p>
+</div>
+<div class="card">
+<h4 class="accent-amber">Leon Battista Alberti</h4>
+<p>Pacioli studied in Rome where Alberti, the great polymath architect, was active. Alberti&rsquo;s treatise on architecture influenced Pacioli&rsquo;s ideas on proportion. Both saw mathematics as the foundation of beauty in art and building.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Fibonacci &amp; the Abacus Tradition</h4>
+<p>Pacioli&rsquo;s <em>Summa</em> was the culmination of the Italian &ldquo;abacus school&rdquo; tradition begun by Fibonacci&rsquo;s <em>Liber Abaci</em> (1202). Pacioli explicitly built on Fibonacci&rsquo;s work, extending it with two centuries of accumulated mercantile arithmetic.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 12: Controversy -->
+<section>
+<span class="section-number">11 &mdash; CONTROVERSY</span>
+<h2>Plagiarism Accusations</h2>
+<div class="separator"></div>
+<div class="two-col">
+<div>
+<p>Pacioli&rsquo;s reputation has been shadowed by accusations of plagiarism, particularly regarding his treatment of Piero della Francesca&rsquo;s work.</p>
+<p>Giorgio Vasari, in his <em>Lives of the Artists</em> (1550), accused Pacioli of &ldquo;plagiarising&rdquo; Piero della Francesca&rsquo;s unpublished mathematical manuscripts, particularly on the Platonic solids and perspective. Vasari called Pacioli a man who &ldquo;usurped&rdquo; the work of his teacher.</p>
+<p>Modern scholars take a more nuanced view. Pacioli certainly drew heavily on Piero&rsquo;s manuscripts (especially <em>Libellus de quinque corporibus regularibus</em>), sometimes translating passages with minimal attribution. However, he also added substantial material of his own and made Piero&rsquo;s obscure manuscripts available to a wider audience.</p>
+<p>The <em>Summa</em> similarly synthesised work by many predecessors&mdash;Fibonacci, Euclid, earlier abacus masters&mdash;in a way that was more compilation than original research. This was common in the era, though Pacioli&rsquo;s critics felt he claimed too much credit.</p>
+</div>
+<div>
+<div class="card" style="margin-bottom:0.4em;">
+<h4 class="accent-rose">Vasari&rsquo;s Charge</h4>
+<p>&ldquo;Fra Luca... usurped all the labours of the hapless old man [Piero della Francesca] and published under his own name the work of his teacher.&rdquo; &mdash; Giorgio Vasari, <em>Lives of the Artists</em></p>
+</div>
+<div class="card">
+<h4 class="accent-green">Modern Assessment</h4>
+<p>While the plagiarism charge has substance regarding specific passages from Piero, Pacioli&rsquo;s contribution as a populariser and systematiser was genuine. He made knowledge accessible that would otherwise have been lost in obscure manuscripts.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 13: Legacy -->
+<section>
+<span class="section-number">12 &mdash; LEGACY</span>
+<h2>Legacy</h2>
+<div class="separator"></div>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent">&ldquo;Father of Accounting&rdquo;</h4>
+<p>Pacioli&rsquo;s systematic description of double-entry bookkeeping became the global standard. His principles underpin every modern accounting system, from small-business ledgers to international financial reporting standards.</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Mathematical Encyclopaedist</h4>
+<p>The <em>Summa</em> was the most important mathematical reference of its era, used for generations. It preserved and transmitted the mathematical knowledge of the medieval and early Renaissance periods.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Bridge Between Art &amp; Mathematics</h4>
+<p>Through his friendship with Leonardo and his work on the golden ratio, Pacioli embodied the Renaissance ideal that mathematics and beauty were inseparable&mdash;an idea that continues to inspire.</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.3em;">
+<div class="card">
+<h4 class="accent-amber">Algebraic Notation</h4>
+<p>His symbols <code>p&#x0303;</code> and <code>m&#x0303;</code> for addition and subtraction were early steps in the development of algebraic notation. Though superseded, they mark a transitional moment in the history of mathematical symbolism.</p>
+</div>
+<div class="card">
+<h4 class="accent-blue">Probability Pioneer</h4>
+<p>Pacioli&rsquo;s discussion of the problem of dividing stakes in games of chance (the &ldquo;problem of points&rdquo;) predated Cardano&rsquo;s work and anticipated the formal study of probability by Pascal and Fermat.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 14: Applications -->
+<section>
+<span class="section-number">13 &mdash; APPLICATIONS</span>
+<h2>Applications</h2>
+<div class="separator"></div>
+<p style="max-width:80%; margin:0.3em auto;">Pacioli&rsquo;s work continues to shape fields far beyond pure mathematics.</p>
+<div class="card-grid cols-3">
+<div class="card">
+<h4 class="accent-amber">Accounting &amp; Finance</h4>
+<p>Every business on Earth uses the double-entry system Pacioli codified. Modern accounting standards (GAAP, IFRS) descend directly from the principles in his &ldquo;Particularis de Computis.&rdquo;</p>
+</div>
+<div class="card">
+<h4 class="accent-green">Art &amp; Design</h4>
+<p>The golden ratio Pacioli championed in <em>Divina Proportione</em> remains a guiding principle in graphic design, architecture, and typography. Leonardo&rsquo;s polyhedra illustrations pioneered 3D visualisation.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Mathematics Education</h4>
+<p>Pacioli&rsquo;s approach&mdash;writing in vernacular, using worked examples, bridging theory and practice&mdash;set a template for mathematics pedagogy that endures today.</p>
+</div>
+</div>
+<div class="card-grid cols-2" style="margin-top:0.3em;">
+<div class="card">
+<h4 class="accent-blue">Computer Science</h4>
+<p>The accounting equation <code>Assets = Liabilities + Equity</code> is a foundational data integrity constraint in database design for financial systems. Blockchain ledgers are double-entry systems at their core.</p>
+</div>
+<div class="card">
+<h4 class="accent-rose">Architecture</h4>
+<p>Pacioli&rsquo;s synthesis of Vitruvian proportion with the golden ratio influenced Renaissance and Neoclassical architecture. His work helped establish mathematical proportion as central to architectural design.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 15: Timeline -->
+<section>
+<span class="section-number">14 &mdash; TIMELINE</span>
+<h2>Timeline</h2>
+<div class="separator"></div>
+<div style="max-width:85%; margin:0.4em auto;">
+<div class="timeline-item">
+<div class="year">c.1447</div>
+<div class="event"><strong>Born in Borgo Sansepolcro</strong>Duchy of Urbino, present-day Tuscany. Studies mathematics under Piero della Francesca.</div>
+</div>
+<div class="timeline-item">
+<div class="year">c.1464</div>
+<div class="event"><strong>Moves to Venice</strong>Tutors the sons of merchant Antonio de Rompiasi; studies under Domenico Bragadino.</div>
+</div>
+<div class="timeline-item">
+<div class="year">c.1470</div>
+<div class="event"><strong>Writes first arithmetic text</strong>Composes a manuscript on arithmetic for his Venetian pupils.</div>
+</div>
+<div class="timeline-item">
+<div class="year">c.1475</div>
+<div class="event"><strong>Takes Franciscan vows</strong>Joins the Order of Friars Minor; begins teaching at the University of Perugia (1477).</div>
+</div>
+<div class="timeline-item">
+<div class="year">1494</div>
+<div class="event"><strong>Publishes the <em>Summa de Arithmetica</em></strong>The most comprehensive mathematical encyclopaedia of the Renaissance, including the first printed account of double-entry bookkeeping.</div>
+</div>
+<div class="timeline-item">
+<div class="year">1496</div>
+<div class="event"><strong>Arrives at Milan</strong>Invited by Ludovico Sforza; meets and befriends Leonardo da Vinci.</div>
+</div>
+<div class="timeline-item">
+<div class="year">1499</div>
+<div class="event"><strong>Fall of Milan</strong>French invasion; flees with Leonardo to Florence. Teaches in Florence and Bologna.</div>
+</div>
+<div class="timeline-item">
+<div class="year">1509</div>
+<div class="event"><strong>Publishes <em>Divina Proportione</em></strong>Treatise on the golden ratio with 60 illustrations by Leonardo da Vinci.</div>
+</div>
+<div class="timeline-item">
+<div class="year">1517</div>
+<div class="event"><strong>Dies in Rome</strong>19 June 1517. Buried in Rome, though exact location of his grave is unknown.</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 16: Reading -->
+<section>
+<span class="section-number">15 &mdash; READING</span>
+<h2>Further Reading</h2>
+<div class="separator"></div>
+<div class="card-grid cols-2">
+<div class="card">
+<h4 class="accent">Primary Sources</h4>
+<p><strong>Summa de Arithmetica, Geometria, Proportioni et Proportionalita</strong> (1494) &mdash; Pacioli&rsquo;s encyclopaedic masterwork. Modern Italian editions are available; the bookkeeping section has been translated into English.</p>
+<p style="margin-top:0.3em;"><strong>Divina Proportione</strong> (1509) &mdash; On the golden ratio, with Leonardo&rsquo;s illustrations. Facsimile editions reproduce the original woodcuts.</p>
+<p style="margin-top:0.3em;"><strong>De Viribus Quantitatis</strong> (c. 1500, unpublished until 1997) &mdash; A manuscript on recreational mathematics, magic tricks, and puzzles, co-authored with Leonardo.</p>
+</div>
+<div class="card">
+<h4 class="accent-purple">Secondary Sources</h4>
+<p><strong>R. Emmett Taylor, <em>No Royal Road: Luca Pacioli and His Times</em></strong> (1942) &mdash; The standard English-language biography of Pacioli.</p>
+<p style="margin-top:0.3em;"><strong>Jane Gleeson-White, <em>Double Entry: How the Merchants of Venice Created Modern Finance</em></strong> (2011) &mdash; A lively account of Pacioli and the history of bookkeeping.</p>
+<p style="margin-top:0.3em;"><strong>Argula Killian, <em>Luca Pacioli and the Ethics of Accounting</em></strong> &mdash; On the moral framework embedded in Pacioli&rsquo;s accounting system.</p>
+<p style="margin-top:0.3em;"><strong>David Eugene Smith, <em>History of Mathematics</em></strong> (1923) &mdash; Contextualises Pacioli within the broader history of Renaissance mathematics.</p>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 17: Closing Quote -->
+<section>
+<div style="margin-top:2em;">
+<div class="quote-box">
+<p>&ldquo;Without double entry, businessmen would not sleep easily at night.&rdquo;</p>
+<span class="attribution">&mdash; Luca Pacioli, Summa de Arithmetica (1494)</span>
+</div>
+</div>
+<div class="separator" style="margin-top:1.5em;"></div>
+<p style="color:var(--text-muted); font-size:0.42em; margin-top:0.8em;">Luca Pacioli (c. 1447&ndash;1517)</p>
+<p style="color:var(--text-muted); font-size:0.38em;">Franciscan Friar &bull; Mathematician &bull; Father of Accounting &bull; Friend of Leonardo</p>
+</div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, transition: 'fade', transitionSpeed: 'slow', backgroundTransition: 'fade', center: false, width: 1280, height: 900, margin: 0.02, controls: true, progress: true, history: true });</script>
+<script>(function(){ var h=Reveal.getConfig().height||900; var m=Reveal.getConfig().margin||0.02; var maxH=Math.floor(h*(1-2*m))+'px'; function f(){document.querySelectorAll('.reveal .slides>section,.reveal .slides>section>section').forEach(function(s){s.style.display='block';s.style.maxHeight=maxH;});} Reveal.on('ready',f); Reveal.on('slidechanged',f); })();</script>
+<button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></button>
+<script>function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}</script>
+</body>
+</html>
