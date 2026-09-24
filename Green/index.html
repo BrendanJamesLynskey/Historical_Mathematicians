@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>George Green — The Self-Taught Miller of Nottingham</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
-    --accent: #4ecca3;
-    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
-    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
+    --accent: #3e6252;
+    --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172;
+    --accent-rose: #9b5247; --accent-blue: #405477;
+    --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
 .reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
@@ -33,7 +33,7 @@
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
 .subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
-.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
 .quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
 .quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
@@ -52,11 +52,11 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
-.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
-.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
-.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
-.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
 .section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
@@ -74,6 +74,7 @@
 .fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
 .fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -82,14 +83,14 @@
 <section>
 <div class="mandala-container">
 <svg viewBox="0 0 140 140">
-<circle cx="70" cy="70" r="55" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.3"/>
+<circle cx="70" cy="70" r="55" fill="none" stroke="#3e6252" stroke-width="0.8" opacity="0.3"/>
 <!-- Stylised region with boundary -->
-<ellipse cx="70" cy="70" rx="40" ry="30" fill="rgba(78,204,163,0.05)" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
-<path d="M30 70 Q50 40 70 40 Q90 40 110 70 Q90 100 70 100 Q50 100 30 70Z" fill="none" stroke="#4ecca3" stroke-width="0.6" opacity="0.3"/>
+<ellipse cx="70" cy="70" rx="40" ry="30" fill="rgba(62,98,82,0.05)" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
+<path d="M30 70 Q50 40 70 40 Q90 40 110 70 Q90 100 70 100 Q50 100 30 70Z" fill="none" stroke="#3e6252" stroke-width="0.6" opacity="0.3"/>
 <!-- Arrow showing circulation -->
-<path d="M45 52 Q70 35 95 52" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.4" marker-end="url(#arrG)"/>
-<path d="M95 88 Q70 105 45 88" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.4" marker-end="url(#arrG)"/>
-<defs><marker id="arrG" markerWidth="5" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0,0 L5,2 L0,4" fill="#4ecca3" opacity="0.5"/></marker></defs>
+<path d="M45 52 Q70 35 95 52" fill="none" stroke="#3e6252" stroke-width="0.8" opacity="0.4" marker-end="url(#arrG)"/>
+<path d="M95 88 Q70 105 45 88" fill="none" stroke="#3e6252" stroke-width="0.8" opacity="0.4" marker-end="url(#arrG)"/>
+<defs><marker id="arrG" markerWidth="5" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0,0 L5,2 L0,4" fill="#3e6252" opacity="0.5"/></marker></defs>
 </svg>
 </div>
 <h1>George Green</h1>
@@ -215,34 +216,34 @@
 <div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg">
-<text x="160" y="22" text-anchor="middle" fill="#4ecca3" font-family="Playfair Display" font-size="13" font-weight="700">Green's Theorem</text>
+<text x="160" y="22" text-anchor="middle" fill="#3e6252" font-family="Playfair Display" font-size="13" font-weight="700">Green's Theorem</text>
 <!-- Region D -->
-<path d="M160 60 Q250 70 260 160 Q270 250 190 280 Q110 310 70 240 Q30 170 80 100 Q120 50 160 60Z" fill="rgba(78,204,163,0.06)" stroke="#4ecca3" stroke-width="2"/>
+<path d="M160 60 Q250 70 260 160 Q270 250 190 280 Q110 310 70 240 Q30 170 80 100 Q120 50 160 60Z" fill="rgba(62,98,82,0.06)" stroke="#3e6252" stroke-width="2"/>
 <!-- Region label -->
-<text x="165" y="180" text-anchor="middle" fill="#4ecca3" font-family="Playfair Display" font-size="18" font-style="italic" opacity="0.7">D</text>
+<text x="165" y="180" text-anchor="middle" fill="#3e6252" font-family="Playfair Display" font-size="18" font-style="italic" opacity="0.7">D</text>
 <!-- Boundary curve arrows -->
-<path d="M160 60 Q250 70 260 160" fill="none" stroke="#e8b84b" stroke-width="1.5" marker-end="url(#arrGT)"/>
-<path d="M260 160 Q270 250 190 280" fill="none" stroke="#e8b84b" stroke-width="1.5" marker-end="url(#arrGT)"/>
-<path d="M190 280 Q110 310 70 240" fill="none" stroke="#e8b84b" stroke-width="1.5" marker-end="url(#arrGT)"/>
-<path d="M70 240 Q30 170 80 100" fill="none" stroke="#e8b84b" stroke-width="1.5" marker-end="url(#arrGT)"/>
-<path d="M80 100 Q120 50 160 60" fill="none" stroke="#e8b84b" stroke-width="1.5" marker-end="url(#arrGT)"/>
-<defs><marker id="arrGT" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><path d="M0,0 L7,2.5 L0,5" fill="#e8b84b"/></marker></defs>
+<path d="M160 60 Q250 70 260 160" fill="none" stroke="#7a591d" stroke-width="1.5" marker-end="url(#arrGT)"/>
+<path d="M260 160 Q270 250 190 280" fill="none" stroke="#7a591d" stroke-width="1.5" marker-end="url(#arrGT)"/>
+<path d="M190 280 Q110 310 70 240" fill="none" stroke="#7a591d" stroke-width="1.5" marker-end="url(#arrGT)"/>
+<path d="M70 240 Q30 170 80 100" fill="none" stroke="#7a591d" stroke-width="1.5" marker-end="url(#arrGT)"/>
+<path d="M80 100 Q120 50 160 60" fill="none" stroke="#7a591d" stroke-width="1.5" marker-end="url(#arrGT)"/>
+<defs><marker id="arrGT" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><path d="M0,0 L7,2.5 L0,5" fill="#7a591d"/></marker></defs>
 <!-- C label -->
-<text x="270" y="120" fill="#e8b84b" font-family="Playfair Display" font-size="16" font-style="italic">C</text>
+<text x="270" y="120" fill="#7a591d" font-family="Playfair Display" font-size="16" font-style="italic">C</text>
 <!-- Curl arrows inside -->
 <g opacity="0.4">
-<circle cx="140" cy="140" r="10" fill="none" stroke="#9b72cf" stroke-width="0.8"/>
-<path d="M140 130 Q150 130 150 140" fill="none" stroke="#9b72cf" stroke-width="0.8" marker-end="url(#arrCurl)"/>
-<circle cx="180" cy="200" r="10" fill="none" stroke="#9b72cf" stroke-width="0.8"/>
-<path d="M180 190 Q190 190 190 200" fill="none" stroke="#9b72cf" stroke-width="0.8" marker-end="url(#arrCurl)"/>
-<circle cx="120" cy="220" r="10" fill="none" stroke="#9b72cf" stroke-width="0.8"/>
-<path d="M120 210 Q130 210 130 220" fill="none" stroke="#9b72cf" stroke-width="0.8" marker-end="url(#arrCurl)"/>
+<circle cx="140" cy="140" r="10" fill="none" stroke="#6d5172" stroke-width="0.8"/>
+<path d="M140 130 Q150 130 150 140" fill="none" stroke="#6d5172" stroke-width="0.8" marker-end="url(#arrCurl)"/>
+<circle cx="180" cy="200" r="10" fill="none" stroke="#6d5172" stroke-width="0.8"/>
+<path d="M180 190 Q190 190 190 200" fill="none" stroke="#6d5172" stroke-width="0.8" marker-end="url(#arrCurl)"/>
+<circle cx="120" cy="220" r="10" fill="none" stroke="#6d5172" stroke-width="0.8"/>
+<path d="M120 210 Q130 210 130 220" fill="none" stroke="#6d5172" stroke-width="0.8" marker-end="url(#arrCurl)"/>
 </g>
-<defs><marker id="arrCurl" markerWidth="4" markerHeight="3" refX="4" refY="1.5" orient="auto"><path d="M0,0 L4,1.5 L0,3" fill="#9b72cf"/></marker></defs>
+<defs><marker id="arrCurl" markerWidth="4" markerHeight="3" refX="4" refY="1.5" orient="auto"><path d="M0,0 L4,1.5 L0,3" fill="#6d5172"/></marker></defs>
 <!-- Labels -->
-<rect x="30" y="320" width="260" height="48" rx="6" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="0.8"/>
-<text x="160" y="338" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="9">Line integral (circulation around C)</text>
-<text x="160" y="355" text-anchor="middle" fill="#9b72cf" font-family="JetBrains Mono" font-size="9">= Double integral (curl over D)</text>
+<rect x="30" y="320" width="260" height="48" rx="6" fill="rgba(62,98,82,0.08)" stroke="#3e6252" stroke-width="0.8"/>
+<text x="160" y="338" text-anchor="middle" fill="#7a591d" font-family="JetBrains Mono" font-size="9">Line integral (circulation around C)</text>
+<text x="160" y="355" text-anchor="middle" fill="#6d5172" font-family="JetBrains Mono" font-size="9">= Double integral (curl over D)</text>
 </svg>
 </div>
 </div>
@@ -305,30 +306,30 @@
 <div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 310 350" xmlns="http://www.w3.org/2000/svg">
-<text x="155" y="20" text-anchor="middle" fill="#4ecca3" font-family="Playfair Display" font-size="13" font-weight="700">Green's Function Concept</text>
+<text x="155" y="20" text-anchor="middle" fill="#3e6252" font-family="Playfair Display" font-size="13" font-weight="700">Green's Function Concept</text>
 <!-- Axes for impulse -->
-<text x="155" y="45" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="9">Input: Point source at s</text>
-<line x1="30" y1="110" x2="280" y2="110" stroke="#2a2a3a" stroke-width="1"/>
-<line x1="155" y1="55" x2="155" y2="115" stroke="#2a2a3a" stroke-width="1"/>
+<text x="155" y="45" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="9">Input: Point source at s</text>
+<line x1="30" y1="110" x2="280" y2="110" stroke="#cac3b2" stroke-width="1"/>
+<line x1="155" y1="55" x2="155" y2="115" stroke="#cac3b2" stroke-width="1"/>
 <!-- Delta function spike -->
-<line x1="155" y1="110" x2="155" y2="62" stroke="#e8b84b" stroke-width="2.5"/>
-<circle cx="155" cy="62" r="3" fill="#e8b84b"/>
-<text x="168" y="68" fill="#e8b84b" font-family="JetBrains Mono" font-size="8">&delta;(x-s)</text>
-<text x="155" y="125" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">s</text>
+<line x1="155" y1="110" x2="155" y2="62" stroke="#7a591d" stroke-width="2.5"/>
+<circle cx="155" cy="62" r="3" fill="#7a591d"/>
+<text x="168" y="68" fill="#7a591d" font-family="JetBrains Mono" font-size="8">&delta;(x-s)</text>
+<text x="155" y="125" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">s</text>
 <!-- Arrow: operator L -->
-<text x="155" y="150" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="10" font-weight="700">&darr; Apply operator L</text>
+<text x="155" y="150" text-anchor="middle" fill="#3e6252" font-family="DM Sans" font-size="10" font-weight="700">&darr; Apply operator L</text>
 <!-- Axes for Green's function response -->
-<text x="155" y="178" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="9">Output: Green's function G(x,s)</text>
-<line x1="30" y1="260" x2="280" y2="260" stroke="#2a2a3a" stroke-width="1"/>
-<line x1="30" y1="190" x2="30" y2="265" stroke="#2a2a3a" stroke-width="1"/>
+<text x="155" y="178" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="9">Output: Green's function G(x,s)</text>
+<line x1="30" y1="260" x2="280" y2="260" stroke="#cac3b2" stroke-width="1"/>
+<line x1="30" y1="190" x2="30" y2="265" stroke="#cac3b2" stroke-width="1"/>
 <!-- Green's function curve (example: log-type for 2D Laplacian) -->
-<path d="M35 258 Q60 255 80 250 Q100 240 120 225 Q140 200 150 192 L155 190 Q160 192 170 200 Q180 215 200 230 Q220 245 240 252 Q260 257 275 258" fill="none" stroke="#4ecca3" stroke-width="2"/>
-<text x="155" y="275" text-anchor="middle" fill="#6a6a7a" font-family="JetBrains Mono" font-size="8">s</text>
-<circle cx="155" cy="190" r="3" fill="#4ecca3"/>
+<path d="M35 258 Q60 255 80 250 Q100 240 120 225 Q140 200 150 192 L155 190 Q160 192 170 200 Q180 215 200 230 Q220 245 240 252 Q260 257 275 258" fill="none" stroke="#3e6252" stroke-width="2"/>
+<text x="155" y="275" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">s</text>
+<circle cx="155" cy="190" r="3" fill="#3e6252"/>
 <!-- Superposition box -->
-<rect x="25" y="295" width="260" height="45" rx="6" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="0.8"/>
-<text x="155" y="313" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="9">Superposition principle:</text>
-<text x="155" y="330" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="10">u(x) = &int; G(x,s) f(s) ds</text>
+<rect x="25" y="295" width="260" height="45" rx="6" fill="rgba(62,98,82,0.08)" stroke="#3e6252" stroke-width="0.8"/>
+<text x="155" y="313" text-anchor="middle" fill="#262019" font-family="DM Sans" font-size="9">Superposition principle:</text>
+<text x="155" y="330" text-anchor="middle" fill="#3e6252" font-family="JetBrains Mono" font-size="10">u(x) = &int; G(x,s) f(s) ds</text>
 </svg>
 </div>
 </div>
@@ -441,40 +442,40 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
 <!-- Central node -->
-<circle cx="350" cy="150" r="36" fill="rgba(78,204,163,0.12)" stroke="#4ecca3" stroke-width="2"/>
-<text x="350" y="147" text-anchor="middle" fill="#4ecca3" font-family="Playfair Display" font-size="12" font-weight="700">Green</text>
-<text x="350" y="162" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">1793-1841</text>
+<circle cx="350" cy="150" r="36" fill="rgba(62,98,82,0.12)" stroke="#3e6252" stroke-width="2"/>
+<text x="350" y="147" text-anchor="middle" fill="#3e6252" font-family="Playfair Display" font-size="12" font-weight="700">Green</text>
+<text x="350" y="162" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">1793-1841</text>
 <!-- Influences on Green (left) -->
-<circle cx="100" cy="70" r="26" fill="rgba(212,160,83,0.1)" stroke="#d4a053" stroke-width="1"/>
-<text x="100" y="73" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="9" font-weight="700">Laplace</text>
-<line x1="126" y1="82" x2="318" y2="135" stroke="#d4a053" stroke-width="0.8" opacity="0.4" stroke-dasharray="4,3"/>
-<circle cx="100" cy="150" r="26" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1"/>
-<text x="100" y="153" text-anchor="middle" fill="#9b72cf" font-family="DM Sans" font-size="9" font-weight="700">Poisson</text>
-<line x1="126" y1="150" x2="314" y2="150" stroke="#9b72cf" stroke-width="0.8" opacity="0.4" stroke-dasharray="4,3"/>
-<circle cx="100" cy="230" r="26" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1"/>
-<text x="100" y="233" text-anchor="middle" fill="#cf7272" font-family="DM Sans" font-size="9" font-weight="700">Fourier</text>
-<line x1="126" y1="218" x2="318" y2="165" stroke="#cf7272" stroke-width="0.8" opacity="0.4" stroke-dasharray="4,3"/>
+<circle cx="100" cy="70" r="26" fill="rgba(139,107,64,0.1)" stroke="#8b6b40" stroke-width="1"/>
+<text x="100" y="73" text-anchor="middle" fill="#8b6b40" font-family="DM Sans" font-size="9" font-weight="700">Laplace</text>
+<line x1="126" y1="82" x2="318" y2="135" stroke="#8b6b40" stroke-width="0.8" opacity="0.4" stroke-dasharray="4,3"/>
+<circle cx="100" cy="150" r="26" fill="rgba(109,81,114,0.1)" stroke="#6d5172" stroke-width="1"/>
+<text x="100" y="153" text-anchor="middle" fill="#6d5172" font-family="DM Sans" font-size="9" font-weight="700">Poisson</text>
+<line x1="126" y1="150" x2="314" y2="150" stroke="#6d5172" stroke-width="0.8" opacity="0.4" stroke-dasharray="4,3"/>
+<circle cx="100" cy="230" r="26" fill="rgba(155,82,71,0.1)" stroke="#9b5247" stroke-width="1"/>
+<text x="100" y="233" text-anchor="middle" fill="#9b5247" font-family="DM Sans" font-size="9" font-weight="700">Fourier</text>
+<line x1="126" y1="218" x2="318" y2="165" stroke="#9b5247" stroke-width="0.8" opacity="0.4" stroke-dasharray="4,3"/>
 <!-- Influenced by Green (right) -->
-<circle cx="580" cy="60" r="28" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.2"/>
-<text x="580" y="55" text-anchor="middle" fill="#5b8cd4" font-family="DM Sans" font-size="9" font-weight="700">Thomson</text>
-<text x="580" y="68" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="7">(Lord Kelvin)</text>
-<line x1="382" y1="135" x2="552" y2="72" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
-<circle cx="600" cy="150" r="28" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.2"/>
-<text x="600" y="147" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="9" font-weight="700">Stokes</text>
-<text x="600" y="160" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="7">Generalised</text>
-<line x1="386" y1="150" x2="572" y2="150" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
-<circle cx="580" cy="240" r="28" fill="rgba(232,184,75,0.1)" stroke="#e8b84b" stroke-width="1.2"/>
-<text x="580" y="237" text-anchor="middle" fill="#e8b84b" font-family="DM Sans" font-size="9" font-weight="700">Maxwell</text>
-<text x="580" y="250" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="7">Built upon</text>
-<line x1="382" y1="165" x2="552" y2="228" stroke="#e8b84b" stroke-width="1" opacity="0.5"/>
+<circle cx="580" cy="60" r="28" fill="rgba(64,84,119,0.1)" stroke="#405477" stroke-width="1.2"/>
+<text x="580" y="55" text-anchor="middle" fill="#405477" font-family="DM Sans" font-size="9" font-weight="700">Thomson</text>
+<text x="580" y="68" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="7">(Lord Kelvin)</text>
+<line x1="382" y1="135" x2="552" y2="72" stroke="#405477" stroke-width="1" opacity="0.5"/>
+<circle cx="600" cy="150" r="28" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.2"/>
+<text x="600" y="147" text-anchor="middle" fill="#3e6252" font-family="DM Sans" font-size="9" font-weight="700">Stokes</text>
+<text x="600" y="160" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="7">Generalised</text>
+<line x1="386" y1="150" x2="572" y2="150" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
+<circle cx="580" cy="240" r="28" fill="rgba(122,89,29,0.1)" stroke="#7a591d" stroke-width="1.2"/>
+<text x="580" y="237" text-anchor="middle" fill="#7a591d" font-family="DM Sans" font-size="9" font-weight="700">Maxwell</text>
+<text x="580" y="250" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="7">Built upon</text>
+<line x1="382" y1="165" x2="552" y2="228" stroke="#7a591d" stroke-width="1" opacity="0.5"/>
 <!-- Patron -->
-<circle cx="350" cy="280" r="22" fill="rgba(212,160,83,0.1)" stroke="#d4a053" stroke-width="0.8"/>
-<text x="350" y="278" text-anchor="middle" fill="#d4a053" font-family="DM Sans" font-size="8" font-weight="700">Bromhead</text>
-<text x="350" y="290" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="7">Patron</text>
-<line x1="350" y1="258" x2="350" y2="186" stroke="#d4a053" stroke-width="0.8" opacity="0.3"/>
+<circle cx="350" cy="280" r="22" fill="rgba(139,107,64,0.1)" stroke="#8b6b40" stroke-width="0.8"/>
+<text x="350" y="278" text-anchor="middle" fill="#8b6b40" font-family="DM Sans" font-size="8" font-weight="700">Bromhead</text>
+<text x="350" y="290" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="7">Patron</text>
+<line x1="350" y1="258" x2="350" y2="186" stroke="#8b6b40" stroke-width="0.8" opacity="0.3"/>
 <!-- Labels -->
-<text x="100" y="38" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="9" font-style="italic">Influences</text>
-<text x="590" y="28" text-anchor="middle" fill="#6a6a7a" font-family="DM Sans" font-size="9" font-style="italic">Legacy</text>
+<text x="100" y="38" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="9" font-style="italic">Influences</text>
+<text x="590" y="28" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="9" font-style="italic">Legacy</text>
 </svg>
 </div>
 <p style="text-align:center;max-width:80%;margin:0 auto;">Green's work, nearly lost, became foundational once Thomson rediscovered it. It directly shaped the Cambridge school of mathematical physics that dominated the 19th century.</p>
@@ -582,55 +583,55 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 750 340" xmlns="http://www.w3.org/2000/svg">
 <!-- Main timeline -->
-<line x1="50" y1="170" x2="710" y2="170" stroke="#2a2a3a" stroke-width="2"/>
+<line x1="50" y1="170" x2="710" y2="170" stroke="#cac3b2" stroke-width="2"/>
 <!-- Events -->
-<circle cx="80" cy="170" r="5" fill="#4ecca3"/>
-<text x="80" y="155" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="9" font-weight="500">1793</text>
-<text x="80" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Born in</text>
-<text x="80" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Sneinton</text>
+<circle cx="80" cy="170" r="5" fill="#3e6252"/>
+<text x="80" y="155" text-anchor="middle" fill="#3e6252" font-family="JetBrains Mono" font-size="9" font-weight="500">1793</text>
+<text x="80" y="195" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Born in</text>
+<text x="80" y="207" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Sneinton</text>
 
-<circle cx="160" cy="170" r="5" fill="#d4a053"/>
-<text x="160" y="155" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="9" font-weight="500">1801</text>
-<text x="160" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">One year of</text>
-<text x="160" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">schooling</text>
+<circle cx="160" cy="170" r="5" fill="#8b6b40"/>
+<text x="160" y="155" text-anchor="middle" fill="#8b6b40" font-family="JetBrains Mono" font-size="9" font-weight="500">1801</text>
+<text x="160" y="195" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">One year of</text>
+<text x="160" y="207" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">schooling</text>
 
-<circle cx="240" cy="170" r="5" fill="#9b72cf"/>
-<text x="240" y="155" text-anchor="middle" fill="#9b72cf" font-family="JetBrains Mono" font-size="9" font-weight="500">1807</text>
-<text x="240" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Father builds</text>
-<text x="240" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">the windmill</text>
+<circle cx="240" cy="170" r="5" fill="#6d5172"/>
+<text x="240" y="155" text-anchor="middle" fill="#6d5172" font-family="JetBrains Mono" font-size="9" font-weight="500">1807</text>
+<text x="240" y="195" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Father builds</text>
+<text x="240" y="207" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">the windmill</text>
 
-<circle cx="340" cy="170" r="6" fill="#4ecca3"/>
-<text x="340" y="155" text-anchor="middle" fill="#4ecca3" font-family="JetBrains Mono" font-size="10" font-weight="700">1828</text>
-<text x="340" y="195" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="8" font-weight="700">Published</text>
-<text x="340" y="207" text-anchor="middle" fill="#e8e6e3" font-family="DM Sans" font-size="8" font-weight="700">the Essay</text>
+<circle cx="340" cy="170" r="6" fill="#3e6252"/>
+<text x="340" y="155" text-anchor="middle" fill="#3e6252" font-family="JetBrains Mono" font-size="10" font-weight="700">1828</text>
+<text x="340" y="195" text-anchor="middle" fill="#262019" font-family="DM Sans" font-size="8" font-weight="700">Published</text>
+<text x="340" y="207" text-anchor="middle" fill="#262019" font-family="DM Sans" font-size="8" font-weight="700">the Essay</text>
 
-<circle cx="430" cy="170" r="5" fill="#5b8cd4"/>
-<text x="430" y="155" text-anchor="middle" fill="#5b8cd4" font-family="JetBrains Mono" font-size="9" font-weight="500">1833</text>
-<text x="430" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Entered</text>
-<text x="430" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Cambridge</text>
+<circle cx="430" cy="170" r="5" fill="#405477"/>
+<text x="430" y="155" text-anchor="middle" fill="#405477" font-family="JetBrains Mono" font-size="9" font-weight="500">1833</text>
+<text x="430" y="195" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Entered</text>
+<text x="430" y="207" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Cambridge</text>
 
-<circle cx="510" cy="170" r="5" fill="#d4a053"/>
-<text x="510" y="155" text-anchor="middle" fill="#d4a053" font-family="JetBrains Mono" font-size="9" font-weight="500">1837</text>
-<text x="510" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">4th Wrangler</text>
-<text x="510" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Tripos</text>
+<circle cx="510" cy="170" r="5" fill="#8b6b40"/>
+<text x="510" y="155" text-anchor="middle" fill="#8b6b40" font-family="JetBrains Mono" font-size="9" font-weight="500">1837</text>
+<text x="510" y="195" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">4th Wrangler</text>
+<text x="510" y="207" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Tripos</text>
 
-<circle cx="580" cy="170" r="5" fill="#cf7272"/>
-<text x="580" y="155" text-anchor="middle" fill="#cf7272" font-family="JetBrains Mono" font-size="9" font-weight="500">1841</text>
-<text x="580" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Died in</text>
-<text x="580" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Nottingham</text>
+<circle cx="580" cy="170" r="5" fill="#9b5247"/>
+<text x="580" y="155" text-anchor="middle" fill="#9b5247" font-family="JetBrains Mono" font-size="9" font-weight="500">1841</text>
+<text x="580" y="195" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Died in</text>
+<text x="580" y="207" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Nottingham</text>
 
-<circle cx="660" cy="170" r="5" fill="#e8b84b" stroke="#e8b84b" stroke-width="1" fill-opacity="0.5"/>
-<text x="660" y="155" text-anchor="middle" fill="#e8b84b" font-family="JetBrains Mono" font-size="9" font-weight="500">1845</text>
-<text x="660" y="195" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">Thomson</text>
-<text x="660" y="207" text-anchor="middle" fill="#9a9a9a" font-family="DM Sans" font-size="8">rediscovers</text>
+<circle cx="660" cy="170" r="5" fill="#7a591d" stroke="#7a591d" stroke-width="1" fill-opacity="0.5"/>
+<text x="660" y="155" text-anchor="middle" fill="#7a591d" font-family="JetBrains Mono" font-size="9" font-weight="500">1845</text>
+<text x="660" y="195" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Thomson</text>
+<text x="660" y="207" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">rediscovers</text>
 
 <!-- Era labels -->
-<rect x="80" y="240" width="240" height="22" rx="4" fill="rgba(207,114,114,0.08)" stroke="#cf7272" stroke-width="0.5"/>
-<text x="200" y="255" text-anchor="middle" fill="#cf7272" font-family="DM Sans" font-size="8">Self-taught miller in obscurity</text>
-<rect x="340" y="240" width="120" height="22" rx="4" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="0.5"/>
-<text x="400" y="255" text-anchor="middle" fill="#4ecca3" font-family="DM Sans" font-size="8">Brief recognition</text>
-<rect x="580" y="240" width="100" height="22" rx="4" fill="rgba(232,184,75,0.08)" stroke="#e8b84b" stroke-width="0.5"/>
-<text x="630" y="255" text-anchor="middle" fill="#e8b84b" font-family="DM Sans" font-size="8">Posthumous</text>
+<rect x="80" y="240" width="240" height="22" rx="4" fill="rgba(155,82,71,0.08)" stroke="#9b5247" stroke-width="0.5"/>
+<text x="200" y="255" text-anchor="middle" fill="#9b5247" font-family="DM Sans" font-size="8">Self-taught miller in obscurity</text>
+<rect x="340" y="240" width="120" height="22" rx="4" fill="rgba(62,98,82,0.08)" stroke="#3e6252" stroke-width="0.5"/>
+<text x="400" y="255" text-anchor="middle" fill="#3e6252" font-family="DM Sans" font-size="8">Brief recognition</text>
+<rect x="580" y="240" width="100" height="22" rx="4" fill="rgba(122,89,29,0.08)" stroke="#7a591d" stroke-width="0.5"/>
+<text x="630" y="255" text-anchor="middle" fill="#7a591d" font-family="DM Sans" font-size="8">Posthumous</text>
 </svg>
 </div>
 </section>

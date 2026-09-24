@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>David Hilbert — The Architect of Modern Mathematics</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
-    --accent: #d4a053;
-    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
-    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
+    --accent: #8b6b40;
+    --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172;
+    --accent-rose: #9b5247; --accent-blue: #405477;
+    --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
 .reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
@@ -33,7 +33,7 @@
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
 .subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
-.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
 .quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
 .quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
@@ -52,11 +52,11 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
-.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
-.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
-.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
-.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
 .section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
@@ -74,6 +74,7 @@
 .fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
 .fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -82,11 +83,11 @@
 <section>
     <div class="mandala-container">
         <svg viewBox="0 0 200 200">
-            <polygon points="100,10 120,80 190,80 135,120 155,190 100,150 45,190 65,120 10,80 80,80" fill="none" stroke="#d4a053" stroke-width="1.5" opacity="0.6"/>
-            <polygon points="100,30 115,80 170,80 125,110 140,170 100,140 60,170 75,110 30,80 85,80" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.4"/>
-            <circle cx="100" cy="100" r="60" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.3"/>
-            <circle cx="100" cy="100" r="85" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.2"/>
-            <text x="100" y="105" text-anchor="middle" fill="#d4a053" font-size="22" font-family="serif" font-weight="bold">H</text>
+            <polygon points="100,10 120,80 190,80 135,120 155,190 100,150 45,190 65,120 10,80 80,80" fill="none" stroke="#8b6b40" stroke-width="1.5" opacity="0.6"/>
+            <polygon points="100,30 115,80 170,80 125,110 140,170 100,140 60,170 75,110 30,80 85,80" fill="none" stroke="#8b6b40" stroke-width="1" opacity="0.4"/>
+            <circle cx="100" cy="100" r="60" fill="none" stroke="#8b6b40" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="100" cy="100" r="85" fill="none" stroke="#8b6b40" stroke-width="0.5" opacity="0.2"/>
+            <text x="100" y="105" text-anchor="middle" fill="#8b6b40" font-size="22" font-family="serif" font-weight="bold">H</text>
         </svg>
     </div>
     <h1>David Hilbert</h1>
@@ -185,111 +186,111 @@
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 800 380" style="width:100%;font-family:'DM Sans',sans-serif;">
             <!-- Legend -->
-            <rect x="20" y="10" width="14" height="14" rx="2" fill="#4ecca3"/>
-            <text x="40" y="22" fill="#9a9a9a" font-size="12">Resolved</text>
-            <rect x="120" y="10" width="14" height="14" rx="2" fill="#d4a053"/>
-            <text x="140" y="22" fill="#9a9a9a" font-size="12">Partially Resolved</text>
-            <rect x="290" y="10" width="14" height="14" rx="2" fill="#cf7272"/>
-            <text x="310" y="22" fill="#9a9a9a" font-size="12">Unresolved / Too Vague</text>
-            <rect x="490" y="10" width="14" height="14" rx="2" fill="#5b8cd4"/>
-            <text x="510" y="22" fill="#9a9a9a" font-size="12">Proven Impossible</text>
+            <rect x="20" y="10" width="14" height="14" rx="2" fill="#3e6252"/>
+            <text x="40" y="22" fill="#5c5549" font-size="12">Resolved</text>
+            <rect x="120" y="10" width="14" height="14" rx="2" fill="#8b6b40"/>
+            <text x="140" y="22" fill="#5c5549" font-size="12">Partially Resolved</text>
+            <rect x="290" y="10" width="14" height="14" rx="2" fill="#9b5247"/>
+            <text x="310" y="22" fill="#5c5549" font-size="12">Unresolved / Too Vague</text>
+            <rect x="490" y="10" width="14" height="14" rx="2" fill="#405477"/>
+            <text x="510" y="22" fill="#5c5549" font-size="12">Proven Impossible</text>
             <!-- Problems grid: 5 cols x 5 rows -->
             <!-- Row 1 -->
-            <rect x="30" y="45" width="140" height="55" rx="6" fill="#5b8cd4" opacity="0.25" stroke="#5b8cd4" stroke-width="1"/>
-            <text x="100" y="67" text-anchor="middle" fill="#5b8cd4" font-size="11" font-weight="700">1. Continuum</text>
-            <text x="100" y="83" text-anchor="middle" fill="#9a9a9a" font-size="9">Independent (Godel/Cohen)</text>
+            <rect x="30" y="45" width="140" height="55" rx="6" fill="#405477" opacity="0.25" stroke="#405477" stroke-width="1"/>
+            <text x="100" y="67" text-anchor="middle" fill="#405477" font-size="11" font-weight="700">1. Continuum</text>
+            <text x="100" y="83" text-anchor="middle" fill="#5c5549" font-size="9">Independent (Godel/Cohen)</text>
 
-            <rect x="180" y="45" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
-            <text x="250" y="67" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">2. Consistency</text>
-            <text x="250" y="83" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Gentzen 1936)</text>
+            <rect x="180" y="45" width="140" height="55" rx="6" fill="#3e6252" opacity="0.25" stroke="#3e6252" stroke-width="1"/>
+            <text x="250" y="67" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="700">2. Consistency</text>
+            <text x="250" y="83" text-anchor="middle" fill="#5c5549" font-size="9">Resolved (Gentzen 1936)</text>
 
-            <rect x="330" y="45" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
-            <text x="400" y="67" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">3. Scissors Congruence</text>
-            <text x="400" y="83" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Dehn 1900)</text>
+            <rect x="330" y="45" width="140" height="55" rx="6" fill="#3e6252" opacity="0.25" stroke="#3e6252" stroke-width="1"/>
+            <text x="400" y="67" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="700">3. Scissors Congruence</text>
+            <text x="400" y="83" text-anchor="middle" fill="#5c5549" font-size="9">Resolved (Dehn 1900)</text>
 
-            <rect x="480" y="45" width="140" height="55" rx="6" fill="#d4a053" opacity="0.25" stroke="#d4a053" stroke-width="1"/>
-            <text x="550" y="67" text-anchor="middle" fill="#d4a053" font-size="11" font-weight="700">4. Metrics</text>
-            <text x="550" y="83" text-anchor="middle" fill="#9a9a9a" font-size="9">Too vague / Partial</text>
+            <rect x="480" y="45" width="140" height="55" rx="6" fill="#8b6b40" opacity="0.25" stroke="#8b6b40" stroke-width="1"/>
+            <text x="550" y="67" text-anchor="middle" fill="#8b6b40" font-size="11" font-weight="700">4. Metrics</text>
+            <text x="550" y="83" text-anchor="middle" fill="#5c5549" font-size="9">Too vague / Partial</text>
 
-            <rect x="630" y="45" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
-            <text x="700" y="67" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">5. Lie Groups</text>
-            <text x="700" y="83" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Gleason 1952)</text>
+            <rect x="630" y="45" width="140" height="55" rx="6" fill="#3e6252" opacity="0.25" stroke="#3e6252" stroke-width="1"/>
+            <text x="700" y="67" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="700">5. Lie Groups</text>
+            <text x="700" y="83" text-anchor="middle" fill="#5c5549" font-size="9">Resolved (Gleason 1952)</text>
 
             <!-- Row 2 -->
-            <rect x="30" y="110" width="140" height="55" rx="6" fill="#d4a053" opacity="0.25" stroke="#d4a053" stroke-width="1"/>
-            <text x="100" y="132" text-anchor="middle" fill="#d4a053" font-size="11" font-weight="700">6. Axiomatise Physics</text>
-            <text x="100" y="148" text-anchor="middle" fill="#9a9a9a" font-size="9">Partially (ongoing)</text>
+            <rect x="30" y="110" width="140" height="55" rx="6" fill="#8b6b40" opacity="0.25" stroke="#8b6b40" stroke-width="1"/>
+            <text x="100" y="132" text-anchor="middle" fill="#8b6b40" font-size="11" font-weight="700">6. Axiomatise Physics</text>
+            <text x="100" y="148" text-anchor="middle" fill="#5c5549" font-size="9">Partially (ongoing)</text>
 
-            <rect x="180" y="110" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
-            <text x="250" y="132" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">7. Transcendence</text>
-            <text x="250" y="148" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Gelfond 1934)</text>
+            <rect x="180" y="110" width="140" height="55" rx="6" fill="#3e6252" opacity="0.25" stroke="#3e6252" stroke-width="1"/>
+            <text x="250" y="132" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="700">7. Transcendence</text>
+            <text x="250" y="148" text-anchor="middle" fill="#5c5549" font-size="9">Resolved (Gelfond 1934)</text>
 
-            <rect x="330" y="110" width="140" height="55" rx="6" fill="#cf7272" opacity="0.25" stroke="#cf7272" stroke-width="1"/>
-            <text x="400" y="132" text-anchor="middle" fill="#cf7272" font-size="11" font-weight="700">8. Riemann Hyp.</text>
-            <text x="400" y="148" text-anchor="middle" fill="#9a9a9a" font-size="9">Unresolved</text>
+            <rect x="330" y="110" width="140" height="55" rx="6" fill="#9b5247" opacity="0.25" stroke="#9b5247" stroke-width="1"/>
+            <text x="400" y="132" text-anchor="middle" fill="#9b5247" font-size="11" font-weight="700">8. Riemann Hyp.</text>
+            <text x="400" y="148" text-anchor="middle" fill="#5c5549" font-size="9">Unresolved</text>
 
-            <rect x="480" y="110" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
-            <text x="550" y="132" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">9. Reciprocity</text>
-            <text x="550" y="148" text-anchor="middle" fill="#9a9a9a" font-size="9">Partially (class field)</text>
+            <rect x="480" y="110" width="140" height="55" rx="6" fill="#3e6252" opacity="0.25" stroke="#3e6252" stroke-width="1"/>
+            <text x="550" y="132" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="700">9. Reciprocity</text>
+            <text x="550" y="148" text-anchor="middle" fill="#5c5549" font-size="9">Partially (class field)</text>
 
-            <rect x="630" y="110" width="140" height="55" rx="6" fill="#5b8cd4" opacity="0.25" stroke="#5b8cd4" stroke-width="1"/>
-            <text x="700" y="132" text-anchor="middle" fill="#5b8cd4" font-size="11" font-weight="700">10. Diophantine</text>
-            <text x="700" y="148" text-anchor="middle" fill="#9a9a9a" font-size="9">Impossible (MRDP 1970)</text>
+            <rect x="630" y="110" width="140" height="55" rx="6" fill="#405477" opacity="0.25" stroke="#405477" stroke-width="1"/>
+            <text x="700" y="132" text-anchor="middle" fill="#405477" font-size="11" font-weight="700">10. Diophantine</text>
+            <text x="700" y="148" text-anchor="middle" fill="#5c5549" font-size="9">Impossible (MRDP 1970)</text>
 
             <!-- Row 3 -->
-            <rect x="30" y="175" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
-            <text x="100" y="197" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">11. Quadratic Forms</text>
-            <text x="100" y="213" text-anchor="middle" fill="#9a9a9a" font-size="9">Partially resolved</text>
+            <rect x="30" y="175" width="140" height="55" rx="6" fill="#3e6252" opacity="0.25" stroke="#3e6252" stroke-width="1"/>
+            <text x="100" y="197" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="700">11. Quadratic Forms</text>
+            <text x="100" y="213" text-anchor="middle" fill="#5c5549" font-size="9">Partially resolved</text>
 
-            <rect x="180" y="175" width="140" height="55" rx="6" fill="#cf7272" opacity="0.25" stroke="#cf7272" stroke-width="1"/>
-            <text x="250" y="197" text-anchor="middle" fill="#cf7272" font-size="11" font-weight="700">12. Kronecker-Weber</text>
-            <text x="250" y="213" text-anchor="middle" fill="#9a9a9a" font-size="9">Unresolved (general)</text>
+            <rect x="180" y="175" width="140" height="55" rx="6" fill="#9b5247" opacity="0.25" stroke="#9b5247" stroke-width="1"/>
+            <text x="250" y="197" text-anchor="middle" fill="#9b5247" font-size="11" font-weight="700">12. Kronecker-Weber</text>
+            <text x="250" y="213" text-anchor="middle" fill="#5c5549" font-size="9">Unresolved (general)</text>
 
-            <rect x="330" y="175" width="140" height="55" rx="6" fill="#5b8cd4" opacity="0.25" stroke="#5b8cd4" stroke-width="1"/>
-            <text x="400" y="197" text-anchor="middle" fill="#5b8cd4" font-size="11" font-weight="700">13. 7th-deg eqn</text>
-            <text x="400" y="213" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Arnold/Kolm.)</text>
+            <rect x="330" y="175" width="140" height="55" rx="6" fill="#405477" opacity="0.25" stroke="#405477" stroke-width="1"/>
+            <text x="400" y="197" text-anchor="middle" fill="#405477" font-size="11" font-weight="700">13. 7th-deg eqn</text>
+            <text x="400" y="213" text-anchor="middle" fill="#5c5549" font-size="9">Resolved (Arnold/Kolm.)</text>
 
-            <rect x="480" y="175" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
-            <text x="550" y="197" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">14. Finiteness</text>
-            <text x="550" y="213" text-anchor="middle" fill="#9a9a9a" font-size="9">Counterexample (Nagata)</text>
+            <rect x="480" y="175" width="140" height="55" rx="6" fill="#3e6252" opacity="0.25" stroke="#3e6252" stroke-width="1"/>
+            <text x="550" y="197" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="700">14. Finiteness</text>
+            <text x="550" y="213" text-anchor="middle" fill="#5c5549" font-size="9">Counterexample (Nagata)</text>
 
-            <rect x="630" y="175" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
-            <text x="700" y="197" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">15. Schubert Calc.</text>
-            <text x="700" y="213" text-anchor="middle" fill="#9a9a9a" font-size="9">Partially resolved</text>
+            <rect x="630" y="175" width="140" height="55" rx="6" fill="#3e6252" opacity="0.25" stroke="#3e6252" stroke-width="1"/>
+            <text x="700" y="197" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="700">15. Schubert Calc.</text>
+            <text x="700" y="213" text-anchor="middle" fill="#5c5549" font-size="9">Partially resolved</text>
 
             <!-- Row 4 -->
-            <rect x="30" y="240" width="140" height="55" rx="6" fill="#cf7272" opacity="0.25" stroke="#cf7272" stroke-width="1"/>
-            <text x="100" y="262" text-anchor="middle" fill="#cf7272" font-size="11" font-weight="700">16. Topology</text>
-            <text x="100" y="278" text-anchor="middle" fill="#9a9a9a" font-size="9">Unresolved</text>
+            <rect x="30" y="240" width="140" height="55" rx="6" fill="#9b5247" opacity="0.25" stroke="#9b5247" stroke-width="1"/>
+            <text x="100" y="262" text-anchor="middle" fill="#9b5247" font-size="11" font-weight="700">16. Topology</text>
+            <text x="100" y="278" text-anchor="middle" fill="#5c5549" font-size="9">Unresolved</text>
 
-            <rect x="180" y="240" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
-            <text x="250" y="262" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">17. Sum of Squares</text>
-            <text x="250" y="278" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Artin 1927)</text>
+            <rect x="180" y="240" width="140" height="55" rx="6" fill="#3e6252" opacity="0.25" stroke="#3e6252" stroke-width="1"/>
+            <text x="250" y="262" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="700">17. Sum of Squares</text>
+            <text x="250" y="278" text-anchor="middle" fill="#5c5549" font-size="9">Resolved (Artin 1927)</text>
 
-            <rect x="330" y="240" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
-            <text x="400" y="262" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">18. Space Groups</text>
-            <text x="400" y="278" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Bieberbach)</text>
+            <rect x="330" y="240" width="140" height="55" rx="6" fill="#3e6252" opacity="0.25" stroke="#3e6252" stroke-width="1"/>
+            <text x="400" y="262" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="700">18. Space Groups</text>
+            <text x="400" y="278" text-anchor="middle" fill="#5c5549" font-size="9">Resolved (Bieberbach)</text>
 
-            <rect x="480" y="240" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
-            <text x="550" y="262" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">19. Regularity</text>
-            <text x="550" y="278" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Bernstein)</text>
+            <rect x="480" y="240" width="140" height="55" rx="6" fill="#3e6252" opacity="0.25" stroke="#3e6252" stroke-width="1"/>
+            <text x="550" y="262" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="700">19. Regularity</text>
+            <text x="550" y="278" text-anchor="middle" fill="#5c5549" font-size="9">Resolved (Bernstein)</text>
 
-            <rect x="630" y="240" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
-            <text x="700" y="262" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">20. Variational</text>
-            <text x="700" y="278" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (various)</text>
+            <rect x="630" y="240" width="140" height="55" rx="6" fill="#3e6252" opacity="0.25" stroke="#3e6252" stroke-width="1"/>
+            <text x="700" y="262" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="700">20. Variational</text>
+            <text x="700" y="278" text-anchor="middle" fill="#5c5549" font-size="9">Resolved (various)</text>
 
             <!-- Row 5 -->
-            <rect x="30" y="305" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
-            <text x="100" y="327" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">21. Monodromy</text>
-            <text x="100" y="343" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (depends)</text>
+            <rect x="30" y="305" width="140" height="55" rx="6" fill="#3e6252" opacity="0.25" stroke="#3e6252" stroke-width="1"/>
+            <text x="100" y="327" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="700">21. Monodromy</text>
+            <text x="100" y="343" text-anchor="middle" fill="#5c5549" font-size="9">Resolved (depends)</text>
 
-            <rect x="180" y="305" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
-            <text x="250" y="327" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">22. Uniformisation</text>
-            <text x="250" y="343" text-anchor="middle" fill="#9a9a9a" font-size="9">Resolved (Koebe/Poincare)</text>
+            <rect x="180" y="305" width="140" height="55" rx="6" fill="#3e6252" opacity="0.25" stroke="#3e6252" stroke-width="1"/>
+            <text x="250" y="327" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="700">22. Uniformisation</text>
+            <text x="250" y="343" text-anchor="middle" fill="#5c5549" font-size="9">Resolved (Koebe/Poincare)</text>
 
-            <rect x="330" y="305" width="140" height="55" rx="6" fill="#4ecca3" opacity="0.25" stroke="#4ecca3" stroke-width="1"/>
-            <text x="400" y="327" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="700">23. Calculus of Var.</text>
-            <text x="400" y="343" text-anchor="middle" fill="#9a9a9a" font-size="9">Largely resolved</text>
+            <rect x="330" y="305" width="140" height="55" rx="6" fill="#3e6252" opacity="0.25" stroke="#3e6252" stroke-width="1"/>
+            <text x="400" y="327" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="700">23. Calculus of Var.</text>
+            <text x="400" y="343" text-anchor="middle" fill="#5c5549" font-size="9">Largely resolved</text>
         </svg>
     </div>
 </section>
@@ -331,39 +332,39 @@
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 700 300" style="width:100%;font-family:'DM Sans',sans-serif;">
             <!-- Left: Finite dimensional -->
-            <text x="150" y="30" text-anchor="middle" fill="#d4a053" font-size="14" font-weight="700">Finite (R^n)</text>
+            <text x="150" y="30" text-anchor="middle" fill="#8b6b40" font-size="14" font-weight="700">Finite (R^n)</text>
             <!-- 3D coordinate system -->
-            <line x1="80" y1="220" x2="80" y2="80" stroke="#4ecca3" stroke-width="1.5"/>
-            <line x1="80" y1="220" x2="220" y2="220" stroke="#5b8cd4" stroke-width="1.5"/>
-            <line x1="80" y1="220" x2="30" y2="260" stroke="#cf7272" stroke-width="1.5"/>
-            <polygon points="80,75 77,85 83,85" fill="#4ecca3"/>
-            <polygon points="225,220 215,217 215,223" fill="#5b8cd4"/>
-            <polygon points="26,263 34,258 30,252" fill="#cf7272"/>
+            <line x1="80" y1="220" x2="80" y2="80" stroke="#3e6252" stroke-width="1.5"/>
+            <line x1="80" y1="220" x2="220" y2="220" stroke="#405477" stroke-width="1.5"/>
+            <line x1="80" y1="220" x2="30" y2="260" stroke="#9b5247" stroke-width="1.5"/>
+            <polygon points="80,75 77,85 83,85" fill="#3e6252"/>
+            <polygon points="225,220 215,217 215,223" fill="#405477"/>
+            <polygon points="26,263 34,258 30,252" fill="#9b5247"/>
             <!-- Vector -->
-            <line x1="80" y1="220" x2="170" y2="120" stroke="#d4a053" stroke-width="2.5"/>
-            <polygon points="170,120 162,128 168,132" fill="#d4a053"/>
-            <text x="140" y="155" fill="#d4a053" font-size="11">v</text>
+            <line x1="80" y1="220" x2="170" y2="120" stroke="#8b6b40" stroke-width="2.5"/>
+            <polygon points="170,120 162,128 168,132" fill="#8b6b40"/>
+            <text x="140" y="155" fill="#8b6b40" font-size="11">v</text>
             <!-- Dashed projections -->
-            <line x1="170" y1="120" x2="170" y2="220" stroke="#9a9a9a" stroke-width="0.8" stroke-dasharray="4,3"/>
-            <line x1="170" y1="220" x2="80" y2="220" stroke="#9a9a9a" stroke-width="0.8" stroke-dasharray="4,3"/>
+            <line x1="170" y1="120" x2="170" y2="220" stroke="#5c5549" stroke-width="0.8" stroke-dasharray="4,3"/>
+            <line x1="170" y1="220" x2="80" y2="220" stroke="#5c5549" stroke-width="0.8" stroke-dasharray="4,3"/>
 
             <!-- Arrow -->
-            <text x="310" y="155" fill="#d4a053" font-size="28">&rarr;</text>
-            <text x="310" y="180" text-anchor="middle" fill="#9a9a9a" font-size="10">generalise</text>
+            <text x="310" y="155" fill="#8b6b40" font-size="28">&rarr;</text>
+            <text x="310" y="180" text-anchor="middle" fill="#5c5549" font-size="10">generalise</text>
 
             <!-- Right: Infinite dimensional -->
-            <text x="520" y="30" text-anchor="middle" fill="#d4a053" font-size="14" font-weight="700">Infinite (L2 / Hilbert Space)</text>
+            <text x="520" y="30" text-anchor="middle" fill="#8b6b40" font-size="14" font-weight="700">Infinite (L2 / Hilbert Space)</text>
             <!-- Wavy function representation -->
-            <rect x="380" y="50" width="280" height="200" rx="8" fill="none" stroke="#2a2a3a" stroke-width="1"/>
+            <rect x="380" y="50" width="280" height="200" rx="8" fill="none" stroke="#cac3b2" stroke-width="1"/>
             <!-- Basis functions -->
-            <path d="M400,150 Q430,90 460,150 Q490,210 520,150 Q550,90 580,150 Q610,210 640,150" fill="none" stroke="#4ecca3" stroke-width="1.5" opacity="0.6"/>
-            <path d="M400,150 Q420,100 440,150 Q460,200 480,150 Q500,100 520,150 Q540,200 560,150 Q580,100 600,150 Q620,200 640,150" fill="none" stroke="#5b8cd4" stroke-width="1.5" opacity="0.6"/>
-            <path d="M400,150 Q440,70 480,150 Q520,230 560,150 Q600,70 640,150" fill="none" stroke="#cf7272" stroke-width="1.5" opacity="0.6"/>
+            <path d="M400,150 Q430,90 460,150 Q490,210 520,150 Q550,90 580,150 Q610,210 640,150" fill="none" stroke="#3e6252" stroke-width="1.5" opacity="0.6"/>
+            <path d="M400,150 Q420,100 440,150 Q460,200 480,150 Q500,100 520,150 Q540,200 560,150 Q580,100 600,150 Q620,200 640,150" fill="none" stroke="#405477" stroke-width="1.5" opacity="0.6"/>
+            <path d="M400,150 Q440,70 480,150 Q520,230 560,150 Q600,70 640,150" fill="none" stroke="#9b5247" stroke-width="1.5" opacity="0.6"/>
             <!-- Sum -->
-            <path d="M400,150 Q415,95 440,130 Q465,185 490,140 Q515,100 540,145 Q565,190 590,135 Q615,95 640,150" fill="none" stroke="#d4a053" stroke-width="2.5"/>
-            <text x="520" y="275" text-anchor="middle" fill="#9a9a9a" font-size="11">f = &Sigma; c_n e_n (orthonormal basis expansion)</text>
+            <path d="M400,150 Q415,95 440,130 Q465,185 490,140 Q515,100 540,145 Q565,190 590,135 Q615,95 640,150" fill="none" stroke="#8b6b40" stroke-width="2.5"/>
+            <text x="520" y="275" text-anchor="middle" fill="#5c5549" font-size="11">f = &Sigma; c_n e_n (orthonormal basis expansion)</text>
             <!-- Inner product notation -->
-            <text x="520" y="295" text-anchor="middle" fill="#d4a053" font-size="11">&langle;f, g&rangle; = &int; f(x)g(x) dx</text>
+            <text x="520" y="295" text-anchor="middle" fill="#8b6b40" font-size="11">&langle;f, g&rangle; = &int; f(x)g(x) dx</text>
         </svg>
     </div>
 </section>
@@ -466,39 +467,39 @@
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 750 340" style="width:100%;font-family:'DM Sans',sans-serif;">
             <!-- Central node -->
-            <circle cx="375" cy="170" r="40" fill="#d4a053" opacity="0.15" stroke="#d4a053" stroke-width="2"/>
-            <text x="375" y="175" text-anchor="middle" fill="#d4a053" font-size="14" font-weight="700">Hilbert</text>
+            <circle cx="375" cy="170" r="40" fill="#8b6b40" opacity="0.15" stroke="#8b6b40" stroke-width="2"/>
+            <text x="375" y="175" text-anchor="middle" fill="#8b6b40" font-size="14" font-weight="700">Hilbert</text>
             <!-- Connections -->
             <!-- Minkowski -->
-            <line x1="335" y1="170" x2="130" y2="80" stroke="#4ecca3" stroke-width="1.5" opacity="0.6"/>
-            <circle cx="130" cy="80" r="30" fill="#4ecca3" opacity="0.1" stroke="#4ecca3" stroke-width="1.5"/>
-            <text x="130" y="76" text-anchor="middle" fill="#4ecca3" font-size="10" font-weight="600">Minkowski</text>
-            <text x="130" y="90" text-anchor="middle" fill="#9a9a9a" font-size="8">Geometry of Numbers</text>
+            <line x1="335" y1="170" x2="130" y2="80" stroke="#3e6252" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="130" cy="80" r="30" fill="#3e6252" opacity="0.1" stroke="#3e6252" stroke-width="1.5"/>
+            <text x="130" y="76" text-anchor="middle" fill="#3e6252" font-size="10" font-weight="600">Minkowski</text>
+            <text x="130" y="90" text-anchor="middle" fill="#5c5549" font-size="8">Geometry of Numbers</text>
             <!-- Klein -->
-            <line x1="375" y1="130" x2="375" y2="40" stroke="#5b8cd4" stroke-width="1.5" opacity="0.6"/>
-            <circle cx="375" cy="40" r="30" fill="#5b8cd4" opacity="0.1" stroke="#5b8cd4" stroke-width="1.5"/>
-            <text x="375" y="36" text-anchor="middle" fill="#5b8cd4" font-size="10" font-weight="600">Klein</text>
-            <text x="375" y="50" text-anchor="middle" fill="#9a9a9a" font-size="8">Gottingen Leader</text>
+            <line x1="375" y1="130" x2="375" y2="40" stroke="#405477" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="375" cy="40" r="30" fill="#405477" opacity="0.1" stroke="#405477" stroke-width="1.5"/>
+            <text x="375" y="36" text-anchor="middle" fill="#405477" font-size="10" font-weight="600">Klein</text>
+            <text x="375" y="50" text-anchor="middle" fill="#5c5549" font-size="8">Gottingen Leader</text>
             <!-- Noether -->
-            <line x1="415" y1="170" x2="620" y2="80" stroke="#9b72cf" stroke-width="1.5" opacity="0.6"/>
-            <circle cx="620" cy="80" r="30" fill="#9b72cf" opacity="0.1" stroke="#9b72cf" stroke-width="1.5"/>
-            <text x="620" y="76" text-anchor="middle" fill="#9b72cf" font-size="10" font-weight="600">Noether</text>
-            <text x="620" y="90" text-anchor="middle" fill="#9a9a9a" font-size="8">Abstract Algebra</text>
+            <line x1="415" y1="170" x2="620" y2="80" stroke="#6d5172" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="620" cy="80" r="30" fill="#6d5172" opacity="0.1" stroke="#6d5172" stroke-width="1.5"/>
+            <text x="620" y="76" text-anchor="middle" fill="#6d5172" font-size="10" font-weight="600">Noether</text>
+            <text x="620" y="90" text-anchor="middle" fill="#5c5549" font-size="8">Abstract Algebra</text>
             <!-- Weyl -->
-            <line x1="415" y1="190" x2="620" y2="260" stroke="#cf7272" stroke-width="1.5" opacity="0.6"/>
-            <circle cx="620" cy="260" r="30" fill="#cf7272" opacity="0.1" stroke="#cf7272" stroke-width="1.5"/>
-            <text x="620" y="256" text-anchor="middle" fill="#cf7272" font-size="10" font-weight="600">Weyl</text>
-            <text x="620" y="270" text-anchor="middle" fill="#9a9a9a" font-size="8">Successor</text>
+            <line x1="415" y1="190" x2="620" y2="260" stroke="#9b5247" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="620" cy="260" r="30" fill="#9b5247" opacity="0.1" stroke="#9b5247" stroke-width="1.5"/>
+            <text x="620" y="256" text-anchor="middle" fill="#9b5247" font-size="10" font-weight="600">Weyl</text>
+            <text x="620" y="270" text-anchor="middle" fill="#5c5549" font-size="8">Successor</text>
             <!-- Courant -->
-            <line x1="375" y1="210" x2="375" y2="310" stroke="#d4a053" stroke-width="1.5" opacity="0.6"/>
-            <circle cx="375" cy="310" r="30" fill="#d4a053" opacity="0.1" stroke="#d4a053" stroke-width="1.5"/>
-            <text x="375" y="306" text-anchor="middle" fill="#d4a053" font-size="10" font-weight="600">Courant</text>
-            <text x="375" y="320" text-anchor="middle" fill="#9a9a9a" font-size="8">Applied Math</text>
+            <line x1="375" y1="210" x2="375" y2="310" stroke="#8b6b40" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="375" cy="310" r="30" fill="#8b6b40" opacity="0.1" stroke="#8b6b40" stroke-width="1.5"/>
+            <text x="375" y="306" text-anchor="middle" fill="#8b6b40" font-size="10" font-weight="600">Courant</text>
+            <text x="375" y="320" text-anchor="middle" fill="#5c5549" font-size="8">Applied Math</text>
             <!-- Brouwer -->
-            <line x1="335" y1="190" x2="130" y2="260" stroke="#cf7272" stroke-width="1.5" opacity="0.6" stroke-dasharray="5,3"/>
-            <circle cx="130" cy="260" r="30" fill="#cf7272" opacity="0.1" stroke="#cf7272" stroke-width="1.5"/>
-            <text x="130" y="256" text-anchor="middle" fill="#cf7272" font-size="10" font-weight="600">Brouwer</text>
-            <text x="130" y="270" text-anchor="middle" fill="#9a9a9a" font-size="8">Rival (Intuitionism)</text>
+            <line x1="335" y1="190" x2="130" y2="260" stroke="#9b5247" stroke-width="1.5" opacity="0.6" stroke-dasharray="5,3"/>
+            <circle cx="130" cy="260" r="30" fill="#9b5247" opacity="0.1" stroke="#9b5247" stroke-width="1.5"/>
+            <text x="130" y="256" text-anchor="middle" fill="#9b5247" font-size="10" font-weight="600">Brouwer</text>
+            <text x="130" y="270" text-anchor="middle" fill="#5c5549" font-size="8">Rival (Intuitionism)</text>
         </svg>
     </div>
     <p style="text-align:center;max-width:75%;margin:0 auto;">Hilbert fought to hire Emmy Noether at Gottingen, declaring: "I do not see that the sex of the candidate is an argument against her admission. We are a university, not a bath house."</p>
@@ -602,64 +603,64 @@
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 800 350" style="width:100%;font-family:'DM Sans',sans-serif;">
             <!-- Central line -->
-            <line x1="50" y1="175" x2="750" y2="175" stroke="#2a2a3a" stroke-width="2"/>
+            <line x1="50" y1="175" x2="750" y2="175" stroke="#cac3b2" stroke-width="2"/>
             <!-- Tick marks and events -->
-            <circle cx="80" cy="175" r="5" fill="#d4a053"/>
-            <text x="80" y="160" text-anchor="middle" fill="#d4a053" font-size="11" font-weight="600">1862</text>
-            <text x="80" y="200" text-anchor="middle" fill="#9a9a9a" font-size="9">Born in</text>
-            <text x="80" y="212" text-anchor="middle" fill="#9a9a9a" font-size="9">Konigsberg</text>
+            <circle cx="80" cy="175" r="5" fill="#8b6b40"/>
+            <text x="80" y="160" text-anchor="middle" fill="#8b6b40" font-size="11" font-weight="600">1862</text>
+            <text x="80" y="200" text-anchor="middle" fill="#5c5549" font-size="9">Born in</text>
+            <text x="80" y="212" text-anchor="middle" fill="#5c5549" font-size="9">Konigsberg</text>
 
-            <circle cx="165" cy="175" r="5" fill="#4ecca3"/>
-            <text x="165" y="145" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="600">1885</text>
-            <text x="165" y="130" text-anchor="middle" fill="#9a9a9a" font-size="9">Doctorate</text>
+            <circle cx="165" cy="175" r="5" fill="#3e6252"/>
+            <text x="165" y="145" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="600">1885</text>
+            <text x="165" y="130" text-anchor="middle" fill="#5c5549" font-size="9">Doctorate</text>
 
-            <circle cx="225" cy="175" r="5" fill="#5b8cd4"/>
-            <text x="225" y="200" text-anchor="middle" fill="#5b8cd4" font-size="11" font-weight="600">1888</text>
-            <text x="225" y="212" text-anchor="middle" fill="#9a9a9a" font-size="9">Basis Theorem</text>
+            <circle cx="225" cy="175" r="5" fill="#405477"/>
+            <text x="225" y="200" text-anchor="middle" fill="#405477" font-size="11" font-weight="600">1888</text>
+            <text x="225" y="212" text-anchor="middle" fill="#5c5549" font-size="9">Basis Theorem</text>
 
-            <circle cx="290" cy="175" r="5" fill="#9b72cf"/>
-            <text x="290" y="145" text-anchor="middle" fill="#9b72cf" font-size="11" font-weight="600">1895</text>
-            <text x="290" y="130" text-anchor="middle" fill="#9a9a9a" font-size="9">Gottingen Chair</text>
+            <circle cx="290" cy="175" r="5" fill="#6d5172"/>
+            <text x="290" y="145" text-anchor="middle" fill="#6d5172" font-size="11" font-weight="600">1895</text>
+            <text x="290" y="130" text-anchor="middle" fill="#5c5549" font-size="9">Gottingen Chair</text>
 
-            <circle cx="340" cy="175" r="7" fill="#d4a053"/>
-            <text x="340" y="200" text-anchor="middle" fill="#d4a053" font-size="11" font-weight="600">1899</text>
-            <text x="340" y="212" text-anchor="middle" fill="#9a9a9a" font-size="9">Grundlagen</text>
+            <circle cx="340" cy="175" r="7" fill="#8b6b40"/>
+            <text x="340" y="200" text-anchor="middle" fill="#8b6b40" font-size="11" font-weight="600">1899</text>
+            <text x="340" y="212" text-anchor="middle" fill="#5c5549" font-size="9">Grundlagen</text>
 
-            <circle cx="380" cy="175" r="8" fill="#d4a053"/>
-            <text x="380" y="145" text-anchor="middle" fill="#d4a053" font-size="12" font-weight="700">1900</text>
-            <text x="380" y="130" text-anchor="middle" fill="#e8e6e3" font-size="9">23 Problems!</text>
+            <circle cx="380" cy="175" r="8" fill="#8b6b40"/>
+            <text x="380" y="145" text-anchor="middle" fill="#8b6b40" font-size="12" font-weight="700">1900</text>
+            <text x="380" y="130" text-anchor="middle" fill="#262019" font-size="9">23 Problems!</text>
 
-            <circle cx="440" cy="175" r="5" fill="#4ecca3"/>
-            <text x="440" y="200" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="600">1904</text>
-            <text x="440" y="212" text-anchor="middle" fill="#9a9a9a" font-size="9">Integral Eqns</text>
+            <circle cx="440" cy="175" r="5" fill="#3e6252"/>
+            <text x="440" y="200" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="600">1904</text>
+            <text x="440" y="212" text-anchor="middle" fill="#5c5549" font-size="9">Integral Eqns</text>
 
-            <circle cx="500" cy="175" r="6" fill="#cf7272"/>
-            <text x="500" y="145" text-anchor="middle" fill="#cf7272" font-size="11" font-weight="600">1915</text>
-            <text x="500" y="130" text-anchor="middle" fill="#9a9a9a" font-size="9">GR Field Eqns</text>
+            <circle cx="500" cy="175" r="6" fill="#9b5247"/>
+            <text x="500" y="145" text-anchor="middle" fill="#9b5247" font-size="11" font-weight="600">1915</text>
+            <text x="500" y="130" text-anchor="middle" fill="#5c5549" font-size="9">GR Field Eqns</text>
 
-            <circle cx="560" cy="175" r="5" fill="#9b72cf"/>
-            <text x="560" y="200" text-anchor="middle" fill="#9b72cf" font-size="11" font-weight="600">1920</text>
-            <text x="560" y="212" text-anchor="middle" fill="#9a9a9a" font-size="9">Hilbert Program</text>
+            <circle cx="560" cy="175" r="5" fill="#6d5172"/>
+            <text x="560" y="200" text-anchor="middle" fill="#6d5172" font-size="11" font-weight="600">1920</text>
+            <text x="560" y="212" text-anchor="middle" fill="#5c5549" font-size="9">Hilbert Program</text>
 
-            <circle cx="630" cy="175" r="5" fill="#cf7272"/>
-            <text x="630" y="145" text-anchor="middle" fill="#cf7272" font-size="11" font-weight="600">1930</text>
-            <text x="630" y="130" text-anchor="middle" fill="#9a9a9a" font-size="9">"Wir mussen</text>
-            <text x="630" y="142" text-anchor="middle" fill="#9a9a9a" font-size="9">wissen"</text>
+            <circle cx="630" cy="175" r="5" fill="#9b5247"/>
+            <text x="630" y="145" text-anchor="middle" fill="#9b5247" font-size="11" font-weight="600">1930</text>
+            <text x="630" y="130" text-anchor="middle" fill="#5c5549" font-size="9">"Wir mussen</text>
+            <text x="630" y="142" text-anchor="middle" fill="#5c5549" font-size="9">wissen"</text>
 
-            <circle cx="720" cy="175" r="5" fill="#d4a053"/>
-            <text x="720" y="200" text-anchor="middle" fill="#d4a053" font-size="11" font-weight="600">1943</text>
-            <text x="720" y="212" text-anchor="middle" fill="#9a9a9a" font-size="9">Dies in</text>
-            <text x="720" y="224" text-anchor="middle" fill="#9a9a9a" font-size="9">Gottingen</text>
+            <circle cx="720" cy="175" r="5" fill="#8b6b40"/>
+            <text x="720" y="200" text-anchor="middle" fill="#8b6b40" font-size="11" font-weight="600">1943</text>
+            <text x="720" y="212" text-anchor="middle" fill="#5c5549" font-size="9">Dies in</text>
+            <text x="720" y="224" text-anchor="middle" fill="#5c5549" font-size="9">Gottingen</text>
 
             <!-- Era brackets -->
-            <rect x="80" y="260" width="200" height="24" rx="4" fill="#d4a053" opacity="0.08" stroke="#d4a053" stroke-width="0.5"/>
-            <text x="180" y="276" text-anchor="middle" fill="#d4a053" font-size="9">Invariant Theory & Number Theory</text>
+            <rect x="80" y="260" width="200" height="24" rx="4" fill="#8b6b40" opacity="0.08" stroke="#8b6b40" stroke-width="0.5"/>
+            <text x="180" y="276" text-anchor="middle" fill="#8b6b40" font-size="9">Invariant Theory & Number Theory</text>
 
-            <rect x="290" y="290" width="200" height="24" rx="4" fill="#4ecca3" opacity="0.08" stroke="#4ecca3" stroke-width="0.5"/>
-            <text x="390" y="306" text-anchor="middle" fill="#4ecca3" font-size="9">Geometry & Analysis</text>
+            <rect x="290" y="290" width="200" height="24" rx="4" fill="#3e6252" opacity="0.08" stroke="#3e6252" stroke-width="0.5"/>
+            <text x="390" y="306" text-anchor="middle" fill="#3e6252" font-size="9">Geometry & Analysis</text>
 
-            <rect x="500" y="260" width="200" height="24" rx="4" fill="#9b72cf" opacity="0.08" stroke="#9b72cf" stroke-width="0.5"/>
-            <text x="600" y="276" text-anchor="middle" fill="#9b72cf" font-size="9">Physics & Foundations</text>
+            <rect x="500" y="260" width="200" height="24" rx="4" fill="#6d5172" opacity="0.08" stroke="#6d5172" stroke-width="0.5"/>
+            <text x="600" y="276" text-anchor="middle" fill="#6d5172" font-size="9">Physics & Foundations</text>
         </svg>
     </div>
 </section>
@@ -702,9 +703,9 @@
     <div style="margin-top:2em;"></div>
     <div class="mandala-container">
         <svg viewBox="0 0 200 200">
-            <circle cx="100" cy="100" r="70" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.3"/>
-            <circle cx="100" cy="100" r="50" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.2"/>
-            <text x="100" y="108" text-anchor="middle" fill="#d4a053" font-size="36" font-family="serif" opacity="0.4">&infin;</text>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#8b6b40" stroke-width="1" opacity="0.3"/>
+            <circle cx="100" cy="100" r="50" fill="none" stroke="#8b6b40" stroke-width="0.8" opacity="0.2"/>
+            <text x="100" y="108" text-anchor="middle" fill="#8b6b40" font-size="36" font-family="serif" opacity="0.4">&infin;</text>
         </svg>
     </div>
     <div class="quote-box" style="max-width:70%;">

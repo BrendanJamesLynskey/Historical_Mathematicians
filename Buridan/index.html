@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jean Buridan — The Architect of Impetus & Medieval Logic</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f;
-    --bg-secondary: #12121a;
-    --bg-card: #161622;
-    --accent: #e8b84b;
-    --accent-amber: #d4a053;
-    --accent-green: #4ecca3;
-    --accent-purple: #9b72cf;
-    --accent-rose: #cf7272;
-    --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3;
-    --text-secondary: #9a9a9a;
-    --text-muted: #6a6a7a;
-    --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9;
+    --bg-secondary: #eae6db;
+    --bg-card: #e6e2d5;
+    --accent: #7a591d;
+    --accent-amber: #8b6b40;
+    --accent-green: #3e6252;
+    --accent-purple: #6d5172;
+    --accent-rose: #9b5247;
+    --accent-blue: #405477;
+    --text-primary: #262019;
+    --text-secondary: #5c5549;
+    --text-muted: #8f8676;
+    --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
 .reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
@@ -41,7 +41,7 @@
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
 .subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
-.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
 .quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
 .quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
@@ -61,11 +61,11 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
-.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
-.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
-.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
-.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
 .section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
@@ -83,6 +83,7 @@
 .fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
 .fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -91,20 +92,20 @@
 <section>
 <div class="mandala-container">
 <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-<circle cx="100" cy="100" r="90" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.3"/>
-<circle cx="100" cy="100" r="70" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.4"/>
-<circle cx="100" cy="100" r="50" fill="none" stroke="#e8b84b" stroke-width="0.8" opacity="0.5"/>
-<circle cx="100" cy="100" r="30" fill="none" stroke="#e8b84b" stroke-width="1" opacity="0.6"/>
+<circle cx="100" cy="100" r="90" fill="none" stroke="#7a591d" stroke-width="0.5" opacity="0.3"/>
+<circle cx="100" cy="100" r="70" fill="none" stroke="#7a591d" stroke-width="0.5" opacity="0.4"/>
+<circle cx="100" cy="100" r="50" fill="none" stroke="#7a591d" stroke-width="0.8" opacity="0.5"/>
+<circle cx="100" cy="100" r="30" fill="none" stroke="#7a591d" stroke-width="1" opacity="0.6"/>
 <g opacity="0.4">
-<line x1="100" y1="10" x2="100" y2="190" stroke="#e8b84b" stroke-width="0.5"/>
-<line x1="10" y1="100" x2="190" y2="100" stroke="#e8b84b" stroke-width="0.5"/>
-<line x1="27" y1="27" x2="173" y2="173" stroke="#e8b84b" stroke-width="0.5"/>
-<line x1="173" y1="27" x2="27" y2="173" stroke="#e8b84b" stroke-width="0.5"/>
+<line x1="100" y1="10" x2="100" y2="190" stroke="#7a591d" stroke-width="0.5"/>
+<line x1="10" y1="100" x2="190" y2="100" stroke="#7a591d" stroke-width="0.5"/>
+<line x1="27" y1="27" x2="173" y2="173" stroke="#7a591d" stroke-width="0.5"/>
+<line x1="173" y1="27" x2="27" y2="173" stroke="#7a591d" stroke-width="0.5"/>
 </g>
-<polygon points="100,15 115,45 148,30 135,62 170,70 140,85 160,115 128,105 120,138 100,112 80,138 72,105 40,115 60,85 30,70 65,62 52,30 85,45" fill="none" stroke="#e8b84b" stroke-width="1" opacity="0.6"/>
-<polygon points="100,35 110,55 133,48 125,72 150,78 130,88 142,108 118,100 112,122 100,102 88,122 82,100 58,108 70,88 50,78 75,72 67,48 90,55" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.5"/>
-<circle cx="100" cy="100" r="8" fill="#e8b84b" opacity="0.3"/>
-<circle cx="100" cy="100" r="3" fill="#e8b84b" opacity="0.7"/>
+<polygon points="100,15 115,45 148,30 135,62 170,70 140,85 160,115 128,105 120,138 100,112 80,138 72,105 40,115 60,85 30,70 65,62 52,30 85,45" fill="none" stroke="#7a591d" stroke-width="1" opacity="0.6"/>
+<polygon points="100,35 110,55 133,48 125,72 150,78 130,88 142,108 118,100 112,122 100,102 88,122 82,100 58,108 70,88 50,78 75,72 67,48 90,55" fill="none" stroke="#8b6b40" stroke-width="0.8" opacity="0.5"/>
+<circle cx="100" cy="100" r="8" fill="#7a591d" opacity="0.3"/>
+<circle cx="100" cy="100" r="3" fill="#7a591d" opacity="0.7"/>
 </svg>
 </div>
 <h1>Jean Buridan</h1>
@@ -229,47 +230,47 @@
 <!-- Background -->
 <rect x="0" y="0" width="800" height="320" fill="none"/>
 <!-- Ground line -->
-<line x1="30" y1="280" x2="770" y2="280" stroke="#2a2a3a" stroke-width="2"/>
+<line x1="30" y1="280" x2="770" y2="280" stroke="#cac3b2" stroke-width="2"/>
 <!-- Thrower -->
-<circle cx="60" cy="250" r="18" fill="none" stroke="#9a9a9a" stroke-width="1.5"/>
-<line x1="60" y1="268" x2="60" y2="310" stroke="#9a9a9a" stroke-width="1.5"/>
-<line x1="60" y1="280" x2="42" y2="300" stroke="#9a9a9a" stroke-width="1.5"/>
-<line x1="60" y1="275" x2="85" y2="255" stroke="#9a9a9a" stroke-width="1.5"/>
-<text x="60" y="228" text-anchor="middle" fill="#6a6a7a" font-size="11" font-family="DM Sans">Mover</text>
+<circle cx="60" cy="250" r="18" fill="none" stroke="#5c5549" stroke-width="1.5"/>
+<line x1="60" y1="268" x2="60" y2="310" stroke="#5c5549" stroke-width="1.5"/>
+<line x1="60" y1="280" x2="42" y2="300" stroke="#5c5549" stroke-width="1.5"/>
+<line x1="60" y1="275" x2="85" y2="255" stroke="#5c5549" stroke-width="1.5"/>
+<text x="60" y="228" text-anchor="middle" fill="#8f8676" font-size="11" font-family="DM Sans">Mover</text>
 <!-- Projectile path (parabolic arc) -->
-<path d="M 90 255 Q 280 60 520 180 Q 620 230 700 275" fill="none" stroke="#e8b84b" stroke-width="2" stroke-dasharray="6,4" opacity="0.7"/>
+<path d="M 90 255 Q 280 60 520 180 Q 620 230 700 275" fill="none" stroke="#7a591d" stroke-width="2" stroke-dasharray="6,4" opacity="0.7"/>
 <!-- Projectile at start -->
-<circle cx="90" cy="255" r="8" fill="#e8b84b" opacity="0.9"/>
+<circle cx="90" cy="255" r="8" fill="#7a591d" opacity="0.9"/>
 <!-- Impetus arrow at start -->
-<line x1="100" y1="250" x2="160" y2="210" stroke="#4ecca3" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
-<text x="145" y="200" fill="#4ecca3" font-size="11" font-family="JetBrains Mono">impetus (large)</text>
+<line x1="100" y1="250" x2="160" y2="210" stroke="#3e6252" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+<text x="145" y="200" fill="#3e6252" font-size="11" font-family="JetBrains Mono">impetus (large)</text>
 <!-- Projectile mid-flight -->
-<circle cx="320" cy="120" r="8" fill="#e8b84b" opacity="0.7"/>
+<circle cx="320" cy="120" r="8" fill="#7a591d" opacity="0.7"/>
 <!-- Impetus arrow mid-flight (smaller) -->
-<line x1="330" y1="118" x2="375" y2="105" stroke="#4ecca3" stroke-width="2" marker-end="url(#arrowGreen)"/>
-<text x="340" y="96" fill="#4ecca3" font-size="10" font-family="JetBrains Mono">impetus (medium)</text>
+<line x1="330" y1="118" x2="375" y2="105" stroke="#3e6252" stroke-width="2" marker-end="url(#arrowGreen)"/>
+<text x="340" y="96" fill="#3e6252" font-size="10" font-family="JetBrains Mono">impetus (medium)</text>
 <!-- Gravity arrow mid-flight -->
-<line x1="320" y1="130" x2="320" y2="168" stroke="#cf7272" stroke-width="2" marker-end="url(#arrowRose)"/>
-<text x="330" y="165" fill="#cf7272" font-size="10" font-family="JetBrains Mono">gravity</text>
+<line x1="320" y1="130" x2="320" y2="168" stroke="#9b5247" stroke-width="2" marker-end="url(#arrowRose)"/>
+<text x="330" y="165" fill="#9b5247" font-size="10" font-family="JetBrains Mono">gravity</text>
 <!-- Projectile late-flight -->
-<circle cx="580" cy="210" r="8" fill="#e8b84b" opacity="0.5"/>
+<circle cx="580" cy="210" r="8" fill="#7a591d" opacity="0.5"/>
 <!-- Impetus arrow late (small) -->
-<line x1="590" y1="210" x2="612" y2="208" stroke="#4ecca3" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
-<text x="570" y="196" fill="#4ecca3" font-size="10" font-family="JetBrains Mono">impetus (small)</text>
+<line x1="590" y1="210" x2="612" y2="208" stroke="#3e6252" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+<text x="570" y="196" fill="#3e6252" font-size="10" font-family="JetBrains Mono">impetus (small)</text>
 <!-- Gravity arrow late -->
-<line x1="580" y1="220" x2="580" y2="260" stroke="#cf7272" stroke-width="2.5" marker-end="url(#arrowRose)"/>
-<text x="590" y="258" fill="#cf7272" font-size="10" font-family="JetBrains Mono">gravity dominates</text>
+<line x1="580" y1="220" x2="580" y2="260" stroke="#9b5247" stroke-width="2.5" marker-end="url(#arrowRose)"/>
+<text x="590" y="258" fill="#9b5247" font-size="10" font-family="JetBrains Mono">gravity dominates</text>
 <!-- Air resistance labels -->
-<text x="230" y="170" fill="#6a6a7a" font-size="10" font-family="DM Sans" font-style="italic">air resistance diminishes impetus</text>
+<text x="230" y="170" fill="#8f8676" font-size="10" font-family="DM Sans" font-style="italic">air resistance diminishes impetus</text>
 <!-- Landing point -->
-<circle cx="700" cy="275" r="5" fill="#cf7272" opacity="0.7"/>
-<text x="700" y="300" text-anchor="middle" fill="#6a6a7a" font-size="11" font-family="DM Sans">Impact</text>
+<circle cx="700" cy="275" r="5" fill="#9b5247" opacity="0.7"/>
+<text x="700" y="300" text-anchor="middle" fill="#8f8676" font-size="11" font-family="DM Sans">Impact</text>
 <!-- Formula -->
-<text x="400" y="30" text-anchor="middle" fill="#e8b84b" font-size="14" font-family="JetBrains Mono">Impetus = Speed × Quantity of Matter ≈ mv (momentum)</text>
+<text x="400" y="30" text-anchor="middle" fill="#7a591d" font-size="14" font-family="JetBrains Mono">Impetus = Speed × Quantity of Matter ≈ mv (momentum)</text>
 <!-- Arrow markers -->
 <defs>
-<marker id="arrowGreen" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4ecca3"/></marker>
-<marker id="arrowRose" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#cf7272"/></marker>
+<marker id="arrowGreen" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3e6252"/></marker>
+<marker id="arrowRose" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#9b5247"/></marker>
 </defs>
 </svg>
 </div>
@@ -454,23 +455,23 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
 <!-- Hay pile left -->
-<ellipse cx="50" cy="160" rx="35" ry="20" fill="#d4a053" opacity="0.3" stroke="#d4a053" stroke-width="1"/>
-<text x="50" y="195" text-anchor="middle" fill="#d4a053" font-size="11" font-family="DM Sans">Hay A</text>
+<ellipse cx="50" cy="160" rx="35" ry="20" fill="#8b6b40" opacity="0.3" stroke="#8b6b40" stroke-width="1"/>
+<text x="50" y="195" text-anchor="middle" fill="#8b6b40" font-size="11" font-family="DM Sans">Hay A</text>
 <!-- Hay pile right -->
-<ellipse cx="210" cy="160" rx="35" ry="20" fill="#d4a053" opacity="0.3" stroke="#d4a053" stroke-width="1"/>
-<text x="210" y="195" text-anchor="middle" fill="#d4a053" font-size="11" font-family="DM Sans">Hay B</text>
+<ellipse cx="210" cy="160" rx="35" ry="20" fill="#8b6b40" opacity="0.3" stroke="#8b6b40" stroke-width="1"/>
+<text x="210" y="195" text-anchor="middle" fill="#8b6b40" font-size="11" font-family="DM Sans">Hay B</text>
 <!-- Donkey (simple representation) -->
-<ellipse cx="130" cy="155" rx="22" ry="14" fill="none" stroke="#9a9a9a" stroke-width="1.5"/>
-<circle cx="130" cy="138" r="8" fill="none" stroke="#9a9a9a" stroke-width="1.5"/>
-<text x="130" y="125" text-anchor="middle" fill="#e8b84b" font-size="10" font-family="JetBrains Mono">?</text>
+<ellipse cx="130" cy="155" rx="22" ry="14" fill="none" stroke="#5c5549" stroke-width="1.5"/>
+<circle cx="130" cy="138" r="8" fill="none" stroke="#5c5549" stroke-width="1.5"/>
+<text x="130" y="125" text-anchor="middle" fill="#7a591d" font-size="10" font-family="JetBrains Mono">?</text>
 <!-- Distance markers -->
-<line x1="85" y1="155" x2="108" y2="155" stroke="#cf7272" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="152" y1="155" x2="175" y2="155" stroke="#cf7272" stroke-width="1" stroke-dasharray="3,3"/>
-<text x="95" y="148" text-anchor="middle" fill="#cf7272" font-size="9" font-family="JetBrains Mono">d</text>
-<text x="165" y="148" text-anchor="middle" fill="#cf7272" font-size="9" font-family="JetBrains Mono">d</text>
+<line x1="85" y1="155" x2="108" y2="155" stroke="#9b5247" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="152" y1="155" x2="175" y2="155" stroke="#9b5247" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="95" y="148" text-anchor="middle" fill="#9b5247" font-size="9" font-family="JetBrains Mono">d</text>
+<text x="165" y="148" text-anchor="middle" fill="#9b5247" font-size="9" font-family="JetBrains Mono">d</text>
 <!-- Title -->
-<text x="130" y="30" text-anchor="middle" fill="#e8b84b" font-size="13" font-family="Playfair Display" font-style="italic">Equal distance, equal desire</text>
-<text x="130" y="50" text-anchor="middle" fill="#6a6a7a" font-size="10" font-family="DM Sans">— does perfect symmetry paralyze choice?</text>
+<text x="130" y="30" text-anchor="middle" fill="#7a591d" font-size="13" font-family="Playfair Display" font-style="italic">Equal distance, equal desire</text>
+<text x="130" y="50" text-anchor="middle" fill="#8f8676" font-size="10" font-family="DM Sans">— does perfect symmetry paralyze choice?</text>
 </svg>
 </div>
 <div class="card" style="margin-top: 0.4em;">
@@ -630,10 +631,10 @@
 <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh;">
 <div class="mandala-container" style="width: 80px; height: 80px; margin-bottom: 1.2em;">
 <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-<circle cx="100" cy="100" r="80" fill="none" stroke="#e8b84b" stroke-width="0.8" opacity="0.3"/>
-<circle cx="100" cy="100" r="50" fill="none" stroke="#e8b84b" stroke-width="0.8" opacity="0.4"/>
-<circle cx="100" cy="100" r="20" fill="none" stroke="#e8b84b" stroke-width="1" opacity="0.6"/>
-<circle cx="100" cy="100" r="5" fill="#e8b84b" opacity="0.5"/>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#7a591d" stroke-width="0.8" opacity="0.3"/>
+<circle cx="100" cy="100" r="50" fill="none" stroke="#7a591d" stroke-width="0.8" opacity="0.4"/>
+<circle cx="100" cy="100" r="20" fill="none" stroke="#7a591d" stroke-width="1" opacity="0.6"/>
+<circle cx="100" cy="100" r="5" fill="#7a591d" opacity="0.5"/>
 </svg>
 </div>
 <div class="quote-box" style="max-width: 70%;">

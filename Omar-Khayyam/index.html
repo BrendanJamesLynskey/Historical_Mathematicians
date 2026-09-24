@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Omar Khayyam — Poet of the Cubic</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f;
-    --bg-secondary: #12121a;
-    --bg-card: #161622;
-    --accent: #3ec9b0;
-    --accent-amber: #d4a053;
-    --accent-green: #4ecca3;
-    --accent-purple: #9b72cf;
-    --accent-rose: #cf7272;
-    --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3;
-    --text-secondary: #9a9a9a;
-    --text-muted: #6a6a7a;
-    --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9;
+    --bg-secondary: #eae6db;
+    --bg-card: #e6e2d5;
+    --accent: #406457;
+    --accent-amber: #8b6b40;
+    --accent-green: #3e6252;
+    --accent-purple: #6d5172;
+    --accent-rose: #9b5247;
+    --accent-blue: #405477;
+    --text-primary: #262019;
+    --text-secondary: #5c5549;
+    --text-muted: #8f8676;
+    --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
 .reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
@@ -41,7 +41,7 @@
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
 .subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
-.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
 .quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
 .quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
@@ -61,11 +61,11 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
-.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
-.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
-.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
-.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
 .section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
@@ -83,6 +83,7 @@
 .fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
 .fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -92,10 +93,10 @@
     <div class="mandala-container">
         <svg viewBox="0 0 200 200">
             <!-- Intersecting conic curves motif -->
-            <ellipse cx="100" cy="100" rx="80" ry="50" fill="none" stroke="#3ec9b0" stroke-width="0.8" opacity="0.3" transform="rotate(-30,100,100)"/>
-            <ellipse cx="100" cy="100" rx="80" ry="50" fill="none" stroke="#3ec9b0" stroke-width="0.8" opacity="0.3" transform="rotate(30,100,100)"/>
-            <ellipse cx="100" cy="100" rx="80" ry="50" fill="none" stroke="#3ec9b0" stroke-width="0.8" opacity="0.25" transform="rotate(90,100,100)"/>
-            <circle cx="100" cy="100" r="5" fill="#3ec9b0" opacity="0.6"/>
+            <ellipse cx="100" cy="100" rx="80" ry="50" fill="none" stroke="#406457" stroke-width="0.8" opacity="0.3" transform="rotate(-30,100,100)"/>
+            <ellipse cx="100" cy="100" rx="80" ry="50" fill="none" stroke="#406457" stroke-width="0.8" opacity="0.3" transform="rotate(30,100,100)"/>
+            <ellipse cx="100" cy="100" rx="80" ry="50" fill="none" stroke="#406457" stroke-width="0.8" opacity="0.25" transform="rotate(90,100,100)"/>
+            <circle cx="100" cy="100" r="5" fill="#406457" opacity="0.6"/>
         </svg>
     </div>
     <h1>Omar Khayyam</h1>
@@ -218,31 +219,31 @@
         <div>
             <div class="diagram-container">
                 <svg width="100%" viewBox="0 0 380 400" xmlns="http://www.w3.org/2000/svg">
-                    <text x="190" y="22" text-anchor="middle" fill="#3ec9b0" font-family="'JetBrains Mono'" font-size="13" font-weight="500">x&sup3; + bx = c  (solved by conics)</text>
+                    <text x="190" y="22" text-anchor="middle" fill="#406457" font-family="'JetBrains Mono'" font-size="13" font-weight="500">x&sup3; + bx = c  (solved by conics)</text>
                     <!-- Axes -->
-                    <line x1="50" y1="340" x2="350" y2="340" stroke="#2a2a3a" stroke-width="1"/>
-                    <line x1="50" y1="340" x2="50" y2="40" stroke="#2a2a3a" stroke-width="1"/>
-                    <text x="360" y="345" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="11">x</text>
-                    <text x="42" y="35" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="11">y</text>
+                    <line x1="50" y1="340" x2="350" y2="340" stroke="#cac3b2" stroke-width="1"/>
+                    <line x1="50" y1="340" x2="50" y2="40" stroke="#cac3b2" stroke-width="1"/>
+                    <text x="360" y="345" fill="#8f8676" font-family="'JetBrains Mono'" font-size="11">x</text>
+                    <text x="42" y="35" fill="#8f8676" font-family="'JetBrains Mono'" font-size="11">y</text>
                     <!-- Parabola: x^2 = sqrt(b)*y, plotted as y = x^2/sqrt(b) -->
-                    <path d="M 50,340 Q 120,180 200,80 Q 240,30 280,20" fill="none" stroke="#d4a053" stroke-width="2"/>
-                    <text x="285" y="30" fill="#d4a053" font-family="'DM Sans'" font-size="11" font-weight="600">Parabola</text>
+                    <path d="M 50,340 Q 120,180 200,80 Q 240,30 280,20" fill="none" stroke="#8b6b40" stroke-width="2"/>
+                    <text x="285" y="30" fill="#8b6b40" font-family="'DM Sans'" font-size="11" font-weight="600">Parabola</text>
                     <!-- Circle -->
-                    <circle cx="180" cy="340" r="210" fill="none" stroke="#9b72cf" stroke-width="2" opacity="0.7"/>
-                    <text x="300" y="160" fill="#9b72cf" font-family="'DM Sans'" font-size="11" font-weight="600">Circle</text>
+                    <circle cx="180" cy="340" r="210" fill="none" stroke="#6d5172" stroke-width="2" opacity="0.7"/>
+                    <text x="300" y="160" fill="#6d5172" font-family="'DM Sans'" font-size="11" font-weight="600">Circle</text>
                     <!-- Intersection point -->
-                    <circle cx="170" cy="135" r="7" fill="none" stroke="#3ec9b0" stroke-width="2.5"/>
-                    <circle cx="170" cy="135" r="3" fill="#3ec9b0"/>
+                    <circle cx="170" cy="135" r="7" fill="none" stroke="#406457" stroke-width="2.5"/>
+                    <circle cx="170" cy="135" r="3" fill="#406457"/>
                     <!-- Dashed lines to axes -->
-                    <line x1="170" y1="135" x2="170" y2="340" stroke="#3ec9b0" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
-                    <line x1="50" y1="135" x2="170" y2="135" stroke="#3ec9b0" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
+                    <line x1="170" y1="135" x2="170" y2="340" stroke="#406457" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
+                    <line x1="50" y1="135" x2="170" y2="135" stroke="#406457" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
                     <!-- Solution label -->
-                    <text x="170" y="358" text-anchor="middle" fill="#3ec9b0" font-family="'JetBrains Mono'" font-size="12" font-weight="500">x = solution</text>
+                    <text x="170" y="358" text-anchor="middle" fill="#406457" font-family="'JetBrains Mono'" font-size="12" font-weight="500">x = solution</text>
                     <!-- Annotation -->
-                    <text x="200" y="120" fill="#e8e6e3" font-family="'DM Sans'" font-size="10">Intersection</text>
-                    <text x="200" y="133" fill="#e8e6e3" font-family="'DM Sans'" font-size="10">gives root</text>
+                    <text x="200" y="120" fill="#262019" font-family="'DM Sans'" font-size="10">Intersection</text>
+                    <text x="200" y="133" fill="#262019" font-family="'DM Sans'" font-size="10">gives root</text>
                     <!-- Bottom label -->
-                    <text x="190" y="390" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans'" font-size="10">Cubic solved by intersecting a parabola and a circle</text>
+                    <text x="190" y="390" text-anchor="middle" fill="#8f8676" font-family="'DM Sans'" font-size="10">Cubic solved by intersecting a parabola and a circle</text>
                 </svg>
             </div>
         </div>
@@ -298,37 +299,37 @@
         <div>
             <div class="diagram-container">
                 <svg width="100%" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
-                    <text x="180" y="22" text-anchor="middle" fill="#3ec9b0" font-family="'DM Sans'" font-size="13" font-weight="600">Khayyam-Saccheri Quadrilateral</text>
+                    <text x="180" y="22" text-anchor="middle" fill="#406457" font-family="'DM Sans'" font-size="13" font-weight="600">Khayyam-Saccheri Quadrilateral</text>
                     <!-- Base -->
-                    <line x1="60" y1="280" x2="300" y2="280" stroke="#3ec9b0" stroke-width="2"/>
+                    <line x1="60" y1="280" x2="300" y2="280" stroke="#406457" stroke-width="2"/>
                     <!-- Left side (perpendicular) -->
-                    <line x1="60" y1="280" x2="60" y2="100" stroke="#3ec9b0" stroke-width="2"/>
+                    <line x1="60" y1="280" x2="60" y2="100" stroke="#406457" stroke-width="2"/>
                     <!-- Right side (perpendicular, equal length) -->
-                    <line x1="300" y1="280" x2="300" y2="100" stroke="#3ec9b0" stroke-width="2"/>
+                    <line x1="300" y1="280" x2="300" y2="100" stroke="#406457" stroke-width="2"/>
                     <!-- Summit (the question) - three cases -->
                     <!-- Right angle case (Euclidean) -->
-                    <line x1="60" y1="100" x2="300" y2="100" stroke="#4ecca3" stroke-width="2"/>
-                    <text x="180" y="92" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="11" font-weight="600">Right (Euclidean)</text>
+                    <line x1="60" y1="100" x2="300" y2="100" stroke="#3e6252" stroke-width="2"/>
+                    <text x="180" y="92" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="11" font-weight="600">Right (Euclidean)</text>
                     <!-- Obtuse case -->
-                    <path d="M 60,100 Q 180,65 300,100" fill="none" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="5,4"/>
-                    <text x="180" y="62" text-anchor="middle" fill="#cf7272" font-family="'DM Sans'" font-size="10">Obtuse (Elliptic)</text>
+                    <path d="M 60,100 Q 180,65 300,100" fill="none" stroke="#9b5247" stroke-width="1.5" stroke-dasharray="5,4"/>
+                    <text x="180" y="62" text-anchor="middle" fill="#9b5247" font-family="'DM Sans'" font-size="10">Obtuse (Elliptic)</text>
                     <!-- Acute case -->
-                    <path d="M 60,100 Q 180,135 300,100" fill="none" stroke="#9b72cf" stroke-width="1.5" stroke-dasharray="5,4"/>
-                    <text x="180" y="148" text-anchor="middle" fill="#9b72cf" font-family="'DM Sans'" font-size="10">Acute (Hyperbolic)</text>
+                    <path d="M 60,100 Q 180,135 300,100" fill="none" stroke="#6d5172" stroke-width="1.5" stroke-dasharray="5,4"/>
+                    <text x="180" y="148" text-anchor="middle" fill="#6d5172" font-family="'DM Sans'" font-size="10">Acute (Hyperbolic)</text>
                     <!-- Right angle marks at base -->
-                    <rect x="60" y="265" width="15" height="15" fill="none" stroke="#6a6a7a" stroke-width="1"/>
-                    <rect x="285" y="265" width="15" height="15" fill="none" stroke="#6a6a7a" stroke-width="1"/>
+                    <rect x="60" y="265" width="15" height="15" fill="none" stroke="#8f8676" stroke-width="1"/>
+                    <rect x="285" y="265" width="15" height="15" fill="none" stroke="#8f8676" stroke-width="1"/>
                     <!-- Labels -->
-                    <text x="40" y="285" fill="#9a9a9a" font-family="'Playfair Display'" font-size="14">A</text>
-                    <text x="310" y="285" fill="#9a9a9a" font-family="'Playfair Display'" font-size="14">B</text>
-                    <text x="310" y="103" fill="#9a9a9a" font-family="'Playfair Display'" font-size="14">C</text>
-                    <text x="40" y="103" fill="#9a9a9a" font-family="'Playfair Display'" font-size="14">D</text>
+                    <text x="40" y="285" fill="#5c5549" font-family="'Playfair Display'" font-size="14">A</text>
+                    <text x="310" y="285" fill="#5c5549" font-family="'Playfair Display'" font-size="14">B</text>
+                    <text x="310" y="103" fill="#5c5549" font-family="'Playfair Display'" font-size="14">C</text>
+                    <text x="40" y="103" fill="#5c5549" font-family="'Playfair Display'" font-size="14">D</text>
                     <!-- Equal side marks -->
-                    <text x="35" y="195" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="10">|</text>
-                    <text x="310" y="195" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="10">|</text>
+                    <text x="35" y="195" fill="#8f8676" font-family="'JetBrains Mono'" font-size="10">|</text>
+                    <text x="310" y="195" fill="#8f8676" font-family="'JetBrains Mono'" font-size="10">|</text>
                     <!-- Annotation -->
-                    <text x="180" y="320" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="10">AD = BC, perpendicular to AB</text>
-                    <text x="180" y="340" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="10">What are the angles at C and D?</text>
+                    <text x="180" y="320" text-anchor="middle" fill="#5c5549" font-family="'DM Sans'" font-size="10">AD = BC, perpendicular to AB</text>
+                    <text x="180" y="340" text-anchor="middle" fill="#5c5549" font-family="'DM Sans'" font-size="10">What are the angles at C and D?</text>
                 </svg>
             </div>
         </div>
@@ -442,46 +443,46 @@
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
             <!-- Central node -->
-            <circle cx="350" cy="170" r="42" fill="rgba(62,201,176,0.15)" stroke="#3ec9b0" stroke-width="2"/>
-            <text x="350" y="164" text-anchor="middle" fill="#3ec9b0" font-family="'Playfair Display'" font-size="12" font-weight="700">Omar</text>
-            <text x="350" y="180" text-anchor="middle" fill="#3ec9b0" font-family="'Playfair Display'" font-size="12" font-weight="700">Khayyam</text>
+            <circle cx="350" cy="170" r="42" fill="rgba(64,100,87,0.15)" stroke="#406457" stroke-width="2"/>
+            <text x="350" y="164" text-anchor="middle" fill="#406457" font-family="'Playfair Display'" font-size="12" font-weight="700">Omar</text>
+            <text x="350" y="180" text-anchor="middle" fill="#406457" font-family="'Playfair Display'" font-size="12" font-weight="700">Khayyam</text>
             <!-- Predecessors -->
-            <circle cx="90" cy="70" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
-            <text x="90" y="66" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="10" font-weight="600">Al-</text>
-            <text x="90" y="78" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="10" font-weight="600">Khwarizmi</text>
-            <line x1="122" y1="84" x2="310" y2="155" stroke="#5b8cd4" stroke-width="1" opacity="0.4"/>
+            <circle cx="90" cy="70" r="32" fill="rgba(64,84,119,0.1)" stroke="#405477" stroke-width="1.5"/>
+            <text x="90" y="66" text-anchor="middle" fill="#405477" font-family="'DM Sans'" font-size="10" font-weight="600">Al-</text>
+            <text x="90" y="78" text-anchor="middle" fill="#405477" font-family="'DM Sans'" font-size="10" font-weight="600">Khwarizmi</text>
+            <line x1="122" y1="84" x2="310" y2="155" stroke="#405477" stroke-width="1" opacity="0.4"/>
 
-            <circle cx="90" cy="170" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
-            <text x="90" y="168" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="10" font-weight="600">Apollonius</text>
-            <line x1="122" y1="170" x2="308" y2="170" stroke="#5b8cd4" stroke-width="1" opacity="0.4"/>
+            <circle cx="90" cy="170" r="32" fill="rgba(64,84,119,0.1)" stroke="#405477" stroke-width="1.5"/>
+            <text x="90" y="168" text-anchor="middle" fill="#405477" font-family="'DM Sans'" font-size="10" font-weight="600">Apollonius</text>
+            <line x1="122" y1="170" x2="308" y2="170" stroke="#405477" stroke-width="1" opacity="0.4"/>
 
-            <circle cx="90" cy="270" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
-            <text x="90" y="268" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="10" font-weight="600">Abu Kamil</text>
-            <line x1="122" y1="258" x2="315" y2="192" stroke="#5b8cd4" stroke-width="1" opacity="0.4"/>
+            <circle cx="90" cy="270" r="32" fill="rgba(64,84,119,0.1)" stroke="#405477" stroke-width="1.5"/>
+            <text x="90" y="268" text-anchor="middle" fill="#405477" font-family="'DM Sans'" font-size="10" font-weight="600">Abu Kamil</text>
+            <line x1="122" y1="258" x2="315" y2="192" stroke="#405477" stroke-width="1" opacity="0.4"/>
 
             <!-- Successors -->
-            <circle cx="610" cy="60" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
-            <text x="610" y="55" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Nasir al-Din</text>
-            <text x="610" y="67" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">al-Tusi</text>
-            <line x1="390" y1="152" x2="578" y2="72" stroke="#4ecca3" stroke-width="1" opacity="0.4"/>
+            <circle cx="610" cy="60" r="32" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
+            <text x="610" y="55" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="10" font-weight="600">Nasir al-Din</text>
+            <text x="610" y="67" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="10" font-weight="600">al-Tusi</text>
+            <line x1="390" y1="152" x2="578" y2="72" stroke="#3e6252" stroke-width="1" opacity="0.4"/>
 
-            <circle cx="610" cy="145" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
-            <text x="610" y="141" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Sharaf</text>
-            <text x="610" y="153" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">al-Din al-Tusi</text>
-            <line x1="392" y1="162" x2="578" y2="150" stroke="#4ecca3" stroke-width="1" opacity="0.4"/>
+            <circle cx="610" cy="145" r="32" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
+            <text x="610" y="141" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="10" font-weight="600">Sharaf</text>
+            <text x="610" y="153" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="10" font-weight="600">al-Din al-Tusi</text>
+            <line x1="392" y1="162" x2="578" y2="150" stroke="#3e6252" stroke-width="1" opacity="0.4"/>
 
-            <circle cx="610" cy="225" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
-            <text x="610" y="221" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Cardano</text>
-            <text x="610" y="233" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="9">1501&ndash;1576</text>
-            <line x1="390" y1="185" x2="578" y2="220" stroke="#4ecca3" stroke-width="1" opacity="0.4"/>
+            <circle cx="610" cy="225" r="32" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
+            <text x="610" y="221" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="10" font-weight="600">Cardano</text>
+            <text x="610" y="233" text-anchor="middle" fill="#8f8676" font-family="'JetBrains Mono'" font-size="9">1501&ndash;1576</text>
+            <line x1="390" y1="185" x2="578" y2="220" stroke="#3e6252" stroke-width="1" opacity="0.4"/>
 
-            <circle cx="610" cy="305" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
-            <text x="610" y="301" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Saccheri</text>
-            <text x="610" y="313" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="9">1667&ndash;1733</text>
-            <line x1="385" y1="198" x2="578" y2="295" stroke="#4ecca3" stroke-width="1" opacity="0.3"/>
+            <circle cx="610" cy="305" r="32" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
+            <text x="610" y="301" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="10" font-weight="600">Saccheri</text>
+            <text x="610" y="313" text-anchor="middle" fill="#8f8676" font-family="'JetBrains Mono'" font-size="9">1667&ndash;1733</text>
+            <line x1="385" y1="198" x2="578" y2="295" stroke="#3e6252" stroke-width="1" opacity="0.3"/>
 
-            <text x="90" y="25" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="11" font-weight="600">Sources</text>
-            <text x="610" y="25" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="11" font-weight="600">Successors</text>
+            <text x="90" y="25" text-anchor="middle" fill="#405477" font-family="'DM Sans'" font-size="11" font-weight="600">Sources</text>
+            <text x="610" y="25" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="11" font-weight="600">Successors</text>
         </svg>
     </div>
     <p style="text-align:center; font-size:0.48em; color:var(--text-muted);">Sharaf al-Din al-Tusi extended Khayyam's work to analyze the conditions for existence of roots, anticipating Descartes' rule of signs and derivative-based analysis.</p>
@@ -590,40 +591,40 @@
     <div class="separator"></div>
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 750 330" xmlns="http://www.w3.org/2000/svg">
-            <line x1="50" y1="165" x2="710" y2="165" stroke="#3ec9b0" stroke-width="2" opacity="0.5"/>
+            <line x1="50" y1="165" x2="710" y2="165" stroke="#406457" stroke-width="2" opacity="0.5"/>
             <!-- 1048: Birth -->
-            <circle cx="75" cy="165" r="6" fill="#3ec9b0"/>
-            <text x="75" y="145" text-anchor="middle" fill="#3ec9b0" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1048</text>
-            <text x="75" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Born</text>
-            <text x="75" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Nishapur</text>
+            <circle cx="75" cy="165" r="6" fill="#406457"/>
+            <text x="75" y="145" text-anchor="middle" fill="#406457" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1048</text>
+            <text x="75" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Born</text>
+            <text x="75" y="208" text-anchor="middle" fill="#5c5549" font-family="'DM Sans'" font-size="9">Nishapur</text>
             <!-- c. 1070: Algebra Treatise -->
-            <circle cx="195" cy="165" r="8" fill="#3ec9b0" stroke="#3ec9b0" stroke-width="2"/>
-            <text x="195" y="145" text-anchor="middle" fill="#3ec9b0" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.1070</text>
-            <text x="195" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Treatise on</text>
-            <text x="195" y="208" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Algebra</text>
+            <circle cx="195" cy="165" r="8" fill="#406457" stroke="#406457" stroke-width="2"/>
+            <text x="195" y="145" text-anchor="middle" fill="#406457" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.1070</text>
+            <text x="195" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Treatise on</text>
+            <text x="195" y="208" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Algebra</text>
             <!-- 1074: Isfahan -->
-            <circle cx="310" cy="165" r="6" fill="#d4a053"/>
-            <text x="310" y="145" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.1074</text>
-            <text x="310" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Isfahan</text>
-            <text x="310" y="208" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Observatory</text>
+            <circle cx="310" cy="165" r="6" fill="#8b6b40"/>
+            <text x="310" y="145" text-anchor="middle" fill="#8b6b40" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.1074</text>
+            <text x="310" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Isfahan</text>
+            <text x="310" y="208" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Observatory</text>
             <!-- 1079: Jalali Calendar -->
-            <circle cx="420" cy="165" r="6" fill="#4ecca3"/>
-            <text x="420" y="145" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1079</text>
-            <text x="420" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Jalali</text>
-            <text x="420" y="208" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Calendar</text>
+            <circle cx="420" cy="165" r="6" fill="#3e6252"/>
+            <text x="420" y="145" text-anchor="middle" fill="#3e6252" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1079</text>
+            <text x="420" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Jalali</text>
+            <text x="420" y="208" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Calendar</text>
             <!-- 1092: Loss of Patronage -->
-            <circle cx="520" cy="165" r="6" fill="#cf7272"/>
-            <text x="520" y="145" text-anchor="middle" fill="#cf7272" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1092</text>
-            <text x="520" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Patron</text>
-            <text x="520" y="208" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Assassinated</text>
+            <circle cx="520" cy="165" r="6" fill="#9b5247"/>
+            <text x="520" y="145" text-anchor="middle" fill="#9b5247" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1092</text>
+            <text x="520" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Patron</text>
+            <text x="520" y="208" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Assassinated</text>
             <!-- 1131: Death -->
-            <circle cx="630" cy="165" r="6" fill="#9b72cf"/>
-            <text x="630" y="145" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1131</text>
-            <text x="630" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Death</text>
-            <text x="630" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Nishapur, age 83</text>
+            <circle cx="630" cy="165" r="6" fill="#6d5172"/>
+            <text x="630" y="145" text-anchor="middle" fill="#6d5172" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1131</text>
+            <text x="630" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Death</text>
+            <text x="630" y="208" text-anchor="middle" fill="#5c5549" font-family="'DM Sans'" font-size="9">Nishapur, age 83</text>
             <!-- Era bar -->
-            <rect x="50" y="270" width="660" height="24" rx="4" fill="rgba(62,201,176,0.08)" stroke="#2a2a3a" stroke-width="1"/>
-            <text x="380" y="286" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans'" font-size="10">Seljuk Empire &bull; First Crusade (1096) &bull; Persian Renaissance</text>
+            <rect x="50" y="270" width="660" height="24" rx="4" fill="rgba(64,100,87,0.08)" stroke="#cac3b2" stroke-width="1"/>
+            <text x="380" y="286" text-anchor="middle" fill="#8f8676" font-family="'DM Sans'" font-size="10">Seljuk Empire &bull; First Crusade (1096) &bull; Persian Renaissance</text>
         </svg>
     </div>
 </section>
@@ -666,9 +667,9 @@
     <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:60vh;">
         <div class="mandala-container" style="width:100px; height:100px;">
             <svg viewBox="0 0 200 200">
-                <ellipse cx="100" cy="100" rx="70" ry="40" fill="none" stroke="#3ec9b0" stroke-width="0.8" opacity="0.3" transform="rotate(-30,100,100)"/>
-                <ellipse cx="100" cy="100" rx="70" ry="40" fill="none" stroke="#3ec9b0" stroke-width="0.8" opacity="0.3" transform="rotate(30,100,100)"/>
-                <circle cx="100" cy="100" r="4" fill="#3ec9b0" opacity="0.5"/>
+                <ellipse cx="100" cy="100" rx="70" ry="40" fill="none" stroke="#406457" stroke-width="0.8" opacity="0.3" transform="rotate(-30,100,100)"/>
+                <ellipse cx="100" cy="100" rx="70" ry="40" fill="none" stroke="#406457" stroke-width="0.8" opacity="0.3" transform="rotate(30,100,100)"/>
+                <circle cx="100" cy="100" r="4" fill="#406457" opacity="0.5"/>
             </svg>
         </div>
         <div class="quote-box" style="max-width:70%;">

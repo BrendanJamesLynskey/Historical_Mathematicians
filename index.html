@@ -8,21 +8,21 @@
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --bg-primary: #0a0a0f;
-            --bg-secondary: #12121a;
-            --bg-card: #161622;
-            --accent-amber: #d4a053;
-            --accent-green: #4ecca3;
-            --accent-purple: #9b72cf;
-            --accent-rose: #cf7272;
-            --accent-blue: #5b8cd4;
-            --accent-teal: #3ec9b0;
-            --accent-gold: #e8b84b;
-            --accent-copper: #c97b4b;
-            --text-primary: #e8e6e3;
-            --text-secondary: #9a9a9a;
-            --text-muted: #6a6a7a;
-            --border-subtle: #2a2a3a;
+            --bg-primary: #f4f1e9;
+            --bg-secondary: #eae6db;
+            --bg-card: #e6e2d5;
+            --accent-amber: #8b6b40;
+            --accent-green: #3e6252;
+            --accent-purple: #6d5172;
+            --accent-rose: #9b5247;
+            --accent-blue: #405477;
+            --accent-teal: #406457;
+            --accent-gold: #7a591d;
+            --accent-copper: #a27753;
+            --text-primary: #262019;
+            --text-secondary: #5c5549;
+            --text-muted: #8f8676;
+            --border-subtle: #cac3b2;
         }
 
         html { scroll-behavior: smooth; }
@@ -47,7 +47,7 @@
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: radial-gradient(ellipse at 50% 0%, rgba(212,160,83,0.08) 0%, transparent 70%);
+            background: radial-gradient(ellipse at 50% 0%, rgba(139,107,64,0.08) 0%, transparent 70%);
             pointer-events: none;
         }
 
@@ -145,7 +145,7 @@
 
         .card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+            box-shadow: 0 8px 30px rgba(253,252,249,0.4);
         }
 
         .card .accent-bar {
@@ -218,7 +218,7 @@
         .card .launch-btn:hover {
             border-color: var(--accent-amber);
             color: var(--accent-amber);
-            background: rgba(212,160,83,0.05);
+            background: rgba(139,107,64,0.05);
         }
 
         /* ── Color classes for accent bars and hover ── */
@@ -388,25 +388,26 @@
             .narrative-grid { grid-template-columns: 1fr; }
         }
     </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 
 <!-- ════════════════════════ HEADER ════════════════════════ -->
 <header class="hero">
     <svg class="hero-motif" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="100" cy="100" r="90" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.4"/>
-        <circle cx="100" cy="100" r="70" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.3"/>
-        <circle cx="100" cy="100" r="50" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.3"/>
-        <circle cx="100" cy="50" r="40" fill="none" stroke="#9b72cf" stroke-width="0.6" opacity="0.35"/>
-        <circle cx="57" cy="125" r="40" fill="none" stroke="#4ecca3" stroke-width="0.6" opacity="0.35"/>
-        <circle cx="143" cy="125" r="40" fill="none" stroke="#5b8cd4" stroke-width="0.6" opacity="0.35"/>
-        <line x1="100" y1="10" x2="100" y2="190" stroke="#d4a053" stroke-width="0.3" opacity="0.25"/>
-        <line x1="10" y1="100" x2="190" y2="100" stroke="#d4a053" stroke-width="0.3" opacity="0.25"/>
-        <line x1="22" y1="22" x2="178" y2="178" stroke="#d4a053" stroke-width="0.3" opacity="0.2"/>
-        <line x1="178" y1="22" x2="22" y2="178" stroke="#d4a053" stroke-width="0.3" opacity="0.2"/>
-        <polygon points="100,15 185,115 140,190 60,190 15,115" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.25"/>
-        <polygon points="100,185 15,85 60,10 140,10 185,85" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.25"/>
-        <circle cx="100" cy="100" r="3" fill="#d4a053" opacity="0.6"/>
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#8b6b40" stroke-width="0.5" opacity="0.4"/>
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#8b6b40" stroke-width="0.5" opacity="0.3"/>
+        <circle cx="100" cy="100" r="50" fill="none" stroke="#8b6b40" stroke-width="0.5" opacity="0.3"/>
+        <circle cx="100" cy="50" r="40" fill="none" stroke="#6d5172" stroke-width="0.6" opacity="0.35"/>
+        <circle cx="57" cy="125" r="40" fill="none" stroke="#3e6252" stroke-width="0.6" opacity="0.35"/>
+        <circle cx="143" cy="125" r="40" fill="none" stroke="#405477" stroke-width="0.6" opacity="0.35"/>
+        <line x1="100" y1="10" x2="100" y2="190" stroke="#8b6b40" stroke-width="0.3" opacity="0.25"/>
+        <line x1="10" y1="100" x2="190" y2="100" stroke="#8b6b40" stroke-width="0.3" opacity="0.25"/>
+        <line x1="22" y1="22" x2="178" y2="178" stroke="#8b6b40" stroke-width="0.3" opacity="0.2"/>
+        <line x1="178" y1="22" x2="22" y2="178" stroke="#8b6b40" stroke-width="0.3" opacity="0.2"/>
+        <polygon points="100,15 185,115 140,190 60,190 15,115" fill="none" stroke="#7a591d" stroke-width="0.5" opacity="0.25"/>
+        <polygon points="100,185 15,85 60,10 140,10 185,85" fill="none" stroke="#7a591d" stroke-width="0.5" opacity="0.25"/>
+        <circle cx="100" cy="100" r="3" fill="#8b6b40" opacity="0.6"/>
     </svg>
 
     <h1>Historical Mathematicians</h1>
@@ -1717,10 +1718,10 @@
                 <!-- Defs: arrowheads and filters -->
                 <defs>
                     <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-                        <path d="M0,0 L8,3 L0,6" fill="none" stroke="#6a6a7a" stroke-width="1"/>
+                        <path d="M0,0 L8,3 L0,6" fill="none" stroke="#8f8676" stroke-width="1"/>
                     </marker>
                     <marker id="arrow-faint" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-                        <path d="M0,0 L8,3 L0,6" fill="none" stroke="#3a3a4a" stroke-width="1"/>
+                        <path d="M0,0 L8,3 L0,6" fill="none" stroke="#bab2a2" stroke-width="1"/>
                     </marker>
                     <filter id="glow">
                         <feGaussianBlur stdDeviation="2" result="blur"/>
@@ -1729,449 +1730,449 @@
                 </defs>
 
                 <!-- Background -->
-                <rect width="1400" height="850" fill="#0e0e16" rx="8"/>
+                <rect width="1400" height="850" fill="#eeebe2" rx="8"/>
 
                 <!-- Era divider lines -->
-                <line x1="195" y1="30" x2="195" y2="820" stroke="#2a2a3a" stroke-width="1" stroke-dasharray="4,4"/>
-                <line x1="310" y1="30" x2="310" y2="820" stroke="#2a2a3a" stroke-width="1" stroke-dasharray="4,4"/>
-                <line x1="390" y1="30" x2="390" y2="820" stroke="#2a2a3a" stroke-width="1" stroke-dasharray="4,4"/>
-                <line x1="510" y1="30" x2="510" y2="820" stroke="#2a2a3a" stroke-width="1" stroke-dasharray="4,4"/>
-                <line x1="660" y1="30" x2="660" y2="820" stroke="#2a2a3a" stroke-width="1" stroke-dasharray="4,4"/>
-                <line x1="830" y1="30" x2="830" y2="820" stroke="#2a2a3a" stroke-width="1" stroke-dasharray="4,4"/>
-                <line x1="1050" y1="30" x2="1050" y2="820" stroke="#2a2a3a" stroke-width="1" stroke-dasharray="4,4"/>
+                <line x1="195" y1="30" x2="195" y2="820" stroke="#cac3b2" stroke-width="1" stroke-dasharray="4,4"/>
+                <line x1="310" y1="30" x2="310" y2="820" stroke="#cac3b2" stroke-width="1" stroke-dasharray="4,4"/>
+                <line x1="390" y1="30" x2="390" y2="820" stroke="#cac3b2" stroke-width="1" stroke-dasharray="4,4"/>
+                <line x1="510" y1="30" x2="510" y2="820" stroke="#cac3b2" stroke-width="1" stroke-dasharray="4,4"/>
+                <line x1="660" y1="30" x2="660" y2="820" stroke="#cac3b2" stroke-width="1" stroke-dasharray="4,4"/>
+                <line x1="830" y1="30" x2="830" y2="820" stroke="#cac3b2" stroke-width="1" stroke-dasharray="4,4"/>
+                <line x1="1050" y1="30" x2="1050" y2="820" stroke="#cac3b2" stroke-width="1" stroke-dasharray="4,4"/>
 
                 <!-- Era labels -->
-                <text x="100" y="20" fill="#6a6a7a" font-size="9" text-anchor="middle" letter-spacing="1">ANCIENT</text>
-                <text x="252" y="20" fill="#6a6a7a" font-size="9" text-anchor="middle" letter-spacing="1">EASTERN</text>
-                <text x="350" y="20" fill="#6a6a7a" font-size="9" text-anchor="middle" letter-spacing="1">MEDIEVAL</text>
-                <text x="445" y="20" fill="#6a6a7a" font-size="9" text-anchor="middle" letter-spacing="1">RENAISSANCE</text>
-                <text x="585" y="20" fill="#6a6a7a" font-size="9" text-anchor="middle" letter-spacing="1">17TH C.</text>
-                <text x="745" y="20" fill="#6a6a7a" font-size="9" text-anchor="middle" letter-spacing="1">18TH C.</text>
-                <text x="940" y="20" fill="#6a6a7a" font-size="9" text-anchor="middle" letter-spacing="1">19TH C.</text>
-                <text x="1220" y="20" fill="#6a6a7a" font-size="9" text-anchor="middle" letter-spacing="1">20TH C.</text>
+                <text x="100" y="20" fill="#8f8676" font-size="9" text-anchor="middle" letter-spacing="1">ANCIENT</text>
+                <text x="252" y="20" fill="#8f8676" font-size="9" text-anchor="middle" letter-spacing="1">EASTERN</text>
+                <text x="350" y="20" fill="#8f8676" font-size="9" text-anchor="middle" letter-spacing="1">MEDIEVAL</text>
+                <text x="445" y="20" fill="#8f8676" font-size="9" text-anchor="middle" letter-spacing="1">RENAISSANCE</text>
+                <text x="585" y="20" fill="#8f8676" font-size="9" text-anchor="middle" letter-spacing="1">17TH C.</text>
+                <text x="745" y="20" fill="#8f8676" font-size="9" text-anchor="middle" letter-spacing="1">18TH C.</text>
+                <text x="940" y="20" fill="#8f8676" font-size="9" text-anchor="middle" letter-spacing="1">19TH C.</text>
+                <text x="1220" y="20" fill="#8f8676" font-size="9" text-anchor="middle" letter-spacing="1">20TH C.</text>
 
                 <!-- ═══ EDGES (drawn first, behind nodes) ═══ -->
                 <!-- Ancient chain: Pythagoras → Zeno → Eudoxus → Euclid → Archimedes → Apollonius -->
-                <path d="M75,100 L75,170" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
-                <path d="M75,190 L95,250" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
-                <path d="M110,270 L130,330" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
-                <path d="M145,350 L155,410" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
-                <path d="M165,430 L170,490" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M75,100 L75,170" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M75,190 L95,250" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M110,270 L130,330" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M145,350 L155,410" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M165,430 L170,490" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Euclid → Diophantus (indirect) -->
-                <path d="M145,345 Q170,400 185,545" stroke="#3a3a4a" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
+                <path d="M145,345 Q170,400 185,545" stroke="#bab2a2" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
 
                 <!-- Diophantus → Fermat -->
-                <path d="M195,555 Q350,560 530,200" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M195,555 Q350,560 530,200" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Brahmagupta → Al-Khwarizmi → Fibonacci -->
-                <path d="M235,120 L265,190" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
-                <path d="M275,210 L345,310" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M235,120 L265,190" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M275,210 L345,310" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Al-Khwarizmi → Omar Khayyam -->
-                <path d="M275,210 L285,290" stroke="#3a3a4a" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
+                <path d="M275,210 L285,290" stroke="#bab2a2" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
 
                 <!-- Fibonacci → Cardano (indirect) -->
-                <path d="M355,320 Q390,350 420,230" stroke="#3a3a4a" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
+                <path d="M355,320 Q390,350 420,230" stroke="#bab2a2" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
 
                 <!-- Cardano → Viete -->
-                <path d="M430,240 L455,320" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M430,240 L455,320" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Viete → Descartes -->
-                <path d="M465,340 L520,120" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M465,340 L520,120" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Descartes → Newton -->
-                <path d="M535,130 L600,190" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M535,130 L600,190" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Fermat → Newton -->
-                <path d="M545,200 L600,200" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M545,200 L600,200" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Fermat → Pascal -->
-                <path d="M540,210 L560,290" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M540,210 L560,290" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Wallis → Newton -->
-                <path d="M590,380 L605,210" stroke="#3a3a4a" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
+                <path d="M590,380 L605,210" stroke="#bab2a2" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
 
                 <!-- Newton ↔ Leibniz -->
-                <path d="M620,200 L635,290" stroke="#6a6a7a" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
-                <path d="M635,290 L625,210" stroke="#6a6a7a" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+                <path d="M620,200 L635,290" stroke="#8f8676" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+                <path d="M635,290 L625,210" stroke="#8f8676" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Leibniz → Bernoullis -->
-                <path d="M645,305 L680,100" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M645,305 L680,100" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Bernoullis → Euler -->
-                <path d="M695,110 L730,200" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M695,110 L730,200" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Euler → Lagrange -->
-                <path d="M745,215 L775,310" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M745,215 L775,310" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Euler → d'Alembert -->
-                <path d="M740,220 L720,400" stroke="#3a3a4a" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
+                <path d="M740,220 L720,400" stroke="#bab2a2" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
 
                 <!-- Lagrange → Laplace -->
-                <path d="M790,325 L800,400" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M790,325 L800,400" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Lagrange → Fourier -->
-                <path d="M795,330 L810,490" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M795,330 L810,490" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Laplace → Fourier -->
-                <path d="M810,415 L815,490" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M810,415 L815,490" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Monge → Poncelet -->
-                <path d="M770,570 L845,140" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M770,570 L845,140" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Gauss → Riemann -->
-                <path d="M870,260 L960,310" stroke="#6a6a7a" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+                <path d="M870,260 L960,310" stroke="#8f8676" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Gauss → Abel -->
-                <path d="M860,270 L890,380" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M860,270 L890,380" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Gauss → Galois (indirect) -->
-                <path d="M865,275 L910,460" stroke="#3a3a4a" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
+                <path d="M865,275 L910,460" stroke="#bab2a2" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
 
                 <!-- Gauss → Lobachevsky (indirect) -->
-                <path d="M855,265 L880,560" stroke="#3a3a4a" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
+                <path d="M855,265 L880,560" stroke="#bab2a2" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
 
                 <!-- Gauss → Dedekind -->
-                <path d="M870,260 L980,530" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M870,260 L980,530" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Cauchy → Weierstrass -->
-                <path d="M880,180 L940,210" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M880,180 L940,210" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Weierstrass → Cantor -->
-                <path d="M955,225 L1010,170" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M955,225 L1010,170" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Weierstrass → Kovalevskaya -->
-                <path d="M955,225 L990,440" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M955,225 L990,440" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Cantor → Hilbert (indirect) -->
-                <path d="M1025,170 Q1060,150 1090,100" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M1025,170 Q1060,150 1090,100" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Riemann → Klein -->
-                <path d="M975,320 L1000,620" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M975,320 L1000,620" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Lie → Klein -->
-                <path d="M980,710 L1005,635" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M980,710 L1005,635" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Riemann → Poincare -->
-                <path d="M975,325 L1030,760" stroke="#3a3a4a" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
+                <path d="M975,325 L1030,760" stroke="#bab2a2" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
 
                 <!-- Abel → Galois (indirect) -->
-                <path d="M900,395 L915,455" stroke="#3a3a4a" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
+                <path d="M900,395 L915,455" stroke="#bab2a2" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
 
                 <!-- Galois → Dedekind (indirect) -->
-                <path d="M925,470 L985,530" stroke="#3a3a4a" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
+                <path d="M925,470 L985,530" stroke="#bab2a2" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
 
                 <!-- Galois → Lie (indirect) -->
-                <path d="M925,475 L975,700" stroke="#3a3a4a" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
+                <path d="M925,475 L975,700" stroke="#bab2a2" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
 
                 <!-- Dedekind → Noether -->
-                <path d="M995,545 L1150,310" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M995,545 L1150,310" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Hilbert → Noether -->
-                <path d="M1105,105 L1155,300" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M1105,105 L1155,300" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Hilbert → Von Neumann -->
-                <path d="M1100,110 L1180,400" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M1100,110 L1180,400" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Hilbert → Godel (indirect) -->
-                <path d="M1100,115 L1200,490" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M1100,115 L1200,490" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Hilbert → Turing (indirect) -->
-                <path d="M1105,115 Q1200,300 1240,570" stroke="#3a3a4a" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
+                <path d="M1105,115 Q1200,300 1240,570" stroke="#bab2a2" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
 
                 <!-- Hilbert → Lebesgue (indirect) -->
-                <path d="M1095,115 L1120,200" stroke="#3a3a4a" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
+                <path d="M1095,115 L1120,200" stroke="#bab2a2" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
 
                 <!-- Noether → Grothendieck -->
-                <path d="M1165,320 L1280,680" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M1165,320 L1280,680" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Boole → Turing (indirect) -->
-                <path d="M940,130 Q1100,130 1245,565" stroke="#3a3a4a" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
+                <path d="M940,130 Q1100,130 1245,565" stroke="#bab2a2" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
 
                 <!-- Poincare → Mandelbrot (indirect) -->
-                <path d="M1040,775 Q1150,780 1300,760" stroke="#3a3a4a" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
+                <path d="M1040,775 Q1150,780 1300,760" stroke="#bab2a2" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
 
                 <!-- Kummer → Dedekind -->
-                <path d="M920,560 L985,540" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M920,560 L985,540" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Sylvester ↔ Cayley -->
-                <path d="M945,650 L960,690" stroke="#6a6a7a" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+                <path d="M945,650 L960,690" stroke="#8f8676" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
 
                 <!-- Huygens → Leibniz (indirect) -->
-                <path d="M600,480 L635,310" stroke="#3a3a4a" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
+                <path d="M600,480 L635,310" stroke="#bab2a2" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
 
                 <!-- Hamilton → Cayley (indirect) -->
-                <path d="M920,385 Q940,500 960,690" stroke="#3a3a4a" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
+                <path d="M920,385 Q940,500 960,690" stroke="#bab2a2" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-faint)"/>
 
 
                 <!-- ═══ NODES ═══ -->
                 <!-- Ancient & Classical -->
-                <circle cx="65" cy="90" r="12" fill="#0e0e16" stroke="#d4a053" stroke-width="1.5"/>
-                <text x="65" y="94" fill="#d4a053" font-size="8" text-anchor="middle" font-weight="600">Py</text>
-                <text x="65" y="72" fill="#9a9a9a" font-size="7" text-anchor="middle">Pythagoras</text>
+                <circle cx="65" cy="90" r="12" fill="#eeebe2" stroke="#8b6b40" stroke-width="1.5"/>
+                <text x="65" y="94" fill="#8b6b40" font-size="8" text-anchor="middle" font-weight="600">Py</text>
+                <text x="65" y="72" fill="#5c5549" font-size="7" text-anchor="middle">Pythagoras</text>
 
-                <circle cx="70" cy="180" r="10" fill="#0e0e16" stroke="#9b72cf" stroke-width="1.5"/>
-                <text x="70" y="184" fill="#9b72cf" font-size="8" text-anchor="middle" font-weight="600">Ze</text>
-                <text x="70" y="164" fill="#9a9a9a" font-size="7" text-anchor="middle">Zeno</text>
+                <circle cx="70" cy="180" r="10" fill="#eeebe2" stroke="#6d5172" stroke-width="1.5"/>
+                <text x="70" y="184" fill="#6d5172" font-size="8" text-anchor="middle" font-weight="600">Ze</text>
+                <text x="70" y="164" fill="#5c5549" font-size="7" text-anchor="middle">Zeno</text>
 
-                <circle cx="100" cy="260" r="10" fill="#0e0e16" stroke="#3ec9b0" stroke-width="1.5"/>
-                <text x="100" y="264" fill="#3ec9b0" font-size="8" text-anchor="middle" font-weight="600">Eu</text>
-                <text x="100" y="244" fill="#9a9a9a" font-size="7" text-anchor="middle">Eudoxus</text>
+                <circle cx="100" cy="260" r="10" fill="#eeebe2" stroke="#406457" stroke-width="1.5"/>
+                <text x="100" y="264" fill="#406457" font-size="8" text-anchor="middle" font-weight="600">Eu</text>
+                <text x="100" y="244" fill="#5c5549" font-size="7" text-anchor="middle">Eudoxus</text>
 
-                <circle cx="140" cy="340" r="13" fill="#0e0e16" stroke="#5b8cd4" stroke-width="1.5"/>
-                <text x="140" y="344" fill="#5b8cd4" font-size="8" text-anchor="middle" font-weight="600">Ec</text>
-                <text x="140" y="322" fill="#9a9a9a" font-size="7" text-anchor="middle">Euclid</text>
+                <circle cx="140" cy="340" r="13" fill="#eeebe2" stroke="#405477" stroke-width="1.5"/>
+                <text x="140" y="344" fill="#405477" font-size="8" text-anchor="middle" font-weight="600">Ec</text>
+                <text x="140" y="322" fill="#5c5549" font-size="7" text-anchor="middle">Euclid</text>
 
-                <circle cx="160" cy="420" r="13" fill="#0e0e16" stroke="#4ecca3" stroke-width="1.5"/>
-                <text x="160" y="424" fill="#4ecca3" font-size="8" text-anchor="middle" font-weight="600">Ar</text>
-                <text x="160" y="404" fill="#9a9a9a" font-size="7" text-anchor="middle">Archimedes</text>
+                <circle cx="160" cy="420" r="13" fill="#eeebe2" stroke="#3e6252" stroke-width="1.5"/>
+                <text x="160" y="424" fill="#3e6252" font-size="8" text-anchor="middle" font-weight="600">Ar</text>
+                <text x="160" y="404" fill="#5c5549" font-size="7" text-anchor="middle">Archimedes</text>
 
-                <circle cx="175" cy="500" r="10" fill="#0e0e16" stroke="#cf7272" stroke-width="1.5"/>
-                <text x="175" y="504" fill="#cf7272" font-size="8" text-anchor="middle" font-weight="600">Ap</text>
-                <text x="175" y="484" fill="#9a9a9a" font-size="7" text-anchor="middle">Apollonius</text>
+                <circle cx="175" cy="500" r="10" fill="#eeebe2" stroke="#9b5247" stroke-width="1.5"/>
+                <text x="175" y="504" fill="#9b5247" font-size="8" text-anchor="middle" font-weight="600">Ap</text>
+                <text x="175" y="484" fill="#5c5549" font-size="7" text-anchor="middle">Apollonius</text>
 
-                <circle cx="185" cy="555" r="10" fill="#0e0e16" stroke="#e8b84b" stroke-width="1.5"/>
-                <text x="185" y="559" fill="#e8b84b" font-size="8" text-anchor="middle" font-weight="600">Di</text>
-                <text x="185" y="539" fill="#9a9a9a" font-size="7" text-anchor="middle">Diophantus</text>
+                <circle cx="185" cy="555" r="10" fill="#eeebe2" stroke="#7a591d" stroke-width="1.5"/>
+                <text x="185" y="559" fill="#7a591d" font-size="8" text-anchor="middle" font-weight="600">Di</text>
+                <text x="185" y="539" fill="#5c5549" font-size="7" text-anchor="middle">Diophantus</text>
 
                 <!-- Eastern -->
-                <circle cx="230" cy="110" r="10" fill="#0e0e16" stroke="#c97b4b" stroke-width="1.5"/>
-                <text x="230" y="114" fill="#c97b4b" font-size="8" text-anchor="middle" font-weight="600">Br</text>
-                <text x="230" y="94" fill="#9a9a9a" font-size="7" text-anchor="middle">Brahmagupta</text>
+                <circle cx="230" cy="110" r="10" fill="#eeebe2" stroke="#a27753" stroke-width="1.5"/>
+                <text x="230" y="114" fill="#a27753" font-size="8" text-anchor="middle" font-weight="600">Br</text>
+                <text x="230" y="94" fill="#5c5549" font-size="7" text-anchor="middle">Brahmagupta</text>
 
-                <circle cx="270" cy="200" r="11" fill="#0e0e16" stroke="#d4a053" stroke-width="1.5"/>
-                <text x="270" y="204" fill="#d4a053" font-size="8" text-anchor="middle" font-weight="600">Kh</text>
-                <text x="270" y="184" fill="#9a9a9a" font-size="7" text-anchor="middle">Al-Khwarizmi</text>
+                <circle cx="270" cy="200" r="11" fill="#eeebe2" stroke="#8b6b40" stroke-width="1.5"/>
+                <text x="270" y="204" fill="#8b6b40" font-size="8" text-anchor="middle" font-weight="600">Kh</text>
+                <text x="270" y="184" fill="#5c5549" font-size="7" text-anchor="middle">Al-Khwarizmi</text>
 
-                <circle cx="285" cy="295" r="10" fill="#0e0e16" stroke="#3ec9b0" stroke-width="1.5"/>
-                <text x="285" y="299" fill="#3ec9b0" font-size="7" text-anchor="middle" font-weight="600">OK</text>
-                <text x="285" y="279" fill="#9a9a9a" font-size="7" text-anchor="middle">Khayyam</text>
+                <circle cx="285" cy="295" r="10" fill="#eeebe2" stroke="#406457" stroke-width="1.5"/>
+                <text x="285" y="299" fill="#406457" font-size="7" text-anchor="middle" font-weight="600">OK</text>
+                <text x="285" y="279" fill="#5c5549" font-size="7" text-anchor="middle">Khayyam</text>
 
-                <circle cx="250" cy="380" r="10" fill="#0e0e16" stroke="#c97b4b" stroke-width="1.5"/>
-                <text x="250" y="384" fill="#c97b4b" font-size="8" text-anchor="middle" font-weight="600">Al</text>
-                <text x="250" y="364" fill="#9a9a9a" font-size="7" text-anchor="middle">Alhazen</text>
+                <circle cx="250" cy="380" r="10" fill="#eeebe2" stroke="#a27753" stroke-width="1.5"/>
+                <text x="250" y="384" fill="#a27753" font-size="8" text-anchor="middle" font-weight="600">Al</text>
+                <text x="250" y="364" fill="#5c5549" font-size="7" text-anchor="middle">Alhazen</text>
 
                 <!-- Medieval -->
-                <circle cx="350" cy="310" r="11" fill="#0e0e16" stroke="#e8b84b" stroke-width="1.5"/>
-                <text x="350" y="314" fill="#e8b84b" font-size="8" text-anchor="middle" font-weight="600">Fi</text>
-                <text x="350" y="294" fill="#9a9a9a" font-size="7" text-anchor="middle">Fibonacci</text>
+                <circle cx="350" cy="310" r="11" fill="#eeebe2" stroke="#7a591d" stroke-width="1.5"/>
+                <text x="350" y="314" fill="#7a591d" font-size="8" text-anchor="middle" font-weight="600">Fi</text>
+                <text x="350" y="294" fill="#5c5549" font-size="7" text-anchor="middle">Fibonacci</text>
 
                 <!-- Renaissance -->
-                <circle cx="425" cy="230" r="11" fill="#0e0e16" stroke="#cf7272" stroke-width="1.5"/>
-                <text x="425" y="234" fill="#cf7272" font-size="8" text-anchor="middle" font-weight="600">Ca</text>
-                <text x="425" y="214" fill="#9a9a9a" font-size="7" text-anchor="middle">Cardano</text>
+                <circle cx="425" cy="230" r="11" fill="#eeebe2" stroke="#9b5247" stroke-width="1.5"/>
+                <text x="425" y="234" fill="#9b5247" font-size="8" text-anchor="middle" font-weight="600">Ca</text>
+                <text x="425" y="214" fill="#5c5549" font-size="7" text-anchor="middle">Cardano</text>
 
-                <circle cx="460" cy="330" r="10" fill="#0e0e16" stroke="#9b72cf" stroke-width="1.5"/>
-                <text x="460" y="334" fill="#9b72cf" font-size="8" text-anchor="middle" font-weight="600">Vi</text>
-                <text x="460" y="314" fill="#9a9a9a" font-size="7" text-anchor="middle">Viete</text>
+                <circle cx="460" cy="330" r="10" fill="#eeebe2" stroke="#6d5172" stroke-width="1.5"/>
+                <text x="460" y="334" fill="#6d5172" font-size="8" text-anchor="middle" font-weight="600">Vi</text>
+                <text x="460" y="314" fill="#5c5549" font-size="7" text-anchor="middle">Viete</text>
 
                 <!-- 17th Century -->
-                <circle cx="530" cy="120" r="11" fill="#0e0e16" stroke="#9b72cf" stroke-width="1.5"/>
-                <text x="530" y="124" fill="#9b72cf" font-size="8" text-anchor="middle" font-weight="600">De</text>
-                <text x="530" y="104" fill="#9a9a9a" font-size="7" text-anchor="middle">Descartes</text>
+                <circle cx="530" cy="120" r="11" fill="#eeebe2" stroke="#6d5172" stroke-width="1.5"/>
+                <text x="530" y="124" fill="#6d5172" font-size="8" text-anchor="middle" font-weight="600">De</text>
+                <text x="530" y="104" fill="#5c5549" font-size="7" text-anchor="middle">Descartes</text>
 
-                <circle cx="540" cy="200" r="11" fill="#0e0e16" stroke="#cf7272" stroke-width="1.5"/>
-                <text x="540" y="204" fill="#cf7272" font-size="8" text-anchor="middle" font-weight="600">Fe</text>
-                <text x="540" y="184" fill="#9a9a9a" font-size="7" text-anchor="middle">Fermat</text>
+                <circle cx="540" cy="200" r="11" fill="#eeebe2" stroke="#9b5247" stroke-width="1.5"/>
+                <text x="540" y="204" fill="#9b5247" font-size="8" text-anchor="middle" font-weight="600">Fe</text>
+                <text x="540" y="184" fill="#5c5549" font-size="7" text-anchor="middle">Fermat</text>
 
-                <circle cx="565" cy="295" r="10" fill="#0e0e16" stroke="#5b8cd4" stroke-width="1.5"/>
-                <text x="565" y="299" fill="#5b8cd4" font-size="8" text-anchor="middle" font-weight="600">Pa</text>
-                <text x="565" y="279" fill="#9a9a9a" font-size="7" text-anchor="middle">Pascal</text>
+                <circle cx="565" cy="295" r="10" fill="#eeebe2" stroke="#405477" stroke-width="1.5"/>
+                <text x="565" y="299" fill="#405477" font-size="8" text-anchor="middle" font-weight="600">Pa</text>
+                <text x="565" y="279" fill="#5c5549" font-size="7" text-anchor="middle">Pascal</text>
 
-                <circle cx="585" cy="375" r="10" fill="#0e0e16" stroke="#d4a053" stroke-width="1.5"/>
-                <text x="585" y="379" fill="#d4a053" font-size="8" text-anchor="middle" font-weight="600">Wa</text>
-                <text x="585" y="359" fill="#9a9a9a" font-size="7" text-anchor="middle">Wallis</text>
+                <circle cx="585" cy="375" r="10" fill="#eeebe2" stroke="#8b6b40" stroke-width="1.5"/>
+                <text x="585" y="379" fill="#8b6b40" font-size="8" text-anchor="middle" font-weight="600">Wa</text>
+                <text x="585" y="359" fill="#5c5549" font-size="7" text-anchor="middle">Wallis</text>
 
-                <circle cx="595" cy="475" r="10" fill="#0e0e16" stroke="#3ec9b0" stroke-width="1.5"/>
-                <text x="595" y="479" fill="#3ec9b0" font-size="8" text-anchor="middle" font-weight="600">Hu</text>
-                <text x="595" y="459" fill="#9a9a9a" font-size="7" text-anchor="middle">Huygens</text>
+                <circle cx="595" cy="475" r="10" fill="#eeebe2" stroke="#406457" stroke-width="1.5"/>
+                <text x="595" y="479" fill="#406457" font-size="8" text-anchor="middle" font-weight="600">Hu</text>
+                <text x="595" y="459" fill="#5c5549" font-size="7" text-anchor="middle">Huygens</text>
 
-                <circle cx="615" cy="200" r="14" fill="#0e0e16" stroke="#d4a053" stroke-width="2" filter="url(#glow)"/>
-                <text x="615" y="204" fill="#d4a053" font-size="8" text-anchor="middle" font-weight="700">Ne</text>
-                <text x="615" y="182" fill="#d4a053" font-size="8" text-anchor="middle" font-weight="600">Newton</text>
+                <circle cx="615" cy="200" r="14" fill="#eeebe2" stroke="#8b6b40" stroke-width="2" filter="url(#glow)"/>
+                <text x="615" y="204" fill="#8b6b40" font-size="8" text-anchor="middle" font-weight="700">Ne</text>
+                <text x="615" y="182" fill="#8b6b40" font-size="8" text-anchor="middle" font-weight="600">Newton</text>
 
-                <circle cx="640" cy="300" r="13" fill="#0e0e16" stroke="#3ec9b0" stroke-width="2" filter="url(#glow)"/>
-                <text x="640" y="304" fill="#3ec9b0" font-size="8" text-anchor="middle" font-weight="700">Le</text>
-                <text x="640" y="282" fill="#3ec9b0" font-size="8" text-anchor="middle" font-weight="600">Leibniz</text>
+                <circle cx="640" cy="300" r="13" fill="#eeebe2" stroke="#406457" stroke-width="2" filter="url(#glow)"/>
+                <text x="640" y="304" fill="#406457" font-size="8" text-anchor="middle" font-weight="700">Le</text>
+                <text x="640" y="282" fill="#406457" font-size="8" text-anchor="middle" font-weight="600">Leibniz</text>
 
                 <!-- 18th Century -->
-                <circle cx="690" cy="100" r="11" fill="#0e0e16" stroke="#cf7272" stroke-width="1.5"/>
-                <text x="690" y="104" fill="#cf7272" font-size="7" text-anchor="middle" font-weight="600">Ber</text>
-                <text x="690" y="84" fill="#9a9a9a" font-size="7" text-anchor="middle">Bernoullis</text>
+                <circle cx="690" cy="100" r="11" fill="#eeebe2" stroke="#9b5247" stroke-width="1.5"/>
+                <text x="690" y="104" fill="#9b5247" font-size="7" text-anchor="middle" font-weight="600">Ber</text>
+                <text x="690" y="84" fill="#5c5549" font-size="7" text-anchor="middle">Bernoullis</text>
 
-                <circle cx="740" cy="210" r="14" fill="#0e0e16" stroke="#5b8cd4" stroke-width="2" filter="url(#glow)"/>
-                <text x="740" y="214" fill="#5b8cd4" font-size="8" text-anchor="middle" font-weight="700">Eu</text>
-                <text x="740" y="192" fill="#5b8cd4" font-size="8" text-anchor="middle" font-weight="600">Euler</text>
+                <circle cx="740" cy="210" r="14" fill="#eeebe2" stroke="#405477" stroke-width="2" filter="url(#glow)"/>
+                <text x="740" y="214" fill="#405477" font-size="8" text-anchor="middle" font-weight="700">Eu</text>
+                <text x="740" y="192" fill="#405477" font-size="8" text-anchor="middle" font-weight="600">Euler</text>
 
-                <circle cx="720" cy="405" r="10" fill="#0e0e16" stroke="#4ecca3" stroke-width="1.5"/>
-                <text x="720" y="409" fill="#4ecca3" font-size="7" text-anchor="middle" font-weight="600">dA</text>
-                <text x="720" y="389" fill="#9a9a9a" font-size="7" text-anchor="middle">d'Alembert</text>
+                <circle cx="720" cy="405" r="10" fill="#eeebe2" stroke="#3e6252" stroke-width="1.5"/>
+                <text x="720" y="409" fill="#3e6252" font-size="7" text-anchor="middle" font-weight="600">dA</text>
+                <text x="720" y="389" fill="#5c5549" font-size="7" text-anchor="middle">d'Alembert</text>
 
-                <circle cx="785" cy="320" r="11" fill="#0e0e16" stroke="#4ecca3" stroke-width="1.5"/>
-                <text x="785" y="324" fill="#4ecca3" font-size="8" text-anchor="middle" font-weight="600">La</text>
-                <text x="785" y="304" fill="#9a9a9a" font-size="7" text-anchor="middle">Lagrange</text>
+                <circle cx="785" cy="320" r="11" fill="#eeebe2" stroke="#3e6252" stroke-width="1.5"/>
+                <text x="785" y="324" fill="#3e6252" font-size="8" text-anchor="middle" font-weight="600">La</text>
+                <text x="785" y="304" fill="#5c5549" font-size="7" text-anchor="middle">Lagrange</text>
 
-                <circle cx="805" cy="405" r="11" fill="#0e0e16" stroke="#d4a053" stroke-width="1.5"/>
-                <text x="805" y="409" fill="#d4a053" font-size="8" text-anchor="middle" font-weight="600">Lp</text>
-                <text x="805" y="389" fill="#9a9a9a" font-size="7" text-anchor="middle">Laplace</text>
+                <circle cx="805" cy="405" r="11" fill="#eeebe2" stroke="#8b6b40" stroke-width="1.5"/>
+                <text x="805" y="409" fill="#8b6b40" font-size="8" text-anchor="middle" font-weight="600">Lp</text>
+                <text x="805" y="389" fill="#5c5549" font-size="7" text-anchor="middle">Laplace</text>
 
-                <circle cx="765" cy="565" r="10" fill="#0e0e16" stroke="#c97b4b" stroke-width="1.5"/>
-                <text x="765" y="569" fill="#c97b4b" font-size="8" text-anchor="middle" font-weight="600">Mo</text>
-                <text x="765" y="549" fill="#9a9a9a" font-size="7" text-anchor="middle">Monge</text>
+                <circle cx="765" cy="565" r="10" fill="#eeebe2" stroke="#a27753" stroke-width="1.5"/>
+                <text x="765" y="569" fill="#a27753" font-size="8" text-anchor="middle" font-weight="600">Mo</text>
+                <text x="765" y="549" fill="#5c5549" font-size="7" text-anchor="middle">Monge</text>
 
-                <circle cx="820" cy="500" r="11" fill="#0e0e16" stroke="#e8b84b" stroke-width="1.5"/>
-                <text x="820" y="504" fill="#e8b84b" font-size="8" text-anchor="middle" font-weight="600">Fo</text>
-                <text x="820" y="484" fill="#9a9a9a" font-size="7" text-anchor="middle">Fourier</text>
+                <circle cx="820" cy="500" r="11" fill="#eeebe2" stroke="#7a591d" stroke-width="1.5"/>
+                <text x="820" y="504" fill="#7a591d" font-size="8" text-anchor="middle" font-weight="600">Fo</text>
+                <text x="820" y="484" fill="#5c5549" font-size="7" text-anchor="middle">Fourier</text>
 
                 <!-- Early 19th Century -->
-                <circle cx="850" cy="140" r="10" fill="#0e0e16" stroke="#9b72cf" stroke-width="1.5"/>
-                <text x="850" y="144" fill="#9b72cf" font-size="7" text-anchor="middle" font-weight="600">Po</text>
-                <text x="850" y="124" fill="#9a9a9a" font-size="7" text-anchor="middle">Poncelet</text>
+                <circle cx="850" cy="140" r="10" fill="#eeebe2" stroke="#6d5172" stroke-width="1.5"/>
+                <text x="850" y="144" fill="#6d5172" font-size="7" text-anchor="middle" font-weight="600">Po</text>
+                <text x="850" y="124" fill="#5c5549" font-size="7" text-anchor="middle">Poncelet</text>
 
-                <circle cx="860" cy="255" r="14" fill="#0e0e16" stroke="#4ecca3" stroke-width="2" filter="url(#glow)"/>
-                <text x="860" y="259" fill="#4ecca3" font-size="8" text-anchor="middle" font-weight="700">Ga</text>
-                <text x="860" y="237" fill="#4ecca3" font-size="8" text-anchor="middle" font-weight="600">Gauss</text>
+                <circle cx="860" cy="255" r="14" fill="#eeebe2" stroke="#3e6252" stroke-width="2" filter="url(#glow)"/>
+                <text x="860" y="259" fill="#3e6252" font-size="8" text-anchor="middle" font-weight="700">Ga</text>
+                <text x="860" y="237" fill="#3e6252" font-size="8" text-anchor="middle" font-weight="600">Gauss</text>
 
-                <circle cx="875" cy="170" r="11" fill="#0e0e16" stroke="#9b72cf" stroke-width="1.5"/>
-                <text x="875" y="174" fill="#9b72cf" font-size="8" text-anchor="middle" font-weight="600">Cy</text>
-                <text x="875" y="154" fill="#9a9a9a" font-size="7" text-anchor="middle">Cauchy</text>
+                <circle cx="875" cy="170" r="11" fill="#eeebe2" stroke="#6d5172" stroke-width="1.5"/>
+                <text x="875" y="174" fill="#6d5172" font-size="8" text-anchor="middle" font-weight="600">Cy</text>
+                <text x="875" y="154" fill="#5c5549" font-size="7" text-anchor="middle">Cauchy</text>
 
-                <circle cx="885" cy="565" r="10" fill="#0e0e16" stroke="#3ec9b0" stroke-width="1.5"/>
-                <text x="885" y="569" fill="#3ec9b0" font-size="7" text-anchor="middle" font-weight="600">Lo</text>
-                <text x="885" y="549" fill="#9a9a9a" font-size="7" text-anchor="middle">Lobachevsky</text>
+                <circle cx="885" cy="565" r="10" fill="#eeebe2" stroke="#406457" stroke-width="1.5"/>
+                <text x="885" y="569" fill="#406457" font-size="7" text-anchor="middle" font-weight="600">Lo</text>
+                <text x="885" y="549" fill="#5c5549" font-size="7" text-anchor="middle">Lobachevsky</text>
 
-                <circle cx="870" cy="630" r="9" fill="#0e0e16" stroke="#d4a053" stroke-width="1.5"/>
-                <text x="870" y="634" fill="#d4a053" font-size="7" text-anchor="middle" font-weight="600">Bo</text>
-                <text x="870" y="616" fill="#9a9a9a" font-size="7" text-anchor="middle">Bolyai</text>
+                <circle cx="870" cy="630" r="9" fill="#eeebe2" stroke="#8b6b40" stroke-width="1.5"/>
+                <text x="870" y="634" fill="#8b6b40" font-size="7" text-anchor="middle" font-weight="600">Bo</text>
+                <text x="870" y="616" fill="#5c5549" font-size="7" text-anchor="middle">Bolyai</text>
 
-                <circle cx="895" cy="385" r="10" fill="#0e0e16" stroke="#cf7272" stroke-width="1.5"/>
-                <text x="895" y="389" fill="#cf7272" font-size="8" text-anchor="middle" font-weight="600">Ab</text>
-                <text x="895" y="369" fill="#9a9a9a" font-size="7" text-anchor="middle">Abel</text>
+                <circle cx="895" cy="385" r="10" fill="#eeebe2" stroke="#9b5247" stroke-width="1.5"/>
+                <text x="895" y="389" fill="#9b5247" font-size="8" text-anchor="middle" font-weight="600">Ab</text>
+                <text x="895" y="369" fill="#5c5549" font-size="7" text-anchor="middle">Abel</text>
 
-                <circle cx="900" cy="310" r="9" fill="#0e0e16" stroke="#d4a053" stroke-width="1.5"/>
-                <text x="900" y="314" fill="#d4a053" font-size="7" text-anchor="middle" font-weight="600">Ja</text>
-                <text x="900" y="296" fill="#9a9a9a" font-size="7" text-anchor="middle">Jacobi</text>
+                <circle cx="900" cy="310" r="9" fill="#eeebe2" stroke="#8b6b40" stroke-width="1.5"/>
+                <text x="900" y="314" fill="#8b6b40" font-size="7" text-anchor="middle" font-weight="600">Ja</text>
+                <text x="900" y="296" fill="#5c5549" font-size="7" text-anchor="middle">Jacobi</text>
 
-                <circle cx="915" cy="380" r="10" fill="#0e0e16" stroke="#5b8cd4" stroke-width="1.5"/>
-                <text x="915" y="384" fill="#5b8cd4" font-size="7" text-anchor="middle" font-weight="600">Ha</text>
-                <text x="930" y="370" fill="#9a9a9a" font-size="7" text-anchor="middle">Hamilton</text>
+                <circle cx="915" cy="380" r="10" fill="#eeebe2" stroke="#405477" stroke-width="1.5"/>
+                <text x="915" y="384" fill="#405477" font-size="7" text-anchor="middle" font-weight="600">Ha</text>
+                <text x="930" y="370" fill="#5c5549" font-size="7" text-anchor="middle">Hamilton</text>
 
-                <circle cx="920" cy="465" r="11" fill="#0e0e16" stroke="#cf7272" stroke-width="1.5"/>
-                <text x="920" y="469" fill="#cf7272" font-size="8" text-anchor="middle" font-weight="600">Gl</text>
-                <text x="920" y="449" fill="#9a9a9a" font-size="7" text-anchor="middle">Galois</text>
+                <circle cx="920" cy="465" r="11" fill="#eeebe2" stroke="#9b5247" stroke-width="1.5"/>
+                <text x="920" y="469" fill="#9b5247" font-size="8" text-anchor="middle" font-weight="600">Gl</text>
+                <text x="920" y="449" fill="#5c5549" font-size="7" text-anchor="middle">Galois</text>
 
                 <!-- Mid-Late 19th Century -->
-                <circle cx="915" cy="555" r="9" fill="#0e0e16" stroke="#c97b4b" stroke-width="1.5"/>
-                <text x="915" y="559" fill="#c97b4b" font-size="7" text-anchor="middle" font-weight="600">Ku</text>
-                <text x="915" y="541" fill="#9a9a9a" font-size="7" text-anchor="middle">Kummer</text>
+                <circle cx="915" cy="555" r="9" fill="#eeebe2" stroke="#a27753" stroke-width="1.5"/>
+                <text x="915" y="559" fill="#a27753" font-size="7" text-anchor="middle" font-weight="600">Ku</text>
+                <text x="915" y="541" fill="#5c5549" font-size="7" text-anchor="middle">Kummer</text>
 
-                <circle cx="940" cy="645" r="9" fill="#0e0e16" stroke="#e8b84b" stroke-width="1.5"/>
-                <text x="940" y="649" fill="#e8b84b" font-size="7" text-anchor="middle" font-weight="600">Sy</text>
-                <text x="940" y="631" fill="#9a9a9a" font-size="7" text-anchor="middle">Sylvester</text>
+                <circle cx="940" cy="645" r="9" fill="#eeebe2" stroke="#7a591d" stroke-width="1.5"/>
+                <text x="940" y="649" fill="#7a591d" font-size="7" text-anchor="middle" font-weight="600">Sy</text>
+                <text x="940" y="631" fill="#5c5549" font-size="7" text-anchor="middle">Sylvester</text>
 
-                <circle cx="960" cy="700" r="9" fill="#0e0e16" stroke="#3ec9b0" stroke-width="1.5"/>
-                <text x="960" y="704" fill="#3ec9b0" font-size="7" text-anchor="middle" font-weight="600">Cy</text>
-                <text x="960" y="686" fill="#9a9a9a" font-size="7" text-anchor="middle">Cayley</text>
+                <circle cx="960" cy="700" r="9" fill="#eeebe2" stroke="#406457" stroke-width="1.5"/>
+                <text x="960" y="704" fill="#406457" font-size="7" text-anchor="middle" font-weight="600">Cy</text>
+                <text x="960" y="686" fill="#5c5549" font-size="7" text-anchor="middle">Cayley</text>
 
-                <circle cx="945" cy="215" r="11" fill="#0e0e16" stroke="#d4a053" stroke-width="1.5"/>
-                <text x="945" y="219" fill="#d4a053" font-size="7" text-anchor="middle" font-weight="600">We</text>
-                <text x="945" y="199" fill="#9a9a9a" font-size="7" text-anchor="middle">Weierstrass</text>
+                <circle cx="945" cy="215" r="11" fill="#eeebe2" stroke="#8b6b40" stroke-width="1.5"/>
+                <text x="945" y="219" fill="#8b6b40" font-size="7" text-anchor="middle" font-weight="600">We</text>
+                <text x="945" y="199" fill="#5c5549" font-size="7" text-anchor="middle">Weierstrass</text>
 
-                <circle cx="935" cy="125" r="10" fill="#0e0e16" stroke="#4ecca3" stroke-width="1.5"/>
-                <text x="935" y="129" fill="#4ecca3" font-size="7" text-anchor="middle" font-weight="600">Bl</text>
-                <text x="935" y="111" fill="#9a9a9a" font-size="7" text-anchor="middle">Boole</text>
+                <circle cx="935" cy="125" r="10" fill="#eeebe2" stroke="#3e6252" stroke-width="1.5"/>
+                <text x="935" y="129" fill="#3e6252" font-size="7" text-anchor="middle" font-weight="600">Bl</text>
+                <text x="935" y="111" fill="#5c5549" font-size="7" text-anchor="middle">Boole</text>
 
-                <circle cx="955" cy="275" r="9" fill="#0e0e16" stroke="#9b72cf" stroke-width="1.5"/>
-                <text x="955" y="279" fill="#9b72cf" font-size="7" text-anchor="middle" font-weight="600">He</text>
-                <text x="955" y="261" fill="#9a9a9a" font-size="7" text-anchor="middle">Hermite</text>
+                <circle cx="955" cy="275" r="9" fill="#eeebe2" stroke="#6d5172" stroke-width="1.5"/>
+                <text x="955" y="279" fill="#6d5172" font-size="7" text-anchor="middle" font-weight="600">He</text>
+                <text x="955" y="261" fill="#5c5549" font-size="7" text-anchor="middle">Hermite</text>
 
-                <circle cx="970" cy="400" r="9" fill="#0e0e16" stroke="#cf7272" stroke-width="1.5"/>
-                <text x="970" y="404" fill="#cf7272" font-size="7" text-anchor="middle" font-weight="600">Kr</text>
-                <text x="970" y="386" fill="#9a9a9a" font-size="7" text-anchor="middle">Kronecker</text>
+                <circle cx="970" cy="400" r="9" fill="#eeebe2" stroke="#9b5247" stroke-width="1.5"/>
+                <text x="970" y="404" fill="#9b5247" font-size="7" text-anchor="middle" font-weight="600">Kr</text>
+                <text x="970" y="386" fill="#5c5549" font-size="7" text-anchor="middle">Kronecker</text>
 
-                <circle cx="970" cy="315" r="12" fill="#0e0e16" stroke="#3ec9b0" stroke-width="1.5"/>
-                <text x="970" y="319" fill="#3ec9b0" font-size="8" text-anchor="middle" font-weight="600">Ri</text>
-                <text x="970" y="299" fill="#9a9a9a" font-size="7" text-anchor="middle">Riemann</text>
+                <circle cx="970" cy="315" r="12" fill="#eeebe2" stroke="#406457" stroke-width="1.5"/>
+                <text x="970" y="319" fill="#406457" font-size="8" text-anchor="middle" font-weight="600">Ri</text>
+                <text x="970" y="299" fill="#5c5549" font-size="7" text-anchor="middle">Riemann</text>
 
-                <circle cx="990" cy="535" r="10" fill="#0e0e16" stroke="#5b8cd4" stroke-width="1.5"/>
-                <text x="990" y="539" fill="#5b8cd4" font-size="7" text-anchor="middle" font-weight="600">Dd</text>
-                <text x="990" y="519" fill="#9a9a9a" font-size="7" text-anchor="middle">Dedekind</text>
+                <circle cx="990" cy="535" r="10" fill="#eeebe2" stroke="#405477" stroke-width="1.5"/>
+                <text x="990" y="539" fill="#405477" font-size="7" text-anchor="middle" font-weight="600">Dd</text>
+                <text x="990" y="519" fill="#5c5549" font-size="7" text-anchor="middle">Dedekind</text>
 
-                <circle cx="975" cy="710" r="10" fill="#0e0e16" stroke="#e8b84b" stroke-width="1.5"/>
-                <text x="975" y="714" fill="#e8b84b" font-size="7" text-anchor="middle" font-weight="600">Li</text>
-                <text x="975" y="694" fill="#9a9a9a" font-size="7" text-anchor="middle">Lie</text>
+                <circle cx="975" cy="710" r="10" fill="#eeebe2" stroke="#7a591d" stroke-width="1.5"/>
+                <text x="975" y="714" fill="#7a591d" font-size="7" text-anchor="middle" font-weight="600">Li</text>
+                <text x="975" y="694" fill="#5c5549" font-size="7" text-anchor="middle">Lie</text>
 
-                <circle cx="1010" cy="625" r="10" fill="#0e0e16" stroke="#c97b4b" stroke-width="1.5"/>
-                <text x="1010" y="629" fill="#c97b4b" font-size="7" text-anchor="middle" font-weight="600">Kl</text>
-                <text x="1010" y="611" fill="#9a9a9a" font-size="7" text-anchor="middle">Klein</text>
+                <circle cx="1010" cy="625" r="10" fill="#eeebe2" stroke="#a27753" stroke-width="1.5"/>
+                <text x="1010" y="629" fill="#a27753" font-size="7" text-anchor="middle" font-weight="600">Kl</text>
+                <text x="1010" y="611" fill="#5c5549" font-size="7" text-anchor="middle">Klein</text>
 
-                <circle cx="995" cy="445" r="9" fill="#0e0e16" stroke="#e8b84b" stroke-width="1.5"/>
-                <text x="995" y="449" fill="#e8b84b" font-size="7" text-anchor="middle" font-weight="600">Ko</text>
-                <text x="995" y="431" fill="#9a9a9a" font-size="7" text-anchor="middle">Kovalevskaya</text>
+                <circle cx="995" cy="445" r="9" fill="#eeebe2" stroke="#7a591d" stroke-width="1.5"/>
+                <text x="995" y="449" fill="#7a591d" font-size="7" text-anchor="middle" font-weight="600">Ko</text>
+                <text x="995" y="431" fill="#5c5549" font-size="7" text-anchor="middle">Kovalevskaya</text>
 
-                <circle cx="1020" cy="165" r="11" fill="#0e0e16" stroke="#e8b84b" stroke-width="1.5"/>
-                <text x="1020" y="169" fill="#e8b84b" font-size="8" text-anchor="middle" font-weight="600">Cn</text>
-                <text x="1020" y="149" fill="#9a9a9a" font-size="7" text-anchor="middle">Cantor</text>
+                <circle cx="1020" cy="165" r="11" fill="#eeebe2" stroke="#7a591d" stroke-width="1.5"/>
+                <text x="1020" y="169" fill="#7a591d" font-size="8" text-anchor="middle" font-weight="600">Cn</text>
+                <text x="1020" y="149" fill="#5c5549" font-size="7" text-anchor="middle">Cantor</text>
 
-                <circle cx="1035" cy="770" r="12" fill="#0e0e16" stroke="#5b8cd4" stroke-width="1.5"/>
-                <text x="1035" y="774" fill="#5b8cd4" font-size="7" text-anchor="middle" font-weight="600">Pn</text>
-                <text x="1035" y="754" fill="#9a9a9a" font-size="7" text-anchor="middle">Poincare</text>
+                <circle cx="1035" cy="770" r="12" fill="#eeebe2" stroke="#405477" stroke-width="1.5"/>
+                <text x="1035" y="774" fill="#405477" font-size="7" text-anchor="middle" font-weight="600">Pn</text>
+                <text x="1035" y="754" fill="#5c5549" font-size="7" text-anchor="middle">Poincare</text>
 
                 <!-- 20th Century -->
-                <circle cx="1095" cy="95" r="14" fill="#0e0e16" stroke="#d4a053" stroke-width="2" filter="url(#glow)"/>
-                <text x="1095" y="99" fill="#d4a053" font-size="8" text-anchor="middle" font-weight="700">Hi</text>
-                <text x="1095" y="77" fill="#d4a053" font-size="8" text-anchor="middle" font-weight="600">Hilbert</text>
+                <circle cx="1095" cy="95" r="14" fill="#eeebe2" stroke="#8b6b40" stroke-width="2" filter="url(#glow)"/>
+                <text x="1095" y="99" fill="#8b6b40" font-size="8" text-anchor="middle" font-weight="700">Hi</text>
+                <text x="1095" y="77" fill="#8b6b40" font-size="8" text-anchor="middle" font-weight="600">Hilbert</text>
 
-                <circle cx="1125" cy="210" r="10" fill="#0e0e16" stroke="#4ecca3" stroke-width="1.5"/>
-                <text x="1125" y="214" fill="#4ecca3" font-size="7" text-anchor="middle" font-weight="600">Lb</text>
-                <text x="1125" y="194" fill="#9a9a9a" font-size="7" text-anchor="middle">Lebesgue</text>
+                <circle cx="1125" cy="210" r="10" fill="#eeebe2" stroke="#3e6252" stroke-width="1.5"/>
+                <text x="1125" y="214" fill="#3e6252" font-size="7" text-anchor="middle" font-weight="600">Lb</text>
+                <text x="1125" y="194" fill="#5c5549" font-size="7" text-anchor="middle">Lebesgue</text>
 
-                <circle cx="1160" cy="140" r="10" fill="#0e0e16" stroke="#c97b4b" stroke-width="1.5"/>
-                <text x="1160" y="144" fill="#c97b4b" font-size="8" text-anchor="middle" font-weight="600">Ra</text>
-                <text x="1160" y="124" fill="#9a9a9a" font-size="7" text-anchor="middle">Ramanujan</text>
+                <circle cx="1160" cy="140" r="10" fill="#eeebe2" stroke="#a27753" stroke-width="1.5"/>
+                <text x="1160" y="144" fill="#a27753" font-size="8" text-anchor="middle" font-weight="600">Ra</text>
+                <text x="1160" y="124" fill="#5c5549" font-size="7" text-anchor="middle">Ramanujan</text>
 
-                <circle cx="1160" cy="310" r="11" fill="#0e0e16" stroke="#9b72cf" stroke-width="1.5"/>
-                <text x="1160" y="314" fill="#9b72cf" font-size="8" text-anchor="middle" font-weight="600">No</text>
-                <text x="1160" y="294" fill="#9a9a9a" font-size="7" text-anchor="middle">Noether</text>
+                <circle cx="1160" cy="310" r="11" fill="#eeebe2" stroke="#6d5172" stroke-width="1.5"/>
+                <text x="1160" y="314" fill="#6d5172" font-size="8" text-anchor="middle" font-weight="600">No</text>
+                <text x="1160" y="294" fill="#5c5549" font-size="7" text-anchor="middle">Noether</text>
 
-                <circle cx="1190" cy="405" r="11" fill="#0e0e16" stroke="#5b8cd4" stroke-width="1.5"/>
-                <text x="1190" y="409" fill="#5b8cd4" font-size="7" text-anchor="middle" font-weight="600">vN</text>
-                <text x="1190" y="389" fill="#9a9a9a" font-size="7" text-anchor="middle">Von Neumann</text>
+                <circle cx="1190" cy="405" r="11" fill="#eeebe2" stroke="#405477" stroke-width="1.5"/>
+                <text x="1190" y="409" fill="#405477" font-size="7" text-anchor="middle" font-weight="600">vN</text>
+                <text x="1190" y="389" fill="#5c5549" font-size="7" text-anchor="middle">Von Neumann</text>
 
-                <circle cx="1210" cy="500" r="11" fill="#0e0e16" stroke="#cf7272" stroke-width="1.5"/>
-                <text x="1210" y="504" fill="#cf7272" font-size="8" text-anchor="middle" font-weight="600">Go</text>
-                <text x="1210" y="484" fill="#9a9a9a" font-size="7" text-anchor="middle">Godel</text>
+                <circle cx="1210" cy="500" r="11" fill="#eeebe2" stroke="#9b5247" stroke-width="1.5"/>
+                <text x="1210" y="504" fill="#9b5247" font-size="8" text-anchor="middle" font-weight="600">Go</text>
+                <text x="1210" y="484" fill="#5c5549" font-size="7" text-anchor="middle">Godel</text>
 
-                <circle cx="1250" cy="580" r="11" fill="#0e0e16" stroke="#4ecca3" stroke-width="1.5"/>
-                <text x="1250" y="584" fill="#4ecca3" font-size="8" text-anchor="middle" font-weight="600">Tu</text>
-                <text x="1250" y="564" fill="#9a9a9a" font-size="7" text-anchor="middle">Turing</text>
+                <circle cx="1250" cy="580" r="11" fill="#eeebe2" stroke="#3e6252" stroke-width="1.5"/>
+                <text x="1250" y="584" fill="#3e6252" font-size="8" text-anchor="middle" font-weight="600">Tu</text>
+                <text x="1250" y="564" fill="#5c5549" font-size="7" text-anchor="middle">Turing</text>
 
-                <circle cx="1270" cy="480" r="10" fill="#0e0e16" stroke="#e8b84b" stroke-width="1.5"/>
-                <text x="1270" y="484" fill="#e8b84b" font-size="7" text-anchor="middle" font-weight="600">Er</text>
-                <text x="1270" y="464" fill="#9a9a9a" font-size="7" text-anchor="middle">Erdos</text>
+                <circle cx="1270" cy="480" r="10" fill="#eeebe2" stroke="#7a591d" stroke-width="1.5"/>
+                <text x="1270" y="484" fill="#7a591d" font-size="7" text-anchor="middle" font-weight="600">Er</text>
+                <text x="1270" y="464" fill="#5c5549" font-size="7" text-anchor="middle">Erdos</text>
 
-                <circle cx="1290" cy="690" r="11" fill="#0e0e16" stroke="#3ec9b0" stroke-width="1.5"/>
-                <text x="1290" y="694" fill="#3ec9b0" font-size="7" text-anchor="middle" font-weight="600">Gr</text>
-                <text x="1290" y="674" fill="#9a9a9a" font-size="7" text-anchor="middle">Grothendieck</text>
+                <circle cx="1290" cy="690" r="11" fill="#eeebe2" stroke="#406457" stroke-width="1.5"/>
+                <text x="1290" y="694" fill="#406457" font-size="7" text-anchor="middle" font-weight="600">Gr</text>
+                <text x="1290" y="674" fill="#5c5549" font-size="7" text-anchor="middle">Grothendieck</text>
 
-                <circle cx="1310" cy="765" r="10" fill="#0e0e16" stroke="#cf7272" stroke-width="1.5"/>
-                <text x="1310" y="769" fill="#cf7272" font-size="7" text-anchor="middle" font-weight="600">Mn</text>
-                <text x="1310" y="749" fill="#9a9a9a" font-size="7" text-anchor="middle">Mandelbrot</text>
+                <circle cx="1310" cy="765" r="10" fill="#eeebe2" stroke="#9b5247" stroke-width="1.5"/>
+                <text x="1310" y="769" fill="#9b5247" font-size="7" text-anchor="middle" font-weight="600">Mn</text>
+                <text x="1310" y="749" fill="#5c5549" font-size="7" text-anchor="middle">Mandelbrot</text>
 
-                <circle cx="1340" cy="580" r="10" fill="#0e0e16" stroke="#5b8cd4" stroke-width="1.5"/>
-                <text x="1340" y="584" fill="#5b8cd4" font-size="7" text-anchor="middle" font-weight="600">Co</text>
-                <text x="1340" y="564" fill="#9a9a9a" font-size="7" text-anchor="middle">Conway</text>
+                <circle cx="1340" cy="580" r="10" fill="#eeebe2" stroke="#405477" stroke-width="1.5"/>
+                <text x="1340" y="584" fill="#405477" font-size="7" text-anchor="middle" font-weight="600">Co</text>
+                <text x="1340" y="564" fill="#5c5549" font-size="7" text-anchor="middle">Conway</text>
 
                 <!-- Legend -->
-                <rect x="20" y="760" width="200" height="75" rx="6" fill="#12121a" stroke="#2a2a3a" stroke-width="1"/>
-                <text x="35" y="778" fill="#9a9a9a" font-size="8" font-weight="600" letter-spacing="1">LEGEND</text>
-                <line x1="35" y1="790" x2="65" y2="790" stroke="#6a6a7a" stroke-width="1.2"/>
-                <text x="72" y="794" fill="#9a9a9a" font-size="7">Direct influence</text>
-                <line x1="35" y1="808" x2="65" y2="808" stroke="#3a3a4a" stroke-width="1.2" stroke-dasharray="4,3"/>
-                <text x="72" y="812" fill="#9a9a9a" font-size="7">Indirect influence</text>
-                <circle cx="42" cy="825" r="5" fill="#0e0e16" stroke="#d4a053" stroke-width="1.5" filter="url(#glow)"/>
-                <text x="72" y="829" fill="#9a9a9a" font-size="7">Major figure (glow)</text>
+                <rect x="20" y="760" width="200" height="75" rx="6" fill="#eae6db" stroke="#cac3b2" stroke-width="1"/>
+                <text x="35" y="778" fill="#5c5549" font-size="8" font-weight="600" letter-spacing="1">LEGEND</text>
+                <line x1="35" y1="790" x2="65" y2="790" stroke="#8f8676" stroke-width="1.2"/>
+                <text x="72" y="794" fill="#5c5549" font-size="7">Direct influence</text>
+                <line x1="35" y1="808" x2="65" y2="808" stroke="#bab2a2" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <text x="72" y="812" fill="#5c5549" font-size="7">Indirect influence</text>
+                <circle cx="42" cy="825" r="5" fill="#eeebe2" stroke="#8b6b40" stroke-width="1.5" filter="url(#glow)"/>
+                <text x="72" y="829" fill="#5c5549" font-size="7">Major figure (glow)</text>
 
             </svg>
         </div>

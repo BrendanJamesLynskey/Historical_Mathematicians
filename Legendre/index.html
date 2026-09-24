@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Adrien-Marie Legendre — Polynomials, Primes, and the Method of Least Squares</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
-    --accent: #9b72cf;
-    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
-    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
+    --accent: #6d5172;
+    --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172;
+    --accent-rose: #9b5247; --accent-blue: #405477;
+    --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
 .reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
@@ -33,7 +33,7 @@
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
 .subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
-.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
 .quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
 .quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
@@ -52,11 +52,11 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
-.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
-.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
-.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
-.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
 .section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
@@ -74,6 +74,7 @@
 .fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
 .fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -82,11 +83,11 @@
 <section>
 <div class="mandala-container">
 <svg viewBox="0 0 140 140">
-  <circle cx="70" cy="70" r="60" fill="none" stroke="#9b72cf" stroke-width="0.5" opacity="0.3"/>
-  <circle cx="70" cy="70" r="45" fill="none" stroke="#9b72cf" stroke-width="0.5" opacity="0.4"/>
+  <circle cx="70" cy="70" r="60" fill="none" stroke="#6d5172" stroke-width="0.5" opacity="0.3"/>
+  <circle cx="70" cy="70" r="45" fill="none" stroke="#6d5172" stroke-width="0.5" opacity="0.4"/>
   <!-- Polynomial wave hint -->
-  <path d="M15,70 Q35,30 55,70 Q75,110 95,70 Q115,30 125,70" fill="none" stroke="#9b72cf" stroke-width="1.5" opacity="0.5"/>
-  <circle cx="70" cy="70" r="4" fill="#9b72cf" opacity="0.4"/>
+  <path d="M15,70 Q35,30 55,70 Q75,110 95,70 Q115,30 125,70" fill="none" stroke="#6d5172" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="70" cy="70" r="4" fill="#6d5172" opacity="0.4"/>
 </svg>
 </div>
 <h1>Adrien-Marie Legendre</h1>
@@ -200,42 +201,42 @@
 <p style="max-width:85%;margin:0.3em auto;">Legendre polynomials P_n(x) are solutions to Legendre's differential equation. They form a complete orthogonal basis on [-1, 1], fundamental to physics, engineering, and approximation theory.</p>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
-  <text x="400" y="20" text-anchor="middle" font-family="Playfair Display" font-size="15" fill="#9b72cf" font-weight="700">Legendre Polynomials P_0 through P_4</text>
+  <text x="400" y="20" text-anchor="middle" font-family="Playfair Display" font-size="15" fill="#6d5172" font-weight="700">Legendre Polynomials P_0 through P_4</text>
   <!-- Axes -->
-  <line x1="80" y1="190" x2="750" y2="190" stroke="#2a2a3a" stroke-width="1"/>
-  <line x1="415" y1="30" x2="415" y2="340" stroke="#2a2a3a" stroke-width="1"/>
+  <line x1="80" y1="190" x2="750" y2="190" stroke="#cac3b2" stroke-width="1"/>
+  <line x1="415" y1="30" x2="415" y2="340" stroke="#cac3b2" stroke-width="1"/>
   <!-- x-axis labels -->
-  <text x="80" y="208" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6a6a7a">-1</text>
-  <text x="415" y="208" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6a6a7a">0</text>
-  <text x="750" y="208" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6a6a7a">1</text>
+  <text x="80" y="208" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8f8676">-1</text>
+  <text x="415" y="208" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8f8676">0</text>
+  <text x="750" y="208" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8f8676">1</text>
   <!-- y-axis labels -->
-  <text x="405" y="48" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6a6a7a">1</text>
-  <text x="405" y="335" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6a6a7a">-1</text>
+  <text x="405" y="48" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#8f8676">1</text>
+  <text x="405" y="335" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#8f8676">-1</text>
   <!-- Grid lines -->
-  <line x1="80" y1="45" x2="750" y2="45" stroke="#2a2a3a" stroke-width="0.3" stroke-dasharray="3,3"/>
-  <line x1="80" y1="335" x2="750" y2="335" stroke="#2a2a3a" stroke-width="0.3" stroke-dasharray="3,3"/>
+  <line x1="80" y1="45" x2="750" y2="45" stroke="#cac3b2" stroke-width="0.3" stroke-dasharray="3,3"/>
+  <line x1="80" y1="335" x2="750" y2="335" stroke="#cac3b2" stroke-width="0.3" stroke-dasharray="3,3"/>
   <!-- P0(x) = 1 — flat line at y=1 -->
-  <line x1="80" y1="45" x2="750" y2="45" stroke="#d4a053" stroke-width="2.5" opacity="0.8"/>
-  <text x="760" y="45" font-family="JetBrains Mono" font-size="11" fill="#d4a053">P&#x2080;</text>
+  <line x1="80" y1="45" x2="750" y2="45" stroke="#8b6b40" stroke-width="2.5" opacity="0.8"/>
+  <text x="760" y="45" font-family="JetBrains Mono" font-size="11" fill="#8b6b40">P&#x2080;</text>
   <!-- P1(x) = x — straight line through origin -->
-  <line x1="80" y1="335" x2="750" y2="45" stroke="#4ecca3" stroke-width="2.5" opacity="0.8"/>
-  <text x="760" y="55" font-family="JetBrains Mono" font-size="11" fill="#4ecca3">P&#x2081;</text>
+  <line x1="80" y1="335" x2="750" y2="45" stroke="#3e6252" stroke-width="2.5" opacity="0.8"/>
+  <text x="760" y="55" font-family="JetBrains Mono" font-size="11" fill="#3e6252">P&#x2081;</text>
   <!-- P2(x) = (3x^2-1)/2 — parabola opening up, min at x=0 -->
-  <path d="M80,45 Q130,100 180,175 Q230,260 280,295 Q330,315 370,325 Q400,328 415,327 Q430,328 460,325 Q510,315 550,295 Q600,260 650,175 Q700,100 750,45" fill="none" stroke="#5b8cd4" stroke-width="2.5" opacity="0.8"/>
-  <text x="760" y="65" font-family="JetBrains Mono" font-size="11" fill="#5b8cd4">P&#x2082;</text>
+  <path d="M80,45 Q130,100 180,175 Q230,260 280,295 Q330,315 370,325 Q400,328 415,327 Q430,328 460,325 Q510,315 550,295 Q600,260 650,175 Q700,100 750,45" fill="none" stroke="#405477" stroke-width="2.5" opacity="0.8"/>
+  <text x="760" y="65" font-family="JetBrains Mono" font-size="11" fill="#405477">P&#x2082;</text>
   <!-- P3(x) = (5x^3-3x)/2 — cubic, passes through origin -->
-  <path d="M80,335 Q130,335 180,310 Q230,260 280,200 Q320,160 350,140 Q380,125 400,125 Q415,130 430,145 Q460,175 490,220 Q530,280 580,310 Q620,320 660,295 Q700,230 720,140 Q735,85 750,45" fill="none" stroke="#cf7272" stroke-width="2.5" opacity="0.8"/>
-  <text x="760" y="80" font-family="JetBrains Mono" font-size="11" fill="#cf7272">P&#x2083;</text>
+  <path d="M80,335 Q130,335 180,310 Q230,260 280,200 Q320,160 350,140 Q380,125 400,125 Q415,130 430,145 Q460,175 490,220 Q530,280 580,310 Q620,320 660,295 Q700,230 720,140 Q735,85 750,45" fill="none" stroke="#9b5247" stroke-width="2.5" opacity="0.8"/>
+  <text x="760" y="80" font-family="JetBrains Mono" font-size="11" fill="#9b5247">P&#x2083;</text>
   <!-- P4(x) = (35x^4-30x^2+3)/8 — quartic -->
-  <path d="M80,45 Q110,60 140,120 Q170,200 200,260 Q225,295 250,310 Q280,315 310,300 Q340,265 365,220 Q385,175 400,145 Q410,130 415,125 Q420,130 430,145 Q450,175 470,220 Q500,265 530,300 Q555,315 580,310 Q610,295 635,260 Q665,200 695,120 Q725,60 750,45" fill="none" stroke="#9b72cf" stroke-width="2.5"/>
-  <text x="760" y="95" font-family="JetBrains Mono" font-size="11" fill="#9b72cf">P&#x2084;</text>
+  <path d="M80,45 Q110,60 140,120 Q170,200 200,260 Q225,295 250,310 Q280,315 310,300 Q340,265 365,220 Q385,175 400,145 Q410,130 415,125 Q420,130 430,145 Q450,175 470,220 Q500,265 530,300 Q555,315 580,310 Q610,295 635,260 Q665,200 695,120 Q725,60 750,45" fill="none" stroke="#6d5172" stroke-width="2.5"/>
+  <text x="760" y="95" font-family="JetBrains Mono" font-size="11" fill="#6d5172">P&#x2084;</text>
   <!-- Legend box -->
-  <rect x="82" y="230" width="180" height="100" rx="6" fill="#161622" stroke="#2a2a3a" stroke-width="1" opacity="0.9"/>
-  <text x="95" y="250" font-family="JetBrains Mono" font-size="10" fill="#d4a053">P&#x2080;(x) = 1</text>
-  <text x="95" y="266" font-family="JetBrains Mono" font-size="10" fill="#4ecca3">P&#x2081;(x) = x</text>
-  <text x="95" y="282" font-family="JetBrains Mono" font-size="10" fill="#5b8cd4">P&#x2082;(x) = (3x&sup2;-1)/2</text>
-  <text x="95" y="298" font-family="JetBrains Mono" font-size="10" fill="#cf7272">P&#x2083;(x) = (5x&sup3;-3x)/2</text>
-  <text x="95" y="314" font-family="JetBrains Mono" font-size="10" fill="#9b72cf">P&#x2084;(x) = (35x&#x2074;-30x&sup2;+3)/8</text>
+  <rect x="82" y="230" width="180" height="100" rx="6" fill="#e6e2d5" stroke="#cac3b2" stroke-width="1" opacity="0.9"/>
+  <text x="95" y="250" font-family="JetBrains Mono" font-size="10" fill="#8b6b40">P&#x2080;(x) = 1</text>
+  <text x="95" y="266" font-family="JetBrains Mono" font-size="10" fill="#3e6252">P&#x2081;(x) = x</text>
+  <text x="95" y="282" font-family="JetBrains Mono" font-size="10" fill="#405477">P&#x2082;(x) = (3x&sup2;-1)/2</text>
+  <text x="95" y="298" font-family="JetBrains Mono" font-size="10" fill="#9b5247">P&#x2083;(x) = (5x&sup3;-3x)/2</text>
+  <text x="95" y="314" font-family="JetBrains Mono" font-size="10" fill="#6d5172">P&#x2084;(x) = (35x&#x2074;-30x&sup2;+3)/8</text>
 </svg>
 </div>
 </section>
@@ -286,51 +287,51 @@
 <p style="max-width:85%;margin:0.3em auto;">Legendre published the method of least squares in 1805: find the line (or curve) that minimises the sum of squared residuals. This became the most widely used estimation method in all of science.</p>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
-  <text x="400" y="20" text-anchor="middle" font-family="Playfair Display" font-size="15" fill="#9b72cf" font-weight="700">Least Squares: Minimising &Sigma;(y_i - f(x_i))&sup2;</text>
+  <text x="400" y="20" text-anchor="middle" font-family="Playfair Display" font-size="15" fill="#6d5172" font-weight="700">Least Squares: Minimising &Sigma;(y_i - f(x_i))&sup2;</text>
   <!-- Axes -->
-  <line x1="80" y1="290" x2="720" y2="290" stroke="#2a2a3a" stroke-width="1"/>
-  <line x1="80" y1="290" x2="80" y2="40" stroke="#2a2a3a" stroke-width="1"/>
-  <text x="400" y="320" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#6a6a7a">x</text>
-  <text x="50" y="165" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#6a6a7a" transform="rotate(-90,50,165)">y</text>
+  <line x1="80" y1="290" x2="720" y2="290" stroke="#cac3b2" stroke-width="1"/>
+  <line x1="80" y1="290" x2="80" y2="40" stroke="#cac3b2" stroke-width="1"/>
+  <text x="400" y="320" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#8f8676">x</text>
+  <text x="50" y="165" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#8f8676" transform="rotate(-90,50,165)">y</text>
   <!-- Best fit line -->
-  <line x1="100" y1="260" x2="700" y2="70" stroke="#9b72cf" stroke-width="2.5"/>
-  <text x="710" y="68" font-family="DM Sans" font-size="11" fill="#9b72cf" font-weight="700">Best fit</text>
+  <line x1="100" y1="260" x2="700" y2="70" stroke="#6d5172" stroke-width="2.5"/>
+  <text x="710" y="68" font-family="DM Sans" font-size="11" fill="#6d5172" font-weight="700">Best fit</text>
   <!-- Data points and residual squares -->
   <!-- Point 1 -->
-  <circle cx="150" cy="230" r="5" fill="#4ecca3"/>
-  <line x1="150" y1="230" x2="150" y2="248" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <rect x="150" y="230" width="18" height="18" fill="#cf7272" opacity="0.2" stroke="#cf7272" stroke-width="0.5"/>
+  <circle cx="150" cy="230" r="5" fill="#3e6252"/>
+  <line x1="150" y1="230" x2="150" y2="248" stroke="#9b5247" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="150" y="230" width="18" height="18" fill="#9b5247" opacity="0.2" stroke="#9b5247" stroke-width="0.5"/>
   <!-- Point 2 -->
-  <circle cx="230" cy="200" r="5" fill="#4ecca3"/>
-  <line x1="230" y1="200" x2="230" y2="222" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <rect x="230" y="200" width="22" height="22" fill="#cf7272" opacity="0.2" stroke="#cf7272" stroke-width="0.5"/>
+  <circle cx="230" cy="200" r="5" fill="#3e6252"/>
+  <line x1="230" y1="200" x2="230" y2="222" stroke="#9b5247" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="230" y="200" width="22" height="22" fill="#9b5247" opacity="0.2" stroke="#9b5247" stroke-width="0.5"/>
   <!-- Point 3 -->
-  <circle cx="310" cy="215" r="5" fill="#4ecca3"/>
-  <line x1="310" y1="215" x2="310" y2="196" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <rect x="291" y="196" width="19" height="19" fill="#cf7272" opacity="0.2" stroke="#cf7272" stroke-width="0.5"/>
+  <circle cx="310" cy="215" r="5" fill="#3e6252"/>
+  <line x1="310" y1="215" x2="310" y2="196" stroke="#9b5247" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="291" y="196" width="19" height="19" fill="#9b5247" opacity="0.2" stroke="#9b5247" stroke-width="0.5"/>
   <!-- Point 4 -->
-  <circle cx="400" cy="140" r="5" fill="#4ecca3"/>
-  <line x1="400" y1="140" x2="400" y2="168" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <rect x="400" y="140" width="28" height="28" fill="#cf7272" opacity="0.2" stroke="#cf7272" stroke-width="0.5"/>
+  <circle cx="400" cy="140" r="5" fill="#3e6252"/>
+  <line x1="400" y1="140" x2="400" y2="168" stroke="#9b5247" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="400" y="140" width="28" height="28" fill="#9b5247" opacity="0.2" stroke="#9b5247" stroke-width="0.5"/>
   <!-- Point 5 -->
-  <circle cx="480" cy="155" r="5" fill="#4ecca3"/>
-  <line x1="480" y1="155" x2="480" y2="142" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <rect x="467" y="142" width="13" height="13" fill="#cf7272" opacity="0.2" stroke="#cf7272" stroke-width="0.5"/>
+  <circle cx="480" cy="155" r="5" fill="#3e6252"/>
+  <line x1="480" y1="155" x2="480" y2="142" stroke="#9b5247" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="467" y="142" width="13" height="13" fill="#9b5247" opacity="0.2" stroke="#9b5247" stroke-width="0.5"/>
   <!-- Point 6 -->
-  <circle cx="560" cy="90" r="5" fill="#4ecca3"/>
-  <line x1="560" y1="90" x2="560" y2="115" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <rect x="560" y="90" width="25" height="25" fill="#cf7272" opacity="0.2" stroke="#cf7272" stroke-width="0.5"/>
+  <circle cx="560" cy="90" r="5" fill="#3e6252"/>
+  <line x1="560" y1="90" x2="560" y2="115" stroke="#9b5247" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="560" y="90" width="25" height="25" fill="#9b5247" opacity="0.2" stroke="#9b5247" stroke-width="0.5"/>
   <!-- Point 7 -->
-  <circle cx="640" cy="100" r="5" fill="#4ecca3"/>
-  <line x1="640" y1="100" x2="640" y2="88" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <rect x="628" y="88" width="12" height="12" fill="#cf7272" opacity="0.2" stroke="#cf7272" stroke-width="0.5"/>
+  <circle cx="640" cy="100" r="5" fill="#3e6252"/>
+  <line x1="640" y1="100" x2="640" y2="88" stroke="#9b5247" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="628" y="88" width="12" height="12" fill="#9b5247" opacity="0.2" stroke="#9b5247" stroke-width="0.5"/>
   <!-- Legend -->
-  <circle cx="110" y="48" r="4" fill="#4ecca3"/>
-  <text x="120" y="52" font-family="DM Sans" font-size="10" fill="#9a9a9a">Data points</text>
-  <rect x="200" y="44" width="10" height="10" fill="#cf7272" opacity="0.3" stroke="#cf7272" stroke-width="0.5"/>
-  <text x="215" y="53" font-family="DM Sans" font-size="10" fill="#9a9a9a">Squared residuals (minimised)</text>
+  <circle cx="110" y="48" r="4" fill="#3e6252"/>
+  <text x="120" y="52" font-family="DM Sans" font-size="10" fill="#5c5549">Data points</text>
+  <rect x="200" y="44" width="10" height="10" fill="#9b5247" opacity="0.3" stroke="#9b5247" stroke-width="0.5"/>
+  <text x="215" y="53" font-family="DM Sans" font-size="10" fill="#5c5549">Squared residuals (minimised)</text>
   <!-- Formula -->
-  <text x="400" y="340" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#9b72cf">Minimise S = &Sigma; (y_i - (a + bx_i))&sup2; &rArr; solve &part;S/&part;a = 0, &part;S/&part;b = 0</text>
+  <text x="400" y="340" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#6d5172">Minimise S = &Sigma; (y_i - (a + bx_i))&sup2; &rArr; solve &part;S/&part;a = 0, &part;S/&part;b = 0</text>
 </svg>
 </div>
 </section>
@@ -348,15 +349,15 @@
 <p>Modern historians generally credit Legendre with first publication and Gauss with independent discovery and deeper theoretical justification (connecting least squares to the normal distribution via maximum likelihood).</p>
 </div>
 <div>
-<div class="card" style="margin-bottom:0.4em;border-left:3px solid #9b72cf;">
+<div class="card" style="margin-bottom:0.4em;border-left:3px solid #6d5172;">
 <h4 class="accent">Legendre's Contribution</h4>
 <p>First clear publication (1805). Presented as a practical method with worked examples. Named the method. Made it accessible to working scientists.</p>
 </div>
-<div class="card" style="margin-bottom:0.4em;border-left:3px solid #cf7272;">
+<div class="card" style="margin-bottom:0.4em;border-left:3px solid #9b5247;">
 <h4 class="accent-rose">Gauss's Claim</h4>
 <p>Claims use since 1795. Published 1809 with theoretical foundation connecting least squares to the normal (Gaussian) distribution. Never acknowledged Legendre's priority.</p>
 </div>
-<div class="card" style="border-left:3px solid #4ecca3;">
+<div class="card" style="border-left:3px solid #3e6252;">
 <h4 class="accent-green">Modern Verdict</h4>
 <p>Both deserve credit. Legendre published first; Gauss provided deeper theory. The dispute reflects the 19th century's evolving norms around priority and publication.</p>
 </div>
@@ -431,43 +432,43 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
   <!-- Central node -->
-  <circle cx="400" cy="160" r="42" fill="#9b72cf" opacity="0.15" stroke="#9b72cf" stroke-width="2"/>
-  <text x="400" y="153" text-anchor="middle" font-family="Playfair Display" font-size="12" fill="#9b72cf" font-weight="700">Adrien-Marie</text>
-  <text x="400" y="173" text-anchor="middle" font-family="Playfair Display" font-size="14" fill="#9b72cf" font-weight="700">Legendre</text>
+  <circle cx="400" cy="160" r="42" fill="#6d5172" opacity="0.15" stroke="#6d5172" stroke-width="2"/>
+  <text x="400" y="153" text-anchor="middle" font-family="Playfair Display" font-size="12" fill="#6d5172" font-weight="700">Adrien-Marie</text>
+  <text x="400" y="173" text-anchor="middle" font-family="Playfair Display" font-size="14" fill="#6d5172" font-weight="700">Legendre</text>
   <!-- Gauss -->
-  <circle cx="140" cy="80" r="32" fill="#cf7272" opacity="0.12" stroke="#cf7272" stroke-width="1.5"/>
-  <text x="140" y="77" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#cf7272" font-weight="700">Carl Friedrich</text>
-  <text x="140" y="92" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#cf7272" font-weight="700">Gauss</text>
-  <line x1="175" y1="98" x2="360" y2="145" stroke="#cf7272" stroke-width="1" opacity="0.5" stroke-dasharray="4,3"/>
-  <text x="240" y="108" font-family="DM Sans" font-size="9" fill="#6a6a7a">Rivalry (least squares)</text>
+  <circle cx="140" cy="80" r="32" fill="#9b5247" opacity="0.12" stroke="#9b5247" stroke-width="1.5"/>
+  <text x="140" y="77" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#9b5247" font-weight="700">Carl Friedrich</text>
+  <text x="140" y="92" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#9b5247" font-weight="700">Gauss</text>
+  <line x1="175" y1="98" x2="360" y2="145" stroke="#9b5247" stroke-width="1" opacity="0.5" stroke-dasharray="4,3"/>
+  <text x="240" y="108" font-family="DM Sans" font-size="9" fill="#8f8676">Rivalry (least squares)</text>
   <!-- Lagrange -->
-  <circle cx="140" cy="240" r="32" fill="#d4a053" opacity="0.12" stroke="#d4a053" stroke-width="1.5"/>
-  <text x="140" y="237" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#d4a053" font-weight="700">Joseph-Louis</text>
-  <text x="140" y="252" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#d4a053" font-weight="700">Lagrange</text>
-  <line x1="175" y1="225" x2="360" y2="175" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
-  <text x="245" y="215" font-family="DM Sans" font-size="9" fill="#6a6a7a">Colleague &amp; influence</text>
+  <circle cx="140" cy="240" r="32" fill="#8b6b40" opacity="0.12" stroke="#8b6b40" stroke-width="1.5"/>
+  <text x="140" y="237" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#8b6b40" font-weight="700">Joseph-Louis</text>
+  <text x="140" y="252" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#8b6b40" font-weight="700">Lagrange</text>
+  <line x1="175" y1="225" x2="360" y2="175" stroke="#8b6b40" stroke-width="1" opacity="0.5"/>
+  <text x="245" y="215" font-family="DM Sans" font-size="9" fill="#8f8676">Colleague &amp; influence</text>
   <!-- Abel -->
-  <circle cx="660" cy="80" r="32" fill="#4ecca3" opacity="0.12" stroke="#4ecca3" stroke-width="1.5"/>
-  <text x="660" y="77" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#4ecca3" font-weight="700">Niels Henrik</text>
-  <text x="660" y="92" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#4ecca3" font-weight="700">Abel</text>
-  <line x1="625" y1="98" x2="440" y2="145" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
-  <text x="545" y="108" font-family="DM Sans" font-size="9" fill="#6a6a7a">Transformed his elliptic work</text>
+  <circle cx="660" cy="80" r="32" fill="#3e6252" opacity="0.12" stroke="#3e6252" stroke-width="1.5"/>
+  <text x="660" y="77" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#3e6252" font-weight="700">Niels Henrik</text>
+  <text x="660" y="92" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#3e6252" font-weight="700">Abel</text>
+  <line x1="625" y1="98" x2="440" y2="145" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
+  <text x="545" y="108" font-family="DM Sans" font-size="9" fill="#8f8676">Transformed his elliptic work</text>
   <!-- Jacobi -->
-  <circle cx="660" cy="240" r="32" fill="#5b8cd4" opacity="0.12" stroke="#5b8cd4" stroke-width="1.5"/>
-  <text x="660" y="237" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#5b8cd4" font-weight="700">Carl Gustav</text>
-  <text x="660" y="252" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#5b8cd4" font-weight="700">Jacobi</text>
-  <line x1="625" y1="225" x2="440" y2="175" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
-  <text x="545" y="215" font-family="DM Sans" font-size="9" fill="#6a6a7a">Revolutionised elliptic functions</text>
+  <circle cx="660" cy="240" r="32" fill="#405477" opacity="0.12" stroke="#405477" stroke-width="1.5"/>
+  <text x="660" y="237" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#405477" font-weight="700">Carl Gustav</text>
+  <text x="660" y="252" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#405477" font-weight="700">Jacobi</text>
+  <line x1="625" y1="225" x2="440" y2="175" stroke="#405477" stroke-width="1" opacity="0.5"/>
+  <text x="545" y="215" font-family="DM Sans" font-size="9" fill="#8f8676">Revolutionised elliptic functions</text>
   <!-- Laplace -->
-  <circle cx="400" cy="30" r="28" fill="#d4a053" opacity="0.08" stroke="#d4a053" stroke-width="1"/>
-  <text x="400" y="34" text-anchor="middle" font-family="DM Sans" font-size="10" fill="#d4a053">Laplace</text>
-  <line x1="400" y1="58" x2="400" y2="118" stroke="#d4a053" stroke-width="1" opacity="0.3"/>
-  <text x="420" y="90" font-family="DM Sans" font-size="9" fill="#6a6a7a">Collaborator</text>
+  <circle cx="400" cy="30" r="28" fill="#8b6b40" opacity="0.08" stroke="#8b6b40" stroke-width="1"/>
+  <text x="400" y="34" text-anchor="middle" font-family="DM Sans" font-size="10" fill="#8b6b40">Laplace</text>
+  <line x1="400" y1="58" x2="400" y2="118" stroke="#8b6b40" stroke-width="1" opacity="0.3"/>
+  <text x="420" y="90" font-family="DM Sans" font-size="9" fill="#8f8676">Collaborator</text>
   <!-- Dirichlet -->
-  <circle cx="400" cy="300" r="25" fill="#4ecca3" opacity="0.08" stroke="#4ecca3" stroke-width="1"/>
-  <text x="400" y="304" text-anchor="middle" font-family="DM Sans" font-size="10" fill="#4ecca3">Dirichlet</text>
-  <line x1="400" y1="275" x2="400" y2="202" stroke="#4ecca3" stroke-width="1" opacity="0.3"/>
-  <text x="420" y="240" font-family="DM Sans" font-size="9" fill="#6a6a7a">Joint FLT n=5</text>
+  <circle cx="400" cy="300" r="25" fill="#3e6252" opacity="0.08" stroke="#3e6252" stroke-width="1"/>
+  <text x="400" y="304" text-anchor="middle" font-family="DM Sans" font-size="10" fill="#3e6252">Dirichlet</text>
+  <line x1="400" y1="275" x2="400" y2="202" stroke="#3e6252" stroke-width="1" opacity="0.3"/>
+  <text x="420" y="240" font-family="DM Sans" font-size="9" fill="#8f8676">Joint FLT n=5</text>
 </svg>
 </div>
 <p style="text-align:center;max-width:80%;margin:0.3em auto;">Legendre's career was shaped by productive collaborations with Lagrange and Laplace, a bitter rivalry with Gauss, and the transformative work of the younger generation (Abel, Jacobi) who built on his foundations.</p>
@@ -485,15 +486,15 @@
 <p>Perhaps most poignantly, Legendre spent 40 years developing elliptic integrals, only to see Abel and Jacobi (both in their twenties) transform the entire field in 1827&ndash;29 by inverting Legendre's integrals into elliptic functions. To his great credit, Legendre recognised their genius immediately, calling Abel's work "a monument more lasting than bronze."</p>
 </div>
 <div>
-<div class="card" style="margin-bottom:0.4em;border-left:3px solid #cf7272;">
+<div class="card" style="margin-bottom:0.4em;border-left:3px solid #9b5247;">
 <h4 class="accent-rose">The Lost Portrait</h4>
 <p>Adding insult to injury, the only widely circulated "portrait of Legendre" for centuries turned out to be of the wrong person &mdash; politician Louis Legendre. The real mathematician's face was essentially lost to history until a caricature was rediscovered.</p>
 </div>
-<div class="card" style="margin-bottom:0.4em;border-left:3px solid #9b72cf;">
+<div class="card" style="margin-bottom:0.4em;border-left:3px solid #6d5172;">
 <h4 class="accent">Political Hardship</h4>
 <p>Under the Bourbon Restoration, Legendre lost his pension for refusing to vote for the government's candidate for the Institut. He spent his final years in near-poverty.</p>
 </div>
-<div class="card" style="border-left:3px solid #d4a053;">
+<div class="card" style="border-left:3px solid #8b6b40;">
 <h4 class="accent-amber">Gracious in Defeat</h4>
 <p>Despite his bitterness toward Gauss, Legendre was generous to Abel and Jacobi, championing their revolutionary work even though it superseded his own.</p>
 </div>
@@ -566,50 +567,50 @@
 <div class="separator"></div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
-  <line x1="80" y1="30" x2="80" y2="400" stroke="#2a2a3a" stroke-width="2"/>
-  <circle cx="80" cy="35" r="5" fill="#9b72cf"/>
-  <text x="100" y="33" font-family="JetBrains Mono" font-size="12" fill="#9b72cf" font-weight="500">1752</text>
-  <text x="165" y="33" font-family="DM Sans" font-size="11" fill="#e8e6e3">Born in Paris (or Toulouse)</text>
+  <line x1="80" y1="30" x2="80" y2="400" stroke="#cac3b2" stroke-width="2"/>
+  <circle cx="80" cy="35" r="5" fill="#6d5172"/>
+  <text x="100" y="33" font-family="JetBrains Mono" font-size="12" fill="#6d5172" font-weight="500">1752</text>
+  <text x="165" y="33" font-family="DM Sans" font-size="11" fill="#262019">Born in Paris (or Toulouse)</text>
 
-  <circle cx="80" cy="70" r="4" fill="#9b72cf" opacity="0.7"/>
-  <text x="100" y="68" font-family="JetBrains Mono" font-size="12" fill="#9b72cf" font-weight="500">1770</text>
-  <text x="165" y="68" font-family="DM Sans" font-size="11" fill="#9a9a9a">Defends thesis; begins teaching at &Eacute;cole Militaire</text>
+  <circle cx="80" cy="70" r="4" fill="#6d5172" opacity="0.7"/>
+  <text x="100" y="68" font-family="JetBrains Mono" font-size="12" fill="#6d5172" font-weight="500">1770</text>
+  <text x="165" y="68" font-family="DM Sans" font-size="11" fill="#5c5549">Defends thesis; begins teaching at &Eacute;cole Militaire</text>
 
-  <circle cx="80" cy="105" r="5" fill="#9b72cf"/>
-  <text x="100" y="103" font-family="JetBrains Mono" font-size="12" fill="#9b72cf" font-weight="500">1782</text>
-  <text x="165" y="103" font-family="DM Sans" font-size="11" fill="#e8e6e3">Introduces Legendre polynomials; wins Berlin Academy prize</text>
+  <circle cx="80" cy="105" r="5" fill="#6d5172"/>
+  <text x="100" y="103" font-family="JetBrains Mono" font-size="12" fill="#6d5172" font-weight="500">1782</text>
+  <text x="165" y="103" font-family="DM Sans" font-size="11" fill="#262019">Introduces Legendre polynomials; wins Berlin Academy prize</text>
 
-  <circle cx="80" cy="140" r="4" fill="#9b72cf" opacity="0.7"/>
-  <text x="100" y="138" font-family="JetBrains Mono" font-size="12" fill="#9b72cf" font-weight="500">1787</text>
-  <text x="165" y="138" font-family="DM Sans" font-size="11" fill="#9a9a9a">Anglo-French geodetic survey</text>
+  <circle cx="80" cy="140" r="4" fill="#6d5172" opacity="0.7"/>
+  <text x="100" y="138" font-family="JetBrains Mono" font-size="12" fill="#6d5172" font-weight="500">1787</text>
+  <text x="165" y="138" font-family="DM Sans" font-size="11" fill="#5c5549">Anglo-French geodetic survey</text>
 
-  <circle cx="80" cy="175" r="5" fill="#9b72cf"/>
-  <text x="100" y="173" font-family="JetBrains Mono" font-size="12" fill="#9b72cf" font-weight="500">1794</text>
-  <text x="165" y="173" font-family="DM Sans" font-size="11" fill="#e8e6e3" font-weight="700"><tspan font-style="italic">&Eacute;l&eacute;ments de g&eacute;om&eacute;trie</tspan> published</text>
+  <circle cx="80" cy="175" r="5" fill="#6d5172"/>
+  <text x="100" y="173" font-family="JetBrains Mono" font-size="12" fill="#6d5172" font-weight="500">1794</text>
+  <text x="165" y="173" font-family="DM Sans" font-size="11" fill="#262019" font-weight="700"><tspan font-style="italic">&Eacute;l&eacute;ments de g&eacute;om&eacute;trie</tspan> published</text>
 
-  <circle cx="80" cy="210" r="5" fill="#9b72cf"/>
-  <text x="100" y="208" font-family="JetBrains Mono" font-size="12" fill="#9b72cf" font-weight="500">1798</text>
-  <text x="165" y="208" font-family="DM Sans" font-size="11" fill="#e8e6e3"><tspan font-style="italic">Essai sur la th&eacute;orie des nombres</tspan> &mdash; first number theory textbook</text>
+  <circle cx="80" cy="210" r="5" fill="#6d5172"/>
+  <text x="100" y="208" font-family="JetBrains Mono" font-size="12" fill="#6d5172" font-weight="500">1798</text>
+  <text x="165" y="208" font-family="DM Sans" font-size="11" fill="#262019"><tspan font-style="italic">Essai sur la th&eacute;orie des nombres</tspan> &mdash; first number theory textbook</text>
 
-  <circle cx="80" cy="248" r="6" fill="#9b72cf"/>
-  <text x="100" y="246" font-family="JetBrains Mono" font-size="12" fill="#9b72cf" font-weight="700">1805</text>
-  <text x="165" y="246" font-family="DM Sans" font-size="11" fill="#e8e6e3" font-weight="700">Publishes the method of least squares</text>
+  <circle cx="80" cy="248" r="6" fill="#6d5172"/>
+  <text x="100" y="246" font-family="JetBrains Mono" font-size="12" fill="#6d5172" font-weight="700">1805</text>
+  <text x="165" y="246" font-family="DM Sans" font-size="11" fill="#262019" font-weight="700">Publishes the method of least squares</text>
 
-  <circle cx="80" cy="283" r="4" fill="#cf7272" opacity="0.7"/>
-  <text x="100" y="281" font-family="JetBrains Mono" font-size="12" fill="#cf7272" font-weight="500">1809</text>
-  <text x="165" y="281" font-family="DM Sans" font-size="11" fill="#9a9a9a">Gauss publishes <tspan font-style="italic">Theoria motus</tspan>, claiming prior use of least squares</text>
+  <circle cx="80" cy="283" r="4" fill="#9b5247" opacity="0.7"/>
+  <text x="100" y="281" font-family="JetBrains Mono" font-size="12" fill="#9b5247" font-weight="500">1809</text>
+  <text x="165" y="281" font-family="DM Sans" font-size="11" fill="#5c5549">Gauss publishes <tspan font-style="italic">Theoria motus</tspan>, claiming prior use of least squares</text>
 
-  <circle cx="80" cy="318" r="4" fill="#9b72cf" opacity="0.7"/>
-  <text x="100" y="316" font-family="JetBrains Mono" font-size="12" fill="#9b72cf" font-weight="500">1825</text>
-  <text x="165" y="316" font-family="DM Sans" font-size="11" fill="#9a9a9a">Proves FLT for n=5 (with Dirichlet); begins <tspan font-style="italic">Trait&eacute; des fonctions elliptiques</tspan></text>
+  <circle cx="80" cy="318" r="4" fill="#6d5172" opacity="0.7"/>
+  <text x="100" y="316" font-family="JetBrains Mono" font-size="12" fill="#6d5172" font-weight="500">1825</text>
+  <text x="165" y="316" font-family="DM Sans" font-size="11" fill="#5c5549">Proves FLT for n=5 (with Dirichlet); begins <tspan font-style="italic">Trait&eacute; des fonctions elliptiques</tspan></text>
 
-  <circle cx="80" cy="355" r="4" fill="#4ecca3" opacity="0.7"/>
-  <text x="100" y="353" font-family="JetBrains Mono" font-size="12" fill="#4ecca3" font-weight="500">1829</text>
-  <text x="165" y="353" font-family="DM Sans" font-size="11" fill="#9a9a9a">Abel and Jacobi revolutionise elliptic functions</text>
+  <circle cx="80" cy="355" r="4" fill="#3e6252" opacity="0.7"/>
+  <text x="100" y="353" font-family="JetBrains Mono" font-size="12" fill="#3e6252" font-weight="500">1829</text>
+  <text x="165" y="353" font-family="DM Sans" font-size="11" fill="#5c5549">Abel and Jacobi revolutionise elliptic functions</text>
 
-  <circle cx="80" cy="390" r="5" fill="#cf7272"/>
-  <text x="100" y="388" font-family="JetBrains Mono" font-size="12" fill="#cf7272" font-weight="500">1833</text>
-  <text x="165" y="388" font-family="DM Sans" font-size="11" fill="#e8e6e3">Dies 10 January in Paris, largely impoverished</text>
+  <circle cx="80" cy="390" r="5" fill="#9b5247"/>
+  <text x="100" y="388" font-family="JetBrains Mono" font-size="12" fill="#9b5247" font-weight="500">1833</text>
+  <text x="165" y="388" font-family="DM Sans" font-size="11" fill="#262019">Dies 10 January in Paris, largely impoverished</text>
 </svg>
 </div>
 </section>
@@ -652,13 +653,13 @@
 <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;">
 <div class="mandala-container">
 <svg viewBox="0 0 140 140">
-  <circle cx="70" cy="70" r="60" fill="none" stroke="#9b72cf" stroke-width="0.5" opacity="0.2"/>
-  <circle cx="70" cy="70" r="40" fill="none" stroke="#9b72cf" stroke-width="0.5" opacity="0.3"/>
-  <circle cx="70" cy="70" r="20" fill="#9b72cf" opacity="0.1"/>
-  <circle cx="70" cy="70" r="3" fill="#9b72cf" opacity="0.8"/>
+  <circle cx="70" cy="70" r="60" fill="none" stroke="#6d5172" stroke-width="0.5" opacity="0.2"/>
+  <circle cx="70" cy="70" r="40" fill="none" stroke="#6d5172" stroke-width="0.5" opacity="0.3"/>
+  <circle cx="70" cy="70" r="20" fill="#6d5172" opacity="0.1"/>
+  <circle cx="70" cy="70" r="3" fill="#6d5172" opacity="0.8"/>
 </svg>
 </div>
-<div class="quote-box" style="max-width:70%;border-left-color:#9b72cf;">
+<div class="quote-box" style="max-width:70%;border-left-color:#6d5172;">
 <p>"These discoveries of Messrs Abel and Jacobi, which go far beyond what we had foreseen, are not less glorious for their authors than they are useful for science, and they constitute a monument more lasting than bronze."</p>
 <span class="attribution">&mdash; Adrien-Marie Legendre, on the work of Abel and Jacobi (1830)</span>
 </div>

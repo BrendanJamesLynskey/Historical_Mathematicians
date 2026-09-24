@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rafael Bombelli — The Father of Complex Numbers</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
-    --accent: #e8b84b; --accent-amber: #d4a053; --accent-green: #4ecca3;
-    --accent-purple: #9b72cf; --accent-rose: #cf7272; --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a;
-    --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
+    --accent: #7a591d; --accent-amber: #8b6b40; --accent-green: #3e6252;
+    --accent-purple: #6d5172; --accent-rose: #9b5247; --accent-blue: #405477;
+    --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676;
+    --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
 .reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
@@ -28,7 +28,7 @@
 .reveal .progress span { background: var(--accent); }
 .accent { color: var(--accent); } .accent-amber { color: var(--accent-amber); } .accent-green { color: var(--accent-green); } .accent-purple { color: var(--accent-purple); } .accent-rose { color: var(--accent-rose); } .accent-blue { color: var(--accent-blue); }
 .subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
-.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
 .quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
 .quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
@@ -45,8 +45,8 @@
 .two-col .diagram-container { max-width: 100%; margin: 0; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
-.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); } .tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); } .tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); } .tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); } .tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); } .tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); } .tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
 .section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
@@ -64,6 +64,7 @@
 .fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
 .fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal">
@@ -73,29 +74,29 @@
 <section>
     <div class="mandala-container">
         <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="100" cy="100" r="90" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.3"/>
-            <circle cx="100" cy="100" r="70" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.4"/>
-            <circle cx="100" cy="100" r="50" fill="none" stroke="#e8b84b" stroke-width="0.5" opacity="0.5"/>
-            <circle cx="100" cy="100" r="30" fill="none" stroke="#e8b84b" stroke-width="0.8" opacity="0.6"/>
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#7a591d" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#7a591d" stroke-width="0.5" opacity="0.4"/>
+            <circle cx="100" cy="100" r="50" fill="none" stroke="#7a591d" stroke-width="0.5" opacity="0.5"/>
+            <circle cx="100" cy="100" r="30" fill="none" stroke="#7a591d" stroke-width="0.8" opacity="0.6"/>
             <!-- Petals outer -->
             <g opacity="0.35">
-                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(0 100 100)"/>
-                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(30 100 100)"/>
-                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(60 100 100)"/>
-                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(90 100 100)"/>
-                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(120 100 100)"/>
-                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(150 100 100)"/>
-                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(180 100 100)"/>
-                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(210 100 100)"/>
-                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(240 100 100)"/>
-                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(270 100 100)"/>
-                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(300 100 100)"/>
-                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(330 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(0 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(30 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(60 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(90 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(120 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(150 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(180 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(210 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(240 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(270 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(300 100 100)"/>
+                <ellipse cx="100" cy="30" rx="8" ry="25" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(330 100 100)"/>
             </g>
             <!-- Inner star -->
-            <polygon points="100,20 108,45 135,45 113,60 121,85 100,70 79,85 87,60 65,45 92,45" fill="none" stroke="#e8b84b" stroke-width="0.7" opacity="0.5"/>
+            <polygon points="100,20 108,45 135,45 113,60 121,85 100,70 79,85 87,60 65,45 92,45" fill="none" stroke="#7a591d" stroke-width="0.7" opacity="0.5"/>
             <!-- i symbol at center -->
-            <text x="100" y="106" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" font-style="italic" fill="#e8b84b" opacity="0.8">i</text>
+            <text x="100" y="106" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" font-style="italic" fill="#7a591d" opacity="0.8">i</text>
         </svg>
     </div>
     <h1>Rafael Bombelli</h1>
@@ -235,40 +236,40 @@
             <!-- Grid -->
             <defs>
                 <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-                    <polygon points="0 0, 8 3, 0 6" fill="#9a9a9a"/>
+                    <polygon points="0 0, 8 3, 0 6" fill="#5c5549"/>
                 </marker>
             </defs>
             <!-- Axes -->
-            <line x1="50" y1="190" x2="550" y2="190" stroke="#9a9a9a" stroke-width="1" marker-end="url(#arrowhead)"/>
-            <line x1="300" y1="350" x2="300" y2="20" stroke="#9a9a9a" stroke-width="1" marker-end="url(#arrowhead)"/>
+            <line x1="50" y1="190" x2="550" y2="190" stroke="#5c5549" stroke-width="1" marker-end="url(#arrowhead)"/>
+            <line x1="300" y1="350" x2="300" y2="20" stroke="#5c5549" stroke-width="1" marker-end="url(#arrowhead)"/>
             <!-- Grid lines -->
-            <line x1="175" y1="30" x2="175" y2="350" stroke="#2a2a3a" stroke-width="0.5"/>
-            <line x1="425" y1="30" x2="425" y2="350" stroke="#2a2a3a" stroke-width="0.5"/>
-            <line x1="50" y1="95" x2="550" y2="95" stroke="#2a2a3a" stroke-width="0.5"/>
-            <line x1="50" y1="285" x2="550" y2="285" stroke="#2a2a3a" stroke-width="0.5"/>
+            <line x1="175" y1="30" x2="175" y2="350" stroke="#cac3b2" stroke-width="0.5"/>
+            <line x1="425" y1="30" x2="425" y2="350" stroke="#cac3b2" stroke-width="0.5"/>
+            <line x1="50" y1="95" x2="550" y2="95" stroke="#cac3b2" stroke-width="0.5"/>
+            <line x1="50" y1="285" x2="550" y2="285" stroke="#cac3b2" stroke-width="0.5"/>
             <!-- Axis labels -->
-            <text x="545" y="210" font-family="DM Sans, sans-serif" font-size="13" fill="#9a9a9a">Real</text>
-            <text x="310" y="32" font-family="DM Sans, sans-serif" font-size="13" fill="#9a9a9a">Imaginary</text>
+            <text x="545" y="210" font-family="DM Sans, sans-serif" font-size="13" fill="#5c5549">Real</text>
+            <text x="310" y="32" font-family="DM Sans, sans-serif" font-size="13" fill="#5c5549">Imaginary</text>
             <!-- Tick labels -->
-            <text x="420" y="210" font-family="JetBrains Mono, monospace" font-size="11" fill="#6a6a7a">2</text>
-            <text x="170" y="210" font-family="JetBrains Mono, monospace" font-size="11" fill="#6a6a7a">−2</text>
-            <text x="308" y="100" font-family="JetBrains Mono, monospace" font-size="11" fill="#6a6a7a">i</text>
-            <text x="305" y="295" font-family="JetBrains Mono, monospace" font-size="11" fill="#6a6a7a">−i</text>
+            <text x="420" y="210" font-family="JetBrains Mono, monospace" font-size="11" fill="#8f8676">2</text>
+            <text x="170" y="210" font-family="JetBrains Mono, monospace" font-size="11" fill="#8f8676">−2</text>
+            <text x="308" y="100" font-family="JetBrains Mono, monospace" font-size="11" fill="#8f8676">i</text>
+            <text x="305" y="295" font-family="JetBrains Mono, monospace" font-size="11" fill="#8f8676">−i</text>
             <!-- Point: 2+i -->
-            <circle cx="425" cy="95" r="6" fill="#e8b84b" opacity="0.9"/>
-            <line x1="300" y1="190" x2="425" y2="95" stroke="#e8b84b" stroke-width="1.5" stroke-dasharray="4,3"/>
-            <text x="435" y="90" font-family="JetBrains Mono, monospace" font-size="12" fill="#e8b84b">2 + i</text>
+            <circle cx="425" cy="95" r="6" fill="#7a591d" opacity="0.9"/>
+            <line x1="300" y1="190" x2="425" y2="95" stroke="#7a591d" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="435" y="90" font-family="JetBrains Mono, monospace" font-size="12" fill="#7a591d">2 + i</text>
             <!-- Point: 2-i -->
-            <circle cx="425" cy="285" r="6" fill="#4ecca3" opacity="0.9"/>
-            <line x1="300" y1="190" x2="425" y2="285" stroke="#4ecca3" stroke-width="1.5" stroke-dasharray="4,3"/>
-            <text x="435" y="295" font-family="JetBrains Mono, monospace" font-size="12" fill="#4ecca3">2 − i</text>
+            <circle cx="425" cy="285" r="6" fill="#3e6252" opacity="0.9"/>
+            <line x1="300" y1="190" x2="425" y2="285" stroke="#3e6252" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="435" y="295" font-family="JetBrains Mono, monospace" font-size="12" fill="#3e6252">2 − i</text>
             <!-- Conjugate line -->
-            <line x1="425" y1="95" x2="425" y2="285" stroke="#9b72cf" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
-            <text x="440" y="195" font-family="DM Sans, sans-serif" font-size="10" fill="#9b72cf" opacity="0.7">conjugates</text>
+            <line x1="425" y1="95" x2="425" y2="285" stroke="#6d5172" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+            <text x="440" y="195" font-family="DM Sans, sans-serif" font-size="10" fill="#6d5172" opacity="0.7">conjugates</text>
             <!-- Bombelli's key pair annotation -->
-            <rect x="60" y="30" width="180" height="55" rx="6" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
-            <text x="70" y="50" font-family="DM Sans, sans-serif" font-size="11" fill="#e8e6e3">Bombelli's key pair:</text>
-            <text x="70" y="70" font-family="JetBrains Mono, monospace" font-size="11" fill="#e8b84b">(2+√−1)³ + (2−√−1)³ = 4</text>
+            <rect x="60" y="30" width="180" height="55" rx="6" fill="#e6e2d5" stroke="#cac3b2" stroke-width="1"/>
+            <text x="70" y="50" font-family="DM Sans, sans-serif" font-size="11" fill="#262019">Bombelli's key pair:</text>
+            <text x="70" y="70" font-family="JetBrains Mono, monospace" font-size="11" fill="#7a591d">(2+√−1)³ + (2−√−1)³ = 4</text>
         </svg>
     </div>
     <p style="max-width: 80%; margin: 0.3em auto; text-align: center;">The conjugate pair <code>2 + √(−1)</code> and <code>2 − √(−1)</code> was central to Bombelli's most famous demonstration.</p>
@@ -309,36 +310,36 @@
         <svg width="100%" viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 700px; display: block; margin: 0 auto;">
             <!-- Step boxes -->
             <!-- Step 1 -->
-            <rect x="10" y="10" width="220" height="70" rx="8" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
-            <text x="20" y="32" font-family="DM Sans, sans-serif" font-size="11" fill="#e8b84b" font-weight="700">Step 1: Cardano's Formula</text>
-            <text x="20" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#e8e6e3">x = ³√(2+√−121)</text>
-            <text x="20" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="#e8e6e3">  + ³√(2−√−121)</text>
+            <rect x="10" y="10" width="220" height="70" rx="8" fill="#e6e2d5" stroke="#cac3b2" stroke-width="1"/>
+            <text x="20" y="32" font-family="DM Sans, sans-serif" font-size="11" fill="#7a591d" font-weight="700">Step 1: Cardano's Formula</text>
+            <text x="20" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#262019">x = ³√(2+√−121)</text>
+            <text x="20" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="#262019">  + ³√(2−√−121)</text>
             <!-- Arrow -->
-            <text x="240" y="50" font-family="DM Sans, sans-serif" font-size="18" fill="#e8b84b">&#8594;</text>
+            <text x="240" y="50" font-family="DM Sans, sans-serif" font-size="18" fill="#7a591d">&#8594;</text>
             <!-- Step 2 -->
-            <rect x="265" y="10" width="200" height="70" rx="8" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
-            <text x="275" y="32" font-family="DM Sans, sans-serif" font-size="11" fill="#4ecca3" font-weight="700">Step 2: Bombelli's Guess</text>
-            <text x="275" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#e8e6e3">Suppose ³√(2+11i) = 2+i</text>
-            <text x="275" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="#e8e6e3">and     ³√(2−11i) = 2−i</text>
+            <rect x="265" y="10" width="200" height="70" rx="8" fill="#e6e2d5" stroke="#cac3b2" stroke-width="1"/>
+            <text x="275" y="32" font-family="DM Sans, sans-serif" font-size="11" fill="#3e6252" font-weight="700">Step 2: Bombelli's Guess</text>
+            <text x="275" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#262019">Suppose ³√(2+11i) = 2+i</text>
+            <text x="275" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="#262019">and     ³√(2−11i) = 2−i</text>
             <!-- Arrow -->
-            <text x="475" y="50" font-family="DM Sans, sans-serif" font-size="18" fill="#e8b84b">&#8594;</text>
+            <text x="475" y="50" font-family="DM Sans, sans-serif" font-size="18" fill="#7a591d">&#8594;</text>
             <!-- Step 3 -->
-            <rect x="495" y="10" width="195" height="70" rx="8" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
-            <text x="505" y="32" font-family="DM Sans, sans-serif" font-size="11" fill="#9b72cf" font-weight="700">Step 3: Verify</text>
-            <text x="505" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#e8e6e3">(2+i)³ = 8+12i−6−i</text>
-            <text x="505" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="#e8e6e3">      = 2 + 11i  ✓</text>
+            <rect x="495" y="10" width="195" height="70" rx="8" fill="#e6e2d5" stroke="#cac3b2" stroke-width="1"/>
+            <text x="505" y="32" font-family="DM Sans, sans-serif" font-size="11" fill="#6d5172" font-weight="700">Step 3: Verify</text>
+            <text x="505" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#262019">(2+i)³ = 8+12i−6−i</text>
+            <text x="505" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="#262019">      = 2 + 11i  ✓</text>
 
             <!-- Detailed expansion -->
-            <rect x="10" y="100" width="680" height="110" rx="8" fill="#161622" stroke="#e8b84b" stroke-width="1" opacity="0.8"/>
-            <text x="25" y="125" font-family="DM Sans, sans-serif" font-size="12" fill="#e8b84b" font-weight="700">Detailed Verification: (2 + i)³</text>
-            <text x="25" y="150" font-family="JetBrains Mono, monospace" font-size="11" fill="#9a9a9a">(2+i)² = 4 + 4i + i² = 4 + 4i − 1 = 3 + 4i</text>
-            <text x="25" y="172" font-family="JetBrains Mono, monospace" font-size="11" fill="#9a9a9a">(2+i)³ = (3+4i)(2+i) = 6 + 3i + 8i + 4i² = 6 + 11i − 4 = <tspan fill="#4ecca3" font-weight="700">2 + 11i</tspan></text>
-            <text x="25" y="198" font-family="JetBrains Mono, monospace" font-size="11" fill="#e8e6e3">Therefore: x = (2+i) + (2−i) = <tspan fill="#e8b84b" font-weight="700" font-size="13">4</tspan></text>
+            <rect x="10" y="100" width="680" height="110" rx="8" fill="#e6e2d5" stroke="#7a591d" stroke-width="1" opacity="0.8"/>
+            <text x="25" y="125" font-family="DM Sans, sans-serif" font-size="12" fill="#7a591d" font-weight="700">Detailed Verification: (2 + i)³</text>
+            <text x="25" y="150" font-family="JetBrains Mono, monospace" font-size="11" fill="#5c5549">(2+i)² = 4 + 4i + i² = 4 + 4i − 1 = 3 + 4i</text>
+            <text x="25" y="172" font-family="JetBrains Mono, monospace" font-size="11" fill="#5c5549">(2+i)³ = (3+4i)(2+i) = 6 + 3i + 8i + 4i² = 6 + 11i − 4 = <tspan fill="#3e6252" font-weight="700">2 + 11i</tspan></text>
+            <text x="25" y="198" font-family="JetBrains Mono, monospace" font-size="11" fill="#262019">Therefore: x = (2+i) + (2−i) = <tspan fill="#7a591d" font-weight="700" font-size="13">4</tspan></text>
 
             <!-- Result box -->
-            <rect x="10" y="230" width="680" height="70" rx="8" fill="rgba(78,204,163,0.06)" stroke="#4ecca3" stroke-width="1"/>
-            <text x="25" y="258" font-family="Playfair Display, serif" font-size="14" fill="#4ecca3" font-style="italic">The imaginary parts cancel, leaving the real root x = 4.</text>
-            <text x="25" y="282" font-family="DM Sans, sans-serif" font-size="11" fill="#9a9a9a">Complex numbers were not a dead end — they were a tunnel through which real solutions could be reached.</text>
+            <rect x="10" y="230" width="680" height="70" rx="8" fill="rgba(62,98,82,0.06)" stroke="#3e6252" stroke-width="1"/>
+            <text x="25" y="258" font-family="Playfair Display, serif" font-size="14" fill="#3e6252" font-style="italic">The imaginary parts cancel, leaving the real root x = 4.</text>
+            <text x="25" y="282" font-family="DM Sans, sans-serif" font-size="11" fill="#5c5549">Complex numbers were not a dead end — they were a tunnel through which real solutions could be reached.</text>
         </svg>
     </div>
 </section>
@@ -606,20 +607,20 @@
     <div style="margin-top: 2em;"></div>
     <div class="mandala-container" style="width: 100px; height: 100px;">
         <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="100" cy="100" r="80" fill="none" stroke="#e8b84b" stroke-width="0.6" opacity="0.3"/>
-            <circle cx="100" cy="100" r="55" fill="none" stroke="#e8b84b" stroke-width="0.6" opacity="0.4"/>
-            <circle cx="100" cy="100" r="30" fill="none" stroke="#e8b84b" stroke-width="0.8" opacity="0.5"/>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#7a591d" stroke-width="0.6" opacity="0.3"/>
+            <circle cx="100" cy="100" r="55" fill="none" stroke="#7a591d" stroke-width="0.6" opacity="0.4"/>
+            <circle cx="100" cy="100" r="30" fill="none" stroke="#7a591d" stroke-width="0.8" opacity="0.5"/>
             <g opacity="0.3">
-                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(0 100 100)"/>
-                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(45 100 100)"/>
-                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(90 100 100)"/>
-                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(135 100 100)"/>
-                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(180 100 100)"/>
-                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(225 100 100)"/>
-                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(270 100 100)"/>
-                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#e8b84b" stroke-width="0.6" transform="rotate(315 100 100)"/>
+                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(0 100 100)"/>
+                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(45 100 100)"/>
+                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(90 100 100)"/>
+                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(135 100 100)"/>
+                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(180 100 100)"/>
+                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(225 100 100)"/>
+                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(270 100 100)"/>
+                <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(315 100 100)"/>
             </g>
-            <text x="100" y="106" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" font-style="italic" fill="#e8b84b" opacity="0.8">i</text>
+            <text x="100" y="106" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" font-style="italic" fill="#7a591d" opacity="0.8">i</text>
         </svg>
     </div>
     <div class="quote-box" style="max-width: 70%; margin: 1em auto;">

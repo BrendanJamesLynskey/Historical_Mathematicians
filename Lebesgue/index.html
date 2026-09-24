@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Henri Lebesgue — The Measure of All Things</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
-    --accent: #4ecca3;
-    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
-    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
+    --accent: #3e6252;
+    --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172;
+    --accent-rose: #9b5247; --accent-blue: #405477;
+    --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
 .reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
@@ -33,7 +33,7 @@
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
 .subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
-.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
 .quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
 .quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
@@ -52,11 +52,11 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
-.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
-.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
-.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
-.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
 .section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
@@ -74,6 +74,7 @@
 .fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
 .fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -82,11 +83,11 @@
 <section>
     <div class="mandala-container">
         <svg viewBox="0 0 200 200">
-            <rect x="40" y="40" width="120" height="120" rx="4" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.3"/>
-            <rect x="55" y="55" width="90" height="90" rx="3" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.4"/>
-            <rect x="70" y="70" width="60" height="60" rx="2" fill="none" stroke="#4ecca3" stroke-width="0.6" opacity="0.5"/>
-            <rect x="85" y="85" width="30" height="30" rx="1" fill="#4ecca3" opacity="0.15"/>
-            <text x="100" y="106" text-anchor="middle" fill="#4ecca3" font-size="16" font-family="serif" font-weight="bold">&mu;</text>
+            <rect x="40" y="40" width="120" height="120" rx="4" fill="none" stroke="#3e6252" stroke-width="1" opacity="0.3"/>
+            <rect x="55" y="55" width="90" height="90" rx="3" fill="none" stroke="#3e6252" stroke-width="0.8" opacity="0.4"/>
+            <rect x="70" y="70" width="60" height="60" rx="2" fill="none" stroke="#3e6252" stroke-width="0.6" opacity="0.5"/>
+            <rect x="85" y="85" width="30" height="30" rx="1" fill="#3e6252" opacity="0.15"/>
+            <text x="100" y="106" text-anchor="middle" fill="#3e6252" font-size="16" font-family="serif" font-weight="bold">&mu;</text>
         </svg>
     </div>
     <h1>Henri Lebesgue</h1>
@@ -188,51 +189,51 @@
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 800 340" style="width:100%;font-family:'DM Sans',sans-serif;">
             <!-- Left: Riemann -->
-            <text x="190" y="25" text-anchor="middle" fill="#cf7272" font-size="15" font-weight="700">Riemann Integral</text>
-            <text x="190" y="42" text-anchor="middle" fill="#9a9a9a" font-size="10">Partition the domain (x-axis)</text>
+            <text x="190" y="25" text-anchor="middle" fill="#9b5247" font-size="15" font-weight="700">Riemann Integral</text>
+            <text x="190" y="42" text-anchor="middle" fill="#5c5549" font-size="10">Partition the domain (x-axis)</text>
             <!-- Axes -->
-            <line x1="40" y1="280" x2="360" y2="280" stroke="#6a6a7a" stroke-width="1"/>
-            <line x1="40" y1="280" x2="40" y2="60" stroke="#6a6a7a" stroke-width="1"/>
+            <line x1="40" y1="280" x2="360" y2="280" stroke="#8f8676" stroke-width="1"/>
+            <line x1="40" y1="280" x2="40" y2="60" stroke="#8f8676" stroke-width="1"/>
             <!-- Curve -->
-            <path d="M40,220 Q100,80 160,180 Q220,260 280,120 Q320,60 360,140" fill="none" stroke="#e8e6e3" stroke-width="2"/>
+            <path d="M40,220 Q100,80 160,180 Q220,260 280,120 Q320,60 360,140" fill="none" stroke="#262019" stroke-width="2"/>
             <!-- Vertical rectangles -->
-            <rect x="40" y="180" width="64" height="100" fill="#cf7272" opacity="0.15" stroke="#cf7272" stroke-width="0.8"/>
-            <rect x="104" y="110" width="64" height="170" fill="#cf7272" opacity="0.15" stroke="#cf7272" stroke-width="0.8"/>
-            <rect x="168" y="200" width="64" height="80" fill="#cf7272" opacity="0.15" stroke="#cf7272" stroke-width="0.8"/>
-            <rect x="232" y="100" width="64" height="180" fill="#cf7272" opacity="0.15" stroke="#cf7272" stroke-width="0.8"/>
-            <rect x="296" y="120" width="64" height="160" fill="#cf7272" opacity="0.15" stroke="#cf7272" stroke-width="0.8"/>
+            <rect x="40" y="180" width="64" height="100" fill="#9b5247" opacity="0.15" stroke="#9b5247" stroke-width="0.8"/>
+            <rect x="104" y="110" width="64" height="170" fill="#9b5247" opacity="0.15" stroke="#9b5247" stroke-width="0.8"/>
+            <rect x="168" y="200" width="64" height="80" fill="#9b5247" opacity="0.15" stroke="#9b5247" stroke-width="0.8"/>
+            <rect x="232" y="100" width="64" height="180" fill="#9b5247" opacity="0.15" stroke="#9b5247" stroke-width="0.8"/>
+            <rect x="296" y="120" width="64" height="160" fill="#9b5247" opacity="0.15" stroke="#9b5247" stroke-width="0.8"/>
             <!-- Labels -->
-            <text x="72" y="300" text-anchor="middle" fill="#9a9a9a" font-size="9">x1</text>
-            <text x="136" y="300" text-anchor="middle" fill="#9a9a9a" font-size="9">x2</text>
-            <text x="200" y="300" text-anchor="middle" fill="#9a9a9a" font-size="9">x3</text>
-            <text x="264" y="300" text-anchor="middle" fill="#9a9a9a" font-size="9">x4</text>
-            <text x="328" y="300" text-anchor="middle" fill="#9a9a9a" font-size="9">x5</text>
-            <text x="190" y="325" text-anchor="middle" fill="#cf7272" font-size="10">Slice vertically by x-intervals</text>
+            <text x="72" y="300" text-anchor="middle" fill="#5c5549" font-size="9">x1</text>
+            <text x="136" y="300" text-anchor="middle" fill="#5c5549" font-size="9">x2</text>
+            <text x="200" y="300" text-anchor="middle" fill="#5c5549" font-size="9">x3</text>
+            <text x="264" y="300" text-anchor="middle" fill="#5c5549" font-size="9">x4</text>
+            <text x="328" y="300" text-anchor="middle" fill="#5c5549" font-size="9">x5</text>
+            <text x="190" y="325" text-anchor="middle" fill="#9b5247" font-size="10">Slice vertically by x-intervals</text>
 
             <!-- Right: Lebesgue -->
-            <text x="600" y="25" text-anchor="middle" fill="#4ecca3" font-size="15" font-weight="700">Lebesgue Integral</text>
-            <text x="600" y="42" text-anchor="middle" fill="#9a9a9a" font-size="10">Partition the range (y-axis)</text>
+            <text x="600" y="25" text-anchor="middle" fill="#3e6252" font-size="15" font-weight="700">Lebesgue Integral</text>
+            <text x="600" y="42" text-anchor="middle" fill="#5c5549" font-size="10">Partition the range (y-axis)</text>
             <!-- Axes -->
-            <line x1="440" y1="280" x2="760" y2="280" stroke="#6a6a7a" stroke-width="1"/>
-            <line x1="440" y1="280" x2="440" y2="60" stroke="#6a6a7a" stroke-width="1"/>
+            <line x1="440" y1="280" x2="760" y2="280" stroke="#8f8676" stroke-width="1"/>
+            <line x1="440" y1="280" x2="440" y2="60" stroke="#8f8676" stroke-width="1"/>
             <!-- Curve -->
-            <path d="M440,220 Q500,80 560,180 Q620,260 680,120 Q720,60 760,140" fill="none" stroke="#e8e6e3" stroke-width="2"/>
+            <path d="M440,220 Q500,80 560,180 Q620,260 680,120 Q720,60 760,140" fill="none" stroke="#262019" stroke-width="2"/>
             <!-- Horizontal bands -->
-            <rect x="440" y="220" width="320" height="30" fill="#4ecca3" opacity="0.06" stroke="#4ecca3" stroke-width="0.5"/>
-            <rect x="440" y="190" width="320" height="30" fill="#4ecca3" opacity="0.1" stroke="#4ecca3" stroke-width="0.5"/>
-            <rect x="440" y="160" width="320" height="30" fill="#4ecca3" opacity="0.14" stroke="#4ecca3" stroke-width="0.5"/>
-            <rect x="440" y="130" width="320" height="30" fill="#4ecca3" opacity="0.18" stroke="#4ecca3" stroke-width="0.5"/>
-            <rect x="440" y="100" width="320" height="30" fill="#4ecca3" opacity="0.22" stroke="#4ecca3" stroke-width="0.5"/>
-            <rect x="440" y="70" width="320" height="30" fill="#4ecca3" opacity="0.26" stroke="#4ecca3" stroke-width="0.5"/>
+            <rect x="440" y="220" width="320" height="30" fill="#3e6252" opacity="0.06" stroke="#3e6252" stroke-width="0.5"/>
+            <rect x="440" y="190" width="320" height="30" fill="#3e6252" opacity="0.1" stroke="#3e6252" stroke-width="0.5"/>
+            <rect x="440" y="160" width="320" height="30" fill="#3e6252" opacity="0.14" stroke="#3e6252" stroke-width="0.5"/>
+            <rect x="440" y="130" width="320" height="30" fill="#3e6252" opacity="0.18" stroke="#3e6252" stroke-width="0.5"/>
+            <rect x="440" y="100" width="320" height="30" fill="#3e6252" opacity="0.22" stroke="#3e6252" stroke-width="0.5"/>
+            <rect x="440" y="70" width="320" height="30" fill="#3e6252" opacity="0.26" stroke="#3e6252" stroke-width="0.5"/>
             <!-- y labels -->
-            <text x="430" y="240" text-anchor="end" fill="#4ecca3" font-size="9">y1</text>
-            <text x="430" y="210" text-anchor="end" fill="#4ecca3" font-size="9">y2</text>
-            <text x="430" y="180" text-anchor="end" fill="#4ecca3" font-size="9">y3</text>
-            <text x="430" y="150" text-anchor="end" fill="#4ecca3" font-size="9">y4</text>
-            <text x="430" y="120" text-anchor="end" fill="#4ecca3" font-size="9">y5</text>
-            <text x="430" y="90" text-anchor="end" fill="#4ecca3" font-size="9">y6</text>
+            <text x="430" y="240" text-anchor="end" fill="#3e6252" font-size="9">y1</text>
+            <text x="430" y="210" text-anchor="end" fill="#3e6252" font-size="9">y2</text>
+            <text x="430" y="180" text-anchor="end" fill="#3e6252" font-size="9">y3</text>
+            <text x="430" y="150" text-anchor="end" fill="#3e6252" font-size="9">y4</text>
+            <text x="430" y="120" text-anchor="end" fill="#3e6252" font-size="9">y5</text>
+            <text x="430" y="90" text-anchor="end" fill="#3e6252" font-size="9">y6</text>
             <!-- Highlighted preimage sets -->
-            <text x="600" y="325" text-anchor="middle" fill="#4ecca3" font-size="10">Slice horizontally: measure {x : f(x) &isin; [y_i, y_{i+1}]}</text>
+            <text x="600" y="325" text-anchor="middle" fill="#3e6252" font-size="10">Slice horizontally: measure {x : f(x) &isin; [y_i, y_{i+1}]}</text>
         </svg>
     </div>
 </section>
@@ -277,32 +278,32 @@
         <svg width="100%" viewBox="0 0 750 300" style="width:100%;font-family:'DM Sans',sans-serif;">
             <!-- Nested sets diagram -->
             <!-- Outer: All subsets of R -->
-            <ellipse cx="375" cy="155" rx="350" ry="140" fill="none" stroke="#6a6a7a" stroke-width="1" stroke-dasharray="4,3"/>
-            <text x="375" y="20" text-anchor="middle" fill="#6a6a7a" font-size="11">All subsets of R (includes non-measurable!)</text>
+            <ellipse cx="375" cy="155" rx="350" ry="140" fill="none" stroke="#8f8676" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="375" y="20" text-anchor="middle" fill="#8f8676" font-size="11">All subsets of R (includes non-measurable!)</text>
             <!-- Lebesgue measurable -->
-            <ellipse cx="375" cy="160" rx="280" ry="115" fill="#4ecca3" opacity="0.05" stroke="#4ecca3" stroke-width="1.5"/>
-            <text x="375" y="48" text-anchor="middle" fill="#4ecca3" font-size="12" font-weight="600">Lebesgue Measurable Sets</text>
+            <ellipse cx="375" cy="160" rx="280" ry="115" fill="#3e6252" opacity="0.05" stroke="#3e6252" stroke-width="1.5"/>
+            <text x="375" y="48" text-anchor="middle" fill="#3e6252" font-size="12" font-weight="600">Lebesgue Measurable Sets</text>
             <!-- Borel sets -->
-            <ellipse cx="375" cy="165" rx="200" ry="85" fill="#5b8cd4" opacity="0.08" stroke="#5b8cd4" stroke-width="1.5"/>
-            <text x="375" y="90" text-anchor="middle" fill="#5b8cd4" font-size="11" font-weight="600">Borel Sets</text>
+            <ellipse cx="375" cy="165" rx="200" ry="85" fill="#405477" opacity="0.08" stroke="#405477" stroke-width="1.5"/>
+            <text x="375" y="90" text-anchor="middle" fill="#405477" font-size="11" font-weight="600">Borel Sets</text>
             <!-- Open/Closed -->
-            <ellipse cx="330" cy="170" rx="100" ry="50" fill="#d4a053" opacity="0.08" stroke="#d4a053" stroke-width="1"/>
-            <text x="330" y="160" text-anchor="middle" fill="#d4a053" font-size="10">Open &amp; Closed</text>
-            <text x="330" y="175" text-anchor="middle" fill="#d4a053" font-size="10">Sets</text>
+            <ellipse cx="330" cy="170" rx="100" ry="50" fill="#8b6b40" opacity="0.08" stroke="#8b6b40" stroke-width="1"/>
+            <text x="330" y="160" text-anchor="middle" fill="#8b6b40" font-size="10">Open &amp; Closed</text>
+            <text x="330" y="175" text-anchor="middle" fill="#8b6b40" font-size="10">Sets</text>
             <!-- Intervals -->
-            <ellipse cx="310" cy="170" rx="45" ry="25" fill="#cf7272" opacity="0.1" stroke="#cf7272" stroke-width="1"/>
-            <text x="310" y="174" text-anchor="middle" fill="#cf7272" font-size="9">Intervals</text>
+            <ellipse cx="310" cy="170" rx="45" ry="25" fill="#9b5247" opacity="0.1" stroke="#9b5247" stroke-width="1"/>
+            <text x="310" y="174" text-anchor="middle" fill="#9b5247" font-size="9">Intervals</text>
 
             <!-- Annotations -->
-            <text x="540" y="170" fill="#9b72cf" font-size="10">G&delta;, F&sigma; sets</text>
-            <text x="600" y="200" fill="#4ecca3" font-size="10">+ null set modifications</text>
-            <text x="640" y="260" fill="#6a6a7a" font-size="9">Vitali set (non-measurable)</text>
+            <text x="540" y="170" fill="#6d5172" font-size="10">G&delta;, F&sigma; sets</text>
+            <text x="600" y="200" fill="#3e6252" font-size="10">+ null set modifications</text>
+            <text x="640" y="260" fill="#8f8676" font-size="9">Vitali set (non-measurable)</text>
 
             <!-- Properties box -->
-            <rect x="30" y="230" width="180" height="60" rx="6" fill="var(--bg-card)" stroke="#2a2a3a" stroke-width="1"/>
-            <text x="120" y="248" text-anchor="middle" fill="#4ecca3" font-size="10" font-weight="600">Measure Properties</text>
-            <text x="120" y="263" text-anchor="middle" fill="#9a9a9a" font-size="9">&mu;(&empty;) = 0</text>
-            <text x="120" y="278" text-anchor="middle" fill="#9a9a9a" font-size="9">&mu;(&cup; A_n) = &Sigma; &mu;(A_n)</text>
+            <rect x="30" y="230" width="180" height="60" rx="6" fill="var(--bg-card)" stroke="#cac3b2" stroke-width="1"/>
+            <text x="120" y="248" text-anchor="middle" fill="#3e6252" font-size="10" font-weight="600">Measure Properties</text>
+            <text x="120" y="263" text-anchor="middle" fill="#5c5549" font-size="9">&mu;(&empty;) = 0</text>
+            <text x="120" y="278" text-anchor="middle" fill="#5c5549" font-size="9">&mu;(&cup; A_n) = &Sigma; &mu;(A_n)</text>
         </svg>
     </div>
 </section>
@@ -412,38 +413,38 @@
     <div class="separator"></div>
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 750 300" style="width:100%;font-family:'DM Sans',sans-serif;">
-            <circle cx="375" cy="150" r="40" fill="#4ecca3" opacity="0.15" stroke="#4ecca3" stroke-width="2"/>
-            <text x="375" y="155" text-anchor="middle" fill="#4ecca3" font-size="13" font-weight="700">Lebesgue</text>
+            <circle cx="375" cy="150" r="40" fill="#3e6252" opacity="0.15" stroke="#3e6252" stroke-width="2"/>
+            <text x="375" y="155" text-anchor="middle" fill="#3e6252" font-size="13" font-weight="700">Lebesgue</text>
             <!-- Borel -->
-            <line x1="335" y1="140" x2="150" y2="60" stroke="#d4a053" stroke-width="1.5" opacity="0.6"/>
-            <circle cx="150" cy="60" r="30" fill="#d4a053" opacity="0.1" stroke="#d4a053" stroke-width="1.5"/>
-            <text x="150" y="56" text-anchor="middle" fill="#d4a053" font-size="10" font-weight="600">Borel</text>
-            <text x="150" y="70" text-anchor="middle" fill="#9a9a9a" font-size="8">Measurable Sets</text>
+            <line x1="335" y1="140" x2="150" y2="60" stroke="#8b6b40" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="150" cy="60" r="30" fill="#8b6b40" opacity="0.1" stroke="#8b6b40" stroke-width="1.5"/>
+            <text x="150" y="56" text-anchor="middle" fill="#8b6b40" font-size="10" font-weight="600">Borel</text>
+            <text x="150" y="70" text-anchor="middle" fill="#5c5549" font-size="8">Measurable Sets</text>
             <!-- Baire -->
-            <line x1="340" y1="170" x2="130" y2="230" stroke="#5b8cd4" stroke-width="1.5" opacity="0.6"/>
-            <circle cx="130" cy="230" r="30" fill="#5b8cd4" opacity="0.1" stroke="#5b8cd4" stroke-width="1.5"/>
-            <text x="130" y="226" text-anchor="middle" fill="#5b8cd4" font-size="10" font-weight="600">Baire</text>
-            <text x="130" y="240" text-anchor="middle" fill="#9a9a9a" font-size="8">Function Classes</text>
+            <line x1="340" y1="170" x2="130" y2="230" stroke="#405477" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="130" cy="230" r="30" fill="#405477" opacity="0.1" stroke="#405477" stroke-width="1.5"/>
+            <text x="130" y="226" text-anchor="middle" fill="#405477" font-size="10" font-weight="600">Baire</text>
+            <text x="130" y="240" text-anchor="middle" fill="#5c5549" font-size="8">Function Classes</text>
             <!-- Jordan -->
-            <line x1="375" y1="110" x2="375" y2="35" stroke="#9b72cf" stroke-width="1.5" opacity="0.6"/>
-            <circle cx="375" cy="35" r="28" fill="#9b72cf" opacity="0.1" stroke="#9b72cf" stroke-width="1.5"/>
-            <text x="375" y="32" text-anchor="middle" fill="#9b72cf" font-size="10" font-weight="600">Jordan</text>
-            <text x="375" y="44" text-anchor="middle" fill="#9a9a9a" font-size="8">Content Theory</text>
+            <line x1="375" y1="110" x2="375" y2="35" stroke="#6d5172" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="375" cy="35" r="28" fill="#6d5172" opacity="0.1" stroke="#6d5172" stroke-width="1.5"/>
+            <text x="375" y="32" text-anchor="middle" fill="#6d5172" font-size="10" font-weight="600">Jordan</text>
+            <text x="375" y="44" text-anchor="middle" fill="#5c5549" font-size="8">Content Theory</text>
             <!-- Riesz -->
-            <line x1="415" y1="140" x2="600" y2="60" stroke="#cf7272" stroke-width="1.5" opacity="0.6"/>
-            <circle cx="600" cy="60" r="30" fill="#cf7272" opacity="0.1" stroke="#cf7272" stroke-width="1.5"/>
-            <text x="600" y="56" text-anchor="middle" fill="#cf7272" font-size="10" font-weight="600">F. Riesz</text>
-            <text x="600" y="70" text-anchor="middle" fill="#9a9a9a" font-size="8">L^p Spaces</text>
+            <line x1="415" y1="140" x2="600" y2="60" stroke="#9b5247" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="600" cy="60" r="30" fill="#9b5247" opacity="0.1" stroke="#9b5247" stroke-width="1.5"/>
+            <text x="600" y="56" text-anchor="middle" fill="#9b5247" font-size="10" font-weight="600">F. Riesz</text>
+            <text x="600" y="70" text-anchor="middle" fill="#5c5549" font-size="8">L^p Spaces</text>
             <!-- Kolmogorov -->
-            <line x1="415" y1="170" x2="620" y2="230" stroke="#4ecca3" stroke-width="1.5" opacity="0.6"/>
-            <circle cx="620" cy="230" r="30" fill="#4ecca3" opacity="0.1" stroke="#4ecca3" stroke-width="1.5"/>
-            <text x="620" y="226" text-anchor="middle" fill="#4ecca3" font-size="10" font-weight="600">Kolmogorov</text>
-            <text x="620" y="240" text-anchor="middle" fill="#9a9a9a" font-size="8">Probability</text>
+            <line x1="415" y1="170" x2="620" y2="230" stroke="#3e6252" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="620" cy="230" r="30" fill="#3e6252" opacity="0.1" stroke="#3e6252" stroke-width="1.5"/>
+            <text x="620" y="226" text-anchor="middle" fill="#3e6252" font-size="10" font-weight="600">Kolmogorov</text>
+            <text x="620" y="240" text-anchor="middle" fill="#5c5549" font-size="8">Probability</text>
             <!-- Denjoy -->
-            <line x1="375" y1="190" x2="375" y2="280" stroke="#d4a053" stroke-width="1.5" opacity="0.6" stroke-dasharray="5,3"/>
-            <circle cx="375" cy="280" r="28" fill="#d4a053" opacity="0.1" stroke="#d4a053" stroke-width="1.5"/>
-            <text x="375" y="276" text-anchor="middle" fill="#d4a053" font-size="10" font-weight="600">Denjoy</text>
-            <text x="375" y="288" text-anchor="middle" fill="#9a9a9a" font-size="8">Extended Integrals</text>
+            <line x1="375" y1="190" x2="375" y2="280" stroke="#8b6b40" stroke-width="1.5" opacity="0.6" stroke-dasharray="5,3"/>
+            <circle cx="375" cy="280" r="28" fill="#8b6b40" opacity="0.1" stroke="#8b6b40" stroke-width="1.5"/>
+            <text x="375" y="276" text-anchor="middle" fill="#8b6b40" font-size="10" font-weight="600">Denjoy</text>
+            <text x="375" y="288" text-anchor="middle" fill="#5c5549" font-size="8">Extended Integrals</text>
         </svg>
     </div>
 </section>
@@ -536,49 +537,49 @@
     <div class="separator"></div>
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 800 300" style="width:100%;font-family:'DM Sans',sans-serif;">
-            <line x1="50" y1="150" x2="750" y2="150" stroke="#2a2a3a" stroke-width="2"/>
+            <line x1="50" y1="150" x2="750" y2="150" stroke="#cac3b2" stroke-width="2"/>
 
-            <circle cx="80" cy="150" r="5" fill="#4ecca3"/>
-            <text x="80" y="135" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="600">1875</text>
-            <text x="80" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">Born in</text>
-            <text x="80" y="187" text-anchor="middle" fill="#9a9a9a" font-size="9">Beauvais</text>
+            <circle cx="80" cy="150" r="5" fill="#3e6252"/>
+            <text x="80" y="135" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="600">1875</text>
+            <text x="80" y="175" text-anchor="middle" fill="#5c5549" font-size="9">Born in</text>
+            <text x="80" y="187" text-anchor="middle" fill="#5c5549" font-size="9">Beauvais</text>
 
-            <circle cx="190" cy="150" r="5" fill="#5b8cd4"/>
-            <text x="190" y="135" text-anchor="middle" fill="#5b8cd4" font-size="11" font-weight="600">1894</text>
-            <text x="190" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">Enters ENS</text>
+            <circle cx="190" cy="150" r="5" fill="#405477"/>
+            <text x="190" y="135" text-anchor="middle" fill="#405477" font-size="11" font-weight="600">1894</text>
+            <text x="190" y="175" text-anchor="middle" fill="#5c5549" font-size="9">Enters ENS</text>
 
-            <circle cx="290" cy="150" r="8" fill="#4ecca3"/>
-            <text x="290" y="130" text-anchor="middle" fill="#4ecca3" font-size="12" font-weight="700">1902</text>
-            <text x="290" y="175" text-anchor="middle" fill="#e8e6e3" font-size="9">Thesis!</text>
+            <circle cx="290" cy="150" r="8" fill="#3e6252"/>
+            <text x="290" y="130" text-anchor="middle" fill="#3e6252" font-size="12" font-weight="700">1902</text>
+            <text x="290" y="175" text-anchor="middle" fill="#262019" font-size="9">Thesis!</text>
 
-            <circle cx="370" cy="150" r="5" fill="#d4a053"/>
-            <text x="370" y="135" text-anchor="middle" fill="#d4a053" font-size="11" font-weight="600">1903</text>
-            <text x="370" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">Lecons sur</text>
-            <text x="370" y="187" text-anchor="middle" fill="#9a9a9a" font-size="9">l'integration</text>
+            <circle cx="370" cy="150" r="5" fill="#8b6b40"/>
+            <text x="370" y="135" text-anchor="middle" fill="#8b6b40" font-size="11" font-weight="600">1903</text>
+            <text x="370" y="175" text-anchor="middle" fill="#5c5549" font-size="9">Lecons sur</text>
+            <text x="370" y="187" text-anchor="middle" fill="#5c5549" font-size="9">l'integration</text>
 
-            <circle cx="460" cy="150" r="5" fill="#9b72cf"/>
-            <text x="460" y="135" text-anchor="middle" fill="#9b72cf" font-size="11" font-weight="600">1910</text>
-            <text x="460" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">Sorbonne</text>
+            <circle cx="460" cy="150" r="5" fill="#6d5172"/>
+            <text x="460" y="135" text-anchor="middle" fill="#6d5172" font-size="11" font-weight="600">1910</text>
+            <text x="460" y="175" text-anchor="middle" fill="#5c5549" font-size="9">Sorbonne</text>
 
-            <circle cx="550" cy="150" r="6" fill="#d4a053"/>
-            <text x="550" y="135" text-anchor="middle" fill="#d4a053" font-size="11" font-weight="600">1921</text>
-            <text x="550" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">College de</text>
-            <text x="550" y="187" text-anchor="middle" fill="#9a9a9a" font-size="9">France</text>
+            <circle cx="550" cy="150" r="6" fill="#8b6b40"/>
+            <text x="550" y="135" text-anchor="middle" fill="#8b6b40" font-size="11" font-weight="600">1921</text>
+            <text x="550" y="175" text-anchor="middle" fill="#5c5549" font-size="9">College de</text>
+            <text x="550" y="187" text-anchor="middle" fill="#5c5549" font-size="9">France</text>
 
-            <circle cx="640" cy="150" r="5" fill="#5b8cd4"/>
-            <text x="640" y="135" text-anchor="middle" fill="#5b8cd4" font-size="11" font-weight="600">1922</text>
-            <text x="640" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">Academie</text>
+            <circle cx="640" cy="150" r="5" fill="#405477"/>
+            <text x="640" y="135" text-anchor="middle" fill="#405477" font-size="11" font-weight="600">1922</text>
+            <text x="640" y="175" text-anchor="middle" fill="#5c5549" font-size="9">Academie</text>
 
-            <circle cx="720" cy="150" r="5" fill="#4ecca3"/>
-            <text x="720" y="135" text-anchor="middle" fill="#4ecca3" font-size="11" font-weight="600">1941</text>
-            <text x="720" y="175" text-anchor="middle" fill="#9a9a9a" font-size="9">Dies in Paris</text>
+            <circle cx="720" cy="150" r="5" fill="#3e6252"/>
+            <text x="720" y="135" text-anchor="middle" fill="#3e6252" font-size="11" font-weight="600">1941</text>
+            <text x="720" y="175" text-anchor="middle" fill="#5c5549" font-size="9">Dies in Paris</text>
 
             <!-- Era labels -->
-            <rect x="80" y="220" width="200" height="24" rx="4" fill="#4ecca3" opacity="0.08" stroke="#4ecca3" stroke-width="0.5"/>
-            <text x="180" y="236" text-anchor="middle" fill="#4ecca3" font-size="9">Foundational Period</text>
+            <rect x="80" y="220" width="200" height="24" rx="4" fill="#3e6252" opacity="0.08" stroke="#3e6252" stroke-width="0.5"/>
+            <text x="180" y="236" text-anchor="middle" fill="#3e6252" font-size="9">Foundational Period</text>
 
-            <rect x="350" y="250" width="200" height="24" rx="4" fill="#d4a053" opacity="0.08" stroke="#d4a053" stroke-width="0.5"/>
-            <text x="450" y="266" text-anchor="middle" fill="#d4a053" font-size="9">Applications &amp; Teaching</text>
+            <rect x="350" y="250" width="200" height="24" rx="4" fill="#8b6b40" opacity="0.08" stroke="#8b6b40" stroke-width="0.5"/>
+            <text x="450" y="266" text-anchor="middle" fill="#8b6b40" font-size="9">Applications &amp; Teaching</text>
         </svg>
     </div>
 </section>
@@ -617,9 +618,9 @@
     <div style="margin-top:2em;"></div>
     <div class="mandala-container">
         <svg viewBox="0 0 200 200">
-            <rect x="50" y="50" width="100" height="100" rx="4" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.3"/>
-            <rect x="65" y="65" width="70" height="70" rx="3" fill="none" stroke="#4ecca3" stroke-width="0.8" opacity="0.25"/>
-            <text x="100" y="108" text-anchor="middle" fill="#4ecca3" font-size="28" font-family="serif" opacity="0.5">&int;</text>
+            <rect x="50" y="50" width="100" height="100" rx="4" fill="none" stroke="#3e6252" stroke-width="1" opacity="0.3"/>
+            <rect x="65" y="65" width="70" height="70" rx="3" fill="none" stroke="#3e6252" stroke-width="0.8" opacity="0.25"/>
+            <text x="100" y="108" text-anchor="middle" fill="#3e6252" font-size="28" font-family="serif" opacity="0.5">&int;</text>
         </svg>
     </div>
     <div class="quote-box" style="max-width:70%;">

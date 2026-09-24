@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Carl Gustav Jacob Jacobi — Elliptic Functions & the Art of Transformation</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
-    --accent: #d4a053;
-    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
-    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
+    --accent: #8b6b40;
+    --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172;
+    --accent-rose: #9b5247; --accent-blue: #405477;
+    --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
 .reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
@@ -33,7 +33,7 @@
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
 .subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
-.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
 .quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
 .quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
@@ -52,11 +52,11 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
-.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
-.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
-.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
-.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
 .section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
@@ -74,6 +74,7 @@
 .fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
 .fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -84,15 +85,15 @@
 <svg viewBox="0 0 200 200">
   <defs>
     <linearGradient id="jgrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#d4a053;stop-opacity:0.8"/>
-      <stop offset="100%" style="stop-color:#d4a053;stop-opacity:0.2"/>
+      <stop offset="0%" style="stop-color:#8b6b40;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#8b6b40;stop-opacity:0.2"/>
     </linearGradient>
   </defs>
   <ellipse cx="100" cy="100" rx="80" ry="40" fill="none" stroke="url(#jgrad)" stroke-width="1.5"/>
   <ellipse cx="100" cy="100" rx="80" ry="40" fill="none" stroke="url(#jgrad)" stroke-width="1.5" transform="rotate(60,100,100)"/>
   <ellipse cx="100" cy="100" rx="80" ry="40" fill="none" stroke="url(#jgrad)" stroke-width="1.5" transform="rotate(120,100,100)"/>
-  <circle cx="100" cy="100" r="6" fill="#d4a053" opacity="0.8"/>
-  <circle cx="100" cy="100" r="55" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.3"/>
+  <circle cx="100" cy="100" r="6" fill="#8b6b40" opacity="0.8"/>
+  <circle cx="100" cy="100" r="55" fill="none" stroke="#8b6b40" stroke-width="0.5" opacity="0.3"/>
 </svg>
 </div>
 <h1>Carl Gustav Jacob Jacobi</h1>
@@ -188,44 +189,44 @@
   <!-- Complex torus / period parallelogram -->
   <defs>
     <linearGradient id="torusGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#d4a053;stop-opacity:0.15"/>
-      <stop offset="100%" style="stop-color:#d4a053;stop-opacity:0.05"/>
+      <stop offset="0%" style="stop-color:#8b6b40;stop-opacity:0.15"/>
+      <stop offset="100%" style="stop-color:#8b6b40;stop-opacity:0.05"/>
     </linearGradient>
   </defs>
   <!-- Grid lines -->
-  <line x1="30" y1="270" x2="280" y2="270" stroke="#2a2a3a" stroke-width="1"/>
-  <line x1="30" y1="270" x2="30" y2="20" stroke="#2a2a3a" stroke-width="1"/>
+  <line x1="30" y1="270" x2="280" y2="270" stroke="#cac3b2" stroke-width="1"/>
+  <line x1="30" y1="270" x2="30" y2="20" stroke="#cac3b2" stroke-width="1"/>
   <!-- Period parallelogram -->
-  <polygon points="50,250 200,250 230,100 80,100" fill="url(#torusGrad)" stroke="#d4a053" stroke-width="1.5"/>
+  <polygon points="50,250 200,250 230,100 80,100" fill="url(#torusGrad)" stroke="#8b6b40" stroke-width="1.5"/>
   <!-- Lattice points -->
-  <circle cx="50" cy="250" r="4" fill="#d4a053"/>
-  <circle cx="200" cy="250" r="4" fill="#d4a053"/>
-  <circle cx="230" cy="100" r="4" fill="#d4a053"/>
-  <circle cx="80" cy="100" r="4" fill="#d4a053"/>
+  <circle cx="50" cy="250" r="4" fill="#8b6b40"/>
+  <circle cx="200" cy="250" r="4" fill="#8b6b40"/>
+  <circle cx="230" cy="100" r="4" fill="#8b6b40"/>
+  <circle cx="80" cy="100" r="4" fill="#8b6b40"/>
   <!-- Period vectors -->
-  <line x1="50" y1="250" x2="200" y2="250" stroke="#4ecca3" stroke-width="2" marker-end="url(#arrowG)"/>
-  <line x1="50" y1="250" x2="80" y2="100" stroke="#9b72cf" stroke-width="2" marker-end="url(#arrowP)"/>
+  <line x1="50" y1="250" x2="200" y2="250" stroke="#3e6252" stroke-width="2" marker-end="url(#arrowG)"/>
+  <line x1="50" y1="250" x2="80" y2="100" stroke="#6d5172" stroke-width="2" marker-end="url(#arrowP)"/>
   <defs>
     <marker id="arrowG" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#4ecca3"/>
+      <polygon points="0 0, 8 3, 0 6" fill="#3e6252"/>
     </marker>
     <marker id="arrowP" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#9b72cf"/>
+      <polygon points="0 0, 8 3, 0 6" fill="#6d5172"/>
     </marker>
   </defs>
   <!-- Labels -->
-  <text x="120" y="268" fill="#4ecca3" font-size="13" font-family="JetBrains Mono">2K</text>
-  <text x="45" y="175" fill="#9b72cf" font-size="13" font-family="JetBrains Mono">2iK'</text>
-  <text x="110" y="180" fill="#d4a053" font-size="11" font-family="DM Sans" opacity="0.7">Fundamental domain</text>
+  <text x="120" y="268" fill="#3e6252" font-size="13" font-family="JetBrains Mono">2K</text>
+  <text x="45" y="175" fill="#6d5172" font-size="13" font-family="JetBrains Mono">2iK'</text>
+  <text x="110" y="180" fill="#8b6b40" font-size="11" font-family="DM Sans" opacity="0.7">Fundamental domain</text>
   <!-- Identification arrows (torus) -->
-  <path d="M125,95 C135,85 145,85 155,95" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
-  <path d="M125,255 C135,265 145,265 155,255" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+  <path d="M125,95 C135,85 145,85 155,95" fill="none" stroke="#8b6b40" stroke-width="1" opacity="0.5"/>
+  <path d="M125,255 C135,265 145,265 155,255" fill="none" stroke="#8b6b40" stroke-width="1" opacity="0.5"/>
   <!-- Pole marker -->
-  <text x="140" y="180" fill="#cf7272" font-size="18" font-family="serif">&times;</text>
-  <text x="155" y="180" fill="#cf7272" font-size="10" font-family="DM Sans">pole</text>
+  <text x="140" y="180" fill="#9b5247" font-size="18" font-family="serif">&times;</text>
+  <text x="155" y="180" fill="#9b5247" font-size="10" font-family="DM Sans">pole</text>
   <!-- Axis labels -->
-  <text x="275" y="285" fill="#6a6a7a" font-size="10" font-family="JetBrains Mono">Re</text>
-  <text x="15" y="25" fill="#6a6a7a" font-size="10" font-family="JetBrains Mono">Im</text>
+  <text x="275" y="285" fill="#8f8676" font-size="10" font-family="JetBrains Mono">Re</text>
+  <text x="15" y="25" fill="#8f8676" font-size="10" font-family="JetBrains Mono">Im</text>
 </svg>
 </div>
 </div>
@@ -277,44 +278,44 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
   <!-- Left grid (input space) -->
-  <text x="55" y="18" fill="#6a6a7a" font-size="11" font-family="DM Sans">Input space</text>
-  <rect x="20" y="25" width="100" height="100" fill="none" stroke="#2a2a3a" stroke-width="1"/>
+  <text x="55" y="18" fill="#8f8676" font-size="11" font-family="DM Sans">Input space</text>
+  <rect x="20" y="25" width="100" height="100" fill="none" stroke="#cac3b2" stroke-width="1"/>
   <!-- Grid lines -->
-  <line x1="45" y1="25" x2="45" y2="125" stroke="#2a2a3a" stroke-width="0.5"/>
-  <line x1="70" y1="25" x2="70" y2="125" stroke="#2a2a3a" stroke-width="0.5"/>
-  <line x1="95" y1="25" x2="95" y2="125" stroke="#2a2a3a" stroke-width="0.5"/>
-  <line x1="20" y1="50" x2="120" y2="50" stroke="#2a2a3a" stroke-width="0.5"/>
-  <line x1="20" y1="75" x2="120" y2="75" stroke="#2a2a3a" stroke-width="0.5"/>
-  <line x1="20" y1="100" x2="120" y2="100" stroke="#2a2a3a" stroke-width="0.5"/>
+  <line x1="45" y1="25" x2="45" y2="125" stroke="#cac3b2" stroke-width="0.5"/>
+  <line x1="70" y1="25" x2="70" y2="125" stroke="#cac3b2" stroke-width="0.5"/>
+  <line x1="95" y1="25" x2="95" y2="125" stroke="#cac3b2" stroke-width="0.5"/>
+  <line x1="20" y1="50" x2="120" y2="50" stroke="#cac3b2" stroke-width="0.5"/>
+  <line x1="20" y1="75" x2="120" y2="75" stroke="#cac3b2" stroke-width="0.5"/>
+  <line x1="20" y1="100" x2="120" y2="100" stroke="#cac3b2" stroke-width="0.5"/>
   <!-- Small square highlight -->
-  <rect x="45" y="50" width="25" height="25" fill="#d4a053" fill-opacity="0.2" stroke="#d4a053" stroke-width="1.5"/>
+  <rect x="45" y="50" width="25" height="25" fill="#8b6b40" fill-opacity="0.2" stroke="#8b6b40" stroke-width="1.5"/>
   <!-- Arrow -->
-  <path d="M130,75 L155,75" stroke="#d4a053" stroke-width="2" marker-end="url(#jArrow)"/>
-  <text x="135" y="68" fill="#d4a053" font-size="10" font-family="JetBrains Mono">F</text>
+  <path d="M130,75 L155,75" stroke="#8b6b40" stroke-width="2" marker-end="url(#jArrow)"/>
+  <text x="135" y="68" fill="#8b6b40" font-size="10" font-family="JetBrains Mono">F</text>
   <defs>
     <marker id="jArrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#d4a053"/>
+      <polygon points="0 0, 8 3, 0 6" fill="#8b6b40"/>
     </marker>
   </defs>
   <!-- Right (output space) - deformed -->
-  <text x="195" y="18" fill="#6a6a7a" font-size="11" font-family="DM Sans">Output space</text>
+  <text x="195" y="18" fill="#8f8676" font-size="11" font-family="DM Sans">Output space</text>
   <!-- Deformed grid -->
-  <path d="M165,30 Q190,28 215,35 Q240,42 260,55" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
-  <path d="M170,55 Q195,50 220,58 Q245,66 258,80" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
-  <path d="M175,80 Q200,78 225,85 Q248,92 256,105" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
-  <path d="M178,105 Q203,106 228,112 Q250,118 255,128" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
-  <path d="M165,30 Q168,55 175,80 Q180,105 178,125" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
-  <path d="M190,28 Q195,52 200,78 Q205,106 203,125" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
-  <path d="M215,35 Q220,58 225,85 Q228,112 228,125" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
-  <path d="M240,42 Q245,66 248,92 Q250,118 250,125" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
+  <path d="M165,30 Q190,28 215,35 Q240,42 260,55" fill="none" stroke="#cac3b2" stroke-width="0.5"/>
+  <path d="M170,55 Q195,50 220,58 Q245,66 258,80" fill="none" stroke="#cac3b2" stroke-width="0.5"/>
+  <path d="M175,80 Q200,78 225,85 Q248,92 256,105" fill="none" stroke="#cac3b2" stroke-width="0.5"/>
+  <path d="M178,105 Q203,106 228,112 Q250,118 255,128" fill="none" stroke="#cac3b2" stroke-width="0.5"/>
+  <path d="M165,30 Q168,55 175,80 Q180,105 178,125" fill="none" stroke="#cac3b2" stroke-width="0.5"/>
+  <path d="M190,28 Q195,52 200,78 Q205,106 203,125" fill="none" stroke="#cac3b2" stroke-width="0.5"/>
+  <path d="M215,35 Q220,58 225,85 Q228,112 228,125" fill="none" stroke="#cac3b2" stroke-width="0.5"/>
+  <path d="M240,42 Q245,66 248,92 Q250,118 250,125" fill="none" stroke="#cac3b2" stroke-width="0.5"/>
   <!-- Deformed highlighted region -->
-  <path d="M190,50 Q200,48 220,58 L225,85 Q205,78 195,78 Z" fill="#d4a053" fill-opacity="0.2" stroke="#d4a053" stroke-width="1.5"/>
+  <path d="M190,50 Q200,48 220,58 L225,85 Q205,78 195,78 Z" fill="#8b6b40" fill-opacity="0.2" stroke="#8b6b40" stroke-width="1.5"/>
   <!-- Jacobian matrix -->
-  <text x="60" y="170" fill="#e8e6e3" font-size="12" font-family="Playfair Display" font-weight="700">Jacobian Matrix:</text>
-  <rect x="40" y="185" width="200" height="70" rx="4" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
-  <text x="60" y="210" fill="#d4a053" font-size="13" font-family="JetBrains Mono">J = | df1/dx1  df1/dx2 |</text>
-  <text x="60" y="235" fill="#d4a053" font-size="13" font-family="JetBrains Mono">    | df2/dx1  df2/dx2 |</text>
-  <text x="50" y="275" fill="#9a9a9a" font-size="10" font-family="DM Sans">det(J) = local area scale factor</text>
+  <text x="60" y="170" fill="#262019" font-size="12" font-family="Playfair Display" font-weight="700">Jacobian Matrix:</text>
+  <rect x="40" y="185" width="200" height="70" rx="4" fill="#e6e2d5" stroke="#cac3b2" stroke-width="1"/>
+  <text x="60" y="210" fill="#8b6b40" font-size="13" font-family="JetBrains Mono">J = | df1/dx1  df1/dx2 |</text>
+  <text x="60" y="235" fill="#8b6b40" font-size="13" font-family="JetBrains Mono">    | df2/dx1  df2/dx2 |</text>
+  <text x="50" y="275" fill="#5c5549" font-size="10" font-family="DM Sans">det(J) = local area scale factor</text>
 </svg>
 </div>
 </div>
@@ -370,7 +371,7 @@
 <p>Jacobi introduced <strong class="accent">theta functions</strong> &mdash; a family of four special functions that converge extremely rapidly and from which all elliptic functions can be constructed.</p>
 <p>The <strong>Jacobi triple product identity</strong> is one of the most beautiful results in mathematics:</p>
 <div class="card">
-<p style="text-align:center;font-family:'JetBrains Mono';font-size:0.5em !important;color:#d4a053;">
+<p style="text-align:center;font-family:'JetBrains Mono';font-size:0.5em !important;color:#8b6b40;">
 &prod;(1-x^{2n})(1+x^{2n-1}y^2)(1+x^{2n-1}/y^2)<br/>= &sum; x^{n^2} y^{2n}
 </p>
 </div>
@@ -379,7 +380,7 @@
 <div>
 <p>The <strong class="accent-purple">Jacobi identity</strong> in Lie algebra theory states:</p>
 <div class="card">
-<p style="font-family:'JetBrains Mono';font-size:0.5em !important;color:#9b72cf;text-align:center;">[X,[Y,Z]] + [Y,[Z,X]] + [Z,[X,Y]] = 0</p>
+<p style="font-family:'JetBrains Mono';font-size:0.5em !important;color:#6d5172;text-align:center;">[X,[Y,Z]] + [Y,[Z,X]] + [Z,[X,Y]] = 0</p>
 </div>
 <p>This cyclic identity is a fundamental axiom of Lie algebras and appears throughout modern physics, from classical mechanics (Poisson brackets) to quantum field theory (commutator algebras).</p>
 <p>Jacobi also proved the <strong class="accent-green">four-square theorem</strong>: every positive integer is a sum of four squares, giving an exact formula for the number of representations.</p>
@@ -422,41 +423,41 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
   <!-- Central node -->
-  <circle cx="350" cy="150" r="35" fill="#d4a053" fill-opacity="0.15" stroke="#d4a053" stroke-width="2"/>
-  <text x="350" y="155" fill="#d4a053" font-size="14" font-family="Playfair Display" font-weight="700" text-anchor="middle">Jacobi</text>
+  <circle cx="350" cy="150" r="35" fill="#8b6b40" fill-opacity="0.15" stroke="#8b6b40" stroke-width="2"/>
+  <text x="350" y="155" fill="#8b6b40" font-size="14" font-family="Playfair Display" font-weight="700" text-anchor="middle">Jacobi</text>
   <!-- Surrounding nodes -->
   <!-- Legendre -->
-  <circle cx="120" cy="80" r="28" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
-  <text x="120" y="84" fill="#4ecca3" font-size="11" font-family="DM Sans" text-anchor="middle">Legendre</text>
-  <line x1="148" y1="90" x2="315" y2="140" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+  <circle cx="120" cy="80" r="28" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
+  <text x="120" y="84" fill="#3e6252" font-size="11" font-family="DM Sans" text-anchor="middle">Legendre</text>
+  <line x1="148" y1="90" x2="315" y2="140" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
   <!-- Abel -->
-  <circle cx="120" cy="220" r="28" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
-  <text x="120" y="224" fill="#cf7272" font-size="11" font-family="DM Sans" text-anchor="middle">Abel</text>
-  <line x1="148" y1="210" x2="315" y2="160" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+  <circle cx="120" cy="220" r="28" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5"/>
+  <text x="120" y="224" fill="#9b5247" font-size="11" font-family="DM Sans" text-anchor="middle">Abel</text>
+  <line x1="148" y1="210" x2="315" y2="160" stroke="#9b5247" stroke-width="1" opacity="0.5"/>
   <!-- Gauss -->
-  <circle cx="250" cy="40" r="28" fill="#161622" stroke="#5b8cd4" stroke-width="1.5"/>
-  <text x="250" y="44" fill="#5b8cd4" font-size="11" font-family="DM Sans" text-anchor="middle">Gauss</text>
-  <line x1="270" y1="60" x2="335" y2="120" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+  <circle cx="250" cy="40" r="28" fill="#e6e2d5" stroke="#405477" stroke-width="1.5"/>
+  <text x="250" y="44" fill="#405477" font-size="11" font-family="DM Sans" text-anchor="middle">Gauss</text>
+  <line x1="270" y1="60" x2="335" y2="120" stroke="#405477" stroke-width="1" opacity="0.5"/>
   <!-- Dirichlet -->
-  <circle cx="460" cy="40" r="28" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
-  <text x="460" y="44" fill="#9b72cf" font-size="11" font-family="DM Sans" text-anchor="middle">Dirichlet</text>
-  <line x1="440" y1="60" x2="370" y2="120" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+  <circle cx="460" cy="40" r="28" fill="#e6e2d5" stroke="#6d5172" stroke-width="1.5"/>
+  <text x="460" y="44" fill="#6d5172" font-size="11" font-family="DM Sans" text-anchor="middle">Dirichlet</text>
+  <line x1="440" y1="60" x2="370" y2="120" stroke="#6d5172" stroke-width="1" opacity="0.5"/>
   <!-- Hamilton -->
-  <circle cx="580" cy="80" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
-  <text x="580" y="84" fill="#d4a053" font-size="11" font-family="DM Sans" text-anchor="middle">Hamilton</text>
-  <line x1="552" y1="90" x2="385" y2="140" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="80" r="28" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
+  <text x="580" y="84" fill="#8b6b40" font-size="11" font-family="DM Sans" text-anchor="middle">Hamilton</text>
+  <line x1="552" y1="90" x2="385" y2="140" stroke="#8b6b40" stroke-width="1" opacity="0.5"/>
   <!-- Weierstrass -->
-  <circle cx="580" cy="220" r="28" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
-  <text x="580" y="224" fill="#4ecca3" font-size="11" font-family="DM Sans" text-anchor="middle">Weierstrass</text>
-  <line x1="552" y1="210" x2="385" y2="160" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="220" r="28" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
+  <text x="580" y="224" fill="#3e6252" font-size="11" font-family="DM Sans" text-anchor="middle">Weierstrass</text>
+  <line x1="552" y1="210" x2="385" y2="160" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
   <!-- Hermite -->
-  <circle cx="460" cy="260" r="28" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
-  <text x="460" y="264" fill="#cf7272" font-size="11" font-family="DM Sans" text-anchor="middle">Hermite</text>
-  <line x1="440" y1="245" x2="370" y2="175" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+  <circle cx="460" cy="260" r="28" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5"/>
+  <text x="460" y="264" fill="#9b5247" font-size="11" font-family="DM Sans" text-anchor="middle">Hermite</text>
+  <line x1="440" y1="245" x2="370" y2="175" stroke="#9b5247" stroke-width="1" opacity="0.5"/>
   <!-- Riemann -->
-  <circle cx="250" cy="260" r="28" fill="#161622" stroke="#5b8cd4" stroke-width="1.5"/>
-  <text x="250" y="264" fill="#5b8cd4" font-size="11" font-family="DM Sans" text-anchor="middle">Riemann</text>
-  <line x1="270" y1="245" x2="335" y2="175" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+  <circle cx="250" cy="260" r="28" fill="#e6e2d5" stroke="#405477" stroke-width="1.5"/>
+  <text x="250" y="264" fill="#405477" font-size="11" font-family="DM Sans" text-anchor="middle">Riemann</text>
+  <line x1="270" y1="245" x2="335" y2="175" stroke="#405477" stroke-width="1" opacity="0.5"/>
 </svg>
 </div>
 <p style="text-align:center;">Jacobi's work connected to virtually every major mathematician of his era. His correspondence with Legendre is one of the great documents in mathematical history, revealing the elder statesman's generous encouragement of the young revolutionary.</p>
@@ -560,48 +561,48 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg">
   <!-- Timeline axis -->
-  <line x1="50" y1="170" x2="750" y2="170" stroke="#2a2a3a" stroke-width="2"/>
+  <line x1="50" y1="170" x2="750" y2="170" stroke="#cac3b2" stroke-width="2"/>
   <!-- Birth -->
-  <circle cx="80" cy="170" r="5" fill="#d4a053"/>
-  <text x="80" y="200" fill="#d4a053" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1804</text>
-  <text x="80" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Born in</text>
-  <text x="80" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Potsdam</text>
+  <circle cx="80" cy="170" r="5" fill="#8b6b40"/>
+  <text x="80" y="200" fill="#8b6b40" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1804</text>
+  <text x="80" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Born in</text>
+  <text x="80" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Potsdam</text>
   <!-- University -->
-  <circle cx="190" cy="170" r="5" fill="#4ecca3"/>
-  <text x="190" y="200" fill="#4ecca3" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1821</text>
-  <text x="190" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">University</text>
-  <text x="190" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">of Berlin</text>
+  <circle cx="190" cy="170" r="5" fill="#3e6252"/>
+  <text x="190" y="200" fill="#3e6252" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1821</text>
+  <text x="190" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">University</text>
+  <text x="190" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">of Berlin</text>
   <!-- PhD -->
-  <circle cx="270" cy="170" r="5" fill="#9b72cf"/>
-  <text x="270" y="200" fill="#9b72cf" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1825</text>
-  <text x="270" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Doctorate</text>
+  <circle cx="270" cy="170" r="5" fill="#6d5172"/>
+  <text x="270" y="200" fill="#6d5172" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1825</text>
+  <text x="270" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Doctorate</text>
   <!-- Konigsberg -->
-  <circle cx="310" cy="170" r="5" fill="#5b8cd4"/>
-  <text x="310" y="200" fill="#5b8cd4" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1826</text>
-  <text x="310" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Konigsberg</text>
+  <circle cx="310" cy="170" r="5" fill="#405477"/>
+  <text x="310" y="200" fill="#405477" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1826</text>
+  <text x="310" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Konigsberg</text>
   <!-- Fundamenta Nova -->
-  <circle cx="380" cy="170" r="7" fill="#d4a053"/>
-  <text x="380" y="200" fill="#d4a053" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1829</text>
-  <text x="380" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Fundamenta</text>
-  <text x="380" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Nova</text>
+  <circle cx="380" cy="170" r="7" fill="#8b6b40"/>
+  <text x="380" y="200" fill="#8b6b40" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1829</text>
+  <text x="380" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Fundamenta</text>
+  <text x="380" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Nova</text>
   <!-- Dynamics -->
-  <circle cx="480" cy="170" r="5" fill="#cf7272"/>
-  <text x="480" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1837</text>
-  <text x="480" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Hamilton-</text>
-  <text x="480" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Jacobi theory</text>
+  <circle cx="480" cy="170" r="5" fill="#9b5247"/>
+  <text x="480" y="200" fill="#9b5247" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1837</text>
+  <text x="480" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Hamilton-</text>
+  <text x="480" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Jacobi theory</text>
   <!-- Berlin -->
-  <circle cx="580" cy="170" r="5" fill="#4ecca3"/>
-  <text x="580" y="200" fill="#4ecca3" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1844</text>
-  <text x="580" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Moves to</text>
-  <text x="580" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Berlin</text>
+  <circle cx="580" cy="170" r="5" fill="#3e6252"/>
+  <text x="580" y="200" fill="#3e6252" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1844</text>
+  <text x="580" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Moves to</text>
+  <text x="580" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Berlin</text>
   <!-- Death -->
-  <circle cx="720" cy="170" r="5" fill="#cf7272"/>
-  <text x="720" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1851</text>
-  <text x="720" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Dies of</text>
-  <text x="720" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">smallpox</text>
+  <circle cx="720" cy="170" r="5" fill="#9b5247"/>
+  <text x="720" y="200" fill="#9b5247" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1851</text>
+  <text x="720" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Dies of</text>
+  <text x="720" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">smallpox</text>
   <!-- Era bar -->
-  <rect x="310" y="230" width="270" height="6" rx="3" fill="#d4a053" opacity="0.3"/>
-  <text x="445" y="260" fill="#6a6a7a" font-size="10" font-family="DM Sans" text-anchor="middle">Most productive period (Konigsberg &amp; Berlin)</text>
+  <rect x="310" y="230" width="270" height="6" rx="3" fill="#8b6b40" opacity="0.3"/>
+  <text x="445" y="260" fill="#8f8676" font-size="10" font-family="DM Sans" text-anchor="middle">Most productive period (Konigsberg &amp; Berlin)</text>
 </svg>
 </div>
 </section>
@@ -643,11 +644,11 @@
 <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;">
 <div class="mandala-container">
 <svg viewBox="0 0 200 200">
-  <ellipse cx="100" cy="100" rx="70" ry="30" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.4"/>
-  <ellipse cx="100" cy="100" rx="70" ry="30" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.4" transform="rotate(45,100,100)"/>
-  <ellipse cx="100" cy="100" rx="70" ry="30" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.4" transform="rotate(90,100,100)"/>
-  <ellipse cx="100" cy="100" rx="70" ry="30" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.4" transform="rotate(135,100,100)"/>
-  <circle cx="100" cy="100" r="4" fill="#d4a053"/>
+  <ellipse cx="100" cy="100" rx="70" ry="30" fill="none" stroke="#8b6b40" stroke-width="1" opacity="0.4"/>
+  <ellipse cx="100" cy="100" rx="70" ry="30" fill="none" stroke="#8b6b40" stroke-width="1" opacity="0.4" transform="rotate(45,100,100)"/>
+  <ellipse cx="100" cy="100" rx="70" ry="30" fill="none" stroke="#8b6b40" stroke-width="1" opacity="0.4" transform="rotate(90,100,100)"/>
+  <ellipse cx="100" cy="100" rx="70" ry="30" fill="none" stroke="#8b6b40" stroke-width="1" opacity="0.4" transform="rotate(135,100,100)"/>
+  <circle cx="100" cy="100" r="4" fill="#8b6b40"/>
 </svg>
 </div>
 <div class="quote-box" style="max-width:70%;">

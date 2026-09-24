@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bernhard Riemann — Geometry, the Zeta Function &amp; the Shape of Space</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
-    --accent: #3ec9b0;
-    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
-    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
+    --accent: #406457;
+    --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172;
+    --accent-rose: #9b5247; --accent-blue: #405477;
+    --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
 .reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
@@ -33,7 +33,7 @@
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
 .subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
-.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
 .quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
 .quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
@@ -52,11 +52,11 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
-.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
-.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
-.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
-.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
 .section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
@@ -74,6 +74,7 @@
 .fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
 .fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -81,12 +82,12 @@
 <section>
 <div class="mandala-container">
 <svg viewBox="0 0 200 200">
-  <defs><linearGradient id="rgrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#3ec9b0;stop-opacity:0.8"/><stop offset="100%" style="stop-color:#3ec9b0;stop-opacity:0.1"/></linearGradient></defs>
+  <defs><linearGradient id="rgrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#406457;stop-opacity:0.8"/><stop offset="100%" style="stop-color:#406457;stop-opacity:0.1"/></linearGradient></defs>
   <ellipse cx="100" cy="100" rx="75" ry="50" fill="none" stroke="url(#rgrad)" stroke-width="1.5"/>
-  <path d="M25,100 Q100,30 175,100 Q100,170 25,100" fill="none" stroke="#3ec9b0" stroke-width="0.8" opacity="0.4"/>
-  <circle cx="100" cy="100" r="5" fill="#3ec9b0" opacity="0.8"/>
-  <circle cx="70" cy="85" r="2" fill="#cf7272" opacity="0.6"/>
-  <circle cx="130" cy="115" r="2" fill="#cf7272" opacity="0.6"/>
+  <path d="M25,100 Q100,30 175,100 Q100,170 25,100" fill="none" stroke="#406457" stroke-width="0.8" opacity="0.4"/>
+  <circle cx="100" cy="100" r="5" fill="#406457" opacity="0.8"/>
+  <circle cx="70" cy="85" r="2" fill="#9b5247" opacity="0.6"/>
+  <circle cx="130" cy="115" r="2" fill="#9b5247" opacity="0.6"/>
 </svg>
 </div>
 <h1>Bernhard Riemann</h1>
@@ -170,7 +171,7 @@
 <div>
 <p>The <strong class="accent">Riemann zeta function</strong> is defined for Re(s) &gt; 1 by:</p>
 <div class="card">
-<p style="font-family:'JetBrains Mono';font-size:0.45em !important;color:#3ec9b0;">&zeta;(s) = &sum; 1/n^s = &prod; (1 - p^{-s})^{-1}</p>
+<p style="font-family:'JetBrains Mono';font-size:0.45em !important;color:#406457;">&zeta;(s) = &sum; 1/n^s = &prod; (1 - p^{-s})^{-1}</p>
 </div>
 <p>Riemann extended this to all complex numbers (except s=1) via analytic continuation. The <strong>Euler product</strong> over primes p connects &zeta;(s) to prime number theory.</p>
 <p>The <strong class="accent-rose">Riemann Hypothesis</strong> (1859): All non-trivial zeros of &zeta;(s) have real part 1/2. This is the most important unsolved problem in mathematics, carrying a $1 million Millennium Prize. Over 10 trillion zeros have been computed &mdash; all on the critical line.</p>
@@ -178,39 +179,39 @@
 <div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
-  <text x="150" y="18" fill="#3ec9b0" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Critical Strip &amp; Non-trivial Zeros</text>
+  <text x="150" y="18" fill="#406457" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Critical Strip &amp; Non-trivial Zeros</text>
   <!-- Axes -->
-  <line x1="30" y1="280" x2="280" y2="280" stroke="#2a2a3a" stroke-width="1"/>
-  <line x1="30" y1="280" x2="30" y2="30" stroke="#2a2a3a" stroke-width="1"/>
-  <text x="275" y="295" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono">Re(s)</text>
-  <text x="15" y="35" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono">Im(s)</text>
+  <line x1="30" y1="280" x2="280" y2="280" stroke="#cac3b2" stroke-width="1"/>
+  <line x1="30" y1="280" x2="30" y2="30" stroke="#cac3b2" stroke-width="1"/>
+  <text x="275" y="295" fill="#8f8676" font-size="9" font-family="JetBrains Mono">Re(s)</text>
+  <text x="15" y="35" fill="#8f8676" font-size="9" font-family="JetBrains Mono">Im(s)</text>
   <!-- Re(s) = 0 and Re(s) = 1 lines (critical strip) -->
-  <rect x="80" y="30" width="120" height="250" fill="#3ec9b0" fill-opacity="0.05" stroke="none"/>
-  <line x1="80" y1="30" x2="80" y2="280" stroke="#3ec9b0" stroke-width="1" opacity="0.3"/>
-  <line x1="200" y1="30" x2="200" y2="280" stroke="#3ec9b0" stroke-width="1" opacity="0.3"/>
-  <text x="80" y="295" fill="#3ec9b0" font-size="9" font-family="JetBrains Mono" text-anchor="middle">0</text>
-  <text x="200" y="295" fill="#3ec9b0" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1</text>
+  <rect x="80" y="30" width="120" height="250" fill="#406457" fill-opacity="0.05" stroke="none"/>
+  <line x1="80" y1="30" x2="80" y2="280" stroke="#406457" stroke-width="1" opacity="0.3"/>
+  <line x1="200" y1="30" x2="200" y2="280" stroke="#406457" stroke-width="1" opacity="0.3"/>
+  <text x="80" y="295" fill="#406457" font-size="9" font-family="JetBrains Mono" text-anchor="middle">0</text>
+  <text x="200" y="295" fill="#406457" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1</text>
   <!-- Critical line Re(s) = 1/2 -->
-  <line x1="140" y1="30" x2="140" y2="280" stroke="#cf7272" stroke-width="2"/>
-  <text x="140" y="295" fill="#cf7272" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1/2</text>
+  <line x1="140" y1="30" x2="140" y2="280" stroke="#9b5247" stroke-width="2"/>
+  <text x="140" y="295" fill="#9b5247" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1/2</text>
   <!-- Non-trivial zeros on the critical line -->
-  <circle cx="140" cy="80" r="5" fill="#cf7272" fill-opacity="0.3" stroke="#cf7272" stroke-width="1.5"/>
-  <circle cx="140" cy="115" r="5" fill="#cf7272" fill-opacity="0.3" stroke="#cf7272" stroke-width="1.5"/>
-  <circle cx="140" cy="145" r="5" fill="#cf7272" fill-opacity="0.3" stroke="#cf7272" stroke-width="1.5"/>
-  <circle cx="140" cy="185" r="5" fill="#cf7272" fill-opacity="0.3" stroke="#cf7272" stroke-width="1.5"/>
-  <circle cx="140" cy="210" r="5" fill="#cf7272" fill-opacity="0.3" stroke="#cf7272" stroke-width="1.5"/>
-  <circle cx="140" cy="250" r="5" fill="#cf7272" fill-opacity="0.3" stroke="#cf7272" stroke-width="1.5"/>
+  <circle cx="140" cy="80" r="5" fill="#9b5247" fill-opacity="0.3" stroke="#9b5247" stroke-width="1.5"/>
+  <circle cx="140" cy="115" r="5" fill="#9b5247" fill-opacity="0.3" stroke="#9b5247" stroke-width="1.5"/>
+  <circle cx="140" cy="145" r="5" fill="#9b5247" fill-opacity="0.3" stroke="#9b5247" stroke-width="1.5"/>
+  <circle cx="140" cy="185" r="5" fill="#9b5247" fill-opacity="0.3" stroke="#9b5247" stroke-width="1.5"/>
+  <circle cx="140" cy="210" r="5" fill="#9b5247" fill-opacity="0.3" stroke="#9b5247" stroke-width="1.5"/>
+  <circle cx="140" cy="250" r="5" fill="#9b5247" fill-opacity="0.3" stroke="#9b5247" stroke-width="1.5"/>
   <!-- Trivial zeros -->
-  <circle cx="45" cy="155" r="3" fill="#6a6a7a"/>
-  <circle cx="45" cy="180" r="3" fill="#6a6a7a"/>
-  <circle cx="45" cy="205" r="3" fill="#6a6a7a"/>
-  <text x="52" y="183" fill="#6a6a7a" font-size="7" font-family="DM Sans">trivial</text>
+  <circle cx="45" cy="155" r="3" fill="#8f8676"/>
+  <circle cx="45" cy="180" r="3" fill="#8f8676"/>
+  <circle cx="45" cy="205" r="3" fill="#8f8676"/>
+  <text x="52" y="183" fill="#8f8676" font-size="7" font-family="DM Sans">trivial</text>
   <!-- Labels -->
-  <text x="110" y="50" fill="#3ec9b0" font-size="8" font-family="DM Sans" text-anchor="middle">critical</text>
-  <text x="110" y="60" fill="#3ec9b0" font-size="8" font-family="DM Sans" text-anchor="middle">strip</text>
-  <text x="245" y="80" fill="#cf7272" font-size="8" font-family="DM Sans">All zeros here?</text>
-  <path d="M242,83 L148,83" stroke="#cf7272" stroke-width="0.5" marker-end="url(#rArr)" opacity="0.5"/>
-  <defs><marker id="rArr" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#cf7272" opacity="0.5"/></marker></defs>
+  <text x="110" y="50" fill="#406457" font-size="8" font-family="DM Sans" text-anchor="middle">critical</text>
+  <text x="110" y="60" fill="#406457" font-size="8" font-family="DM Sans" text-anchor="middle">strip</text>
+  <text x="245" y="80" fill="#9b5247" font-size="8" font-family="DM Sans">All zeros here?</text>
+  <path d="M242,83 L148,83" stroke="#9b5247" stroke-width="0.5" marker-end="url(#rArr)" opacity="0.5"/>
+  <defs><marker id="rArr" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#9b5247" opacity="0.5"/></marker></defs>
 </svg>
 </div>
 </div>
@@ -247,7 +248,7 @@
 <div>
 <p>In his 1854 Habilitation lecture, Riemann introduced the concept of an <strong class="accent">n-dimensional manifold</strong> equipped with a <strong>metric tensor</strong> g_{ij} that measures infinitesimal distances:</p>
 <div class="card">
-<p style="font-family:'JetBrains Mono';font-size:0.45em !important;color:#3ec9b0;">ds^2 = &sum; g_{ij} dx^i dx^j</p>
+<p style="font-family:'JetBrains Mono';font-size:0.45em !important;color:#406457;">ds^2 = &sum; g_{ij} dx^i dx^j</p>
 </div>
 <p>This generalized Gauss's theory of curved surfaces to arbitrary dimensions. The <strong>Riemann curvature tensor</strong> R^i_{jkl} measures how parallel transport around a closed loop rotates a vector &mdash; the intrinsic curvature of space.</p>
 <p>Einstein used exactly this framework for <strong>general relativity</strong> (1915): spacetime is a 4-dimensional Riemannian manifold whose curvature is determined by the distribution of matter and energy.</p>
@@ -255,34 +256,34 @@
 <div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 280 260" xmlns="http://www.w3.org/2000/svg">
-  <text x="140" y="18" fill="#3ec9b0" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Curvature of Space</text>
+  <text x="140" y="18" fill="#406457" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Curvature of Space</text>
   <!-- Flat -->
-  <rect x="15" y="40" width="75" height="60" rx="2" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
-  <line x1="15" y1="55" x2="90" y2="55" stroke="#2a2a3a" stroke-width="0.5"/>
-  <line x1="15" y1="70" x2="90" y2="70" stroke="#2a2a3a" stroke-width="0.5"/>
-  <line x1="15" y1="85" x2="90" y2="85" stroke="#2a2a3a" stroke-width="0.5"/>
-  <line x1="35" y1="40" x2="35" y2="100" stroke="#2a2a3a" stroke-width="0.5"/>
-  <line x1="55" y1="40" x2="55" y2="100" stroke="#2a2a3a" stroke-width="0.5"/>
-  <line x1="75" y1="40" x2="75" y2="100" stroke="#2a2a3a" stroke-width="0.5"/>
-  <text x="52" y="118" fill="#4ecca3" font-size="9" font-family="DM Sans" text-anchor="middle">K = 0 (flat)</text>
+  <rect x="15" y="40" width="75" height="60" rx="2" fill="none" stroke="#3e6252" stroke-width="1.5"/>
+  <line x1="15" y1="55" x2="90" y2="55" stroke="#cac3b2" stroke-width="0.5"/>
+  <line x1="15" y1="70" x2="90" y2="70" stroke="#cac3b2" stroke-width="0.5"/>
+  <line x1="15" y1="85" x2="90" y2="85" stroke="#cac3b2" stroke-width="0.5"/>
+  <line x1="35" y1="40" x2="35" y2="100" stroke="#cac3b2" stroke-width="0.5"/>
+  <line x1="55" y1="40" x2="55" y2="100" stroke="#cac3b2" stroke-width="0.5"/>
+  <line x1="75" y1="40" x2="75" y2="100" stroke="#cac3b2" stroke-width="0.5"/>
+  <text x="52" y="118" fill="#3e6252" font-size="9" font-family="DM Sans" text-anchor="middle">K = 0 (flat)</text>
   <!-- Positive curvature (sphere) -->
-  <ellipse cx="145" cy="70" rx="38" ry="30" fill="none" stroke="#3ec9b0" stroke-width="1.5"/>
-  <path d="M107,70 Q145,50 183,70" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
-  <path d="M107,70 Q145,90 183,70" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
-  <ellipse cx="145" cy="70" rx="20" ry="30" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
-  <text x="145" y="118" fill="#3ec9b0" font-size="9" font-family="DM Sans" text-anchor="middle">K &gt; 0 (sphere)</text>
+  <ellipse cx="145" cy="70" rx="38" ry="30" fill="none" stroke="#406457" stroke-width="1.5"/>
+  <path d="M107,70 Q145,50 183,70" fill="none" stroke="#cac3b2" stroke-width="0.5"/>
+  <path d="M107,70 Q145,90 183,70" fill="none" stroke="#cac3b2" stroke-width="0.5"/>
+  <ellipse cx="145" cy="70" rx="20" ry="30" fill="none" stroke="#cac3b2" stroke-width="0.5"/>
+  <text x="145" y="118" fill="#406457" font-size="9" font-family="DM Sans" text-anchor="middle">K &gt; 0 (sphere)</text>
   <!-- Negative curvature (saddle) -->
-  <path d="M210,55 Q245,85 280,55" fill="none" stroke="#cf7272" stroke-width="1.5"/>
-  <path d="M230,40 Q245,60 230,100" fill="none" stroke="#cf7272" stroke-width="1.5"/>
-  <path d="M260,40 Q245,60 260,100" fill="none" stroke="#cf7272" stroke-width="1.5"/>
-  <path d="M215,75 Q245,60 275,75" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
-  <text x="245" y="118" fill="#cf7272" font-size="9" font-family="DM Sans" text-anchor="middle">K &lt; 0 (saddle)</text>
+  <path d="M210,55 Q245,85 280,55" fill="none" stroke="#9b5247" stroke-width="1.5"/>
+  <path d="M230,40 Q245,60 230,100" fill="none" stroke="#9b5247" stroke-width="1.5"/>
+  <path d="M260,40 Q245,60 260,100" fill="none" stroke="#9b5247" stroke-width="1.5"/>
+  <path d="M215,75 Q245,60 275,75" fill="none" stroke="#cac3b2" stroke-width="0.5"/>
+  <text x="245" y="118" fill="#9b5247" font-size="9" font-family="DM Sans" text-anchor="middle">K &lt; 0 (saddle)</text>
   <!-- Einstein equation below -->
-  <rect x="30" y="140" width="220" height="50" rx="6" fill="#161622" stroke="#3ec9b0" stroke-width="1"/>
-  <text x="140" y="160" fill="#e8e6e3" font-size="10" font-family="Playfair Display" font-weight="700" text-anchor="middle">Einstein Field Equation</text>
-  <text x="140" y="178" fill="#3ec9b0" font-size="11" font-family="JetBrains Mono" text-anchor="middle">R_ij - &frac12;Rg_ij = 8&pi;GT_ij</text>
-  <text x="140" y="210" fill="#9a9a9a" font-size="9" font-family="DM Sans" text-anchor="middle">Curvature = Matter-Energy</text>
-  <text x="140" y="225" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">Written in Riemann's mathematical language</text>
+  <rect x="30" y="140" width="220" height="50" rx="6" fill="#e6e2d5" stroke="#406457" stroke-width="1"/>
+  <text x="140" y="160" fill="#262019" font-size="10" font-family="Playfair Display" font-weight="700" text-anchor="middle">Einstein Field Equation</text>
+  <text x="140" y="178" fill="#406457" font-size="11" font-family="JetBrains Mono" text-anchor="middle">R_ij - &frac12;Rg_ij = 8&pi;GT_ij</text>
+  <text x="140" y="210" fill="#5c5549" font-size="9" font-family="DM Sans" text-anchor="middle">Curvature = Matter-Energy</text>
+  <text x="140" y="225" fill="#8f8676" font-size="8" font-family="DM Sans" text-anchor="middle">Written in Riemann's mathematical language</text>
 </svg>
 </div>
 </div>
@@ -369,27 +370,27 @@
 <h2>Connections &amp; Influence</h2>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="350" cy="140" r="35" fill="#3ec9b0" fill-opacity="0.15" stroke="#3ec9b0" stroke-width="2"/>
-  <text x="350" y="145" fill="#3ec9b0" font-size="14" font-family="Playfair Display" font-weight="700" text-anchor="middle">Riemann</text>
-  <circle cx="120" cy="70" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
-  <text x="120" y="74" fill="#d4a053" font-size="11" font-family="DM Sans" text-anchor="middle">Gauss</text>
-  <line x1="148" y1="80" x2="315" y2="130" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
-  <circle cx="120" cy="210" r="28" fill="#161622" stroke="#5b8cd4" stroke-width="1.5"/>
-  <text x="120" y="214" fill="#5b8cd4" font-size="11" font-family="DM Sans" text-anchor="middle">Dirichlet</text>
-  <line x1="148" y1="200" x2="315" y2="150" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
-  <circle cx="580" cy="60" r="28" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
-  <text x="580" y="64" fill="#cf7272" font-size="11" font-family="DM Sans" text-anchor="middle">Einstein</text>
-  <line x1="552" y1="72" x2="385" y2="130" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
-  <circle cx="580" cy="140" r="28" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
-  <text x="580" y="144" fill="#9b72cf" font-size="11" font-family="DM Sans" text-anchor="middle">Dedekind</text>
-  <line x1="552" y1="140" x2="385" y2="140" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
-  <circle cx="580" cy="220" r="28" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
-  <text x="580" y="224" fill="#4ecca3" font-size="11" font-family="DM Sans" text-anchor="middle">Klein</text>
-  <line x1="552" y1="210" x2="385" y2="150" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
-  <circle cx="250" cy="260" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
-  <text x="250" y="256" fill="#d4a053" font-size="10" font-family="DM Sans" text-anchor="middle">Weier-</text>
-  <text x="250" y="268" fill="#d4a053" font-size="10" font-family="DM Sans" text-anchor="middle">strass</text>
-  <line x1="268" y1="242" x2="335" y2="170" stroke="#d4a053" stroke-width="1" opacity="0.4"/>
+  <circle cx="350" cy="140" r="35" fill="#406457" fill-opacity="0.15" stroke="#406457" stroke-width="2"/>
+  <text x="350" y="145" fill="#406457" font-size="14" font-family="Playfair Display" font-weight="700" text-anchor="middle">Riemann</text>
+  <circle cx="120" cy="70" r="28" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
+  <text x="120" y="74" fill="#8b6b40" font-size="11" font-family="DM Sans" text-anchor="middle">Gauss</text>
+  <line x1="148" y1="80" x2="315" y2="130" stroke="#8b6b40" stroke-width="1" opacity="0.5"/>
+  <circle cx="120" cy="210" r="28" fill="#e6e2d5" stroke="#405477" stroke-width="1.5"/>
+  <text x="120" y="214" fill="#405477" font-size="11" font-family="DM Sans" text-anchor="middle">Dirichlet</text>
+  <line x1="148" y1="200" x2="315" y2="150" stroke="#405477" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="60" r="28" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5"/>
+  <text x="580" y="64" fill="#9b5247" font-size="11" font-family="DM Sans" text-anchor="middle">Einstein</text>
+  <line x1="552" y1="72" x2="385" y2="130" stroke="#9b5247" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="140" r="28" fill="#e6e2d5" stroke="#6d5172" stroke-width="1.5"/>
+  <text x="580" y="144" fill="#6d5172" font-size="11" font-family="DM Sans" text-anchor="middle">Dedekind</text>
+  <line x1="552" y1="140" x2="385" y2="140" stroke="#6d5172" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="220" r="28" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
+  <text x="580" y="224" fill="#3e6252" font-size="11" font-family="DM Sans" text-anchor="middle">Klein</text>
+  <line x1="552" y1="210" x2="385" y2="150" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
+  <circle cx="250" cy="260" r="28" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
+  <text x="250" y="256" fill="#8b6b40" font-size="10" font-family="DM Sans" text-anchor="middle">Weier-</text>
+  <text x="250" y="268" fill="#8b6b40" font-size="10" font-family="DM Sans" text-anchor="middle">strass</text>
+  <line x1="268" y1="242" x2="335" y2="170" stroke="#8b6b40" stroke-width="1" opacity="0.4"/>
 </svg>
 </div>
 <p style="text-align:center;">Riemann's friend Dedekind preserved his manuscripts and biography. Klein championed and popularized his geometric approach. Einstein used his geometry to reshape our understanding of the universe.</p>
@@ -488,31 +489,31 @@
 <h2>Life &amp; Works</h2>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg">
-  <line x1="50" y1="170" x2="750" y2="170" stroke="#2a2a3a" stroke-width="2"/>
-  <circle cx="70" cy="170" r="5" fill="#3ec9b0"/>
-  <text x="70" y="200" fill="#3ec9b0" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1826</text>
-  <text x="70" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Born</text>
-  <circle cx="200" cy="170" r="5" fill="#d4a053"/>
-  <text x="200" y="200" fill="#d4a053" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1851</text>
-  <text x="200" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Doctoral</text>
-  <text x="200" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">thesis</text>
-  <circle cx="310" cy="170" r="7" fill="#3ec9b0"/>
-  <text x="310" y="200" fill="#3ec9b0" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1854</text>
-  <text x="310" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Habilitation</text>
-  <text x="310" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">geometry</text>
-  <circle cx="440" cy="170" r="7" fill="#cf7272"/>
-  <text x="440" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1859</text>
-  <text x="440" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Zeta paper;</text>
-  <text x="440" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">professor</text>
-  <circle cx="570" cy="170" r="5" fill="#9b72cf"/>
-  <text x="570" y="200" fill="#9b72cf" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1862</text>
-  <text x="570" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Illness;</text>
-  <text x="570" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Italy</text>
-  <circle cx="700" cy="170" r="5" fill="#cf7272"/>
-  <text x="700" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1866</text>
-  <text x="700" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Dies at 39</text>
-  <rect x="200" y="230" width="240" height="6" rx="3" fill="#3ec9b0" opacity="0.3"/>
-  <text x="320" y="255" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">All major works in ~15 years</text>
+  <line x1="50" y1="170" x2="750" y2="170" stroke="#cac3b2" stroke-width="2"/>
+  <circle cx="70" cy="170" r="5" fill="#406457"/>
+  <text x="70" y="200" fill="#406457" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1826</text>
+  <text x="70" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Born</text>
+  <circle cx="200" cy="170" r="5" fill="#8b6b40"/>
+  <text x="200" y="200" fill="#8b6b40" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1851</text>
+  <text x="200" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Doctoral</text>
+  <text x="200" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">thesis</text>
+  <circle cx="310" cy="170" r="7" fill="#406457"/>
+  <text x="310" y="200" fill="#406457" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1854</text>
+  <text x="310" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Habilitation</text>
+  <text x="310" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">geometry</text>
+  <circle cx="440" cy="170" r="7" fill="#9b5247"/>
+  <text x="440" y="200" fill="#9b5247" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1859</text>
+  <text x="440" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Zeta paper;</text>
+  <text x="440" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">professor</text>
+  <circle cx="570" cy="170" r="5" fill="#6d5172"/>
+  <text x="570" y="200" fill="#6d5172" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1862</text>
+  <text x="570" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Illness;</text>
+  <text x="570" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Italy</text>
+  <circle cx="700" cy="170" r="5" fill="#9b5247"/>
+  <text x="700" y="200" fill="#9b5247" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1866</text>
+  <text x="700" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Dies at 39</text>
+  <rect x="200" y="230" width="240" height="6" rx="3" fill="#406457" opacity="0.3"/>
+  <text x="320" y="255" fill="#8f8676" font-size="9" font-family="DM Sans" text-anchor="middle">All major works in ~15 years</text>
 </svg>
 </div>
 </section>
@@ -544,10 +545,10 @@
 <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;">
 <div class="mandala-container">
 <svg viewBox="0 0 200 200">
-  <ellipse cx="100" cy="100" rx="70" ry="45" fill="none" stroke="#3ec9b0" stroke-width="1" opacity="0.3"/>
-  <ellipse cx="100" cy="100" rx="45" ry="70" fill="none" stroke="#3ec9b0" stroke-width="1" opacity="0.3"/>
-  <circle cx="100" cy="100" r="55" fill="none" stroke="#3ec9b0" stroke-width="0.5" opacity="0.2"/>
-  <circle cx="100" cy="100" r="4" fill="#3ec9b0"/>
+  <ellipse cx="100" cy="100" rx="70" ry="45" fill="none" stroke="#406457" stroke-width="1" opacity="0.3"/>
+  <ellipse cx="100" cy="100" rx="45" ry="70" fill="none" stroke="#406457" stroke-width="1" opacity="0.3"/>
+  <circle cx="100" cy="100" r="55" fill="none" stroke="#406457" stroke-width="0.5" opacity="0.2"/>
+  <circle cx="100" cy="100" r="4" fill="#406457"/>
 </svg>
 </div>
 <div class="quote-box" style="max-width:70%;">

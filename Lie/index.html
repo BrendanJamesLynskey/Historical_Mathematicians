@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sophus Lie — Continuous Symmetry &amp; the Groups That Bear His Name</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
-    --accent: #e8b84b;
-    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
-    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
+    --accent: #7a591d;
+    --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172;
+    --accent-rose: #9b5247; --accent-blue: #405477;
+    --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
-.reveal-viewport{background:var(--bg-primary)}.reveal{font-family:'DM Sans',sans-serif;color:var(--text-primary)}.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'Playfair Display',serif;color:var(--text-primary);text-transform:none;letter-spacing:-.01em;line-height:1.15}.reveal h1{font-size:2.2em;font-weight:900;color:var(--accent)}.reveal h2{font-size:1.6em;font-weight:700;color:var(--accent)}.reveal h3{font-size:1.15em;font-weight:700}.reveal p,.reveal li{font-size:.62em;line-height:1.65;color:var(--text-secondary)}.reveal code{font-family:'JetBrains Mono',monospace;font-size:.65em;color:var(--accent-green)}.reveal .slide-number{color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:.48em}.reveal .controls{color:var(--accent)}.reveal .progress span{background:var(--accent)}.accent{color:var(--accent)}.accent-amber{color:var(--accent-amber)}.accent-green{color:var(--accent-green)}.accent-purple{color:var(--accent-purple)}.accent-rose{color:var(--accent-rose)}.accent-blue{color:var(--accent-blue)}.subtitle{font-family:'DM Sans',sans-serif;font-size:.42em!important;font-weight:400;color:var(--text-muted);letter-spacing:.15em;text-transform:uppercase;margin-top:.4em}.quote-box{border-left:3px solid var(--accent);padding:.45em 1em;margin:.8em auto;max-width:80%;text-align:left;background:rgba(255,255,255,.02);border-radius:0 6px 6px 0}.quote-box p{font-family:'Playfair Display',serif;font-style:italic;font-size:.44em!important;color:var(--text-primary);margin:0;line-height:1.6}.quote-box .attribution{font-family:'DM Sans',sans-serif;font-style:normal;font-size:.42em!important;color:var(--text-muted);margin-top:.4em;display:block}.card-grid{display:grid;gap:.45em;margin:.6em auto;max-width:90%}.card-grid.cols-2{grid-template-columns:1fr 1fr}.card-grid.cols-3{grid-template-columns:1fr 1fr 1fr}.card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;padding:.55em .7em;text-align:left}.card:hover{border-color:var(--accent)}.card h4{font-family:'DM Sans',sans-serif;font-size:.60em;font-weight:700;margin:0 0 .3em 0}.card p{font-size:.44em!important;color:var(--text-secondary);margin:0;line-height:1.55}.diagram-container{margin:.6em auto;max-width:85%}.two-col .diagram-container{max-width:100%;margin:0}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5em;align-items:start;text-align:left;max-width:90%;margin:.6em auto}.section-number{font-family:'JetBrains Mono',monospace;font-size:.35em;color:var(--text-muted);letter-spacing:.2em;display:block;margin-bottom:.3em}.separator{width:40px;height:2px;background:var(--accent);margin:.5em auto;border-radius:1px}.mandala-container{position:relative;width:140px;height:140px;margin:0 auto .6em auto}.mandala-container svg{width:100%;height:100%;animation:mandala-rotate 60s linear infinite}@keyframes mandala-rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.process-flow{display:flex;align-items:center;justify-content:center;gap:.4em;margin:.6em auto;flex-wrap:wrap}.process-step{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;padding:.5em .7em;text-align:center;min-width:100px}.process-step h4{font-family:'DM Sans',sans-serif;font-size:.50em;margin:0 0 .15em 0}.process-step p{font-size:.40em!important;margin:0}.process-arrow{color:var(--accent);font-size:1.0em}.reveal ul{list-style:none;padding-left:0}.reveal ul li{padding-left:.5em;position:relative;margin-bottom:.3em}.reveal ul li::before{content:'\203A';color:var(--accent);font-weight:bold;position:absolute;left:-.3em}.reveal .slides>section{overflow-y:auto!important;align-items:flex-start!important;justify-content:flex-start!important}.fullscreen-btn{position:fixed;top:14px;right:14px;z-index:100;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:6px;padding:6px 8px;cursor:pointer;color:var(--text-muted);transition:border-color .3s,color .3s;display:flex;align-items:center;justify-content:center}.fullscreen-btn:hover{border-color:var(--accent);color:var(--text-primary)}
+.reveal-viewport{background:var(--bg-primary)}.reveal{font-family:'DM Sans',sans-serif;color:var(--text-primary)}.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'Playfair Display',serif;color:var(--text-primary);text-transform:none;letter-spacing:-.01em;line-height:1.15}.reveal h1{font-size:2.2em;font-weight:900;color:var(--accent)}.reveal h2{font-size:1.6em;font-weight:700;color:var(--accent)}.reveal h3{font-size:1.15em;font-weight:700}.reveal p,.reveal li{font-size:.62em;line-height:1.65;color:var(--text-secondary)}.reveal code{font-family:'JetBrains Mono',monospace;font-size:.65em;color:var(--accent-green)}.reveal .slide-number{color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:.48em}.reveal .controls{color:var(--accent)}.reveal .progress span{background:var(--accent)}.accent{color:var(--accent)}.accent-amber{color:var(--accent-amber)}.accent-green{color:var(--accent-green)}.accent-purple{color:var(--accent-purple)}.accent-rose{color:var(--accent-rose)}.accent-blue{color:var(--accent-blue)}.subtitle{font-family:'DM Sans',sans-serif;font-size:.42em!important;font-weight:400;color:var(--text-muted);letter-spacing:.15em;text-transform:uppercase;margin-top:.4em}.quote-box{border-left:3px solid var(--accent);padding:.45em 1em;margin:.8em auto;max-width:80%;text-align:left;background:rgba(18,14,10,.02);border-radius:0 6px 6px 0}.quote-box p{font-family:'Playfair Display',serif;font-style:italic;font-size:.44em!important;color:var(--text-primary);margin:0;line-height:1.6}.quote-box .attribution{font-family:'DM Sans',sans-serif;font-style:normal;font-size:.42em!important;color:var(--text-muted);margin-top:.4em;display:block}.card-grid{display:grid;gap:.45em;margin:.6em auto;max-width:90%}.card-grid.cols-2{grid-template-columns:1fr 1fr}.card-grid.cols-3{grid-template-columns:1fr 1fr 1fr}.card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;padding:.55em .7em;text-align:left}.card:hover{border-color:var(--accent)}.card h4{font-family:'DM Sans',sans-serif;font-size:.60em;font-weight:700;margin:0 0 .3em 0}.card p{font-size:.44em!important;color:var(--text-secondary);margin:0;line-height:1.55}.diagram-container{margin:.6em auto;max-width:85%}.two-col .diagram-container{max-width:100%;margin:0}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5em;align-items:start;text-align:left;max-width:90%;margin:.6em auto}.section-number{font-family:'JetBrains Mono',monospace;font-size:.35em;color:var(--text-muted);letter-spacing:.2em;display:block;margin-bottom:.3em}.separator{width:40px;height:2px;background:var(--accent);margin:.5em auto;border-radius:1px}.mandala-container{position:relative;width:140px;height:140px;margin:0 auto .6em auto}.mandala-container svg{width:100%;height:100%;animation:mandala-rotate 60s linear infinite}@keyframes mandala-rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.process-flow{display:flex;align-items:center;justify-content:center;gap:.4em;margin:.6em auto;flex-wrap:wrap}.process-step{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;padding:.5em .7em;text-align:center;min-width:100px}.process-step h4{font-family:'DM Sans',sans-serif;font-size:.50em;margin:0 0 .15em 0}.process-step p{font-size:.40em!important;margin:0}.process-arrow{color:var(--accent);font-size:1.0em}.reveal ul{list-style:none;padding-left:0}.reveal ul li{padding-left:.5em;position:relative;margin-bottom:.3em}.reveal ul li::before{content:'\203A';color:var(--accent);font-weight:bold;position:absolute;left:-.3em}.reveal .slides>section{overflow-y:auto!important;align-items:flex-start!important;justify-content:flex-start!important}.fullscreen-btn{position:fixed;top:14px;right:14px;z-index:100;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:6px;padding:6px 8px;cursor:pointer;color:var(--text-muted);transition:border-color .3s,color .3s;display:flex;align-items:center;justify-content:center}.fullscreen-btn:hover{border-color:var(--accent);color:var(--text-primary)}
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -24,15 +25,15 @@
 <section>
 <div class="mandala-container">
 <svg viewBox="0 0 200 200">
-  <circle cx="100" cy="100" r="60" fill="none" stroke="#e8b84b" stroke-width="1" opacity="0.3"/>
-  <path d="M100,40 L100,160" stroke="#e8b84b" stroke-width="0.8" opacity="0.3"/>
-  <path d="M40,100 L160,100" stroke="#e8b84b" stroke-width="0.8" opacity="0.3"/>
+  <circle cx="100" cy="100" r="60" fill="none" stroke="#7a591d" stroke-width="1" opacity="0.3"/>
+  <path d="M100,40 L100,160" stroke="#7a591d" stroke-width="0.8" opacity="0.3"/>
+  <path d="M40,100 L160,100" stroke="#7a591d" stroke-width="0.8" opacity="0.3"/>
   <!-- Rotation flow arrows -->
-  <path d="M145,65 A55,55 0 0,1 155,100" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.6" marker-end="url(#lieArr)"/>
-  <path d="M135,145 A55,55 0 0,1 100,155" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.6" marker-end="url(#lieArr)"/>
-  <path d="M55,135 A55,55 0 0,1 45,100" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.6" marker-end="url(#lieArr)"/>
-  <defs><marker id="lieArr" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#e8b84b" opacity="0.6"/></marker></defs>
-  <circle cx="100" cy="100" r="4" fill="#e8b84b" opacity="0.8"/>
+  <path d="M145,65 A55,55 0 0,1 155,100" fill="none" stroke="#7a591d" stroke-width="1.5" opacity="0.6" marker-end="url(#lieArr)"/>
+  <path d="M135,145 A55,55 0 0,1 100,155" fill="none" stroke="#7a591d" stroke-width="1.5" opacity="0.6" marker-end="url(#lieArr)"/>
+  <path d="M55,135 A55,55 0 0,1 45,100" fill="none" stroke="#7a591d" stroke-width="1.5" opacity="0.6" marker-end="url(#lieArr)"/>
+  <defs><marker id="lieArr" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#7a591d" opacity="0.6"/></marker></defs>
+  <circle cx="100" cy="100" r="4" fill="#7a591d" opacity="0.8"/>
 </svg>
 </div>
 <h1>Sophus Lie</h1>
@@ -108,40 +109,40 @@
 <div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
-  <text x="150" y="18" fill="#e8b84b" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Lie Group Acting on the Plane</text>
+  <text x="150" y="18" fill="#7a591d" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Lie Group Acting on the Plane</text>
   <!-- Original grid -->
   <g opacity="0.3">
-    <line x1="60" y1="60" x2="60" y2="240" stroke="#2a2a3a" stroke-width="0.5"/>
-    <line x1="110" y1="60" x2="110" y2="240" stroke="#2a2a3a" stroke-width="0.5"/>
-    <line x1="160" y1="60" x2="160" y2="240" stroke="#2a2a3a" stroke-width="0.5"/>
-    <line x1="210" y1="60" x2="210" y2="240" stroke="#2a2a3a" stroke-width="0.5"/>
-    <line x1="60" y1="100" x2="240" y2="100" stroke="#2a2a3a" stroke-width="0.5"/>
-    <line x1="60" y1="150" x2="240" y2="150" stroke="#2a2a3a" stroke-width="0.5"/>
-    <line x1="60" y1="200" x2="240" y2="200" stroke="#2a2a3a" stroke-width="0.5"/>
+    <line x1="60" y1="60" x2="60" y2="240" stroke="#cac3b2" stroke-width="0.5"/>
+    <line x1="110" y1="60" x2="110" y2="240" stroke="#cac3b2" stroke-width="0.5"/>
+    <line x1="160" y1="60" x2="160" y2="240" stroke="#cac3b2" stroke-width="0.5"/>
+    <line x1="210" y1="60" x2="210" y2="240" stroke="#cac3b2" stroke-width="0.5"/>
+    <line x1="60" y1="100" x2="240" y2="100" stroke="#cac3b2" stroke-width="0.5"/>
+    <line x1="60" y1="150" x2="240" y2="150" stroke="#cac3b2" stroke-width="0.5"/>
+    <line x1="60" y1="200" x2="240" y2="200" stroke="#cac3b2" stroke-width="0.5"/>
   </g>
   <!-- Rotated grid (SO(2) action) -->
   <g transform="rotate(25,150,150)" opacity="0.5">
-    <line x1="60" y1="60" x2="60" y2="240" stroke="#e8b84b" stroke-width="0.8"/>
-    <line x1="110" y1="60" x2="110" y2="240" stroke="#e8b84b" stroke-width="0.8"/>
-    <line x1="160" y1="60" x2="160" y2="240" stroke="#e8b84b" stroke-width="0.8"/>
-    <line x1="210" y1="60" x2="210" y2="240" stroke="#e8b84b" stroke-width="0.8"/>
-    <line x1="60" y1="100" x2="240" y2="100" stroke="#e8b84b" stroke-width="0.8"/>
-    <line x1="60" y1="150" x2="240" y2="150" stroke="#e8b84b" stroke-width="0.8"/>
-    <line x1="60" y1="200" x2="240" y2="200" stroke="#e8b84b" stroke-width="0.8"/>
+    <line x1="60" y1="60" x2="60" y2="240" stroke="#7a591d" stroke-width="0.8"/>
+    <line x1="110" y1="60" x2="110" y2="240" stroke="#7a591d" stroke-width="0.8"/>
+    <line x1="160" y1="60" x2="160" y2="240" stroke="#7a591d" stroke-width="0.8"/>
+    <line x1="210" y1="60" x2="210" y2="240" stroke="#7a591d" stroke-width="0.8"/>
+    <line x1="60" y1="100" x2="240" y2="100" stroke="#7a591d" stroke-width="0.8"/>
+    <line x1="60" y1="150" x2="240" y2="150" stroke="#7a591d" stroke-width="0.8"/>
+    <line x1="60" y1="200" x2="240" y2="200" stroke="#7a591d" stroke-width="0.8"/>
   </g>
   <!-- Center point -->
-  <circle cx="150" cy="150" r="4" fill="#e8b84b"/>
+  <circle cx="150" cy="150" r="4" fill="#7a591d"/>
   <!-- Rotation arc -->
-  <path d="M200,150 A50,50 0 0,0 195,127" fill="none" stroke="#e8b84b" stroke-width="2" marker-end="url(#rotArr)"/>
-  <defs><marker id="rotArr" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#e8b84b"/></marker></defs>
-  <text x="212" y="135" fill="#e8b84b" font-size="10" font-family="JetBrains Mono">&theta;</text>
+  <path d="M200,150 A50,50 0 0,0 195,127" fill="none" stroke="#7a591d" stroke-width="2" marker-end="url(#rotArr)"/>
+  <defs><marker id="rotArr" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#7a591d"/></marker></defs>
+  <text x="212" y="135" fill="#7a591d" font-size="10" font-family="JetBrains Mono">&theta;</text>
   <!-- Flow lines (infinitesimal generators) -->
-  <path d="M80,190 Q90,180 100,185" fill="none" stroke="#cf7272" stroke-width="1" opacity="0.5" marker-end="url(#flowArr)"/>
-  <path d="M200,110 Q210,100 220,105" fill="none" stroke="#cf7272" stroke-width="1" opacity="0.5" marker-end="url(#flowArr)"/>
-  <defs><marker id="flowArr" markerWidth="5" markerHeight="4" refX="5" refY="2" orient="auto"><polygon points="0 0, 5 2, 0 4" fill="#cf7272" opacity="0.5"/></marker></defs>
+  <path d="M80,190 Q90,180 100,185" fill="none" stroke="#9b5247" stroke-width="1" opacity="0.5" marker-end="url(#flowArr)"/>
+  <path d="M200,110 Q210,100 220,105" fill="none" stroke="#9b5247" stroke-width="1" opacity="0.5" marker-end="url(#flowArr)"/>
+  <defs><marker id="flowArr" markerWidth="5" markerHeight="4" refX="5" refY="2" orient="auto"><polygon points="0 0, 5 2, 0 4" fill="#9b5247" opacity="0.5"/></marker></defs>
   <!-- Labels -->
-  <text x="150" y="268" fill="#e8b84b" font-size="10" font-family="DM Sans" text-anchor="middle">SO(2) rotation by angle &theta;</text>
-  <text x="150" y="283" fill="#cf7272" font-size="9" font-family="DM Sans" text-anchor="middle">Red: infinitesimal generator (Lie algebra)</text>
+  <text x="150" y="268" fill="#7a591d" font-size="10" font-family="DM Sans" text-anchor="middle">SO(2) rotation by angle &theta;</text>
+  <text x="150" y="283" fill="#9b5247" font-size="9" font-family="DM Sans" text-anchor="middle">Red: infinitesimal generator (Lie algebra)</text>
 </svg>
 </div>
 </div>
@@ -165,7 +166,7 @@
 <div class="two-col">
 <div>
 <p>Lie's original motivation was solving differential equations via their symmetries. If a DE admits a one-parameter Lie group of symmetries, its order can be reduced by one. An ODE with an n-dimensional symmetry group can be reduced by n orders.</p>
-<div class="card"><p style="font-family:'JetBrains Mono';font-size:0.45em !important;color:#e8b84b;">Symmetry: x' = f(x) invariant under<br/>transformation g_t<br/>&rArr; Reduce order of ODE by 1<br/>&rArr; n symmetries reduce n-th order to quadrature</p></div>
+<div class="card"><p style="font-family:'JetBrains Mono';font-size:0.45em !important;color:#7a591d;">Symmetry: x' = f(x) invariant under<br/>transformation g_t<br/>&rArr; Reduce order of ODE by 1<br/>&rArr; n symmetries reduce n-th order to quadrature</p></div>
 <p>This is the continuous analogue of Galois theory: just as discrete symmetries determine the solvability of algebraic equations, continuous symmetries determine the integrability of differential equations.</p>
 </div>
 <div>
@@ -224,26 +225,26 @@
 <h2>Connections &amp; Collaborations</h2>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="350" cy="140" r="35" fill="#e8b84b" fill-opacity="0.15" stroke="#e8b84b" stroke-width="2"/>
-  <text x="350" y="145" fill="#e8b84b" font-size="14" font-family="Playfair Display" font-weight="700" text-anchor="middle">Lie</text>
-  <circle cx="120" cy="70" r="28" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
-  <text x="120" y="74" fill="#4ecca3" font-size="11" font-family="DM Sans" text-anchor="middle">Klein</text>
-  <line x1="148" y1="80" x2="315" y2="130" stroke="#4ecca3" stroke-width="1.5" opacity="0.6"/>
-  <circle cx="120" cy="210" r="28" fill="#161622" stroke="#5b8cd4" stroke-width="1.5"/>
-  <text x="120" y="214" fill="#5b8cd4" font-size="11" font-family="DM Sans" text-anchor="middle">Engel</text>
-  <line x1="148" y1="200" x2="315" y2="150" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
-  <circle cx="580" cy="55" r="28" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
-  <text x="580" y="59" fill="#cf7272" font-size="11" font-family="DM Sans" text-anchor="middle">Killing</text>
-  <line x1="552" y1="68" x2="385" y2="130" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
-  <circle cx="580" cy="140" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
-  <text x="580" y="144" fill="#d4a053" font-size="11" font-family="DM Sans" text-anchor="middle">Cartan</text>
-  <line x1="552" y1="140" x2="385" y2="140" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
-  <circle cx="580" cy="225" r="28" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
-  <text x="580" y="229" fill="#9b72cf" font-size="11" font-family="DM Sans" text-anchor="middle">Noether</text>
-  <line x1="552" y1="215" x2="385" y2="150" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
-  <circle cx="350" cy="260" r="28" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
-  <text x="350" y="264" fill="#4ecca3" font-size="11" font-family="DM Sans" text-anchor="middle">Darboux</text>
-  <line x1="350" y1="232" x2="350" y2="175" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+  <circle cx="350" cy="140" r="35" fill="#7a591d" fill-opacity="0.15" stroke="#7a591d" stroke-width="2"/>
+  <text x="350" y="145" fill="#7a591d" font-size="14" font-family="Playfair Display" font-weight="700" text-anchor="middle">Lie</text>
+  <circle cx="120" cy="70" r="28" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
+  <text x="120" y="74" fill="#3e6252" font-size="11" font-family="DM Sans" text-anchor="middle">Klein</text>
+  <line x1="148" y1="80" x2="315" y2="130" stroke="#3e6252" stroke-width="1.5" opacity="0.6"/>
+  <circle cx="120" cy="210" r="28" fill="#e6e2d5" stroke="#405477" stroke-width="1.5"/>
+  <text x="120" y="214" fill="#405477" font-size="11" font-family="DM Sans" text-anchor="middle">Engel</text>
+  <line x1="148" y1="200" x2="315" y2="150" stroke="#405477" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="55" r="28" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5"/>
+  <text x="580" y="59" fill="#9b5247" font-size="11" font-family="DM Sans" text-anchor="middle">Killing</text>
+  <line x1="552" y1="68" x2="385" y2="130" stroke="#9b5247" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="140" r="28" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
+  <text x="580" y="144" fill="#8b6b40" font-size="11" font-family="DM Sans" text-anchor="middle">Cartan</text>
+  <line x1="552" y1="140" x2="385" y2="140" stroke="#8b6b40" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="225" r="28" fill="#e6e2d5" stroke="#6d5172" stroke-width="1.5"/>
+  <text x="580" y="229" fill="#6d5172" font-size="11" font-family="DM Sans" text-anchor="middle">Noether</text>
+  <line x1="552" y1="215" x2="385" y2="150" stroke="#6d5172" stroke-width="1" opacity="0.5"/>
+  <circle cx="350" cy="260" r="28" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
+  <text x="350" y="264" fill="#3e6252" font-size="11" font-family="DM Sans" text-anchor="middle">Darboux</text>
+  <line x1="350" y1="232" x2="350" y2="175" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
 </svg>
 </div>
 <p style="text-align:center;">Lie's partnership with Klein was transformative but ended in acrimony. His collaboration with Engel produced the definitive treatise. Cartan, his greatest intellectual heir, took Lie theory to its full development.</p>
@@ -300,14 +301,14 @@
 <h2>Life &amp; Works</h2>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg">
-  <line x1="50" y1="170" x2="750" y2="170" stroke="#2a2a3a" stroke-width="2"/>
-  <circle cx="70" cy="170" r="5" fill="#e8b84b"/><text x="70" y="200" fill="#e8b84b" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1842</text><text x="70" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Born in</text><text x="70" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Norway</text>
-  <circle cx="200" cy="170" r="5" fill="#4ecca3"/><text x="200" y="200" fill="#4ecca3" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1869</text><text x="200" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Meets Klein</text><text x="200" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">in Berlin</text>
-  <circle cx="300" cy="170" r="5" fill="#cf7272"/><text x="300" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1870</text><text x="300" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Paris;</text><text x="300" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">arrested</text>
-  <circle cx="380" cy="170" r="5" fill="#9b72cf"/><text x="380" y="200" fill="#9b72cf" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1872</text><text x="380" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Christiania</text><text x="380" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">professor</text>
-  <circle cx="500" cy="170" r="7" fill="#e8b84b"/><text x="500" y="200" fill="#e8b84b" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1888</text><text x="500" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Transform-</text><text x="500" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">ationsgruppen</text>
-  <circle cx="600" cy="170" r="5" fill="#5b8cd4"/><text x="600" y="200" fill="#5b8cd4" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1886</text><text x="600" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Leipzig</text>
-  <circle cx="720" cy="170" r="5" fill="#cf7272"/><text x="720" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1899</text><text x="720" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Dies at 56</text>
+  <line x1="50" y1="170" x2="750" y2="170" stroke="#cac3b2" stroke-width="2"/>
+  <circle cx="70" cy="170" r="5" fill="#7a591d"/><text x="70" y="200" fill="#7a591d" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1842</text><text x="70" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Born in</text><text x="70" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Norway</text>
+  <circle cx="200" cy="170" r="5" fill="#3e6252"/><text x="200" y="200" fill="#3e6252" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1869</text><text x="200" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Meets Klein</text><text x="200" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">in Berlin</text>
+  <circle cx="300" cy="170" r="5" fill="#9b5247"/><text x="300" y="200" fill="#9b5247" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1870</text><text x="300" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Paris;</text><text x="300" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">arrested</text>
+  <circle cx="380" cy="170" r="5" fill="#6d5172"/><text x="380" y="200" fill="#6d5172" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1872</text><text x="380" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Christiania</text><text x="380" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">professor</text>
+  <circle cx="500" cy="170" r="7" fill="#7a591d"/><text x="500" y="200" fill="#7a591d" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1888</text><text x="500" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Transform-</text><text x="500" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">ationsgruppen</text>
+  <circle cx="600" cy="170" r="5" fill="#405477"/><text x="600" y="200" fill="#405477" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1886</text><text x="600" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Leipzig</text>
+  <circle cx="720" cy="170" r="5" fill="#9b5247"/><text x="720" y="200" fill="#9b5247" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1899</text><text x="720" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Dies at 56</text>
 </svg>
 </div>
 </section>
@@ -327,12 +328,12 @@
 <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;">
 <div class="mandala-container">
 <svg viewBox="0 0 200 200">
-  <circle cx="100" cy="100" r="55" fill="none" stroke="#e8b84b" stroke-width="1" opacity="0.3"/>
-  <path d="M140,65 A50,50 0 0,1 155,100" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.5"/>
-  <path d="M135,140 A50,50 0 0,1 100,155" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.5"/>
-  <path d="M60,135 A50,50 0 0,1 45,100" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.5"/>
-  <path d="M65,60 A50,50 0 0,1 100,45" fill="none" stroke="#e8b84b" stroke-width="1.5" opacity="0.5"/>
-  <circle cx="100" cy="100" r="4" fill="#e8b84b"/>
+  <circle cx="100" cy="100" r="55" fill="none" stroke="#7a591d" stroke-width="1" opacity="0.3"/>
+  <path d="M140,65 A50,50 0 0,1 155,100" fill="none" stroke="#7a591d" stroke-width="1.5" opacity="0.5"/>
+  <path d="M135,140 A50,50 0 0,1 100,155" fill="none" stroke="#7a591d" stroke-width="1.5" opacity="0.5"/>
+  <path d="M60,135 A50,50 0 0,1 45,100" fill="none" stroke="#7a591d" stroke-width="1.5" opacity="0.5"/>
+  <path d="M65,60 A50,50 0 0,1 100,45" fill="none" stroke="#7a591d" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="100" cy="100" r="4" fill="#7a591d"/>
 </svg>
 </div>
 <div class="quote-box" style="max-width:70%;"><p>"Among all the mathematical disciplines, the theory of differential equations is the most important. It furnishes the explanation of all those elementary manifestations of nature which involve time."</p><span class="attribution">&mdash; Sophus Lie</span></div>

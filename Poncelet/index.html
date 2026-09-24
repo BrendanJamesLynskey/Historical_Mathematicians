@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Poncelet — Projective Geometry Revived</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
-    --accent: #9b72cf;
-    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
-    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
+    --accent: #6d5172;
+    --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172;
+    --accent-rose: #9b5247; --accent-blue: #405477;
+    --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
 .reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
@@ -33,7 +33,7 @@
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
 .subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
-.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
 .quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
 .quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
@@ -52,11 +52,11 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
-.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
-.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
-.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
-.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
 .section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
@@ -74,6 +74,7 @@
 .fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
 .fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -82,15 +83,15 @@
 <section>
     <div class="mandala-container">
         <svg viewBox="0 0 200 200">
-            <circle cx="100" cy="100" r="80" fill="none" stroke="#9b72cf" stroke-width="1" opacity="0.3"/>
-            <circle cx="100" cy="100" r="60" fill="none" stroke="#9b72cf" stroke-width="1" opacity="0.4"/>
-            <circle cx="100" cy="100" r="40" fill="none" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
-            <line x1="20" y1="100" x2="180" y2="100" stroke="#9b72cf" stroke-width="0.5" opacity="0.3"/>
-            <line x1="100" y1="20" x2="100" y2="180" stroke="#9b72cf" stroke-width="0.5" opacity="0.3"/>
-            <line x1="40" y1="40" x2="160" y2="160" stroke="#9b72cf" stroke-width="0.5" opacity="0.3"/>
-            <line x1="160" y1="40" x2="40" y2="160" stroke="#9b72cf" stroke-width="0.5" opacity="0.3"/>
-            <polygon points="100,20 180,100 100,180 20,100" fill="none" stroke="#9b72cf" stroke-width="1.5" opacity="0.6"/>
-            <polygon points="100,40 160,100 100,160 40,100" fill="none" stroke="#9b72cf" stroke-width="1" opacity="0.4"/>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#6d5172" stroke-width="1" opacity="0.3"/>
+            <circle cx="100" cy="100" r="60" fill="none" stroke="#6d5172" stroke-width="1" opacity="0.4"/>
+            <circle cx="100" cy="100" r="40" fill="none" stroke="#6d5172" stroke-width="1" opacity="0.5"/>
+            <line x1="20" y1="100" x2="180" y2="100" stroke="#6d5172" stroke-width="0.5" opacity="0.3"/>
+            <line x1="100" y1="20" x2="100" y2="180" stroke="#6d5172" stroke-width="0.5" opacity="0.3"/>
+            <line x1="40" y1="40" x2="160" y2="160" stroke="#6d5172" stroke-width="0.5" opacity="0.3"/>
+            <line x1="160" y1="40" x2="40" y2="160" stroke="#6d5172" stroke-width="0.5" opacity="0.3"/>
+            <polygon points="100,20 180,100 100,180 20,100" fill="none" stroke="#6d5172" stroke-width="1.5" opacity="0.6"/>
+            <polygon points="100,40 160,100 100,160 40,100" fill="none" stroke="#6d5172" stroke-width="1" opacity="0.4"/>
         </svg>
     </div>
     <h1>Jean-Victor Poncelet</h1>
@@ -202,31 +203,31 @@
             <div class="diagram-container">
                 <svg width="100%" viewBox="0 0 350 300" xmlns="http://www.w3.org/2000/svg">
                     <!-- Central projection diagram -->
-                    <text x="175" y="20" fill="#6a6a7a" font-family="JetBrains Mono" font-size="10" text-anchor="middle">CENTRAL PROJECTION</text>
+                    <text x="175" y="20" fill="#8f8676" font-family="JetBrains Mono" font-size="10" text-anchor="middle">CENTRAL PROJECTION</text>
                     <!-- Eye/projection center -->
-                    <circle cx="175" cy="55" r="5" fill="#9b72cf"/>
-                    <text x="195" y="58" fill="#9b72cf" font-family="DM Sans" font-size="10">O (center)</text>
+                    <circle cx="175" cy="55" r="5" fill="#6d5172"/>
+                    <text x="195" y="58" fill="#6d5172" font-family="DM Sans" font-size="10">O (center)</text>
                     <!-- Upper plane with triangle -->
-                    <line x1="50" y1="130" x2="300" y2="130" stroke="#2a2a3a" stroke-width="1"/>
-                    <text x="310" y="133" fill="#6a6a7a" font-family="DM Sans" font-size="9">plane 1</text>
-                    <polygon points="120,110 230,110 175,80" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
-                    <circle cx="120" cy="110" r="3" fill="#4ecca3"/>
-                    <circle cx="230" cy="110" r="3" fill="#4ecca3"/>
-                    <circle cx="175" cy="80" r="3" fill="#4ecca3"/>
+                    <line x1="50" y1="130" x2="300" y2="130" stroke="#cac3b2" stroke-width="1"/>
+                    <text x="310" y="133" fill="#8f8676" font-family="DM Sans" font-size="9">plane 1</text>
+                    <polygon points="120,110 230,110 175,80" fill="none" stroke="#3e6252" stroke-width="1.5"/>
+                    <circle cx="120" cy="110" r="3" fill="#3e6252"/>
+                    <circle cx="230" cy="110" r="3" fill="#3e6252"/>
+                    <circle cx="175" cy="80" r="3" fill="#3e6252"/>
                     <!-- Projection rays -->
-                    <line x1="175" y1="55" x2="90" y2="220" stroke="#9b72cf" stroke-width="0.7" opacity="0.5" stroke-dasharray="4,3"/>
-                    <line x1="175" y1="55" x2="260" y2="220" stroke="#9b72cf" stroke-width="0.7" opacity="0.5" stroke-dasharray="4,3"/>
-                    <line x1="175" y1="55" x2="175" y2="190" stroke="#9b72cf" stroke-width="0.7" opacity="0.5" stroke-dasharray="4,3"/>
+                    <line x1="175" y1="55" x2="90" y2="220" stroke="#6d5172" stroke-width="0.7" opacity="0.5" stroke-dasharray="4,3"/>
+                    <line x1="175" y1="55" x2="260" y2="220" stroke="#6d5172" stroke-width="0.7" opacity="0.5" stroke-dasharray="4,3"/>
+                    <line x1="175" y1="55" x2="175" y2="190" stroke="#6d5172" stroke-width="0.7" opacity="0.5" stroke-dasharray="4,3"/>
                     <!-- Lower plane with projected triangle -->
-                    <line x1="30" y1="240" x2="320" y2="240" stroke="#2a2a3a" stroke-width="1"/>
-                    <text x="325" y="243" fill="#6a6a7a" font-family="DM Sans" font-size="9">plane 2</text>
-                    <polygon points="90,220 260,220 175,190" fill="none" stroke="#d4a053" stroke-width="1.5"/>
-                    <circle cx="90" cy="220" r="3" fill="#d4a053"/>
-                    <circle cx="260" cy="220" r="3" fill="#d4a053"/>
-                    <circle cx="175" cy="190" r="3" fill="#d4a053"/>
+                    <line x1="30" y1="240" x2="320" y2="240" stroke="#cac3b2" stroke-width="1"/>
+                    <text x="325" y="243" fill="#8f8676" font-family="DM Sans" font-size="9">plane 2</text>
+                    <polygon points="90,220 260,220 175,190" fill="none" stroke="#8b6b40" stroke-width="1.5"/>
+                    <circle cx="90" cy="220" r="3" fill="#8b6b40"/>
+                    <circle cx="260" cy="220" r="3" fill="#8b6b40"/>
+                    <circle cx="175" cy="190" r="3" fill="#8b6b40"/>
                     <!-- Labels -->
-                    <text x="175" y="275" fill="#9a9a9a" font-family="DM Sans" font-size="9" text-anchor="middle">Projective properties (cross-ratio, collinearity)</text>
-                    <text x="175" y="290" fill="#9a9a9a" font-family="DM Sans" font-size="9" text-anchor="middle">are preserved under central projection</text>
+                    <text x="175" y="275" fill="#5c5549" font-family="DM Sans" font-size="9" text-anchor="middle">Projective properties (cross-ratio, collinearity)</text>
+                    <text x="175" y="290" fill="#5c5549" font-family="DM Sans" font-size="9" text-anchor="middle">are preserved under central projection</text>
                 </svg>
             </div>
         </div>
@@ -273,32 +274,32 @@
         <div>
             <div class="diagram-container">
                 <svg width="100%" viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
-                    <text x="160" y="18" fill="#6a6a7a" font-family="JetBrains Mono" font-size="10" text-anchor="middle">PRINCIPLE OF CONTINUITY</text>
+                    <text x="160" y="18" fill="#8f8676" font-family="JetBrains Mono" font-size="10" text-anchor="middle">PRINCIPLE OF CONTINUITY</text>
                     <!-- Circle -->
-                    <circle cx="160" cy="150" r="70" fill="none" stroke="#9b72cf" stroke-width="1.5" opacity="0.7"/>
+                    <circle cx="160" cy="150" r="70" fill="none" stroke="#6d5172" stroke-width="1.5" opacity="0.7"/>
                     <!-- Secant line (two real intersections) -->
-                    <line x1="50" y1="120" x2="270" y2="120" stroke="#4ecca3" stroke-width="1.5"/>
-                    <circle cx="96" cy="120" r="4" fill="#4ecca3"/>
-                    <circle cx="224" cy="120" r="4" fill="#4ecca3"/>
-                    <text x="88" y="110" fill="#4ecca3" font-family="DM Sans" font-size="9">P</text>
-                    <text x="228" y="110" fill="#4ecca3" font-family="DM Sans" font-size="9">Q</text>
-                    <text x="275" y="118" fill="#4ecca3" font-family="DM Sans" font-size="9">secant</text>
+                    <line x1="50" y1="120" x2="270" y2="120" stroke="#3e6252" stroke-width="1.5"/>
+                    <circle cx="96" cy="120" r="4" fill="#3e6252"/>
+                    <circle cx="224" cy="120" r="4" fill="#3e6252"/>
+                    <text x="88" y="110" fill="#3e6252" font-family="DM Sans" font-size="9">P</text>
+                    <text x="228" y="110" fill="#3e6252" font-family="DM Sans" font-size="9">Q</text>
+                    <text x="275" y="118" fill="#3e6252" font-family="DM Sans" font-size="9">secant</text>
                     <!-- Tangent line -->
-                    <line x1="50" y1="80" x2="270" y2="80" stroke="#d4a053" stroke-width="1.5"/>
-                    <circle cx="160" cy="80" r="4" fill="#d4a053"/>
-                    <text x="165" y="73" fill="#d4a053" font-family="DM Sans" font-size="9">T (tangent)</text>
+                    <line x1="50" y1="80" x2="270" y2="80" stroke="#8b6b40" stroke-width="1.5"/>
+                    <circle cx="160" cy="80" r="4" fill="#8b6b40"/>
+                    <text x="165" y="73" fill="#8b6b40" font-family="DM Sans" font-size="9">T (tangent)</text>
                     <!-- External line (imaginary intersections) -->
-                    <line x1="50" y1="50" x2="270" y2="50" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="6,3"/>
-                    <circle cx="130" cy="50" r="4" fill="none" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="2,2"/>
-                    <circle cx="190" cy="50" r="4" fill="none" stroke="#cf7272" stroke-width="1.5" stroke-dasharray="2,2"/>
-                    <text x="200" y="45" fill="#cf7272" font-family="DM Sans" font-size="9">imaginary points</text>
+                    <line x1="50" y1="50" x2="270" y2="50" stroke="#9b5247" stroke-width="1.5" stroke-dasharray="6,3"/>
+                    <circle cx="130" cy="50" r="4" fill="none" stroke="#9b5247" stroke-width="1.5" stroke-dasharray="2,2"/>
+                    <circle cx="190" cy="50" r="4" fill="none" stroke="#9b5247" stroke-width="1.5" stroke-dasharray="2,2"/>
+                    <text x="200" y="45" fill="#9b5247" font-family="DM Sans" font-size="9">imaginary points</text>
                     <!-- Arrow showing continuous deformation -->
-                    <path d="M 30,120 Q 25,100 30,80 Q 35,60 30,50" fill="none" stroke="#6a6a7a" stroke-width="1" marker-end="url(#arrowP)"/>
-                    <defs><marker id="arrowP" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#6a6a7a"/></marker></defs>
-                    <text x="15" y="90" fill="#6a6a7a" font-family="DM Sans" font-size="8" transform="rotate(-90,15,90)">deform</text>
+                    <path d="M 30,120 Q 25,100 30,80 Q 35,60 30,50" fill="none" stroke="#8f8676" stroke-width="1" marker-end="url(#arrowP)"/>
+                    <defs><marker id="arrowP" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#8f8676"/></marker></defs>
+                    <text x="15" y="90" fill="#8f8676" font-family="DM Sans" font-size="8" transform="rotate(-90,15,90)">deform</text>
                     <!-- Labels -->
-                    <text x="160" y="250" fill="#9a9a9a" font-family="DM Sans" font-size="9" text-anchor="middle">As the line moves from secant to external,</text>
-                    <text x="160" y="265" fill="#9a9a9a" font-family="DM Sans" font-size="9" text-anchor="middle">intersection points become imaginary but "persist"</text>
+                    <text x="160" y="250" fill="#5c5549" font-family="DM Sans" font-size="9" text-anchor="middle">As the line moves from secant to external,</text>
+                    <text x="160" y="265" fill="#5c5549" font-family="DM Sans" font-size="9" text-anchor="middle">intersection points become imaginary but "persist"</text>
                 </svg>
             </div>
         </div>
@@ -411,40 +412,40 @@
         <div>
             <div class="diagram-container">
                 <svg width="100%" viewBox="0 0 350 320" xmlns="http://www.w3.org/2000/svg">
-                    <text x="175" y="18" fill="#6a6a7a" font-family="JetBrains Mono" font-size="10" text-anchor="middle">INFLUENCE NETWORK</text>
+                    <text x="175" y="18" fill="#8f8676" font-family="JetBrains Mono" font-size="10" text-anchor="middle">INFLUENCE NETWORK</text>
                     <!-- Poncelet center -->
-                    <circle cx="175" cy="160" r="30" fill="none" stroke="#9b72cf" stroke-width="2"/>
-                    <text x="175" y="163" fill="#9b72cf" font-family="Playfair Display" font-size="11" text-anchor="middle" font-weight="700">Poncelet</text>
+                    <circle cx="175" cy="160" r="30" fill="none" stroke="#6d5172" stroke-width="2"/>
+                    <text x="175" y="163" fill="#6d5172" font-family="Playfair Display" font-size="11" text-anchor="middle" font-weight="700">Poncelet</text>
                     <!-- Monge -->
-                    <circle cx="80" cy="70" r="22" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
-                    <text x="80" y="73" fill="#4ecca3" font-family="DM Sans" font-size="9" text-anchor="middle">Monge</text>
-                    <line x1="98" y1="87" x2="155" y2="138" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
+                    <circle cx="80" cy="70" r="22" fill="none" stroke="#3e6252" stroke-width="1.5"/>
+                    <text x="80" y="73" fill="#3e6252" font-family="DM Sans" font-size="9" text-anchor="middle">Monge</text>
+                    <line x1="98" y1="87" x2="155" y2="138" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
                     <!-- Carnot -->
-                    <circle cx="270" cy="70" r="22" fill="none" stroke="#d4a053" stroke-width="1.5"/>
-                    <text x="270" y="73" fill="#d4a053" font-family="DM Sans" font-size="9" text-anchor="middle">Carnot</text>
-                    <line x1="253" y1="87" x2="195" y2="138" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+                    <circle cx="270" cy="70" r="22" fill="none" stroke="#8b6b40" stroke-width="1.5"/>
+                    <text x="270" y="73" fill="#8b6b40" font-family="DM Sans" font-size="9" text-anchor="middle">Carnot</text>
+                    <line x1="253" y1="87" x2="195" y2="138" stroke="#8b6b40" stroke-width="1" opacity="0.5"/>
                     <!-- Steiner -->
-                    <circle cx="310" cy="180" r="22" fill="none" stroke="#cf7272" stroke-width="1.5"/>
-                    <text x="310" y="183" fill="#cf7272" font-family="DM Sans" font-size="9" text-anchor="middle">Steiner</text>
-                    <line x1="290" y1="175" x2="205" y2="163" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
+                    <circle cx="310" cy="180" r="22" fill="none" stroke="#9b5247" stroke-width="1.5"/>
+                    <text x="310" y="183" fill="#9b5247" font-family="DM Sans" font-size="9" text-anchor="middle">Steiner</text>
+                    <line x1="290" y1="175" x2="205" y2="163" stroke="#9b5247" stroke-width="1" opacity="0.5"/>
                     <!-- Gergonne -->
-                    <circle cx="50" cy="200" r="22" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
-                    <text x="50" y="203" fill="#5b8cd4" font-family="DM Sans" font-size="9" text-anchor="middle">Gergonne</text>
-                    <line x1="70" y1="193" x2="145" y2="165" stroke="#5b8cd4" stroke-width="1" opacity="0.5" stroke-dasharray="4,3"/>
+                    <circle cx="50" cy="200" r="22" fill="none" stroke="#405477" stroke-width="1.5"/>
+                    <text x="50" y="203" fill="#405477" font-family="DM Sans" font-size="9" text-anchor="middle">Gergonne</text>
+                    <line x1="70" y1="193" x2="145" y2="165" stroke="#405477" stroke-width="1" opacity="0.5" stroke-dasharray="4,3"/>
                     <!-- Plucker -->
-                    <circle cx="100" cy="280" r="22" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
-                    <text x="100" y="283" fill="#5b8cd4" font-family="DM Sans" font-size="9" text-anchor="middle">Plucker</text>
-                    <line x1="115" y1="263" x2="165" y2="188" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
+                    <circle cx="100" cy="280" r="22" fill="none" stroke="#405477" stroke-width="1.5"/>
+                    <text x="100" y="283" fill="#405477" font-family="DM Sans" font-size="9" text-anchor="middle">Plucker</text>
+                    <line x1="115" y1="263" x2="165" y2="188" stroke="#405477" stroke-width="1" opacity="0.5"/>
                     <!-- von Staudt -->
-                    <circle cx="250" cy="275" r="22" fill="none" stroke="#d4a053" stroke-width="1.5"/>
-                    <text x="250" y="270" fill="#d4a053" font-family="DM Sans" font-size="9" text-anchor="middle">von</text>
-                    <text x="250" y="283" fill="#d4a053" font-family="DM Sans" font-size="9" text-anchor="middle">Staudt</text>
-                    <line x1="235" y1="258" x2="185" y2="188" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+                    <circle cx="250" cy="275" r="22" fill="none" stroke="#8b6b40" stroke-width="1.5"/>
+                    <text x="250" y="270" fill="#8b6b40" font-family="DM Sans" font-size="9" text-anchor="middle">von</text>
+                    <text x="250" y="283" fill="#8b6b40" font-family="DM Sans" font-size="9" text-anchor="middle">Staudt</text>
+                    <line x1="235" y1="258" x2="185" y2="188" stroke="#8b6b40" stroke-width="1" opacity="0.5"/>
                     <!-- Legend -->
-                    <line x1="20" y1="310" x2="40" y2="310" stroke="#9a9a9a" stroke-width="1"/>
-                    <text x="45" y="313" fill="#6a6a7a" font-family="DM Sans" font-size="8">influence</text>
-                    <line x1="100" y1="310" x2="120" y2="310" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4,3"/>
-                    <text x="125" y="313" fill="#6a6a7a" font-family="DM Sans" font-size="8">rivalry</text>
+                    <line x1="20" y1="310" x2="40" y2="310" stroke="#5c5549" stroke-width="1"/>
+                    <text x="45" y="313" fill="#8f8676" font-family="DM Sans" font-size="8">influence</text>
+                    <line x1="100" y1="310" x2="120" y2="310" stroke="#5c5549" stroke-width="1" stroke-dasharray="4,3"/>
+                    <text x="125" y="313" fill="#8f8676" font-family="DM Sans" font-size="8">rivalry</text>
                 </svg>
             </div>
         </div>
@@ -563,40 +564,40 @@
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 900 120" xmlns="http://www.w3.org/2000/svg">
             <!-- Timeline axis -->
-            <line x1="30" y1="60" x2="870" y2="60" stroke="#2a2a3a" stroke-width="2"/>
+            <line x1="30" y1="60" x2="870" y2="60" stroke="#cac3b2" stroke-width="2"/>
             <!-- Tick marks and events -->
-            <line x1="60" y1="50" x2="60" y2="70" stroke="#9b72cf" stroke-width="2"/>
-            <text x="60" y="90" fill="#9b72cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1788</text>
-            <text x="60" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Born</text>
+            <line x1="60" y1="50" x2="60" y2="70" stroke="#6d5172" stroke-width="2"/>
+            <text x="60" y="90" fill="#6d5172" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1788</text>
+            <text x="60" y="42" fill="#262019" font-family="DM Sans" font-size="8" text-anchor="middle">Born</text>
 
-            <line x1="170" y1="50" x2="170" y2="70" stroke="#4ecca3" stroke-width="2"/>
-            <text x="170" y="90" fill="#4ecca3" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1807</text>
-            <text x="170" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Polytechnique</text>
+            <line x1="170" y1="50" x2="170" y2="70" stroke="#3e6252" stroke-width="2"/>
+            <text x="170" y="90" fill="#3e6252" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1807</text>
+            <text x="170" y="42" fill="#262019" font-family="DM Sans" font-size="8" text-anchor="middle">Polytechnique</text>
 
-            <line x1="300" y1="50" x2="300" y2="70" stroke="#cf7272" stroke-width="2"/>
-            <text x="300" y="90" fill="#cf7272" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1812</text>
-            <text x="300" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Captured</text>
+            <line x1="300" y1="50" x2="300" y2="70" stroke="#9b5247" stroke-width="2"/>
+            <text x="300" y="90" fill="#9b5247" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1812</text>
+            <text x="300" y="42" fill="#262019" font-family="DM Sans" font-size="8" text-anchor="middle">Captured</text>
 
-            <rect x="300" y="55" width="50" height="10" fill="#cf7272" opacity="0.2" rx="2"/>
-            <line x1="350" y1="50" x2="350" y2="70" stroke="#d4a053" stroke-width="2"/>
-            <text x="350" y="90" fill="#d4a053" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1814</text>
-            <text x="350" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Released</text>
+            <rect x="300" y="55" width="50" height="10" fill="#9b5247" opacity="0.2" rx="2"/>
+            <line x1="350" y1="50" x2="350" y2="70" stroke="#8b6b40" stroke-width="2"/>
+            <text x="350" y="90" fill="#8b6b40" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1814</text>
+            <text x="350" y="42" fill="#262019" font-family="DM Sans" font-size="8" text-anchor="middle">Released</text>
 
-            <line x1="470" y1="50" x2="470" y2="70" stroke="#9b72cf" stroke-width="2"/>
-            <text x="470" y="90" fill="#9b72cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1822</text>
-            <text x="470" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Traite</text>
+            <line x1="470" y1="50" x2="470" y2="70" stroke="#6d5172" stroke-width="2"/>
+            <text x="470" y="90" fill="#6d5172" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1822</text>
+            <text x="470" y="42" fill="#262019" font-family="DM Sans" font-size="8" text-anchor="middle">Traite</text>
 
-            <line x1="590" y1="50" x2="590" y2="70" stroke="#5b8cd4" stroke-width="2"/>
-            <text x="590" y="90" fill="#5b8cd4" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1834</text>
-            <text x="590" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Academie</text>
+            <line x1="590" y1="50" x2="590" y2="70" stroke="#405477" stroke-width="2"/>
+            <text x="590" y="90" fill="#405477" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1834</text>
+            <text x="590" y="42" fill="#262019" font-family="DM Sans" font-size="8" text-anchor="middle">Academie</text>
 
-            <line x1="710" y1="50" x2="710" y2="70" stroke="#d4a053" stroke-width="2"/>
-            <text x="710" y="90" fill="#d4a053" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1848</text>
-            <text x="710" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Commandant</text>
+            <line x1="710" y1="50" x2="710" y2="70" stroke="#8b6b40" stroke-width="2"/>
+            <text x="710" y="90" fill="#8b6b40" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1848</text>
+            <text x="710" y="42" fill="#262019" font-family="DM Sans" font-size="8" text-anchor="middle">Commandant</text>
 
-            <line x1="840" y1="50" x2="840" y2="70" stroke="#6a6a7a" stroke-width="2"/>
-            <text x="840" y="90" fill="#6a6a7a" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1867</text>
-            <text x="840" y="42" fill="#e8e6e3" font-family="DM Sans" font-size="8" text-anchor="middle">Died</text>
+            <line x1="840" y1="50" x2="840" y2="70" stroke="#8f8676" stroke-width="2"/>
+            <text x="840" y="90" fill="#8f8676" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1867</text>
+            <text x="840" y="42" fill="#262019" font-family="DM Sans" font-size="8" text-anchor="middle">Died</text>
         </svg>
     </div>
     <div style="max-width:85%;margin:0 auto;">
@@ -665,10 +666,10 @@
     <div style="margin-top:2em;"></div>
     <div class="mandala-container">
         <svg viewBox="0 0 200 200">
-            <circle cx="100" cy="100" r="80" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.3"/>
-            <circle cx="100" cy="100" r="60" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.4"/>
-            <ellipse cx="100" cy="100" rx="80" ry="40" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.3" transform="rotate(45,100,100)"/>
-            <ellipse cx="100" cy="100" rx="80" ry="40" fill="none" stroke="#9b72cf" stroke-width="0.8" opacity="0.3" transform="rotate(-45,100,100)"/>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#6d5172" stroke-width="0.8" opacity="0.3"/>
+            <circle cx="100" cy="100" r="60" fill="none" stroke="#6d5172" stroke-width="0.8" opacity="0.4"/>
+            <ellipse cx="100" cy="100" rx="80" ry="40" fill="none" stroke="#6d5172" stroke-width="0.8" opacity="0.3" transform="rotate(45,100,100)"/>
+            <ellipse cx="100" cy="100" rx="80" ry="40" fill="none" stroke="#6d5172" stroke-width="0.8" opacity="0.3" transform="rotate(-45,100,100)"/>
         </svg>
     </div>
     <div class="quote-box" style="max-width:70%;margin:1em auto;">

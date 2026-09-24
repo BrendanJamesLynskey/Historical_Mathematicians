@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cardano — Gambling Scholar of the Renaissance</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
-    --accent: #cf7272;
-    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
-    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
+    --accent: #9b5247;
+    --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172;
+    --accent-rose: #9b5247; --accent-blue: #405477;
+    --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
 .reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
@@ -33,7 +33,7 @@
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
 .subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
-.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
 .quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
 .quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
@@ -52,11 +52,11 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
-.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
-.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
-.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
-.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
 .section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
@@ -74,6 +74,7 @@
 .fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
 .fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -82,21 +83,21 @@
 <section>
 <div class="mandala-container">
 <svg viewBox="0 0 200 200">
-  <defs><linearGradient id="cg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#cf7272;stop-opacity:0.8"/><stop offset="100%" style="stop-color:#cf7272;stop-opacity:0.2"/></linearGradient></defs>
+  <defs><linearGradient id="cg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#9b5247;stop-opacity:0.8"/><stop offset="100%" style="stop-color:#9b5247;stop-opacity:0.2"/></linearGradient></defs>
   <!-- Cubic curve motif -->
   <path d="M 30 170 C 50 170, 60 30, 100 100 C 140 170, 150 30, 170 30" fill="none" stroke="url(#cg1)" stroke-width="2.5"/>
-  <path d="M 30 150 C 55 150, 65 50, 100 100 C 135 150, 145 50, 170 50" fill="none" stroke="#cf7272" stroke-width="1" opacity="0.4"/>
-  <path d="M 30 130 C 60 130, 70 70, 100 100 C 130 130, 140 70, 170 70" fill="none" stroke="#cf7272" stroke-width="1" opacity="0.3"/>
+  <path d="M 30 150 C 55 150, 65 50, 100 100 C 135 150, 145 50, 170 50" fill="none" stroke="#9b5247" stroke-width="1" opacity="0.4"/>
+  <path d="M 30 130 C 60 130, 70 70, 100 100 C 130 130, 140 70, 170 70" fill="none" stroke="#9b5247" stroke-width="1" opacity="0.3"/>
   <!-- Root markers -->
-  <circle cx="30" cy="170" r="4" fill="#cf7272" opacity="0.7"/>
-  <circle cx="100" cy="100" r="4" fill="#cf7272" opacity="0.7"/>
-  <circle cx="170" cy="30" r="4" fill="#cf7272" opacity="0.7"/>
+  <circle cx="30" cy="170" r="4" fill="#9b5247" opacity="0.7"/>
+  <circle cx="100" cy="100" r="4" fill="#9b5247" opacity="0.7"/>
+  <circle cx="170" cy="30" r="4" fill="#9b5247" opacity="0.7"/>
   <!-- Dice faces -->
-  <rect x="5" y="5" width="30" height="30" rx="4" fill="none" stroke="#cf7272" opacity="0.3" stroke-width="1"/>
-  <circle cx="20" cy="20" r="2.5" fill="#cf7272" opacity="0.3"/>
-  <rect x="165" y="165" width="30" height="30" rx="4" fill="none" stroke="#cf7272" opacity="0.3" stroke-width="1"/>
-  <circle cx="175" cy="175" r="2.5" fill="#cf7272" opacity="0.3"/>
-  <circle cx="185" cy="185" r="2.5" fill="#cf7272" opacity="0.3"/>
+  <rect x="5" y="5" width="30" height="30" rx="4" fill="none" stroke="#9b5247" opacity="0.3" stroke-width="1"/>
+  <circle cx="20" cy="20" r="2.5" fill="#9b5247" opacity="0.3"/>
+  <rect x="165" y="165" width="30" height="30" rx="4" fill="none" stroke="#9b5247" opacity="0.3" stroke-width="1"/>
+  <circle cx="175" cy="175" r="2.5" fill="#9b5247" opacity="0.3"/>
+  <circle cx="185" cy="185" r="2.5" fill="#9b5247" opacity="0.3"/>
 </svg>
 </div>
 <h1>Gerolamo Cardano</h1>
@@ -194,36 +195,36 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 280" style="width:100%; max-width:800px;">
   <!-- Background -->
-  <rect x="50" y="20" width="700" height="240" rx="12" fill="#161622" stroke="#2a2a3a" stroke-width="1"/>
+  <rect x="50" y="20" width="700" height="240" rx="12" fill="#e6e2d5" stroke="#cac3b2" stroke-width="1"/>
   <!-- Formula: x = cbrt(-q/2 + sqrt(q^2/4 + p^3/27)) + cbrt(-q/2 - sqrt(q^2/4 + p^3/27)) -->
-  <text x="400" y="70" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" fill="#e8e6e3">x = </text>
+  <text x="400" y="70" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" fill="#262019">x = </text>
   <!-- First cube root -->
-  <text x="180" y="70" text-anchor="middle" font-family="Playfair Display, serif" font-size="18" fill="#cf7272">3</text>
-  <text x="165" y="75" text-anchor="middle" font-family="Playfair Display, serif" font-size="32" fill="#e8e6e3">&radic;</text>
-  <line x1="178" y1="48" x2="350" y2="48" stroke="#e8e6e3" stroke-width="1.5"/>
-  <text x="265" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" fill="#e8e6e3">&minus;q/2 + &radic;(q&sup2;/4 + p&sup3;/27)</text>
+  <text x="180" y="70" text-anchor="middle" font-family="Playfair Display, serif" font-size="18" fill="#9b5247">3</text>
+  <text x="165" y="75" text-anchor="middle" font-family="Playfair Display, serif" font-size="32" fill="#262019">&radic;</text>
+  <line x1="178" y1="48" x2="350" y2="48" stroke="#262019" stroke-width="1.5"/>
+  <text x="265" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" fill="#262019">&minus;q/2 + &radic;(q&sup2;/4 + p&sup3;/27)</text>
   <!-- Plus sign -->
-  <text x="380" y="70" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" fill="#cf7272">+</text>
+  <text x="380" y="70" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" fill="#9b5247">+</text>
   <!-- Second cube root -->
-  <text x="420" y="70" text-anchor="middle" font-family="Playfair Display, serif" font-size="18" fill="#cf7272">3</text>
-  <text x="405" y="75" text-anchor="middle" font-family="Playfair Display, serif" font-size="32" fill="#e8e6e3">&radic;</text>
-  <line x1="418" y1="48" x2="590" y2="48" stroke="#e8e6e3" stroke-width="1.5"/>
-  <text x="505" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" fill="#e8e6e3">&minus;q/2 &minus; &radic;(q&sup2;/4 + p&sup3;/27)</text>
+  <text x="420" y="70" text-anchor="middle" font-family="Playfair Display, serif" font-size="18" fill="#9b5247">3</text>
+  <text x="405" y="75" text-anchor="middle" font-family="Playfair Display, serif" font-size="32" fill="#262019">&radic;</text>
+  <line x1="418" y1="48" x2="590" y2="48" stroke="#262019" stroke-width="1.5"/>
+  <text x="505" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" fill="#262019">&minus;q/2 &minus; &radic;(q&sup2;/4 + p&sup3;/27)</text>
   <!-- Discriminant -->
-  <text x="400" y="120" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" fill="#9a9a9a">The discriminant &Delta; = &minus;4p&sup3; &minus; 27q&sup2; determines the nature of roots</text>
+  <text x="400" y="120" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" fill="#5c5549">The discriminant &Delta; = &minus;4p&sup3; &minus; 27q&sup2; determines the nature of roots</text>
   <!-- Three cases -->
-  <rect x="80" y="150" width="190" height="90" rx="8" fill="rgba(207,114,114,0.08)" stroke="#cf7272" stroke-width="1" opacity="0.7"/>
-  <text x="175" y="175" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="700" fill="#cf7272">&Delta; &gt; 0</text>
-  <text x="175" y="200" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#9a9a9a">Three distinct real roots</text>
-  <text x="175" y="220" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#6a6a7a">(casus irreducibilis)</text>
-  <rect x="305" y="150" width="190" height="90" rx="8" fill="rgba(212,160,83,0.08)" stroke="#d4a053" stroke-width="1" opacity="0.7"/>
-  <text x="400" y="175" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="700" fill="#d4a053">&Delta; = 0</text>
-  <text x="400" y="200" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#9a9a9a">Repeated root</text>
-  <text x="400" y="220" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#6a6a7a">(double or triple)</text>
-  <rect x="530" y="150" width="190" height="90" rx="8" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="1" opacity="0.7"/>
-  <text x="625" y="175" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="700" fill="#4ecca3">&Delta; &lt; 0</text>
-  <text x="625" y="200" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#9a9a9a">One real, two complex</text>
-  <text x="625" y="220" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#6a6a7a">(conjugate pair)</text>
+  <rect x="80" y="150" width="190" height="90" rx="8" fill="rgba(155,82,71,0.08)" stroke="#9b5247" stroke-width="1" opacity="0.7"/>
+  <text x="175" y="175" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="700" fill="#9b5247">&Delta; &gt; 0</text>
+  <text x="175" y="200" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#5c5549">Three distinct real roots</text>
+  <text x="175" y="220" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#8f8676">(casus irreducibilis)</text>
+  <rect x="305" y="150" width="190" height="90" rx="8" fill="rgba(139,107,64,0.08)" stroke="#8b6b40" stroke-width="1" opacity="0.7"/>
+  <text x="400" y="175" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="700" fill="#8b6b40">&Delta; = 0</text>
+  <text x="400" y="200" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#5c5549">Repeated root</text>
+  <text x="400" y="220" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#8f8676">(double or triple)</text>
+  <rect x="530" y="150" width="190" height="90" rx="8" fill="rgba(62,98,82,0.08)" stroke="#3e6252" stroke-width="1" opacity="0.7"/>
+  <text x="625" y="175" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="700" fill="#3e6252">&Delta; &lt; 0</text>
+  <text x="625" y="200" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#5c5549">One real, two complex</text>
+  <text x="625" y="220" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#8f8676">(conjugate pair)</text>
 </svg>
 </div>
 <p>Any general cubic <code>ax&sup3; + bx&sup2; + cx + d = 0</code> can be reduced to depressed form by the substitution <code>x = t &minus; b/(3a)</code>.</p>
@@ -263,46 +264,46 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 300" style="width:100%; max-width:800px;">
   <!-- Dice probability diagram -->
-  <text x="400" y="30" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="16" fill="#e8e6e3">Probability of Sums with Two Dice</text>
+  <text x="400" y="30" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="16" fill="#262019">Probability of Sums with Two Dice</text>
   <!-- Bar chart -->
   <g transform="translate(100,50)">
     <!-- Axes -->
-    <line x1="40" y1="200" x2="600" y2="200" stroke="#2a2a3a" stroke-width="1"/>
-    <line x1="40" y1="0" x2="40" y2="200" stroke="#2a2a3a" stroke-width="1"/>
+    <line x1="40" y1="200" x2="600" y2="200" stroke="#cac3b2" stroke-width="1"/>
+    <line x1="40" y1="0" x2="40" y2="200" stroke="#cac3b2" stroke-width="1"/>
     <!-- Y-axis labels -->
-    <text x="35" y="205" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6a6a7a">0</text>
-    <text x="35" y="170" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6a6a7a">1/36</text>
-    <text x="35" y="137" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6a6a7a">2/36</text>
-    <text x="35" y="104" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6a6a7a">3/36</text>
-    <text x="35" y="70" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6a6a7a">4/36</text>
-    <text x="35" y="37" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6a6a7a">5/36</text>
-    <text x="35" y="5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6a6a7a">6/36</text>
+    <text x="35" y="205" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#8f8676">0</text>
+    <text x="35" y="170" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#8f8676">1/36</text>
+    <text x="35" y="137" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#8f8676">2/36</text>
+    <text x="35" y="104" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#8f8676">3/36</text>
+    <text x="35" y="70" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#8f8676">4/36</text>
+    <text x="35" y="37" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#8f8676">5/36</text>
+    <text x="35" y="5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#8f8676">6/36</text>
     <!-- Bars: sums 2-12 with heights 1,2,3,4,5,6,5,4,3,2,1 out of 6 max -->
-    <rect x="60" y="167" width="38" height="33" rx="3" fill="#cf7272" opacity="0.7"/>
-    <rect x="108" y="134" width="38" height="66" rx="3" fill="#cf7272" opacity="0.75"/>
-    <rect x="156" y="101" width="38" height="99" rx="3" fill="#cf7272" opacity="0.8"/>
-    <rect x="204" y="68" width="38" height="132" rx="3" fill="#cf7272" opacity="0.85"/>
-    <rect x="252" y="35" width="38" height="165" rx="3" fill="#cf7272" opacity="0.9"/>
-    <rect x="300" y="2" width="38" height="198" rx="3" fill="#cf7272" opacity="1"/>
-    <rect x="348" y="35" width="38" height="165" rx="3" fill="#cf7272" opacity="0.9"/>
-    <rect x="396" y="68" width="38" height="132" rx="3" fill="#cf7272" opacity="0.85"/>
-    <rect x="444" y="101" width="38" height="99" rx="3" fill="#cf7272" opacity="0.8"/>
-    <rect x="492" y="134" width="38" height="66" rx="3" fill="#cf7272" opacity="0.75"/>
-    <rect x="540" y="167" width="38" height="33" rx="3" fill="#cf7272" opacity="0.7"/>
+    <rect x="60" y="167" width="38" height="33" rx="3" fill="#9b5247" opacity="0.7"/>
+    <rect x="108" y="134" width="38" height="66" rx="3" fill="#9b5247" opacity="0.75"/>
+    <rect x="156" y="101" width="38" height="99" rx="3" fill="#9b5247" opacity="0.8"/>
+    <rect x="204" y="68" width="38" height="132" rx="3" fill="#9b5247" opacity="0.85"/>
+    <rect x="252" y="35" width="38" height="165" rx="3" fill="#9b5247" opacity="0.9"/>
+    <rect x="300" y="2" width="38" height="198" rx="3" fill="#9b5247" opacity="1"/>
+    <rect x="348" y="35" width="38" height="165" rx="3" fill="#9b5247" opacity="0.9"/>
+    <rect x="396" y="68" width="38" height="132" rx="3" fill="#9b5247" opacity="0.85"/>
+    <rect x="444" y="101" width="38" height="99" rx="3" fill="#9b5247" opacity="0.8"/>
+    <rect x="492" y="134" width="38" height="66" rx="3" fill="#9b5247" opacity="0.75"/>
+    <rect x="540" y="167" width="38" height="33" rx="3" fill="#9b5247" opacity="0.7"/>
     <!-- X-axis labels -->
-    <text x="79" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9a9a9a">2</text>
-    <text x="127" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9a9a9a">3</text>
-    <text x="175" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9a9a9a">4</text>
-    <text x="223" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9a9a9a">5</text>
-    <text x="271" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9a9a9a">6</text>
-    <text x="319" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9a9a9a">7</text>
-    <text x="367" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9a9a9a">8</text>
-    <text x="415" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9a9a9a">9</text>
-    <text x="463" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9a9a9a">10</text>
-    <text x="511" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9a9a9a">11</text>
-    <text x="559" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9a9a9a">12</text>
+    <text x="79" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#5c5549">2</text>
+    <text x="127" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#5c5549">3</text>
+    <text x="175" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#5c5549">4</text>
+    <text x="223" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#5c5549">5</text>
+    <text x="271" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#5c5549">6</text>
+    <text x="319" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#5c5549">7</text>
+    <text x="367" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#5c5549">8</text>
+    <text x="415" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#5c5549">9</text>
+    <text x="463" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#5c5549">10</text>
+    <text x="511" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#5c5549">11</text>
+    <text x="559" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#5c5549">12</text>
   </g>
-  <text x="400" y="290" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#6a6a7a">Sum of two fair dice &mdash; Cardano correctly enumerated all 36 equally likely outcomes</text>
+  <text x="400" y="290" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#8f8676">Sum of two fair dice &mdash; Cardano correctly enumerated all 36 equally likely outcomes</text>
 </svg>
 </div>
 </section>
@@ -398,34 +399,34 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 350" style="width:100%; max-width:800px;">
   <!-- Central node: Cardano -->
-  <circle cx="400" cy="175" r="45" fill="rgba(207,114,114,0.15)" stroke="#cf7272" stroke-width="2"/>
-  <text x="400" y="180" text-anchor="middle" font-family="Playfair Display, serif" font-size="16" fill="#cf7272">Cardano</text>
+  <circle cx="400" cy="175" r="45" fill="rgba(155,82,71,0.15)" stroke="#9b5247" stroke-width="2"/>
+  <text x="400" y="180" text-anchor="middle" font-family="Playfair Display, serif" font-size="16" fill="#9b5247">Cardano</text>
   <!-- Tartaglia -->
-  <circle cx="150" cy="80" r="38" fill="rgba(212,160,83,0.1)" stroke="#d4a053" stroke-width="1.5"/>
-  <text x="150" y="85" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#d4a053">Tartaglia</text>
-  <line x1="190" y1="100" x2="358" y2="160" stroke="#d4a053" stroke-width="1" stroke-dasharray="4,3"/>
-  <text x="260" y="118" font-family="DM Sans, sans-serif" font-size="10" fill="#6a6a7a">cubic secret (1539)</text>
+  <circle cx="150" cy="80" r="38" fill="rgba(139,107,64,0.1)" stroke="#8b6b40" stroke-width="1.5"/>
+  <text x="150" y="85" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#8b6b40">Tartaglia</text>
+  <line x1="190" y1="100" x2="358" y2="160" stroke="#8b6b40" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="260" y="118" font-family="DM Sans, sans-serif" font-size="10" fill="#8f8676">cubic secret (1539)</text>
   <!-- Ferrari -->
-  <circle cx="620" cy="80" r="38" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
-  <text x="620" y="85" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#4ecca3">Ferrari</text>
-  <line x1="580" y1="100" x2="440" y2="160" stroke="#4ecca3" stroke-width="1.5"/>
-  <text x="525" y="118" font-family="DM Sans, sans-serif" font-size="10" fill="#6a6a7a">student &amp; quartic</text>
+  <circle cx="620" cy="80" r="38" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
+  <text x="620" y="85" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#3e6252">Ferrari</text>
+  <line x1="580" y1="100" x2="440" y2="160" stroke="#3e6252" stroke-width="1.5"/>
+  <text x="525" y="118" font-family="DM Sans, sans-serif" font-size="10" fill="#8f8676">student &amp; quartic</text>
   <!-- Bombelli -->
-  <circle cx="620" cy="275" r="38" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1.5"/>
-  <text x="620" y="280" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#9b72cf">Bombelli</text>
-  <line x1="580" y1="260" x2="440" y2="195" stroke="#9b72cf" stroke-width="1" stroke-dasharray="4,3"/>
-  <text x="530" y="240" font-family="DM Sans, sans-serif" font-size="10" fill="#6a6a7a">complex numbers</text>
+  <circle cx="620" cy="275" r="38" fill="rgba(109,81,114,0.1)" stroke="#6d5172" stroke-width="1.5"/>
+  <text x="620" y="280" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#6d5172">Bombelli</text>
+  <line x1="580" y1="260" x2="440" y2="195" stroke="#6d5172" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="530" y="240" font-family="DM Sans, sans-serif" font-size="10" fill="#8f8676">complex numbers</text>
   <!-- Scipione del Ferro -->
-  <circle cx="150" cy="275" r="38" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
-  <text x="150" y="270" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#5b8cd4">Scipione</text>
-  <text x="150" y="285" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#5b8cd4">del Ferro</text>
-  <line x1="190" y1="258" x2="358" y2="195" stroke="#5b8cd4" stroke-width="1" stroke-dasharray="4,3"/>
-  <text x="248" y="245" font-family="DM Sans, sans-serif" font-size="10" fill="#6a6a7a">original discoverer</text>
+  <circle cx="150" cy="275" r="38" fill="rgba(64,84,119,0.1)" stroke="#405477" stroke-width="1.5"/>
+  <text x="150" y="270" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#405477">Scipione</text>
+  <text x="150" y="285" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#405477">del Ferro</text>
+  <line x1="190" y1="258" x2="358" y2="195" stroke="#405477" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="248" y="245" font-family="DM Sans, sans-serif" font-size="10" fill="#8f8676">original discoverer</text>
   <!-- Fior -->
-  <circle cx="150" cy="175" r="30" fill="rgba(207,114,114,0.06)" stroke="#2a2a3a" stroke-width="1"/>
-  <text x="150" y="180" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#6a6a7a">Fior</text>
-  <line x1="150" y1="240" x2="150" y2="205" stroke="#2a2a3a" stroke-width="1"/>
-  <line x1="180" y1="175" x2="355" y2="175" stroke="#2a2a3a" stroke-width="1" stroke-dasharray="2,3" opacity="0.4"/>
+  <circle cx="150" cy="175" r="30" fill="rgba(155,82,71,0.06)" stroke="#cac3b2" stroke-width="1"/>
+  <text x="150" y="180" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#8f8676">Fior</text>
+  <line x1="150" y1="240" x2="150" y2="205" stroke="#cac3b2" stroke-width="1"/>
+  <line x1="180" y1="175" x2="355" y2="175" stroke="#cac3b2" stroke-width="1" stroke-dasharray="2,3" opacity="0.4"/>
 </svg>
 </div>
 <p>The cubic solution passed from Scipione del Ferro (c. 1515) to his student Fior, who lost a duel to Tartaglia. Tartaglia confided his method to Cardano under oath, but Cardano published it after discovering del Ferro's earlier priority.</p>
@@ -525,43 +526,43 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 380" style="width:100%; max-width:800px;">
   <!-- Timeline line -->
-  <line x1="80" y1="30" x2="80" y2="370" stroke="#2a2a3a" stroke-width="2"/>
+  <line x1="80" y1="30" x2="80" y2="370" stroke="#cac3b2" stroke-width="2"/>
   <!-- Events -->
-  <circle cx="80" cy="40" r="5" fill="#cf7272"/>
-  <text x="100" y="38" font-family="JetBrains Mono, monospace" font-size="13" fill="#cf7272">1501</text>
-  <text x="170" y="38" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Born in Pavia, Italy</text>
+  <circle cx="80" cy="40" r="5" fill="#9b5247"/>
+  <text x="100" y="38" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b5247">1501</text>
+  <text x="170" y="38" font-family="DM Sans, sans-serif" font-size="12" fill="#262019">Born in Pavia, Italy</text>
 
-  <circle cx="80" cy="80" r="5" fill="#cf7272"/>
-  <text x="100" y="78" font-family="JetBrains Mono, monospace" font-size="13" fill="#cf7272">1525</text>
-  <text x="170" y="78" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Earns medical doctorate from Padua</text>
+  <circle cx="80" cy="80" r="5" fill="#9b5247"/>
+  <text x="100" y="78" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b5247">1525</text>
+  <text x="170" y="78" font-family="DM Sans, sans-serif" font-size="12" fill="#262019">Earns medical doctorate from Padua</text>
 
-  <circle cx="80" cy="120" r="5" fill="#cf7272"/>
-  <text x="100" y="118" font-family="JetBrains Mono, monospace" font-size="13" fill="#cf7272">1536</text>
-  <text x="170" y="118" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Publishes Practica Arithmeticae</text>
+  <circle cx="80" cy="120" r="5" fill="#9b5247"/>
+  <text x="100" y="118" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b5247">1536</text>
+  <text x="170" y="118" font-family="DM Sans, sans-serif" font-size="12" fill="#262019">Publishes Practica Arithmeticae</text>
 
-  <circle cx="80" cy="160" r="5" fill="#d4a053"/>
-  <text x="100" y="158" font-family="JetBrains Mono, monospace" font-size="13" fill="#d4a053">1539</text>
-  <text x="170" y="158" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Tartaglia reveals cubic secret to Cardano</text>
+  <circle cx="80" cy="160" r="5" fill="#8b6b40"/>
+  <text x="100" y="158" font-family="JetBrains Mono, monospace" font-size="13" fill="#8b6b40">1539</text>
+  <text x="170" y="158" font-family="DM Sans, sans-serif" font-size="12" fill="#262019">Tartaglia reveals cubic secret to Cardano</text>
 
-  <circle cx="80" cy="200" r="5" fill="#cf7272" stroke="#cf7272" stroke-width="3"/>
-  <text x="100" y="198" font-family="JetBrains Mono, monospace" font-size="13" fill="#cf7272" font-weight="700">1545</text>
-  <text x="170" y="198" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3" font-weight="700">Ars Magna published &mdash; cubic &amp; quartic solutions</text>
+  <circle cx="80" cy="200" r="5" fill="#9b5247" stroke="#9b5247" stroke-width="3"/>
+  <text x="100" y="198" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b5247" font-weight="700">1545</text>
+  <text x="170" y="198" font-family="DM Sans, sans-serif" font-size="12" fill="#262019" font-weight="700">Ars Magna published &mdash; cubic &amp; quartic solutions</text>
 
-  <circle cx="80" cy="240" r="5" fill="#d4a053"/>
-  <text x="100" y="238" font-family="JetBrains Mono, monospace" font-size="13" fill="#d4a053">1548</text>
-  <text x="170" y="238" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Ferrari defeats Tartaglia in public duel</text>
+  <circle cx="80" cy="240" r="5" fill="#8b6b40"/>
+  <text x="100" y="238" font-family="JetBrains Mono, monospace" font-size="13" fill="#8b6b40">1548</text>
+  <text x="170" y="238" font-family="DM Sans, sans-serif" font-size="12" fill="#262019">Ferrari defeats Tartaglia in public duel</text>
 
-  <circle cx="80" cy="280" r="5" fill="#cf7272"/>
-  <text x="100" y="278" font-family="JetBrains Mono, monospace" font-size="13" fill="#cf7272">1560</text>
-  <text x="170" y="278" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Son Giambatista executed for murder</text>
+  <circle cx="80" cy="280" r="5" fill="#9b5247"/>
+  <text x="100" y="278" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b5247">1560</text>
+  <text x="170" y="278" font-family="DM Sans, sans-serif" font-size="12" fill="#262019">Son Giambatista executed for murder</text>
 
-  <circle cx="80" cy="320" r="5" fill="#9b72cf"/>
-  <text x="100" y="318" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b72cf">1570</text>
-  <text x="170" y="318" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Imprisoned by the Inquisition</text>
+  <circle cx="80" cy="320" r="5" fill="#6d5172"/>
+  <text x="100" y="318" font-family="JetBrains Mono, monospace" font-size="13" fill="#6d5172">1570</text>
+  <text x="170" y="318" font-family="DM Sans, sans-serif" font-size="12" fill="#262019">Imprisoned by the Inquisition</text>
 
-  <circle cx="80" cy="360" r="5" fill="#cf7272"/>
-  <text x="100" y="358" font-family="JetBrains Mono, monospace" font-size="13" fill="#cf7272">1576</text>
-  <text x="170" y="358" font-family="DM Sans, sans-serif" font-size="12" fill="#e8e6e3">Dies in Rome on September 21</text>
+  <circle cx="80" cy="360" r="5" fill="#9b5247"/>
+  <text x="100" y="358" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b5247">1576</text>
+  <text x="170" y="358" font-family="DM Sans, sans-serif" font-size="12" fill="#262019">Dies in Rome on September 21</text>
 </svg>
 </div>
 </section>

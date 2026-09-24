@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Thomas Bayes — The Foundations of Inverse Probability</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
-    --accent: #d4a053;
-    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
-    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
+    --accent: #8b6b40;
+    --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172;
+    --accent-rose: #9b5247; --accent-blue: #405477;
+    --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
 .reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
@@ -33,7 +33,7 @@
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
 .subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
-.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
 .quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
 .quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
@@ -52,11 +52,11 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
-.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
-.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
-.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
-.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
 .section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
@@ -74,6 +74,7 @@
 .fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
 .fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -82,20 +83,20 @@
 <section>
 <div class="mandala-container">
 <svg viewBox="0 0 140 140">
-  <circle cx="70" cy="70" r="60" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.3"/>
-  <circle cx="70" cy="70" r="45" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.4"/>
-  <circle cx="70" cy="70" r="30" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.5"/>
-  <circle cx="70" cy="70" r="15" fill="#d4a053" opacity="0.15"/>
+  <circle cx="70" cy="70" r="60" fill="none" stroke="#8b6b40" stroke-width="0.5" opacity="0.3"/>
+  <circle cx="70" cy="70" r="45" fill="none" stroke="#8b6b40" stroke-width="0.5" opacity="0.4"/>
+  <circle cx="70" cy="70" r="30" fill="none" stroke="#8b6b40" stroke-width="0.5" opacity="0.5"/>
+  <circle cx="70" cy="70" r="15" fill="#8b6b40" opacity="0.15"/>
   <!-- Cross pattern -->
-  <line x1="70" y1="10" x2="70" y2="130" stroke="#d4a053" stroke-width="0.3" opacity="0.3"/>
-  <line x1="10" y1="70" x2="130" y2="70" stroke="#d4a053" stroke-width="0.3" opacity="0.3"/>
-  <line x1="28" y1="28" x2="112" y2="112" stroke="#d4a053" stroke-width="0.3" opacity="0.2"/>
-  <line x1="112" y1="28" x2="28" y2="112" stroke="#d4a053" stroke-width="0.3" opacity="0.2"/>
+  <line x1="70" y1="10" x2="70" y2="130" stroke="#8b6b40" stroke-width="0.3" opacity="0.3"/>
+  <line x1="10" y1="70" x2="130" y2="70" stroke="#8b6b40" stroke-width="0.3" opacity="0.3"/>
+  <line x1="28" y1="28" x2="112" y2="112" stroke="#8b6b40" stroke-width="0.3" opacity="0.2"/>
+  <line x1="112" y1="28" x2="28" y2="112" stroke="#8b6b40" stroke-width="0.3" opacity="0.2"/>
   <!-- Dots at intersections -->
-  <circle cx="70" cy="10" r="2" fill="#d4a053" opacity="0.6"/>
-  <circle cx="70" cy="130" r="2" fill="#d4a053" opacity="0.6"/>
-  <circle cx="10" cy="70" r="2" fill="#d4a053" opacity="0.6"/>
-  <circle cx="130" cy="70" r="2" fill="#d4a053" opacity="0.6"/>
+  <circle cx="70" cy="10" r="2" fill="#8b6b40" opacity="0.6"/>
+  <circle cx="70" cy="130" r="2" fill="#8b6b40" opacity="0.6"/>
+  <circle cx="10" cy="70" r="2" fill="#8b6b40" opacity="0.6"/>
+  <circle cx="130" cy="70" r="2" fill="#8b6b40" opacity="0.6"/>
 </svg>
 </div>
 <h1>Thomas Bayes</h1>
@@ -205,28 +206,28 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
   <!-- Background rectangle representing total probability space -->
-  <rect x="40" y="30" width="720" height="280" rx="8" fill="none" stroke="#2a2a3a" stroke-width="1.5"/>
-  <text x="400" y="22" text-anchor="middle" font-family="DM Sans" font-size="13" fill="#6a6a7a">Total Probability Space P(S) = 1</text>
+  <rect x="40" y="30" width="720" height="280" rx="8" fill="none" stroke="#cac3b2" stroke-width="1.5"/>
+  <text x="400" y="22" text-anchor="middle" font-family="DM Sans" font-size="13" fill="#8f8676">Total Probability Space P(S) = 1</text>
   <!-- Prior: P(H) region -->
-  <rect x="40" y="30" width="300" height="280" rx="8" fill="#d4a053" opacity="0.12" stroke="#d4a053" stroke-width="1"/>
-  <text x="190" y="60" text-anchor="middle" font-family="DM Sans" font-size="14" fill="#d4a053" font-weight="700">P(H) = Prior</text>
-  <text x="190" y="78" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#9a9a9a">Belief before data</text>
+  <rect x="40" y="30" width="300" height="280" rx="8" fill="#8b6b40" opacity="0.12" stroke="#8b6b40" stroke-width="1"/>
+  <text x="190" y="60" text-anchor="middle" font-family="DM Sans" font-size="14" fill="#8b6b40" font-weight="700">P(H) = Prior</text>
+  <text x="190" y="78" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#5c5549">Belief before data</text>
   <!-- Not H region -->
-  <rect x="340" y="30" width="420" height="280" rx="0" fill="#5b8cd4" opacity="0.06" stroke="#5b8cd4" stroke-width="0.5"/>
-  <text x="550" y="60" text-anchor="middle" font-family="DM Sans" font-size="14" fill="#5b8cd4" font-weight="700">P(not H)</text>
+  <rect x="340" y="30" width="420" height="280" rx="0" fill="#405477" opacity="0.06" stroke="#405477" stroke-width="0.5"/>
+  <text x="550" y="60" text-anchor="middle" font-family="DM Sans" font-size="14" fill="#405477" font-weight="700">P(not H)</text>
   <!-- Data region overlapping both -->
-  <rect x="160" y="100" width="380" height="180" rx="8" fill="#4ecca3" opacity="0.10" stroke="#4ecca3" stroke-width="1.5" stroke-dasharray="6,3"/>
-  <text x="350" y="125" text-anchor="middle" font-family="DM Sans" font-size="14" fill="#4ecca3" font-weight="700">P(D) = Evidence</text>
+  <rect x="160" y="100" width="380" height="180" rx="8" fill="#3e6252" opacity="0.10" stroke="#3e6252" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="350" y="125" text-anchor="middle" font-family="DM Sans" font-size="14" fill="#3e6252" font-weight="700">P(D) = Evidence</text>
   <!-- Intersection: P(D and H) — the key region -->
-  <rect x="160" y="100" width="180" height="180" rx="4" fill="#d4a053" opacity="0.25" stroke="#d4a053" stroke-width="2"/>
-  <text x="250" y="195" text-anchor="middle" font-family="Playfair Display" font-size="18" fill="#d4a053" font-weight="700">P(D &cap; H)</text>
-  <text x="250" y="218" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#e8e6e3">= P(D|H) &middot; P(H)</text>
-  <text x="250" y="238" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#9a9a9a">Likelihood x Prior</text>
+  <rect x="160" y="100" width="180" height="180" rx="4" fill="#8b6b40" opacity="0.25" stroke="#8b6b40" stroke-width="2"/>
+  <text x="250" y="195" text-anchor="middle" font-family="Playfair Display" font-size="18" fill="#8b6b40" font-weight="700">P(D &cap; H)</text>
+  <text x="250" y="218" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#262019">= P(D|H) &middot; P(H)</text>
+  <text x="250" y="238" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#5c5549">Likelihood x Prior</text>
   <!-- P(D and not H) region -->
-  <rect x="340" y="100" width="200" height="180" rx="0" fill="#5b8cd4" opacity="0.10"/>
-  <text x="440" y="200" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#5b8cd4">P(D &cap; &not;H)</text>
+  <rect x="340" y="100" width="200" height="180" rx="0" fill="#405477" opacity="0.10"/>
+  <text x="440" y="200" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#405477">P(D &cap; &not;H)</text>
   <!-- Result formula at bottom -->
-  <text x="400" y="325" text-anchor="middle" font-family="Playfair Display" font-size="16" fill="#d4a053" font-weight="700">Posterior: P(H|D) = P(D &cap; H) / P(D) = P(D|H) &middot; P(H) / P(D)</text>
+  <text x="400" y="325" text-anchor="middle" font-family="Playfair Display" font-size="16" fill="#8b6b40" font-weight="700">Posterior: P(H|D) = P(D &cap; H) / P(D) = P(D|H) &middot; P(H) / P(D)</text>
 </svg>
 </div>
 <p style="text-align:center;font-size:0.48em !important;color:var(--text-muted);">Area diagram: the posterior is the fraction of the evidence region that falls within the hypothesis region.</p>
@@ -269,29 +270,29 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
   <!-- Axes -->
-  <line x1="60" y1="250" x2="750" y2="250" stroke="#2a2a3a" stroke-width="1"/>
-  <line x1="60" y1="250" x2="60" y2="30" stroke="#2a2a3a" stroke-width="1"/>
-  <text x="400" y="285" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#6a6a7a">&theta; (probability parameter)</text>
-  <text x="25" y="140" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#6a6a7a" transform="rotate(-90,25,140)">Density</text>
+  <line x1="60" y1="250" x2="750" y2="250" stroke="#cac3b2" stroke-width="1"/>
+  <line x1="60" y1="250" x2="60" y2="30" stroke="#cac3b2" stroke-width="1"/>
+  <text x="400" y="285" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#8f8676">&theta; (probability parameter)</text>
+  <text x="25" y="140" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#8f8676" transform="rotate(-90,25,140)">Density</text>
   <!-- x-axis labels -->
-  <text x="60" y="268" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6a6a7a">0</text>
-  <text x="405" y="268" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6a6a7a">0.5</text>
-  <text x="750" y="268" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6a6a7a">1</text>
+  <text x="60" y="268" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8f8676">0</text>
+  <text x="405" y="268" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8f8676">0.5</text>
+  <text x="750" y="268" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8f8676">1</text>
   <!-- Prior: Uniform — flat line -->
-  <line x1="60" y1="210" x2="750" y2="210" stroke="#9b72cf" stroke-width="2" opacity="0.8"/>
-  <text x="680" y="205" font-family="DM Sans" font-size="11" fill="#9b72cf">Prior (uniform)</text>
+  <line x1="60" y1="210" x2="750" y2="210" stroke="#6d5172" stroke-width="2" opacity="0.8"/>
+  <text x="680" y="205" font-family="DM Sans" font-size="11" fill="#6d5172">Prior (uniform)</text>
   <!-- Posterior after 3/5 successes: Beta(4,3) shape -->
-  <path d="M60,250 Q130,240 200,190 Q280,120 350,90 Q420,70 450,68 Q500,75 540,100 Q600,150 660,210 Q710,240 750,250" fill="none" stroke="#5b8cd4" stroke-width="2.5" opacity="0.8"/>
-  <text x="520" y="60" font-family="DM Sans" font-size="11" fill="#5b8cd4">After 3/5 successes</text>
+  <path d="M60,250 Q130,240 200,190 Q280,120 350,90 Q420,70 450,68 Q500,75 540,100 Q600,150 660,210 Q710,240 750,250" fill="none" stroke="#405477" stroke-width="2.5" opacity="0.8"/>
+  <text x="520" y="60" font-family="DM Sans" font-size="11" fill="#405477">After 3/5 successes</text>
   <!-- Posterior after 12/20 successes: Beta(13,9) shape — tighter -->
-  <path d="M60,250 Q150,250 250,248 Q320,230 380,160 Q420,80 450,45 Q480,80 520,160 Q570,230 620,248 Q700,250 750,250" fill="none" stroke="#d4a053" stroke-width="2.5"/>
-  <text x="520" y="38" font-family="DM Sans" font-size="11" fill="#d4a053" font-weight="700">After 12/20 successes</text>
+  <path d="M60,250 Q150,250 250,248 Q320,230 380,160 Q420,80 450,45 Q480,80 520,160 Q570,230 620,248 Q700,250 750,250" fill="none" stroke="#8b6b40" stroke-width="2.5"/>
+  <text x="520" y="38" font-family="DM Sans" font-size="11" fill="#8b6b40" font-weight="700">After 12/20 successes</text>
   <!-- Posterior after 60/100: Beta(61,41) — very tight -->
-  <path d="M60,250 Q200,250 320,250 Q380,248 410,200 Q430,100 450,30 Q470,100 490,200 Q520,248 560,250 Q700,250 750,250" fill="none" stroke="#4ecca3" stroke-width="2.5"/>
-  <text x="520" y="18" font-family="DM Sans" font-size="11" fill="#4ecca3">After 60/100 successes</text>
+  <path d="M60,250 Q200,250 320,250 Q380,248 410,200 Q430,100 450,30 Q470,100 490,200 Q520,248 560,250 Q700,250 750,250" fill="none" stroke="#3e6252" stroke-width="2.5"/>
+  <text x="520" y="18" font-family="DM Sans" font-size="11" fill="#3e6252">After 60/100 successes</text>
   <!-- Vertical dashed line at 0.6 -->
-  <line x1="474" y1="250" x2="474" y2="25" stroke="#d4a053" stroke-width="0.5" stroke-dasharray="4,3" opacity="0.5"/>
-  <text x="478" y="270" font-family="JetBrains Mono" font-size="9" fill="#d4a053" opacity="0.7">0.6</text>
+  <line x1="474" y1="250" x2="474" y2="25" stroke="#8b6b40" stroke-width="0.5" stroke-dasharray="4,3" opacity="0.5"/>
+  <text x="478" y="270" font-family="JetBrains Mono" font-size="9" fill="#8b6b40" opacity="0.7">0.6</text>
 </svg>
 </div>
 <p style="text-align:center;font-size:0.48em !important;color:var(--text-muted);">As data accumulates, the posterior concentrates around the true parameter value (here, &theta; = 0.6).</p>
@@ -409,38 +410,38 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
   <!-- Central node: Bayes -->
-  <circle cx="400" cy="160" r="40" fill="#d4a053" opacity="0.15" stroke="#d4a053" stroke-width="2"/>
-  <text x="400" y="155" text-anchor="middle" font-family="Playfair Display" font-size="14" fill="#d4a053" font-weight="700">Thomas</text>
-  <text x="400" y="173" text-anchor="middle" font-family="Playfair Display" font-size="14" fill="#d4a053" font-weight="700">Bayes</text>
+  <circle cx="400" cy="160" r="40" fill="#8b6b40" opacity="0.15" stroke="#8b6b40" stroke-width="2"/>
+  <text x="400" y="155" text-anchor="middle" font-family="Playfair Display" font-size="14" fill="#8b6b40" font-weight="700">Thomas</text>
+  <text x="400" y="173" text-anchor="middle" font-family="Playfair Display" font-size="14" fill="#8b6b40" font-weight="700">Bayes</text>
   <!-- Richard Price -->
-  <circle cx="160" cy="80" r="32" fill="#4ecca3" opacity="0.12" stroke="#4ecca3" stroke-width="1.5"/>
-  <text x="160" y="77" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#4ecca3" font-weight="700">Richard</text>
-  <text x="160" y="92" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#4ecca3" font-weight="700">Price</text>
-  <line x1="195" y1="100" x2="362" y2="145" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
-  <text x="270" y="110" font-family="DM Sans" font-size="9" fill="#6a6a7a">Editor &amp; publisher</text>
+  <circle cx="160" cy="80" r="32" fill="#3e6252" opacity="0.12" stroke="#3e6252" stroke-width="1.5"/>
+  <text x="160" y="77" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#3e6252" font-weight="700">Richard</text>
+  <text x="160" y="92" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#3e6252" font-weight="700">Price</text>
+  <line x1="195" y1="100" x2="362" y2="145" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
+  <text x="270" y="110" font-family="DM Sans" font-size="9" fill="#8f8676">Editor &amp; publisher</text>
   <!-- De Moivre -->
-  <circle cx="160" cy="240" r="32" fill="#9b72cf" opacity="0.12" stroke="#9b72cf" stroke-width="1.5"/>
-  <text x="160" y="237" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#9b72cf" font-weight="700">Abraham</text>
-  <text x="160" y="252" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#9b72cf" font-weight="700">de Moivre</text>
-  <line x1="195" y1="225" x2="362" y2="178" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
-  <text x="260" y="215" font-family="DM Sans" font-size="9" fill="#6a6a7a">Influenced by</text>
+  <circle cx="160" cy="240" r="32" fill="#6d5172" opacity="0.12" stroke="#6d5172" stroke-width="1.5"/>
+  <text x="160" y="237" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#6d5172" font-weight="700">Abraham</text>
+  <text x="160" y="252" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#6d5172" font-weight="700">de Moivre</text>
+  <line x1="195" y1="225" x2="362" y2="178" stroke="#6d5172" stroke-width="1" opacity="0.5"/>
+  <text x="260" y="215" font-family="DM Sans" font-size="9" fill="#8f8676">Influenced by</text>
   <!-- Laplace -->
-  <circle cx="640" cy="80" r="32" fill="#5b8cd4" opacity="0.12" stroke="#5b8cd4" stroke-width="1.5"/>
-  <text x="640" y="77" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#5b8cd4" font-weight="700">Pierre-Simon</text>
-  <text x="640" y="92" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#5b8cd4" font-weight="700">Laplace</text>
-  <line x1="605" y1="100" x2="438" y2="145" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
-  <text x="530" y="108" font-family="DM Sans" font-size="9" fill="#6a6a7a">Independent rediscovery</text>
+  <circle cx="640" cy="80" r="32" fill="#405477" opacity="0.12" stroke="#405477" stroke-width="1.5"/>
+  <text x="640" y="77" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#405477" font-weight="700">Pierre-Simon</text>
+  <text x="640" y="92" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#405477" font-weight="700">Laplace</text>
+  <line x1="605" y1="100" x2="438" y2="145" stroke="#405477" stroke-width="1" opacity="0.5"/>
+  <text x="530" y="108" font-family="DM Sans" font-size="9" fill="#8f8676">Independent rediscovery</text>
   <!-- Hume -->
-  <circle cx="640" cy="240" r="32" fill="#cf7272" opacity="0.12" stroke="#cf7272" stroke-width="1.5"/>
-  <text x="640" y="237" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#cf7272" font-weight="700">David</text>
-  <text x="640" y="252" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#cf7272" font-weight="700">Hume</text>
-  <line x1="605" y1="225" x2="438" y2="178" stroke="#cf7272" stroke-width="1" opacity="0.5" stroke-dasharray="4,3"/>
-  <text x="535" y="215" font-family="DM Sans" font-size="9" fill="#6a6a7a">Philosophical foil</text>
+  <circle cx="640" cy="240" r="32" fill="#9b5247" opacity="0.12" stroke="#9b5247" stroke-width="1.5"/>
+  <text x="640" y="237" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#9b5247" font-weight="700">David</text>
+  <text x="640" y="252" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#9b5247" font-weight="700">Hume</text>
+  <line x1="605" y1="225" x2="438" y2="178" stroke="#9b5247" stroke-width="1" opacity="0.5" stroke-dasharray="4,3"/>
+  <text x="535" y="215" font-family="DM Sans" font-size="9" fill="#8f8676">Philosophical foil</text>
   <!-- Newton -->
-  <circle cx="400" cy="30" r="25" fill="#d4a053" opacity="0.08" stroke="#d4a053" stroke-width="1"/>
-  <text x="400" y="34" text-anchor="middle" font-family="DM Sans" font-size="10" fill="#d4a053">Newton</text>
-  <line x1="400" y1="55" x2="400" y2="120" stroke="#d4a053" stroke-width="1" opacity="0.3"/>
-  <text x="415" y="90" font-family="DM Sans" font-size="9" fill="#6a6a7a">Defended</text>
+  <circle cx="400" cy="30" r="25" fill="#8b6b40" opacity="0.08" stroke="#8b6b40" stroke-width="1"/>
+  <text x="400" y="34" text-anchor="middle" font-family="DM Sans" font-size="10" fill="#8b6b40">Newton</text>
+  <line x1="400" y1="55" x2="400" y2="120" stroke="#8b6b40" stroke-width="1" opacity="0.3"/>
+  <text x="415" y="90" font-family="DM Sans" font-size="9" fill="#8f8676">Defended</text>
 </svg>
 </div>
 <p style="text-align:center;max-width:80%;margin:0.3em auto;">Bayes sat at a nexus of probability, philosophy, and theology. Price transmitted his ideas; Laplace independently developed and extended them; Hume posed the philosophical challenge Bayes answered.</p>
@@ -458,15 +459,15 @@
 <p>The tide began turning in the late 20th century as computational advances (especially Markov Chain Monte Carlo methods in the 1990s) made Bayesian calculations practical for complex models. Today, both paradigms coexist, but Bayesian methods are increasingly dominant in machine learning, genomics, and artificial intelligence.</p>
 </div>
 <div>
-<div class="card" style="margin-bottom:0.4em;border-left:3px solid #cf7272;">
+<div class="card" style="margin-bottom:0.4em;border-left:3px solid #9b5247;">
 <h4 class="accent-rose">Frequentist Critique</h4>
 <p>"Where do priors come from? If two scientists choose different priors, they get different answers from the same data. This is not objective science."</p>
 </div>
-<div class="card" style="margin-bottom:0.4em;border-left:3px solid #d4a053;">
+<div class="card" style="margin-bottom:0.4em;border-left:3px solid #8b6b40;">
 <h4 class="accent">Bayesian Response</h4>
 <p>"All statistical methods make assumptions. At least Bayesian priors are stated explicitly, not hidden in the choice of test statistic or significance level."</p>
 </div>
-<div class="card" style="border-left:3px solid #4ecca3;">
+<div class="card" style="border-left:3px solid #3e6252;">
 <h4 class="accent-green">Modern Synthesis</h4>
 <p>Many modern statisticians are pragmatic, using whichever framework best suits the problem. Bayesian methods excel when priors are informative and models are complex.</p>
 </div>
@@ -544,47 +545,47 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
   <!-- Central timeline line -->
-  <line x1="80" y1="40" x2="80" y2="380" stroke="#2a2a3a" stroke-width="2"/>
+  <line x1="80" y1="40" x2="80" y2="380" stroke="#cac3b2" stroke-width="2"/>
   <!-- 1701 -->
-  <circle cx="80" cy="45" r="5" fill="#d4a053"/>
-  <text x="100" y="43" font-family="JetBrains Mono" font-size="12" fill="#d4a053" font-weight="500">1701</text>
-  <text x="165" y="43" font-family="DM Sans" font-size="11" fill="#e8e6e3">Born in Hertfordshire, England</text>
+  <circle cx="80" cy="45" r="5" fill="#8b6b40"/>
+  <text x="100" y="43" font-family="JetBrains Mono" font-size="12" fill="#8b6b40" font-weight="500">1701</text>
+  <text x="165" y="43" font-family="DM Sans" font-size="11" fill="#262019">Born in Hertfordshire, England</text>
   <!-- c.1719 -->
-  <circle cx="80" cy="85" r="4" fill="#d4a053" opacity="0.7"/>
-  <text x="100" y="83" font-family="JetBrains Mono" font-size="12" fill="#d4a053" font-weight="500">c.1719</text>
-  <text x="165" y="83" font-family="DM Sans" font-size="11" fill="#9a9a9a">Matriculates at University of Edinburgh</text>
+  <circle cx="80" cy="85" r="4" fill="#8b6b40" opacity="0.7"/>
+  <text x="100" y="83" font-family="JetBrains Mono" font-size="12" fill="#8b6b40" font-weight="500">c.1719</text>
+  <text x="165" y="83" font-family="DM Sans" font-size="11" fill="#5c5549">Matriculates at University of Edinburgh</text>
   <!-- 1731 -->
-  <circle cx="80" cy="120" r="4" fill="#d4a053" opacity="0.7"/>
-  <text x="100" y="118" font-family="JetBrains Mono" font-size="12" fill="#d4a053" font-weight="500">1731</text>
-  <text x="165" y="118" font-family="DM Sans" font-size="11" fill="#9a9a9a">Publishes <tspan font-style="italic">Divine Benevolence</tspan></text>
+  <circle cx="80" cy="120" r="4" fill="#8b6b40" opacity="0.7"/>
+  <text x="100" y="118" font-family="JetBrains Mono" font-size="12" fill="#8b6b40" font-weight="500">1731</text>
+  <text x="165" y="118" font-family="DM Sans" font-size="11" fill="#5c5549">Publishes <tspan font-style="italic">Divine Benevolence</tspan></text>
   <!-- 1734 -->
-  <circle cx="80" cy="155" r="4" fill="#d4a053" opacity="0.7"/>
-  <text x="100" y="153" font-family="JetBrains Mono" font-size="12" fill="#d4a053" font-weight="500">c.1734</text>
-  <text x="165" y="153" font-family="DM Sans" font-size="11" fill="#9a9a9a">Becomes minister at Tunbridge Wells</text>
+  <circle cx="80" cy="155" r="4" fill="#8b6b40" opacity="0.7"/>
+  <text x="100" y="153" font-family="JetBrains Mono" font-size="12" fill="#8b6b40" font-weight="500">c.1734</text>
+  <text x="165" y="153" font-family="DM Sans" font-size="11" fill="#5c5549">Becomes minister at Tunbridge Wells</text>
   <!-- 1736 -->
-  <circle cx="80" cy="190" r="4" fill="#d4a053" opacity="0.7"/>
-  <text x="100" y="188" font-family="JetBrains Mono" font-size="12" fill="#d4a053" font-weight="500">1736</text>
-  <text x="165" y="188" font-family="DM Sans" font-size="11" fill="#9a9a9a">Anonymously defends Newton's calculus</text>
+  <circle cx="80" cy="190" r="4" fill="#8b6b40" opacity="0.7"/>
+  <text x="100" y="188" font-family="JetBrains Mono" font-size="12" fill="#8b6b40" font-weight="500">1736</text>
+  <text x="165" y="188" font-family="DM Sans" font-size="11" fill="#5c5549">Anonymously defends Newton's calculus</text>
   <!-- 1742 -->
-  <circle cx="80" cy="225" r="5" fill="#d4a053"/>
-  <text x="100" y="223" font-family="JetBrains Mono" font-size="12" fill="#d4a053" font-weight="500">1742</text>
-  <text x="165" y="223" font-family="DM Sans" font-size="11" fill="#e8e6e3" font-weight="700">Elected Fellow of the Royal Society</text>
+  <circle cx="80" cy="225" r="5" fill="#8b6b40"/>
+  <text x="100" y="223" font-family="JetBrains Mono" font-size="12" fill="#8b6b40" font-weight="500">1742</text>
+  <text x="165" y="223" font-family="DM Sans" font-size="11" fill="#262019" font-weight="700">Elected Fellow of the Royal Society</text>
   <!-- 1761 -->
-  <circle cx="80" cy="270" r="5" fill="#cf7272"/>
-  <text x="100" y="268" font-family="JetBrains Mono" font-size="12" fill="#cf7272" font-weight="500">1761</text>
-  <text x="165" y="268" font-family="DM Sans" font-size="11" fill="#e8e6e3">Dies 7 April; buried in Bunhill Fields, London</text>
+  <circle cx="80" cy="270" r="5" fill="#9b5247"/>
+  <text x="100" y="268" font-family="JetBrains Mono" font-size="12" fill="#9b5247" font-weight="500">1761</text>
+  <text x="165" y="268" font-family="DM Sans" font-size="11" fill="#262019">Dies 7 April; buried in Bunhill Fields, London</text>
   <!-- 1763 -->
-  <circle cx="80" cy="310" r="6" fill="#d4a053"/>
-  <text x="100" y="308" font-family="JetBrains Mono" font-size="12" fill="#d4a053" font-weight="700">1763</text>
-  <text x="165" y="308" font-family="DM Sans" font-size="11" fill="#e8e6e3" font-weight="700">Essay published posthumously by Richard Price</text>
+  <circle cx="80" cy="310" r="6" fill="#8b6b40"/>
+  <text x="100" y="308" font-family="JetBrains Mono" font-size="12" fill="#8b6b40" font-weight="700">1763</text>
+  <text x="165" y="308" font-family="DM Sans" font-size="11" fill="#262019" font-weight="700">Essay published posthumously by Richard Price</text>
   <!-- 1774 -->
-  <circle cx="80" cy="345" r="4" fill="#5b8cd4" opacity="0.7"/>
-  <text x="100" y="343" font-family="JetBrains Mono" font-size="12" fill="#5b8cd4" font-weight="500">1774</text>
-  <text x="165" y="343" font-family="DM Sans" font-size="11" fill="#9a9a9a">Laplace independently derives Bayes' theorem</text>
+  <circle cx="80" cy="345" r="4" fill="#405477" opacity="0.7"/>
+  <text x="100" y="343" font-family="JetBrains Mono" font-size="12" fill="#405477" font-weight="500">1774</text>
+  <text x="165" y="343" font-family="DM Sans" font-size="11" fill="#5c5549">Laplace independently derives Bayes' theorem</text>
   <!-- 1812 -->
-  <circle cx="80" cy="375" r="4" fill="#5b8cd4" opacity="0.7"/>
-  <text x="100" y="373" font-family="JetBrains Mono" font-size="12" fill="#5b8cd4" font-weight="500">1812</text>
-  <text x="165" y="373" font-family="DM Sans" font-size="11" fill="#9a9a9a">Laplace's <tspan font-style="italic">Th&eacute;orie analytique</tspan> fully develops Bayesian methods</text>
+  <circle cx="80" cy="375" r="4" fill="#405477" opacity="0.7"/>
+  <text x="100" y="373" font-family="JetBrains Mono" font-size="12" fill="#405477" font-weight="500">1812</text>
+  <text x="165" y="373" font-family="DM Sans" font-size="11" fill="#5c5549">Laplace's <tspan font-style="italic">Th&eacute;orie analytique</tspan> fully develops Bayesian methods</text>
 </svg>
 </div>
 </section>
@@ -627,13 +628,13 @@
 <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;">
 <div class="mandala-container">
 <svg viewBox="0 0 140 140">
-  <circle cx="70" cy="70" r="60" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.2"/>
-  <circle cx="70" cy="70" r="40" fill="none" stroke="#d4a053" stroke-width="0.5" opacity="0.3"/>
-  <circle cx="70" cy="70" r="20" fill="#d4a053" opacity="0.1"/>
-  <circle cx="70" cy="70" r="3" fill="#d4a053" opacity="0.8"/>
+  <circle cx="70" cy="70" r="60" fill="none" stroke="#8b6b40" stroke-width="0.5" opacity="0.2"/>
+  <circle cx="70" cy="70" r="40" fill="none" stroke="#8b6b40" stroke-width="0.5" opacity="0.3"/>
+  <circle cx="70" cy="70" r="20" fill="#8b6b40" opacity="0.1"/>
+  <circle cx="70" cy="70" r="3" fill="#8b6b40" opacity="0.8"/>
 </svg>
 </div>
-<div class="quote-box" style="max-width:70%;border-left-color:#d4a053;">
+<div class="quote-box" style="max-width:70%;border-left-color:#8b6b40;">
 <p>"The probability of any event is the ratio between the value at which an expectation depending on the happening of the event ought to be computed, and the value of the thing expected upon its happening."</p>
 <span class="attribution">&mdash; Thomas Bayes, <em>An Essay towards solving a Problem in the Doctrine of Chances</em> (1763)</span>
 </div>

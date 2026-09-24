@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Henri Poincare — The Last Universalist</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
-    --accent: #5b8cd4;
-    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
-    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
+    --accent: #405477;
+    --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172;
+    --accent-rose: #9b5247; --accent-blue: #405477;
+    --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
 .reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
@@ -33,7 +33,7 @@
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
 .subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
-.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
 .quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
 .quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
@@ -52,11 +52,11 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
-.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
-.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
-.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
-.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
 .section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
@@ -74,6 +74,7 @@
 .fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
 .fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -83,11 +84,11 @@
     <div class="mandala-container">
         <svg viewBox="0 0 140 140">
             <!-- Poincare disk hint -->
-            <circle cx="70" cy="70" r="60" fill="none" stroke="#5b8cd4" stroke-width="1.5" opacity="0.4"/>
-            <circle cx="70" cy="50" r="25" fill="none" stroke="#5b8cd4" stroke-width="0.7" opacity="0.3"/>
-            <circle cx="50" cy="85" r="20" fill="none" stroke="#5b8cd4" stroke-width="0.7" opacity="0.3"/>
-            <circle cx="90" cy="85" r="20" fill="none" stroke="#5b8cd4" stroke-width="0.7" opacity="0.3"/>
-            <circle cx="70" cy="70" r="3" fill="#5b8cd4" opacity="0.6"/>
+            <circle cx="70" cy="70" r="60" fill="none" stroke="#405477" stroke-width="1.5" opacity="0.4"/>
+            <circle cx="70" cy="50" r="25" fill="none" stroke="#405477" stroke-width="0.7" opacity="0.3"/>
+            <circle cx="50" cy="85" r="20" fill="none" stroke="#405477" stroke-width="0.7" opacity="0.3"/>
+            <circle cx="90" cy="85" r="20" fill="none" stroke="#405477" stroke-width="0.7" opacity="0.3"/>
+            <circle cx="70" cy="70" r="3" fill="#405477" opacity="0.6"/>
         </svg>
     </div>
     <h1>Henri Poincare</h1>
@@ -173,25 +174,25 @@
             <div class="diagram-container">
                 <svg width="100%" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
                     <!-- Boundary circle -->
-                    <circle cx="160" cy="160" r="140" fill="rgba(91,140,212,0.03)" stroke="#5b8cd4" stroke-width="2"/>
+                    <circle cx="160" cy="160" r="140" fill="rgba(64,84,119,0.03)" stroke="#405477" stroke-width="2"/>
                     <!-- Hyperbolic geodesics (arcs perpendicular to boundary) -->
-                    <path d="M50,60 Q160,200 270,60" fill="none" stroke="#5b8cd4" stroke-width="1" opacity="0.6"/>
-                    <path d="M30,140 Q180,100 160,20" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
-                    <path d="M160,20 Q140,100 290,140" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
-                    <path d="M30,140 Q130,180 90,290" fill="none" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
-                    <path d="M90,290 Q180,220 290,140" fill="none" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
+                    <path d="M50,60 Q160,200 270,60" fill="none" stroke="#405477" stroke-width="1" opacity="0.6"/>
+                    <path d="M30,140 Q180,100 160,20" fill="none" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
+                    <path d="M160,20 Q140,100 290,140" fill="none" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
+                    <path d="M30,140 Q130,180 90,290" fill="none" stroke="#6d5172" stroke-width="1" opacity="0.5"/>
+                    <path d="M90,290 Q180,220 290,140" fill="none" stroke="#6d5172" stroke-width="1" opacity="0.5"/>
                     <!-- Vertical diameter (a geodesic) -->
-                    <line x1="160" y1="20" x2="160" y2="300" stroke="#e8b84b" stroke-width="1" opacity="0.4"/>
+                    <line x1="160" y1="20" x2="160" y2="300" stroke="#7a591d" stroke-width="1" opacity="0.4"/>
                     <!-- Horizontal diameter -->
-                    <line x1="20" y1="160" x2="300" y2="160" stroke="#e8b84b" stroke-width="1" opacity="0.4"/>
+                    <line x1="20" y1="160" x2="300" y2="160" stroke="#7a591d" stroke-width="1" opacity="0.4"/>
                     <!-- Hyperbolic triangle -->
-                    <path d="M120,100 Q145,130 170,90" fill="none" stroke="#cf7272" stroke-width="1.2" opacity="0.7"/>
-                    <path d="M170,90 Q190,140 160,160" fill="none" stroke="#cf7272" stroke-width="1.2" opacity="0.7"/>
-                    <path d="M160,160 Q120,140 120,100" fill="none" stroke="#cf7272" stroke-width="1.2" opacity="0.7"/>
+                    <path d="M120,100 Q145,130 170,90" fill="none" stroke="#9b5247" stroke-width="1.2" opacity="0.7"/>
+                    <path d="M170,90 Q190,140 160,160" fill="none" stroke="#9b5247" stroke-width="1.2" opacity="0.7"/>
+                    <path d="M160,160 Q120,140 120,100" fill="none" stroke="#9b5247" stroke-width="1.2" opacity="0.7"/>
                     <!-- Label -->
-                    <text x="160" y="310" fill="#6a6a7a" font-size="9" text-anchor="middle" font-family="DM Sans">Poincare disk: geodesics are arcs perpendicular to boundary</text>
-                    <text x="195" y="140" fill="#cf7272" font-size="8" font-family="DM Sans">hyperbolic</text>
-                    <text x="195" y="150" fill="#cf7272" font-size="8" font-family="DM Sans">triangle</text>
+                    <text x="160" y="310" fill="#8f8676" font-size="9" text-anchor="middle" font-family="DM Sans">Poincare disk: geodesics are arcs perpendicular to boundary</text>
+                    <text x="195" y="140" fill="#9b5247" font-size="8" font-family="DM Sans">hyperbolic</text>
+                    <text x="195" y="150" fill="#9b5247" font-size="8" font-family="DM Sans">triangle</text>
                 </svg>
             </div>
         </div>
@@ -238,18 +239,18 @@
             <div class="diagram-container">
                 <svg width="100%" viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
                     <!-- Three bodies -->
-                    <circle cx="100" cy="120" r="15" fill="rgba(232,184,75,0.2)" stroke="#e8b84b" stroke-width="1.5"/>
-                    <text x="100" y="124" fill="#e8b84b" font-size="9" text-anchor="middle" font-family="DM Sans">M1</text>
-                    <circle cx="220" cy="80" r="10" fill="rgba(78,204,163,0.2)" stroke="#4ecca3" stroke-width="1.5"/>
-                    <text x="220" y="84" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="DM Sans">M2</text>
-                    <circle cx="200" cy="200" r="8" fill="rgba(207,114,114,0.2)" stroke="#cf7272" stroke-width="1.5"/>
-                    <text x="200" y="204" fill="#cf7272" font-size="8" text-anchor="middle" font-family="DM Sans">M3</text>
+                    <circle cx="100" cy="120" r="15" fill="rgba(122,89,29,0.2)" stroke="#7a591d" stroke-width="1.5"/>
+                    <text x="100" y="124" fill="#7a591d" font-size="9" text-anchor="middle" font-family="DM Sans">M1</text>
+                    <circle cx="220" cy="80" r="10" fill="rgba(62,98,82,0.2)" stroke="#3e6252" stroke-width="1.5"/>
+                    <text x="220" y="84" fill="#3e6252" font-size="9" text-anchor="middle" font-family="DM Sans">M2</text>
+                    <circle cx="200" cy="200" r="8" fill="rgba(155,82,71,0.2)" stroke="#9b5247" stroke-width="1.5"/>
+                    <text x="200" y="204" fill="#9b5247" font-size="8" text-anchor="middle" font-family="DM Sans">M3</text>
                     <!-- Chaotic orbit -->
-                    <path d="M200,200 C180,170 130,150 115,135 C100,120 120,100 150,90 C180,80 210,85 220,80 C230,75 225,95 210,120 C195,145 170,160 180,180 C190,200 210,195 215,175 C220,155 200,140 180,145 C160,150 155,170 165,185 C175,200 195,210 200,200" fill="none" stroke="#9b72cf" stroke-width="1.2" opacity="0.7"/>
+                    <path d="M200,200 C180,170 130,150 115,135 C100,120 120,100 150,90 C180,80 210,85 220,80 C230,75 225,95 210,120 C195,145 170,160 180,180 C190,200 210,195 215,175 C220,155 200,140 180,145 C160,150 155,170 165,185 C175,200 195,210 200,200" fill="none" stroke="#6d5172" stroke-width="1.2" opacity="0.7"/>
                     <!-- Homoclinic tangle hint -->
-                    <path d="M145,130 C160,115 175,120 170,135 C165,150 150,145 145,130Z" fill="none" stroke="#5b8cd4" stroke-width="0.8" opacity="0.5" stroke-dasharray="2,2"/>
-                    <text x="160" y="260" fill="#6a6a7a" font-size="9" text-anchor="middle" font-family="DM Sans">Three-body orbit: deterministic yet unpredictable</text>
-                    <text x="160" y="275" fill="#5b8cd4" font-size="8" text-anchor="middle" font-family="DM Sans">Homoclinic tangles create sensitive dependence</text>
+                    <path d="M145,130 C160,115 175,120 170,135 C165,150 150,145 145,130Z" fill="none" stroke="#405477" stroke-width="0.8" opacity="0.5" stroke-dasharray="2,2"/>
+                    <text x="160" y="260" fill="#8f8676" font-size="9" text-anchor="middle" font-family="DM Sans">Three-body orbit: deterministic yet unpredictable</text>
+                    <text x="160" y="275" fill="#405477" font-size="8" text-anchor="middle" font-family="DM Sans">Homoclinic tangles create sensitive dependence</text>
                 </svg>
             </div>
         </div>
@@ -341,33 +342,33 @@
     <div class="separator"></div>
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="300" cy="140" r="30" fill="rgba(91,140,212,0.15)" stroke="#5b8cd4" stroke-width="2"/>
-            <text x="300" y="137" fill="#5b8cd4" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">Henri</text>
-            <text x="300" y="149" fill="#5b8cd4" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">Poincare</text>
+            <circle cx="300" cy="140" r="30" fill="rgba(64,84,119,0.15)" stroke="#405477" stroke-width="2"/>
+            <text x="300" y="137" fill="#405477" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">Henri</text>
+            <text x="300" y="149" fill="#405477" font-size="10" text-anchor="middle" font-family="DM Sans" font-weight="700">Poincare</text>
 
-            <circle cx="120" cy="70" r="24" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1.5"/>
-            <text x="120" y="67" fill="#cf7272" font-size="8" text-anchor="middle" font-family="DM Sans">Felix</text>
-            <text x="120" y="78" fill="#cf7272" font-size="8" text-anchor="middle" font-family="DM Sans">Klein</text>
-            <line x1="145" y1="82" x2="272" y2="128" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
-            <text x="180" y="88" fill="#6a6a7a" font-size="7" font-family="DM Sans">Rival (automorphic functions)</text>
+            <circle cx="120" cy="70" r="24" fill="rgba(155,82,71,0.1)" stroke="#9b5247" stroke-width="1.5"/>
+            <text x="120" y="67" fill="#9b5247" font-size="8" text-anchor="middle" font-family="DM Sans">Felix</text>
+            <text x="120" y="78" fill="#9b5247" font-size="8" text-anchor="middle" font-family="DM Sans">Klein</text>
+            <line x1="145" y1="82" x2="272" y2="128" stroke="#9b5247" stroke-width="1" opacity="0.5"/>
+            <text x="180" y="88" fill="#8f8676" font-size="7" font-family="DM Sans">Rival (automorphic functions)</text>
 
-            <circle cx="480" cy="70" r="24" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
-            <text x="480" y="67" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="DM Sans">H.A.</text>
-            <text x="480" y="78" fill="#4ecca3" font-size="8" text-anchor="middle" font-family="DM Sans">Lorentz</text>
-            <line x1="456" y1="82" x2="328" y2="128" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
-            <text x="400" y="88" fill="#6a6a7a" font-size="7" font-family="DM Sans">Physics collaborator</text>
+            <circle cx="480" cy="70" r="24" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
+            <text x="480" y="67" fill="#3e6252" font-size="8" text-anchor="middle" font-family="DM Sans">H.A.</text>
+            <text x="480" y="78" fill="#3e6252" font-size="8" text-anchor="middle" font-family="DM Sans">Lorentz</text>
+            <line x1="456" y1="82" x2="328" y2="128" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
+            <text x="400" y="88" fill="#8f8676" font-size="7" font-family="DM Sans">Physics collaborator</text>
 
-            <circle cx="120" cy="210" r="24" fill="rgba(232,184,75,0.1)" stroke="#e8b84b" stroke-width="1.5"/>
-            <text x="120" y="207" fill="#e8b84b" font-size="8" text-anchor="middle" font-family="DM Sans">Charles</text>
-            <text x="120" y="218" fill="#e8b84b" font-size="8" text-anchor="middle" font-family="DM Sans">Hermite</text>
-            <line x1="145" y1="200" x2="272" y2="152" stroke="#e8b84b" stroke-width="1" opacity="0.5"/>
-            <text x="180" y="195" fill="#6a6a7a" font-size="7" font-family="DM Sans">Doctoral advisor</text>
+            <circle cx="120" cy="210" r="24" fill="rgba(122,89,29,0.1)" stroke="#7a591d" stroke-width="1.5"/>
+            <text x="120" y="207" fill="#7a591d" font-size="8" text-anchor="middle" font-family="DM Sans">Charles</text>
+            <text x="120" y="218" fill="#7a591d" font-size="8" text-anchor="middle" font-family="DM Sans">Hermite</text>
+            <line x1="145" y1="200" x2="272" y2="152" stroke="#7a591d" stroke-width="1" opacity="0.5"/>
+            <text x="180" y="195" fill="#8f8676" font-size="7" font-family="DM Sans">Doctoral advisor</text>
 
-            <circle cx="480" cy="210" r="24" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1.5"/>
-            <text x="480" y="207" fill="#9b72cf" font-size="8" text-anchor="middle" font-family="DM Sans">Mittag-</text>
-            <text x="480" y="218" fill="#9b72cf" font-size="8" text-anchor="middle" font-family="DM Sans">Leffler</text>
-            <line x1="456" y1="200" x2="328" y2="152" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
-            <text x="400" y="195" fill="#6a6a7a" font-size="7" font-family="DM Sans">Publisher & ally</text>
+            <circle cx="480" cy="210" r="24" fill="rgba(109,81,114,0.1)" stroke="#6d5172" stroke-width="1.5"/>
+            <text x="480" y="207" fill="#6d5172" font-size="8" text-anchor="middle" font-family="DM Sans">Mittag-</text>
+            <text x="480" y="218" fill="#6d5172" font-size="8" text-anchor="middle" font-family="DM Sans">Leffler</text>
+            <line x1="456" y1="200" x2="328" y2="152" stroke="#6d5172" stroke-width="1" opacity="0.5"/>
+            <text x="400" y="195" fill="#8f8676" font-size="7" font-family="DM Sans">Publisher & ally</text>
         </svg>
     </div>
 </section>
@@ -462,36 +463,36 @@
     <div class="separator"></div>
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
-            <line x1="50" y1="160" x2="650" y2="160" stroke="#2a2a3a" stroke-width="2"/>
+            <line x1="50" y1="160" x2="650" y2="160" stroke="#cac3b2" stroke-width="2"/>
 
-            <circle cx="80" cy="160" r="5" fill="#5b8cd4"/>
-            <text x="80" y="145" fill="#5b8cd4" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1854</text>
-            <text x="80" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Born in Nancy</text>
+            <circle cx="80" cy="160" r="5" fill="#405477"/>
+            <text x="80" y="145" fill="#405477" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1854</text>
+            <text x="80" y="182" fill="#5c5549" font-size="8" text-anchor="middle" font-family="DM Sans">Born in Nancy</text>
 
-            <circle cx="170" cy="160" r="5" fill="#4ecca3"/>
-            <text x="170" y="145" fill="#4ecca3" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1881</text>
-            <text x="170" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Automorphic</text>
-            <text x="170" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">functions</text>
+            <circle cx="170" cy="160" r="5" fill="#3e6252"/>
+            <text x="170" y="145" fill="#3e6252" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1881</text>
+            <text x="170" y="182" fill="#5c5549" font-size="8" text-anchor="middle" font-family="DM Sans">Automorphic</text>
+            <text x="170" y="193" fill="#5c5549" font-size="8" text-anchor="middle" font-family="DM Sans">functions</text>
 
-            <circle cx="270" cy="160" r="5" fill="#e8b84b"/>
-            <text x="270" y="145" fill="#e8b84b" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1889</text>
-            <text x="270" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Three-body</text>
-            <text x="270" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">prize & chaos</text>
+            <circle cx="270" cy="160" r="5" fill="#7a591d"/>
+            <text x="270" y="145" fill="#7a591d" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1889</text>
+            <text x="270" y="182" fill="#5c5549" font-size="8" text-anchor="middle" font-family="DM Sans">Three-body</text>
+            <text x="270" y="193" fill="#5c5549" font-size="8" text-anchor="middle" font-family="DM Sans">prize & chaos</text>
 
-            <circle cx="370" cy="160" r="5" fill="#9b72cf"/>
-            <text x="370" y="145" fill="#9b72cf" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1895</text>
-            <text x="370" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Analysis Situs</text>
-            <text x="370" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">(topology)</text>
+            <circle cx="370" cy="160" r="5" fill="#6d5172"/>
+            <text x="370" y="145" fill="#6d5172" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1895</text>
+            <text x="370" y="182" fill="#5c5549" font-size="8" text-anchor="middle" font-family="DM Sans">Analysis Situs</text>
+            <text x="370" y="193" fill="#5c5549" font-size="8" text-anchor="middle" font-family="DM Sans">(topology)</text>
 
-            <circle cx="470" cy="160" r="5" fill="#cf7272"/>
-            <text x="470" y="145" fill="#cf7272" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1905</text>
-            <text x="470" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Relativity &</text>
-            <text x="470" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Lorentz group</text>
+            <circle cx="470" cy="160" r="5" fill="#9b5247"/>
+            <text x="470" y="145" fill="#9b5247" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1905</text>
+            <text x="470" y="182" fill="#5c5549" font-size="8" text-anchor="middle" font-family="DM Sans">Relativity &</text>
+            <text x="470" y="193" fill="#5c5549" font-size="8" text-anchor="middle" font-family="DM Sans">Lorentz group</text>
 
-            <circle cx="570" cy="160" r="5" fill="#d4a053"/>
-            <text x="570" y="145" fill="#d4a053" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1912</text>
-            <text x="570" y="182" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">Dies in Paris</text>
-            <text x="570" y="193" fill="#9a9a9a" font-size="8" text-anchor="middle" font-family="DM Sans">(age 58)</text>
+            <circle cx="570" cy="160" r="5" fill="#8b6b40"/>
+            <text x="570" y="145" fill="#8b6b40" font-size="9" text-anchor="middle" font-family="JetBrains Mono">1912</text>
+            <text x="570" y="182" fill="#5c5549" font-size="8" text-anchor="middle" font-family="DM Sans">Dies in Paris</text>
+            <text x="570" y="193" fill="#5c5549" font-size="8" text-anchor="middle" font-family="DM Sans">(age 58)</text>
         </svg>
     </div>
 </section>
@@ -526,10 +527,10 @@
     <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;">
         <div class="mandala-container">
             <svg viewBox="0 0 140 140">
-                <circle cx="70" cy="70" r="60" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.3"/>
-                <circle cx="70" cy="70" r="40" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.3"/>
-                <circle cx="70" cy="70" r="20" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.4"/>
-                <circle cx="70" cy="70" r="4" fill="#5b8cd4" opacity="0.5"/>
+                <circle cx="70" cy="70" r="60" fill="none" stroke="#405477" stroke-width="0.5" opacity="0.3"/>
+                <circle cx="70" cy="70" r="40" fill="none" stroke="#405477" stroke-width="0.5" opacity="0.3"/>
+                <circle cx="70" cy="70" r="20" fill="none" stroke="#405477" stroke-width="0.5" opacity="0.4"/>
+                <circle cx="70" cy="70" r="4" fill="#405477" opacity="0.5"/>
             </svg>
         </div>
         <div class="quote-box" style="max-width:70%;">

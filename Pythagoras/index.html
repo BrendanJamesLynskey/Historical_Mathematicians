@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pythagoras — Numbers, Harmony & the Birth of Proof</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f;
-    --bg-secondary: #12121a;
-    --bg-card: #161622;
-    --accent: #d4a053;
-    --accent-amber: #d4a053;
-    --accent-green: #4ecca3;
-    --accent-purple: #9b72cf;
-    --accent-rose: #cf7272;
-    --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3;
-    --text-secondary: #9a9a9a;
-    --text-muted: #6a6a7a;
-    --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9;
+    --bg-secondary: #eae6db;
+    --bg-card: #e6e2d5;
+    --accent: #8b6b40;
+    --accent-amber: #8b6b40;
+    --accent-green: #3e6252;
+    --accent-purple: #6d5172;
+    --accent-rose: #9b5247;
+    --accent-blue: #405477;
+    --text-primary: #262019;
+    --text-secondary: #5c5549;
+    --text-muted: #8f8676;
+    --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
 .reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
@@ -41,7 +41,7 @@
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
 .subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
-.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
 .quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
 .quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
@@ -61,11 +61,11 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
-.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
-.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
-.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
-.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
 .section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
@@ -83,6 +83,7 @@
 .fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
 .fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -92,10 +93,10 @@
     <div class="mandala-container">
         <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
             <!-- Pythagorean pentagram motif -->
-            <polygon points="100,10 123,72 190,72 135,112 155,175 100,140 45,175 65,112 10,72 77,72" fill="none" stroke="#d4a053" stroke-width="1.5" opacity="0.7"/>
-            <polygon points="100,35 115,80 170,80 125,108 140,158 100,130 60,158 75,108 30,80 85,80" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.4"/>
-            <circle cx="100" cy="100" r="90" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.3"/>
-            <circle cx="100" cy="100" r="60" fill="none" stroke="#d4a053" stroke-width="0.6" opacity="0.2"/>
+            <polygon points="100,10 123,72 190,72 135,112 155,175 100,140 45,175 65,112 10,72 77,72" fill="none" stroke="#8b6b40" stroke-width="1.5" opacity="0.7"/>
+            <polygon points="100,35 115,80 170,80 125,108 140,158 100,130 60,158 75,108 30,80 85,80" fill="none" stroke="#8b6b40" stroke-width="1" opacity="0.4"/>
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#8b6b40" stroke-width="0.8" opacity="0.3"/>
+            <circle cx="100" cy="100" r="60" fill="none" stroke="#8b6b40" stroke-width="0.6" opacity="0.2"/>
         </svg>
     </div>
     <h1>Pythagoras</h1>
@@ -205,25 +206,25 @@
         <div class="diagram-container">
             <svg width="100%" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
                 <!-- Large square outline -->
-                <rect x="20" y="20" width="360" height="360" fill="none" stroke="#d4a053" stroke-width="2"/>
+                <rect x="20" y="20" width="360" height="360" fill="none" stroke="#8b6b40" stroke-width="2"/>
                 <!-- Four right triangles -->
-                <polygon points="20,20 260,20 20,140" fill="rgba(212,160,83,0.15)" stroke="#d4a053" stroke-width="1.5"/>
-                <polygon points="260,20 380,20 380,260" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1.5"/>
-                <polygon points="380,260 380,380 140,380" fill="rgba(212,160,83,0.15)" stroke="#d4a053" stroke-width="1.5"/>
-                <polygon points="140,380 20,380 20,140" fill="rgba(78,204,163,0.15)" stroke="#4ecca3" stroke-width="1.5"/>
+                <polygon points="20,20 260,20 20,140" fill="rgba(139,107,64,0.15)" stroke="#8b6b40" stroke-width="1.5"/>
+                <polygon points="260,20 380,20 380,260" fill="rgba(62,98,82,0.15)" stroke="#3e6252" stroke-width="1.5"/>
+                <polygon points="380,260 380,380 140,380" fill="rgba(139,107,64,0.15)" stroke="#8b6b40" stroke-width="1.5"/>
+                <polygon points="140,380 20,380 20,140" fill="rgba(62,98,82,0.15)" stroke="#3e6252" stroke-width="1.5"/>
                 <!-- Inner square (c^2) -->
-                <polygon points="260,20 380,260 140,380 20,140" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="2"/>
+                <polygon points="260,20 380,260 140,380 20,140" fill="rgba(109,81,114,0.1)" stroke="#6d5172" stroke-width="2"/>
                 <!-- Labels -->
-                <text x="130" y="15" fill="#d4a053" font-family="'Playfair Display',serif" font-size="16" font-style="italic">a</text>
-                <text x="325" y="15" fill="#4ecca3" font-family="'Playfair Display',serif" font-size="16" font-style="italic">b</text>
-                <text x="387" y="130" fill="#d4a053" font-family="'Playfair Display',serif" font-size="16" font-style="italic">a</text>
-                <text x="387" y="330" fill="#4ecca3" font-family="'Playfair Display',serif" font-size="16" font-style="italic">b</text>
-                <text x="270" y="398" fill="#d4a053" font-family="'Playfair Display',serif" font-size="16" font-style="italic">a</text>
-                <text x="70" y="398" fill="#4ecca3" font-family="'Playfair Display',serif" font-size="16" font-style="italic">b</text>
-                <text x="4" y="270" fill="#d4a053" font-family="'Playfair Display',serif" font-size="16" font-style="italic">a</text>
-                <text x="4" y="80" fill="#4ecca3" font-family="'Playfair Display',serif" font-size="16" font-style="italic">b</text>
+                <text x="130" y="15" fill="#8b6b40" font-family="'Playfair Display',serif" font-size="16" font-style="italic">a</text>
+                <text x="325" y="15" fill="#3e6252" font-family="'Playfair Display',serif" font-size="16" font-style="italic">b</text>
+                <text x="387" y="130" fill="#8b6b40" font-family="'Playfair Display',serif" font-size="16" font-style="italic">a</text>
+                <text x="387" y="330" fill="#3e6252" font-family="'Playfair Display',serif" font-size="16" font-style="italic">b</text>
+                <text x="270" y="398" fill="#8b6b40" font-family="'Playfair Display',serif" font-size="16" font-style="italic">a</text>
+                <text x="70" y="398" fill="#3e6252" font-family="'Playfair Display',serif" font-size="16" font-style="italic">b</text>
+                <text x="4" y="270" fill="#8b6b40" font-family="'Playfair Display',serif" font-size="16" font-style="italic">a</text>
+                <text x="4" y="80" fill="#3e6252" font-family="'Playfair Display',serif" font-size="16" font-style="italic">b</text>
                 <!-- c label on hypotenuse -->
-                <text x="185" y="185" fill="#9b72cf" font-family="'Playfair Display',serif" font-size="22" font-weight="bold" font-style="italic">c&sup2;</text>
+                <text x="185" y="185" fill="#6d5172" font-family="'Playfair Display',serif" font-size="22" font-weight="bold" font-style="italic">c&sup2;</text>
             </svg>
         </div>
     </div>
@@ -277,52 +278,52 @@
         <div class="diagram-container">
             <svg width="100%" viewBox="0 0 350 400" xmlns="http://www.w3.org/2000/svg">
                 <!-- Tetractys -->
-                <text x="125" y="20" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="13" font-weight="700">THE TETRACTYS</text>
+                <text x="125" y="20" fill="#8b6b40" font-family="'DM Sans',sans-serif" font-size="13" font-weight="700">THE TETRACTYS</text>
                 <!-- Row 1: 1 dot -->
-                <circle cx="175" cy="50" r="10" fill="#d4a053" opacity="0.9"/>
+                <circle cx="175" cy="50" r="10" fill="#8b6b40" opacity="0.9"/>
                 <!-- Row 2: 2 dots -->
-                <circle cx="155" cy="85" r="10" fill="#d4a053" opacity="0.9"/>
-                <circle cx="195" cy="85" r="10" fill="#d4a053" opacity="0.9"/>
+                <circle cx="155" cy="85" r="10" fill="#8b6b40" opacity="0.9"/>
+                <circle cx="195" cy="85" r="10" fill="#8b6b40" opacity="0.9"/>
                 <!-- Row 3: 3 dots -->
-                <circle cx="135" cy="120" r="10" fill="#d4a053" opacity="0.9"/>
-                <circle cx="175" cy="120" r="10" fill="#d4a053" opacity="0.9"/>
-                <circle cx="215" cy="120" r="10" fill="#d4a053" opacity="0.9"/>
+                <circle cx="135" cy="120" r="10" fill="#8b6b40" opacity="0.9"/>
+                <circle cx="175" cy="120" r="10" fill="#8b6b40" opacity="0.9"/>
+                <circle cx="215" cy="120" r="10" fill="#8b6b40" opacity="0.9"/>
                 <!-- Row 4: 4 dots -->
-                <circle cx="115" cy="155" r="10" fill="#d4a053" opacity="0.9"/>
-                <circle cx="155" cy="155" r="10" fill="#d4a053" opacity="0.9"/>
-                <circle cx="195" cy="155" r="10" fill="#d4a053" opacity="0.9"/>
-                <circle cx="235" cy="155" r="10" fill="#d4a053" opacity="0.9"/>
+                <circle cx="115" cy="155" r="10" fill="#8b6b40" opacity="0.9"/>
+                <circle cx="155" cy="155" r="10" fill="#8b6b40" opacity="0.9"/>
+                <circle cx="195" cy="155" r="10" fill="#8b6b40" opacity="0.9"/>
+                <circle cx="235" cy="155" r="10" fill="#8b6b40" opacity="0.9"/>
                 <!-- Labels -->
-                <text x="260" y="55" fill="#9a9a9a" font-family="'JetBrains Mono',monospace" font-size="11">1</text>
-                <text x="260" y="90" fill="#9a9a9a" font-family="'JetBrains Mono',monospace" font-size="11">1+2 = 3</text>
-                <text x="260" y="125" fill="#9a9a9a" font-family="'JetBrains Mono',monospace" font-size="11">1+2+3 = 6</text>
-                <text x="260" y="160" fill="#9a9a9a" font-family="'JetBrains Mono',monospace" font-size="11">1+2+3+4 = 10</text>
+                <text x="260" y="55" fill="#5c5549" font-family="'JetBrains Mono',monospace" font-size="11">1</text>
+                <text x="260" y="90" fill="#5c5549" font-family="'JetBrains Mono',monospace" font-size="11">1+2 = 3</text>
+                <text x="260" y="125" fill="#5c5549" font-family="'JetBrains Mono',monospace" font-size="11">1+2+3 = 6</text>
+                <text x="260" y="160" fill="#5c5549" font-family="'JetBrains Mono',monospace" font-size="11">1+2+3+4 = 10</text>
 
                 <!-- Square numbers -->
-                <text x="30" y="210" fill="#5b8cd4" font-family="'DM Sans',sans-serif" font-size="13" font-weight="700">SQUARE NUMBERS (GNOMONS)</text>
+                <text x="30" y="210" fill="#405477" font-family="'DM Sans',sans-serif" font-size="13" font-weight="700">SQUARE NUMBERS (GNOMONS)</text>
                 <!-- 4x4 grid with L-shaped gnomons highlighted -->
-                <rect x="30" y="230" width="30" height="30" fill="rgba(212,160,83,0.4)" stroke="#d4a053" stroke-width="1"/>
+                <rect x="30" y="230" width="30" height="30" fill="rgba(139,107,64,0.4)" stroke="#8b6b40" stroke-width="1"/>
                 <!-- 2x2 -->
-                <rect x="80" y="230" width="30" height="30" fill="rgba(212,160,83,0.4)" stroke="#d4a053" stroke-width="1"/>
-                <rect x="110" y="230" width="30" height="30" fill="rgba(78,204,163,0.3)" stroke="#4ecca3" stroke-width="1"/>
-                <rect x="80" y="260" width="30" height="30" fill="rgba(78,204,163,0.3)" stroke="#4ecca3" stroke-width="1"/>
-                <rect x="110" y="260" width="30" height="30" fill="rgba(78,204,163,0.3)" stroke="#4ecca3" stroke-width="1"/>
+                <rect x="80" y="230" width="30" height="30" fill="rgba(139,107,64,0.4)" stroke="#8b6b40" stroke-width="1"/>
+                <rect x="110" y="230" width="30" height="30" fill="rgba(62,98,82,0.3)" stroke="#3e6252" stroke-width="1"/>
+                <rect x="80" y="260" width="30" height="30" fill="rgba(62,98,82,0.3)" stroke="#3e6252" stroke-width="1"/>
+                <rect x="110" y="260" width="30" height="30" fill="rgba(62,98,82,0.3)" stroke="#3e6252" stroke-width="1"/>
                 <!-- 3x3 -->
-                <rect x="165" y="230" width="25" height="25" fill="rgba(212,160,83,0.4)" stroke="#d4a053" stroke-width="1"/>
-                <rect x="190" y="230" width="25" height="25" fill="rgba(78,204,163,0.3)" stroke="#4ecca3" stroke-width="1"/>
-                <rect x="215" y="230" width="25" height="25" fill="rgba(155,114,207,0.3)" stroke="#9b72cf" stroke-width="1"/>
-                <rect x="165" y="255" width="25" height="25" fill="rgba(78,204,163,0.3)" stroke="#4ecca3" stroke-width="1"/>
-                <rect x="190" y="255" width="25" height="25" fill="rgba(78,204,163,0.3)" stroke="#4ecca3" stroke-width="1"/>
-                <rect x="215" y="255" width="25" height="25" fill="rgba(155,114,207,0.3)" stroke="#9b72cf" stroke-width="1"/>
-                <rect x="165" y="280" width="25" height="25" fill="rgba(155,114,207,0.3)" stroke="#9b72cf" stroke-width="1"/>
-                <rect x="190" y="280" width="25" height="25" fill="rgba(155,114,207,0.3)" stroke="#9b72cf" stroke-width="1"/>
-                <rect x="215" y="280" width="25" height="25" fill="rgba(155,114,207,0.3)" stroke="#9b72cf" stroke-width="1"/>
+                <rect x="165" y="230" width="25" height="25" fill="rgba(139,107,64,0.4)" stroke="#8b6b40" stroke-width="1"/>
+                <rect x="190" y="230" width="25" height="25" fill="rgba(62,98,82,0.3)" stroke="#3e6252" stroke-width="1"/>
+                <rect x="215" y="230" width="25" height="25" fill="rgba(109,81,114,0.3)" stroke="#6d5172" stroke-width="1"/>
+                <rect x="165" y="255" width="25" height="25" fill="rgba(62,98,82,0.3)" stroke="#3e6252" stroke-width="1"/>
+                <rect x="190" y="255" width="25" height="25" fill="rgba(62,98,82,0.3)" stroke="#3e6252" stroke-width="1"/>
+                <rect x="215" y="255" width="25" height="25" fill="rgba(109,81,114,0.3)" stroke="#6d5172" stroke-width="1"/>
+                <rect x="165" y="280" width="25" height="25" fill="rgba(109,81,114,0.3)" stroke="#6d5172" stroke-width="1"/>
+                <rect x="190" y="280" width="25" height="25" fill="rgba(109,81,114,0.3)" stroke="#6d5172" stroke-width="1"/>
+                <rect x="215" y="280" width="25" height="25" fill="rgba(109,81,114,0.3)" stroke="#6d5172" stroke-width="1"/>
                 <!-- Labels below -->
-                <text x="35" y="280" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="11">1</text>
-                <text x="95" y="310" fill="#9a9a9a" font-family="'JetBrains Mono',monospace" font-size="11">1+3=4</text>
-                <text x="180" y="325" fill="#9a9a9a" font-family="'JetBrains Mono',monospace" font-size="11">1+3+5=9</text>
+                <text x="35" y="280" fill="#8b6b40" font-family="'JetBrains Mono',monospace" font-size="11">1</text>
+                <text x="95" y="310" fill="#5c5549" font-family="'JetBrains Mono',monospace" font-size="11">1+3=4</text>
+                <text x="180" y="325" fill="#5c5549" font-family="'JetBrains Mono',monospace" font-size="11">1+3+5=9</text>
 
-                <text x="30" y="370" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="11" font-style="italic">Each gnomon (L-shape) adds the next odd number</text>
+                <text x="30" y="370" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="11" font-style="italic">Each gnomon (L-shape) adds the next odd number</text>
             </svg>
         </div>
     </div>
@@ -373,18 +374,18 @@
         <div class="diagram-container">
             <svg width="100%" viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
                 <!-- Unit square -->
-                <rect x="50" y="50" width="180" height="180" fill="rgba(212,160,83,0.08)" stroke="#d4a053" stroke-width="2"/>
+                <rect x="50" y="50" width="180" height="180" fill="rgba(139,107,64,0.08)" stroke="#8b6b40" stroke-width="2"/>
                 <!-- Diagonal -->
-                <line x1="50" y1="230" x2="230" y2="50" stroke="#cf7272" stroke-width="2.5" stroke-dasharray="6,3"/>
+                <line x1="50" y1="230" x2="230" y2="50" stroke="#9b5247" stroke-width="2.5" stroke-dasharray="6,3"/>
                 <!-- Side labels -->
-                <text x="130" y="250" fill="#d4a053" font-family="'Playfair Display',serif" font-size="16" font-style="italic">1</text>
-                <text x="238" y="145" fill="#d4a053" font-family="'Playfair Display',serif" font-size="16" font-style="italic">1</text>
+                <text x="130" y="250" fill="#8b6b40" font-family="'Playfair Display',serif" font-size="16" font-style="italic">1</text>
+                <text x="238" y="145" fill="#8b6b40" font-family="'Playfair Display',serif" font-size="16" font-style="italic">1</text>
                 <!-- Diagonal label -->
-                <text x="105" y="125" fill="#cf7272" font-family="'Playfair Display',serif" font-size="18" font-style="italic" transform="rotate(-45,130,130)">&radic;2 &ne; p/q</text>
+                <text x="105" y="125" fill="#9b5247" font-family="'Playfair Display',serif" font-size="18" font-style="italic" transform="rotate(-45,130,130)">&radic;2 &ne; p/q</text>
                 <!-- Right angle marker -->
-                <polyline points="230,215 215,215 215,230" fill="none" stroke="#d4a053" stroke-width="1.5"/>
+                <polyline points="230,215 215,215 215,230" fill="none" stroke="#8b6b40" stroke-width="1.5"/>
                 <!-- Question marks representing the crisis -->
-                <text x="80" y="300" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="12" font-style="italic">The diagonal is incommensurable with the side</text>
+                <text x="80" y="300" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="12" font-style="italic">The diagonal is incommensurable with the side</text>
             </svg>
         </div>
     </div>
@@ -437,41 +438,41 @@
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg">
             <!-- Central node -->
-            <circle cx="400" cy="190" r="45" fill="rgba(212,160,83,0.15)" stroke="#d4a053" stroke-width="2"/>
-            <text x="400" y="185" text-anchor="middle" fill="#d4a053" font-family="'Playfair Display',serif" font-size="14" font-weight="700">Pythagoras</text>
-            <text x="400" y="202" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="9">c. 570-495 BC</text>
+            <circle cx="400" cy="190" r="45" fill="rgba(139,107,64,0.15)" stroke="#8b6b40" stroke-width="2"/>
+            <text x="400" y="185" text-anchor="middle" fill="#8b6b40" font-family="'Playfair Display',serif" font-size="14" font-weight="700">Pythagoras</text>
+            <text x="400" y="202" text-anchor="middle" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="9">c. 570-495 BC</text>
             <!-- Teachers -->
-            <line x1="250" y1="80" x2="360" y2="165" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
-            <circle cx="210" cy="60" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
-            <text x="210" y="57" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Thales</text>
-            <text x="210" y="72" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Teacher</text>
-            <line x1="150" y1="155" x2="355" y2="185" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
-            <circle cx="110" cy="150" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
-            <text x="110" y="147" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Anaximander</text>
-            <text x="110" y="162" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Teacher</text>
+            <line x1="250" y1="80" x2="360" y2="165" stroke="#405477" stroke-width="1" opacity="0.5"/>
+            <circle cx="210" cy="60" r="32" fill="rgba(64,84,119,0.1)" stroke="#405477" stroke-width="1.5"/>
+            <text x="210" y="57" text-anchor="middle" fill="#405477" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Thales</text>
+            <text x="210" y="72" text-anchor="middle" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="8">Teacher</text>
+            <line x1="150" y1="155" x2="355" y2="185" stroke="#405477" stroke-width="1" opacity="0.5"/>
+            <circle cx="110" cy="150" r="32" fill="rgba(64,84,119,0.1)" stroke="#405477" stroke-width="1.5"/>
+            <text x="110" y="147" text-anchor="middle" fill="#405477" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Anaximander</text>
+            <text x="110" y="162" text-anchor="middle" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="8">Teacher</text>
             <!-- Students/Followers -->
-            <line x1="445" y1="170" x2="560" y2="70" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
-            <circle cx="600" cy="55" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
-            <text x="600" y="52" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Philolaus</text>
-            <text x="600" y="67" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Cosmology</text>
-            <line x1="445" y1="190" x2="580" y2="155" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
-            <circle cx="620" cy="150" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
-            <text x="620" y="147" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Archytas</text>
-            <text x="620" y="162" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Doubling cube</text>
-            <line x1="430" y1="225" x2="560" y2="260" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
-            <circle cx="600" cy="270" r="32" fill="rgba(155,114,207,0.1)" stroke="#9b72cf" stroke-width="1.5"/>
-            <text x="600" y="267" text-anchor="middle" fill="#9b72cf" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Plato</text>
-            <text x="600" y="282" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Philosophy</text>
+            <line x1="445" y1="170" x2="560" y2="70" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
+            <circle cx="600" cy="55" r="32" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
+            <text x="600" y="52" text-anchor="middle" fill="#3e6252" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Philolaus</text>
+            <text x="600" y="67" text-anchor="middle" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="8">Cosmology</text>
+            <line x1="445" y1="190" x2="580" y2="155" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
+            <circle cx="620" cy="150" r="32" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
+            <text x="620" y="147" text-anchor="middle" fill="#3e6252" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Archytas</text>
+            <text x="620" y="162" text-anchor="middle" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="8">Doubling cube</text>
+            <line x1="430" y1="225" x2="560" y2="260" stroke="#6d5172" stroke-width="1" opacity="0.5"/>
+            <circle cx="600" cy="270" r="32" fill="rgba(109,81,114,0.1)" stroke="#6d5172" stroke-width="1.5"/>
+            <text x="600" y="267" text-anchor="middle" fill="#6d5172" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Plato</text>
+            <text x="600" y="282" text-anchor="middle" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="8">Philosophy</text>
             <!-- Hippasus -->
-            <line x1="370" y1="230" x2="300" y2="310" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
-            <circle cx="275" cy="330" r="32" fill="rgba(207,114,114,0.1)" stroke="#cf7272" stroke-width="1.5"/>
-            <text x="275" y="327" text-anchor="middle" fill="#cf7272" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Hippasus</text>
-            <text x="275" y="342" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">Irrationals</text>
+            <line x1="370" y1="230" x2="300" y2="310" stroke="#9b5247" stroke-width="1" opacity="0.5"/>
+            <circle cx="275" cy="330" r="32" fill="rgba(155,82,71,0.1)" stroke="#9b5247" stroke-width="1.5"/>
+            <text x="275" y="327" text-anchor="middle" fill="#9b5247" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Hippasus</text>
+            <text x="275" y="342" text-anchor="middle" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="8">Irrationals</text>
             <!-- Later influence -->
-            <line x1="440" y1="210" x2="560" y2="350" stroke="#d4a053" stroke-width="1" opacity="0.3" stroke-dasharray="4,3"/>
-            <circle cx="590" cy="360" r="28" fill="rgba(212,160,83,0.08)" stroke="#d4a053" stroke-width="1" stroke-dasharray="3,2"/>
-            <text x="590" y="357" text-anchor="middle" fill="#d4a053" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Kepler</text>
-            <text x="590" y="372" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans',sans-serif" font-size="8">2000 yrs later</text>
+            <line x1="440" y1="210" x2="560" y2="350" stroke="#8b6b40" stroke-width="1" opacity="0.3" stroke-dasharray="4,3"/>
+            <circle cx="590" cy="360" r="28" fill="rgba(139,107,64,0.08)" stroke="#8b6b40" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="590" y="357" text-anchor="middle" fill="#8b6b40" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Kepler</text>
+            <text x="590" y="372" text-anchor="middle" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="8">2000 yrs later</text>
         </svg>
     </div>
 </section>
@@ -579,42 +580,42 @@
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg">
             <!-- Timeline line -->
-            <line x1="50" y1="170" x2="850" y2="170" stroke="#2a2a3a" stroke-width="2"/>
+            <line x1="50" y1="170" x2="850" y2="170" stroke="#cac3b2" stroke-width="2"/>
             <!-- Events -->
-            <circle cx="100" cy="170" r="6" fill="#d4a053"/>
-            <text x="100" y="155" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="11">~570 BC</text>
-            <text x="100" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Born on</text>
-            <text x="100" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">Samos</text>
+            <circle cx="100" cy="170" r="6" fill="#8b6b40"/>
+            <text x="100" y="155" text-anchor="middle" fill="#8b6b40" font-family="'JetBrains Mono',monospace" font-size="11">~570 BC</text>
+            <text x="100" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Born on</text>
+            <text x="100" y="208" text-anchor="middle" fill="#5c5549" font-family="'DM Sans',sans-serif" font-size="9">Samos</text>
 
-            <circle cx="230" cy="170" r="6" fill="#5b8cd4"/>
-            <text x="230" y="155" text-anchor="middle" fill="#5b8cd4" font-family="'JetBrains Mono',monospace" font-size="11">~550 BC</text>
-            <text x="230" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Studies in</text>
-            <text x="230" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">Egypt</text>
+            <circle cx="230" cy="170" r="6" fill="#405477"/>
+            <text x="230" y="155" text-anchor="middle" fill="#405477" font-family="'JetBrains Mono',monospace" font-size="11">~550 BC</text>
+            <text x="230" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Studies in</text>
+            <text x="230" y="208" text-anchor="middle" fill="#5c5549" font-family="'DM Sans',sans-serif" font-size="9">Egypt</text>
 
-            <circle cx="360" cy="170" r="6" fill="#9b72cf"/>
-            <text x="360" y="155" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono',monospace" font-size="11">~535 BC</text>
-            <text x="360" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Captive in</text>
-            <text x="360" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">Babylon</text>
+            <circle cx="360" cy="170" r="6" fill="#6d5172"/>
+            <text x="360" y="155" text-anchor="middle" fill="#6d5172" font-family="'JetBrains Mono',monospace" font-size="11">~535 BC</text>
+            <text x="360" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Captive in</text>
+            <text x="360" y="208" text-anchor="middle" fill="#5c5549" font-family="'DM Sans',sans-serif" font-size="9">Babylon</text>
 
-            <circle cx="490" cy="170" r="8" fill="#d4a053"/>
-            <text x="490" y="155" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono',monospace" font-size="11">~530 BC</text>
-            <text x="490" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Founds School</text>
-            <text x="490" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">in Croton</text>
+            <circle cx="490" cy="170" r="8" fill="#8b6b40"/>
+            <text x="490" y="155" text-anchor="middle" fill="#8b6b40" font-family="'JetBrains Mono',monospace" font-size="11">~530 BC</text>
+            <text x="490" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Founds School</text>
+            <text x="490" y="208" text-anchor="middle" fill="#5c5549" font-family="'DM Sans',sans-serif" font-size="9">in Croton</text>
 
-            <circle cx="620" cy="170" r="6" fill="#4ecca3"/>
-            <text x="620" y="155" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono',monospace" font-size="11">~520 BC</text>
-            <text x="620" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Musical ratios</text>
-            <text x="620" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">& theorem</text>
+            <circle cx="620" cy="170" r="6" fill="#3e6252"/>
+            <text x="620" y="155" text-anchor="middle" fill="#3e6252" font-family="'JetBrains Mono',monospace" font-size="11">~520 BC</text>
+            <text x="620" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Musical ratios</text>
+            <text x="620" y="208" text-anchor="middle" fill="#5c5549" font-family="'DM Sans',sans-serif" font-size="9">& theorem</text>
 
-            <circle cx="730" cy="170" r="6" fill="#cf7272"/>
-            <text x="730" y="155" text-anchor="middle" fill="#cf7272" font-family="'JetBrains Mono',monospace" font-size="11">~509 BC</text>
-            <text x="730" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Anti-Pythagorean</text>
-            <text x="730" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">revolt</text>
+            <circle cx="730" cy="170" r="6" fill="#9b5247"/>
+            <text x="730" y="155" text-anchor="middle" fill="#9b5247" font-family="'JetBrains Mono',monospace" font-size="11">~509 BC</text>
+            <text x="730" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Anti-Pythagorean</text>
+            <text x="730" y="208" text-anchor="middle" fill="#5c5549" font-family="'DM Sans',sans-serif" font-size="9">revolt</text>
 
-            <circle cx="830" cy="170" r="6" fill="#6a6a7a"/>
-            <text x="830" y="155" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono',monospace" font-size="11">~495 BC</text>
-            <text x="830" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Dies at</text>
-            <text x="830" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans',sans-serif" font-size="9">Metapontum</text>
+            <circle cx="830" cy="170" r="6" fill="#8f8676"/>
+            <text x="830" y="155" text-anchor="middle" fill="#8f8676" font-family="'JetBrains Mono',monospace" font-size="11">~495 BC</text>
+            <text x="830" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Dies at</text>
+            <text x="830" y="208" text-anchor="middle" fill="#5c5549" font-family="'DM Sans',sans-serif" font-size="9">Metapontum</text>
         </svg>
     </div>
     <div style="max-width:80%;margin:0.3em auto;">
@@ -667,8 +668,8 @@
     <div style="margin-top:2em;"></div>
     <div class="mandala-container">
         <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="100,10 123,72 190,72 135,112 155,175 100,140 45,175 65,112 10,72 77,72" fill="none" stroke="#d4a053" stroke-width="1.5" opacity="0.5"/>
-            <circle cx="100" cy="100" r="85" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.25"/>
+            <polygon points="100,10 123,72 190,72 135,112 155,175 100,140 45,175 65,112 10,72 77,72" fill="none" stroke="#8b6b40" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="100" cy="100" r="85" fill="none" stroke="#8b6b40" stroke-width="0.8" opacity="0.25"/>
         </svg>
     </div>
     <div class="quote-box" style="max-width:70%;">

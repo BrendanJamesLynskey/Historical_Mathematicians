@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Richard Dedekind — Cuts, Ideals &amp; the Construction of the Real Numbers</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
-    --accent: #5b8cd4;
-    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
-    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
+    --accent: #405477;
+    --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172;
+    --accent-rose: #9b5247; --accent-blue: #405477;
+    --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
-.reveal-viewport{background:var(--bg-primary)}.reveal{font-family:'DM Sans',sans-serif;color:var(--text-primary)}.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'Playfair Display',serif;color:var(--text-primary);text-transform:none;letter-spacing:-.01em;line-height:1.15}.reveal h1{font-size:2.2em;font-weight:900;color:var(--accent)}.reveal h2{font-size:1.6em;font-weight:700;color:var(--accent)}.reveal h3{font-size:1.15em;font-weight:700}.reveal p,.reveal li{font-size:.62em;line-height:1.65;color:var(--text-secondary)}.reveal code{font-family:'JetBrains Mono',monospace;font-size:.65em;color:var(--accent-green)}.reveal .slide-number{color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:.48em}.reveal .controls{color:var(--accent)}.reveal .progress span{background:var(--accent)}.accent{color:var(--accent)}.accent-amber{color:var(--accent-amber)}.accent-green{color:var(--accent-green)}.accent-purple{color:var(--accent-purple)}.accent-rose{color:var(--accent-rose)}.accent-blue{color:var(--accent-blue)}.subtitle{font-family:'DM Sans',sans-serif;font-size:.42em!important;font-weight:400;color:var(--text-muted);letter-spacing:.15em;text-transform:uppercase;margin-top:.4em}.quote-box{border-left:3px solid var(--accent);padding:.45em 1em;margin:.8em auto;max-width:80%;text-align:left;background:rgba(255,255,255,.02);border-radius:0 6px 6px 0}.quote-box p{font-family:'Playfair Display',serif;font-style:italic;font-size:.44em!important;color:var(--text-primary);margin:0;line-height:1.6}.quote-box .attribution{font-family:'DM Sans',sans-serif;font-style:normal;font-size:.42em!important;color:var(--text-muted);margin-top:.4em;display:block}.card-grid{display:grid;gap:.45em;margin:.6em auto;max-width:90%}.card-grid.cols-2{grid-template-columns:1fr 1fr}.card-grid.cols-3{grid-template-columns:1fr 1fr 1fr}.card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;padding:.55em .7em;text-align:left}.card:hover{border-color:var(--accent)}.card h4{font-family:'DM Sans',sans-serif;font-size:.60em;font-weight:700;margin:0 0 .3em 0}.card p{font-size:.44em!important;color:var(--text-secondary);margin:0;line-height:1.55}.timeline-item{display:flex;align-items:flex-start;gap:.8em;text-align:left;margin:.25em 0}.timeline-item .year{font-family:'JetBrains Mono',monospace;font-size:.54em;color:var(--accent);min-width:3.2em;padding-top:.15em;font-weight:500}.timeline-item .event{font-size:.50em;color:var(--text-secondary);line-height:1.5;border-left:2px solid var(--border-subtle);padding-left:.8em}.timeline-item .event strong{color:var(--text-primary);display:block;margin-bottom:.1em}.diagram-container{margin:.6em auto;max-width:85%}.two-col .diagram-container{max-width:100%;margin:0}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5em;align-items:start;text-align:left;max-width:90%;margin:.6em auto}.section-number{font-family:'JetBrains Mono',monospace;font-size:.35em;color:var(--text-muted);letter-spacing:.2em;display:block;margin-bottom:.3em}.separator{width:40px;height:2px;background:var(--accent);margin:.5em auto;border-radius:1px}.mandala-container{position:relative;width:140px;height:140px;margin:0 auto .6em auto}.mandala-container svg{width:100%;height:100%;animation:mandala-rotate 60s linear infinite}@keyframes mandala-rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.process-flow{display:flex;align-items:center;justify-content:center;gap:.4em;margin:.6em auto;flex-wrap:wrap}.process-step{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;padding:.5em .7em;text-align:center;min-width:100px}.process-step h4{font-family:'DM Sans',sans-serif;font-size:.50em;margin:0 0 .15em 0}.process-step p{font-size:.40em!important;margin:0}.process-arrow{color:var(--accent);font-size:1.0em}.reveal ul{list-style:none;padding-left:0}.reveal ul li{padding-left:.5em;position:relative;margin-bottom:.3em}.reveal ul li::before{content:'\203A';color:var(--accent);font-weight:bold;position:absolute;left:-.3em}.reveal .slides>section{overflow-y:auto!important;align-items:flex-start!important;justify-content:flex-start!important}.fullscreen-btn{position:fixed;top:14px;right:14px;z-index:100;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:6px;padding:6px 8px;cursor:pointer;color:var(--text-muted);transition:border-color .3s,color .3s;display:flex;align-items:center;justify-content:center}.fullscreen-btn:hover{border-color:var(--accent);color:var(--text-primary)}
+.reveal-viewport{background:var(--bg-primary)}.reveal{font-family:'DM Sans',sans-serif;color:var(--text-primary)}.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'Playfair Display',serif;color:var(--text-primary);text-transform:none;letter-spacing:-.01em;line-height:1.15}.reveal h1{font-size:2.2em;font-weight:900;color:var(--accent)}.reveal h2{font-size:1.6em;font-weight:700;color:var(--accent)}.reveal h3{font-size:1.15em;font-weight:700}.reveal p,.reveal li{font-size:.62em;line-height:1.65;color:var(--text-secondary)}.reveal code{font-family:'JetBrains Mono',monospace;font-size:.65em;color:var(--accent-green)}.reveal .slide-number{color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:.48em}.reveal .controls{color:var(--accent)}.reveal .progress span{background:var(--accent)}.accent{color:var(--accent)}.accent-amber{color:var(--accent-amber)}.accent-green{color:var(--accent-green)}.accent-purple{color:var(--accent-purple)}.accent-rose{color:var(--accent-rose)}.accent-blue{color:var(--accent-blue)}.subtitle{font-family:'DM Sans',sans-serif;font-size:.42em!important;font-weight:400;color:var(--text-muted);letter-spacing:.15em;text-transform:uppercase;margin-top:.4em}.quote-box{border-left:3px solid var(--accent);padding:.45em 1em;margin:.8em auto;max-width:80%;text-align:left;background:rgba(18,14,10,.02);border-radius:0 6px 6px 0}.quote-box p{font-family:'Playfair Display',serif;font-style:italic;font-size:.44em!important;color:var(--text-primary);margin:0;line-height:1.6}.quote-box .attribution{font-family:'DM Sans',sans-serif;font-style:normal;font-size:.42em!important;color:var(--text-muted);margin-top:.4em;display:block}.card-grid{display:grid;gap:.45em;margin:.6em auto;max-width:90%}.card-grid.cols-2{grid-template-columns:1fr 1fr}.card-grid.cols-3{grid-template-columns:1fr 1fr 1fr}.card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;padding:.55em .7em;text-align:left}.card:hover{border-color:var(--accent)}.card h4{font-family:'DM Sans',sans-serif;font-size:.60em;font-weight:700;margin:0 0 .3em 0}.card p{font-size:.44em!important;color:var(--text-secondary);margin:0;line-height:1.55}.timeline-item{display:flex;align-items:flex-start;gap:.8em;text-align:left;margin:.25em 0}.timeline-item .year{font-family:'JetBrains Mono',monospace;font-size:.54em;color:var(--accent);min-width:3.2em;padding-top:.15em;font-weight:500}.timeline-item .event{font-size:.50em;color:var(--text-secondary);line-height:1.5;border-left:2px solid var(--border-subtle);padding-left:.8em}.timeline-item .event strong{color:var(--text-primary);display:block;margin-bottom:.1em}.diagram-container{margin:.6em auto;max-width:85%}.two-col .diagram-container{max-width:100%;margin:0}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5em;align-items:start;text-align:left;max-width:90%;margin:.6em auto}.section-number{font-family:'JetBrains Mono',monospace;font-size:.35em;color:var(--text-muted);letter-spacing:.2em;display:block;margin-bottom:.3em}.separator{width:40px;height:2px;background:var(--accent);margin:.5em auto;border-radius:1px}.mandala-container{position:relative;width:140px;height:140px;margin:0 auto .6em auto}.mandala-container svg{width:100%;height:100%;animation:mandala-rotate 60s linear infinite}@keyframes mandala-rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.process-flow{display:flex;align-items:center;justify-content:center;gap:.4em;margin:.6em auto;flex-wrap:wrap}.process-step{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;padding:.5em .7em;text-align:center;min-width:100px}.process-step h4{font-family:'DM Sans',sans-serif;font-size:.50em;margin:0 0 .15em 0}.process-step p{font-size:.40em!important;margin:0}.process-arrow{color:var(--accent);font-size:1.0em}.reveal ul{list-style:none;padding-left:0}.reveal ul li{padding-left:.5em;position:relative;margin-bottom:.3em}.reveal ul li::before{content:'\203A';color:var(--accent);font-weight:bold;position:absolute;left:-.3em}.reveal .slides>section{overflow-y:auto!important;align-items:flex-start!important;justify-content:flex-start!important}.fullscreen-btn{position:fixed;top:14px;right:14px;z-index:100;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:6px;padding:6px 8px;cursor:pointer;color:var(--text-muted);transition:border-color .3s,color .3s;display:flex;align-items:center;justify-content:center}.fullscreen-btn:hover{border-color:var(--accent);color:var(--text-primary)}
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -24,13 +25,13 @@
 <section>
 <div class="mandala-container">
 <svg viewBox="0 0 200 200">
-  <line x1="20" y1="100" x2="180" y2="100" stroke="#5b8cd4" stroke-width="2" opacity="0.6"/>
-  <circle cx="100" cy="100" r="4" fill="none" stroke="#cf7272" stroke-width="2"/>
-  <line x1="20" y1="100" x2="96" y2="100" stroke="#4ecca3" stroke-width="3" opacity="0.4"/>
-  <line x1="104" y1="100" x2="180" y2="100" stroke="#d4a053" stroke-width="3" opacity="0.4"/>
-  <text x="60" y="90" fill="#4ecca3" font-size="10" font-family="JetBrains Mono" opacity="0.6">A</text>
-  <text x="135" y="90" fill="#d4a053" font-size="10" font-family="JetBrains Mono" opacity="0.6">B</text>
-  <text x="95" y="125" fill="#cf7272" font-size="9" font-family="JetBrains Mono">&radic;2</text>
+  <line x1="20" y1="100" x2="180" y2="100" stroke="#405477" stroke-width="2" opacity="0.6"/>
+  <circle cx="100" cy="100" r="4" fill="none" stroke="#9b5247" stroke-width="2"/>
+  <line x1="20" y1="100" x2="96" y2="100" stroke="#3e6252" stroke-width="3" opacity="0.4"/>
+  <line x1="104" y1="100" x2="180" y2="100" stroke="#8b6b40" stroke-width="3" opacity="0.4"/>
+  <text x="60" y="90" fill="#3e6252" font-size="10" font-family="JetBrains Mono" opacity="0.6">A</text>
+  <text x="135" y="90" fill="#8b6b40" font-size="10" font-family="JetBrains Mono" opacity="0.6">B</text>
+  <text x="95" y="125" fill="#9b5247" font-size="9" font-family="JetBrains Mono">&radic;2</text>
 </svg>
 </div>
 <h1>Richard Dedekind</h1>
@@ -103,7 +104,7 @@
 <p>A <strong class="accent">Dedekind cut</strong> is a partition of Q into two non-empty sets (A, B) where every a &isin; A is less than every b &isin; B, and A has no maximum element.</p>
 <p>The cut defining <strong>&radic;2</strong>:</p>
 <div class="card">
-<p style="font-family:'JetBrains Mono';font-size:0.45em !important;color:#5b8cd4;">A = {r &isin; Q : r &lt; 0 or r^2 &lt; 2}<br/>B = {r &isin; Q : r &gt; 0 and r^2 &ge; 2}</p>
+<p style="font-family:'JetBrains Mono';font-size:0.45em !important;color:#405477;">A = {r &isin; Q : r &lt; 0 or r^2 &lt; 2}<br/>B = {r &isin; Q : r &gt; 0 and r^2 &ge; 2}</p>
 </div>
 <p>The "gap" between A and B IS the irrational number &radic;2. Rational numbers correspond to cuts where B has a minimum element. Arithmetic operations on cuts are defined set-theoretically.</p>
 <p>This construction requires <em>no</em> prior notion of limit, convergence, or real number. It builds R purely from Q using set theory.</p>
@@ -111,49 +112,49 @@
 <div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
-  <text x="150" y="18" fill="#5b8cd4" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Dedekind Cut for &radic;2</text>
+  <text x="150" y="18" fill="#405477" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Dedekind Cut for &radic;2</text>
   <!-- Number line -->
-  <line x1="20" y1="100" x2="280" y2="100" stroke="#2a2a3a" stroke-width="2"/>
+  <line x1="20" y1="100" x2="280" y2="100" stroke="#cac3b2" stroke-width="2"/>
   <!-- Tick marks -->
-  <line x1="40" y1="95" x2="40" y2="105" stroke="#6a6a7a" stroke-width="1"/>
-  <text x="40" y="118" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono" text-anchor="middle">0</text>
-  <line x1="100" y1="95" x2="100" y2="105" stroke="#6a6a7a" stroke-width="1"/>
-  <text x="100" y="118" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1</text>
-  <line x1="160" y1="95" x2="160" y2="105" stroke="#6a6a7a" stroke-width="1"/>
-  <text x="160" y="118" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono" text-anchor="middle">&radic;2</text>
-  <line x1="190" y1="95" x2="190" y2="105" stroke="#6a6a7a" stroke-width="1"/>
-  <text x="190" y="118" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1.5</text>
-  <line x1="220" y1="95" x2="220" y2="105" stroke="#6a6a7a" stroke-width="1"/>
-  <text x="220" y="118" fill="#6a6a7a" font-size="9" font-family="JetBrains Mono" text-anchor="middle">2</text>
+  <line x1="40" y1="95" x2="40" y2="105" stroke="#8f8676" stroke-width="1"/>
+  <text x="40" y="118" fill="#8f8676" font-size="9" font-family="JetBrains Mono" text-anchor="middle">0</text>
+  <line x1="100" y1="95" x2="100" y2="105" stroke="#8f8676" stroke-width="1"/>
+  <text x="100" y="118" fill="#8f8676" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1</text>
+  <line x1="160" y1="95" x2="160" y2="105" stroke="#8f8676" stroke-width="1"/>
+  <text x="160" y="118" fill="#8f8676" font-size="9" font-family="JetBrains Mono" text-anchor="middle">&radic;2</text>
+  <line x1="190" y1="95" x2="190" y2="105" stroke="#8f8676" stroke-width="1"/>
+  <text x="190" y="118" fill="#8f8676" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1.5</text>
+  <line x1="220" y1="95" x2="220" y2="105" stroke="#8f8676" stroke-width="1"/>
+  <text x="220" y="118" fill="#8f8676" font-size="9" font-family="JetBrains Mono" text-anchor="middle">2</text>
   <!-- Set A (left, green) -->
-  <line x1="20" y1="100" x2="157" y2="100" stroke="#4ecca3" stroke-width="4" opacity="0.5"/>
-  <text x="90" y="80" fill="#4ecca3" font-size="12" font-family="JetBrains Mono" text-anchor="middle" font-weight="bold">A</text>
-  <text x="90" y="68" fill="#4ecca3" font-size="8" font-family="DM Sans" text-anchor="middle">{r : r^2 &lt; 2}</text>
+  <line x1="20" y1="100" x2="157" y2="100" stroke="#3e6252" stroke-width="4" opacity="0.5"/>
+  <text x="90" y="80" fill="#3e6252" font-size="12" font-family="JetBrains Mono" text-anchor="middle" font-weight="bold">A</text>
+  <text x="90" y="68" fill="#3e6252" font-size="8" font-family="DM Sans" text-anchor="middle">{r : r^2 &lt; 2}</text>
   <!-- Set B (right, amber) -->
-  <line x1="163" y1="100" x2="280" y2="100" stroke="#d4a053" stroke-width="4" opacity="0.5"/>
-  <text x="220" y="80" fill="#d4a053" font-size="12" font-family="JetBrains Mono" text-anchor="middle" font-weight="bold">B</text>
-  <text x="220" y="68" fill="#d4a053" font-size="8" font-family="DM Sans" text-anchor="middle">{r : r^2 &ge; 2}</text>
+  <line x1="163" y1="100" x2="280" y2="100" stroke="#8b6b40" stroke-width="4" opacity="0.5"/>
+  <text x="220" y="80" fill="#8b6b40" font-size="12" font-family="JetBrains Mono" text-anchor="middle" font-weight="bold">B</text>
+  <text x="220" y="68" fill="#8b6b40" font-size="8" font-family="DM Sans" text-anchor="middle">{r : r^2 &ge; 2}</text>
   <!-- The gap -->
-  <circle cx="160" cy="100" r="6" fill="none" stroke="#cf7272" stroke-width="2"/>
-  <text x="160" y="140" fill="#cf7272" font-size="10" font-family="DM Sans" text-anchor="middle" font-weight="700">The "gap" IS &radic;2</text>
+  <circle cx="160" cy="100" r="6" fill="none" stroke="#9b5247" stroke-width="2"/>
+  <text x="160" y="140" fill="#9b5247" font-size="10" font-family="DM Sans" text-anchor="middle" font-weight="700">The "gap" IS &radic;2</text>
   <!-- Rational dots -->
-  <circle cx="45" cy="100" r="2" fill="#4ecca3" opacity="0.6"/>
-  <circle cx="65" cy="100" r="2" fill="#4ecca3" opacity="0.6"/>
-  <circle cx="80" cy="100" r="2" fill="#4ecca3" opacity="0.6"/>
-  <circle cx="110" cy="100" r="2" fill="#4ecca3" opacity="0.6"/>
-  <circle cx="130" cy="100" r="2" fill="#4ecca3" opacity="0.6"/>
-  <circle cx="145" cy="100" r="2" fill="#4ecca3" opacity="0.6"/>
-  <circle cx="175" cy="100" r="2" fill="#d4a053" opacity="0.6"/>
-  <circle cx="200" cy="100" r="2" fill="#d4a053" opacity="0.6"/>
-  <circle cx="240" cy="100" r="2" fill="#d4a053" opacity="0.6"/>
-  <circle cx="260" cy="100" r="2" fill="#d4a053" opacity="0.6"/>
+  <circle cx="45" cy="100" r="2" fill="#3e6252" opacity="0.6"/>
+  <circle cx="65" cy="100" r="2" fill="#3e6252" opacity="0.6"/>
+  <circle cx="80" cy="100" r="2" fill="#3e6252" opacity="0.6"/>
+  <circle cx="110" cy="100" r="2" fill="#3e6252" opacity="0.6"/>
+  <circle cx="130" cy="100" r="2" fill="#3e6252" opacity="0.6"/>
+  <circle cx="145" cy="100" r="2" fill="#3e6252" opacity="0.6"/>
+  <circle cx="175" cy="100" r="2" fill="#8b6b40" opacity="0.6"/>
+  <circle cx="200" cy="100" r="2" fill="#8b6b40" opacity="0.6"/>
+  <circle cx="240" cy="100" r="2" fill="#8b6b40" opacity="0.6"/>
+  <circle cx="260" cy="100" r="2" fill="#8b6b40" opacity="0.6"/>
   <!-- Properties -->
-  <rect x="20" y="160" width="260" height="100" rx="6" fill="#161622" stroke="#5b8cd4" stroke-width="1"/>
-  <text x="150" y="180" fill="#e8e6e3" font-size="10" font-family="Playfair Display" font-weight="700" text-anchor="middle">Properties of Dedekind Cuts</text>
-  <text x="35" y="198" fill="#4ecca3" font-size="9" font-family="DM Sans">1. A &cup; B = Q, A &cap; B = &empty;</text>
-  <text x="35" y="214" fill="#d4a053" font-size="9" font-family="DM Sans">2. Every a &isin; A &lt; every b &isin; B</text>
-  <text x="35" y="230" fill="#cf7272" font-size="9" font-family="DM Sans">3. A has no maximum element</text>
-  <text x="35" y="248" fill="#9b72cf" font-size="9" font-family="DM Sans">4. Arithmetic defined on cuts &rArr; R is complete</text>
+  <rect x="20" y="160" width="260" height="100" rx="6" fill="#e6e2d5" stroke="#405477" stroke-width="1"/>
+  <text x="150" y="180" fill="#262019" font-size="10" font-family="Playfair Display" font-weight="700" text-anchor="middle">Properties of Dedekind Cuts</text>
+  <text x="35" y="198" fill="#3e6252" font-size="9" font-family="DM Sans">1. A &cup; B = Q, A &cap; B = &empty;</text>
+  <text x="35" y="214" fill="#8b6b40" font-size="9" font-family="DM Sans">2. Every a &isin; A &lt; every b &isin; B</text>
+  <text x="35" y="230" fill="#9b5247" font-size="9" font-family="DM Sans">3. A has no maximum element</text>
+  <text x="35" y="248" fill="#6d5172" font-size="9" font-family="DM Sans">4. Arithmetic defined on cuts &rArr; R is complete</text>
 </svg>
 </div>
 </div>
@@ -177,30 +178,30 @@
 <div class="two-col">
 <div>
 <p>In many algebraic number fields, unique factorization of elements <strong class="accent-rose">fails</strong>. For example, in Z[&radic;-5]:</p>
-<div class="card"><p style="font-family:'JetBrains Mono';font-size:0.45em !important;color:#cf7272;">6 = 2 &times; 3 = (1+&radic;-5)(1-&radic;-5)</p></div>
+<div class="card"><p style="font-family:'JetBrains Mono';font-size:0.45em !important;color:#9b5247;">6 = 2 &times; 3 = (1+&radic;-5)(1-&radic;-5)</p></div>
 <p>Kummer invented "ideal numbers" to restore unique factorization. Dedekind replaced these with <strong class="accent">ideals</strong>: subsets I of a ring R that are closed under addition and under multiplication by any ring element.</p>
 <p>The key theorem: in the ring of integers of any algebraic number field, every ideal factors <strong>uniquely</strong> into prime ideals. Unique factorization is restored &mdash; not for elements, but for ideals.</p>
 </div>
 <div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 280 260" xmlns="http://www.w3.org/2000/svg">
-  <text x="140" y="18" fill="#5b8cd4" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Ideal Factorization</text>
+  <text x="140" y="18" fill="#405477" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Ideal Factorization</text>
   <!-- Element level (fails) -->
-  <rect x="20" y="35" width="240" height="70" rx="6" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
-  <text x="140" y="55" fill="#cf7272" font-size="10" font-family="DM Sans" text-anchor="middle">Element factorization (FAILS)</text>
-  <text x="140" y="75" fill="#e8e6e3" font-size="10" font-family="JetBrains Mono" text-anchor="middle">6 = 2 &times; 3</text>
-  <text x="140" y="92" fill="#e8e6e3" font-size="10" font-family="JetBrains Mono" text-anchor="middle">6 = (1+&radic;-5)(1-&radic;-5)</text>
+  <rect x="20" y="35" width="240" height="70" rx="6" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5"/>
+  <text x="140" y="55" fill="#9b5247" font-size="10" font-family="DM Sans" text-anchor="middle">Element factorization (FAILS)</text>
+  <text x="140" y="75" fill="#262019" font-size="10" font-family="JetBrains Mono" text-anchor="middle">6 = 2 &times; 3</text>
+  <text x="140" y="92" fill="#262019" font-size="10" font-family="JetBrains Mono" text-anchor="middle">6 = (1+&radic;-5)(1-&radic;-5)</text>
   <!-- Arrow -->
-  <text x="140" y="125" fill="#5b8cd4" font-size="16" text-anchor="middle">&darr;</text>
-  <text x="180" y="125" fill="#6a6a7a" font-size="8" font-family="DM Sans">Dedekind's fix</text>
+  <text x="140" y="125" fill="#405477" font-size="16" text-anchor="middle">&darr;</text>
+  <text x="180" y="125" fill="#8f8676" font-size="8" font-family="DM Sans">Dedekind's fix</text>
   <!-- Ideal level (works) -->
-  <rect x="20" y="135" width="240" height="70" rx="6" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
-  <text x="140" y="155" fill="#4ecca3" font-size="10" font-family="DM Sans" text-anchor="middle">Ideal factorization (UNIQUE!)</text>
-  <text x="140" y="175" fill="#e8e6e3" font-size="10" font-family="JetBrains Mono" text-anchor="middle">(6) = P1 &middot; P2 &middot; P3 &middot; P4</text>
-  <text x="140" y="195" fill="#6a6a7a" font-size="8" font-family="DM Sans" text-anchor="middle">unique product of prime ideals</text>
+  <rect x="20" y="135" width="240" height="70" rx="6" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
+  <text x="140" y="155" fill="#3e6252" font-size="10" font-family="DM Sans" text-anchor="middle">Ideal factorization (UNIQUE!)</text>
+  <text x="140" y="175" fill="#262019" font-size="10" font-family="JetBrains Mono" text-anchor="middle">(6) = P1 &middot; P2 &middot; P3 &middot; P4</text>
+  <text x="140" y="195" fill="#8f8676" font-size="8" font-family="DM Sans" text-anchor="middle">unique product of prime ideals</text>
   <!-- Impact -->
-  <text x="140" y="230" fill="#9a9a9a" font-size="9" font-family="DM Sans" text-anchor="middle">Every ideal in O_K factors uniquely into prime ideals</text>
-  <text x="140" y="248" fill="#5b8cd4" font-size="9" font-family="DM Sans" text-anchor="middle" font-weight="700">The Fundamental Theorem of Ideal Theory</text>
+  <text x="140" y="230" fill="#5c5549" font-size="9" font-family="DM Sans" text-anchor="middle">Every ideal in O_K factors uniquely into prime ideals</text>
+  <text x="140" y="248" fill="#405477" font-size="9" font-family="DM Sans" text-anchor="middle" font-weight="700">The Fundamental Theorem of Ideal Theory</text>
 </svg>
 </div>
 </div>
@@ -250,27 +251,27 @@
 <h2>Connections &amp; Collaborations</h2>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="350" cy="140" r="35" fill="#5b8cd4" fill-opacity="0.15" stroke="#5b8cd4" stroke-width="2"/>
-  <text x="350" y="138" fill="#5b8cd4" font-size="12" font-family="Playfair Display" font-weight="700" text-anchor="middle">Dede-</text>
-  <text x="350" y="153" fill="#5b8cd4" font-size="12" font-family="Playfair Display" font-weight="700" text-anchor="middle">kind</text>
-  <circle cx="120" cy="70" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
-  <text x="120" y="74" fill="#d4a053" font-size="11" font-family="DM Sans" text-anchor="middle">Gauss</text>
-  <line x1="148" y1="80" x2="315" y2="130" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
-  <circle cx="120" cy="210" r="28" fill="#161622" stroke="#4ecca3" stroke-width="1.5"/>
-  <text x="120" y="214" fill="#4ecca3" font-size="11" font-family="DM Sans" text-anchor="middle">Riemann</text>
-  <line x1="148" y1="200" x2="315" y2="150" stroke="#4ecca3" stroke-width="1" opacity="0.5"/>
-  <circle cx="580" cy="70" r="28" fill="#161622" stroke="#cf7272" stroke-width="1.5"/>
-  <text x="580" y="74" fill="#cf7272" font-size="11" font-family="DM Sans" text-anchor="middle">Cantor</text>
-  <line x1="552" y1="80" x2="385" y2="130" stroke="#cf7272" stroke-width="1" opacity="0.5"/>
-  <circle cx="580" cy="210" r="28" fill="#161622" stroke="#9b72cf" stroke-width="1.5"/>
-  <text x="580" y="214" fill="#9b72cf" font-size="11" font-family="DM Sans" text-anchor="middle">Noether</text>
-  <line x1="552" y1="200" x2="385" y2="150" stroke="#9b72cf" stroke-width="1" opacity="0.5"/>
-  <circle cx="350" cy="260" r="28" fill="#161622" stroke="#5b8cd4" stroke-width="1.5"/>
-  <text x="350" y="264" fill="#5b8cd4" font-size="11" font-family="DM Sans" text-anchor="middle">Weber</text>
-  <line x1="350" y1="232" x2="350" y2="175" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
-  <circle cx="250" cy="35" r="28" fill="#161622" stroke="#d4a053" stroke-width="1.5"/>
-  <text x="250" y="39" fill="#d4a053" font-size="11" font-family="DM Sans" text-anchor="middle">Dirichlet</text>
-  <line x1="268" y1="55" x2="330" y2="112" stroke="#d4a053" stroke-width="1" opacity="0.5"/>
+  <circle cx="350" cy="140" r="35" fill="#405477" fill-opacity="0.15" stroke="#405477" stroke-width="2"/>
+  <text x="350" y="138" fill="#405477" font-size="12" font-family="Playfair Display" font-weight="700" text-anchor="middle">Dede-</text>
+  <text x="350" y="153" fill="#405477" font-size="12" font-family="Playfair Display" font-weight="700" text-anchor="middle">kind</text>
+  <circle cx="120" cy="70" r="28" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
+  <text x="120" y="74" fill="#8b6b40" font-size="11" font-family="DM Sans" text-anchor="middle">Gauss</text>
+  <line x1="148" y1="80" x2="315" y2="130" stroke="#8b6b40" stroke-width="1" opacity="0.5"/>
+  <circle cx="120" cy="210" r="28" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
+  <text x="120" y="214" fill="#3e6252" font-size="11" font-family="DM Sans" text-anchor="middle">Riemann</text>
+  <line x1="148" y1="200" x2="315" y2="150" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="70" r="28" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5"/>
+  <text x="580" y="74" fill="#9b5247" font-size="11" font-family="DM Sans" text-anchor="middle">Cantor</text>
+  <line x1="552" y1="80" x2="385" y2="130" stroke="#9b5247" stroke-width="1" opacity="0.5"/>
+  <circle cx="580" cy="210" r="28" fill="#e6e2d5" stroke="#6d5172" stroke-width="1.5"/>
+  <text x="580" y="214" fill="#6d5172" font-size="11" font-family="DM Sans" text-anchor="middle">Noether</text>
+  <line x1="552" y1="200" x2="385" y2="150" stroke="#6d5172" stroke-width="1" opacity="0.5"/>
+  <circle cx="350" cy="260" r="28" fill="#e6e2d5" stroke="#405477" stroke-width="1.5"/>
+  <text x="350" y="264" fill="#405477" font-size="11" font-family="DM Sans" text-anchor="middle">Weber</text>
+  <line x1="350" y1="232" x2="350" y2="175" stroke="#405477" stroke-width="1" opacity="0.5"/>
+  <circle cx="250" cy="35" r="28" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
+  <text x="250" y="39" fill="#8b6b40" font-size="11" font-family="DM Sans" text-anchor="middle">Dirichlet</text>
+  <line x1="268" y1="55" x2="330" y2="112" stroke="#8b6b40" stroke-width="1" opacity="0.5"/>
 </svg>
 </div>
 <p style="text-align:center;">Dedekind's friendship with Riemann and his editorial work on Dirichlet's lectures made him a crucial bridge between generations. His correspondence with Cantor helped develop set theory, and his ideals directly inspired Noether's revolution.</p>
@@ -326,16 +327,16 @@
 <h2>Life &amp; Works</h2>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg">
-  <line x1="50" y1="170" x2="750" y2="170" stroke="#2a2a3a" stroke-width="2"/>
-  <circle cx="70" cy="170" r="5" fill="#5b8cd4"/><text x="70" y="200" fill="#5b8cd4" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1831</text><text x="70" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Born</text>
-  <circle cx="170" cy="170" r="5" fill="#d4a053"/><text x="170" y="200" fill="#d4a053" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1852</text><text x="170" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">PhD under</text><text x="170" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Gauss</text>
-  <circle cx="280" cy="170" r="5" fill="#4ecca3"/><text x="280" y="200" fill="#4ecca3" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1862</text><text x="280" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Brunswick</text>
-  <circle cx="380" cy="170" r="5" fill="#9b72cf"/><text x="380" y="200" fill="#9b72cf" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1871</text><text x="380" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Ideal</text><text x="380" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">theory</text>
-  <circle cx="440" cy="170" r="7" fill="#5b8cd4"/><text x="440" y="200" fill="#5b8cd4" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1872</text><text x="440" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Dedekind</text><text x="440" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">cuts</text>
-  <circle cx="550" cy="170" r="5" fill="#cf7272"/><text x="550" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1888</text><text x="550" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Natural</text><text x="550" y="145" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">numbers</text>
-  <circle cx="700" cy="170" r="5" fill="#cf7272"/><text x="700" y="200" fill="#cf7272" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1916</text><text x="700" y="155" fill="#e8e6e3" font-size="9" font-family="DM Sans" text-anchor="middle">Dies at 84</text>
-  <rect x="280" y="230" width="420" height="6" rx="3" fill="#5b8cd4" opacity="0.3"/>
-  <text x="490" y="255" fill="#6a6a7a" font-size="9" font-family="DM Sans" text-anchor="middle">Brunswick years (1862&ndash;1916)</text>
+  <line x1="50" y1="170" x2="750" y2="170" stroke="#cac3b2" stroke-width="2"/>
+  <circle cx="70" cy="170" r="5" fill="#405477"/><text x="70" y="200" fill="#405477" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1831</text><text x="70" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Born</text>
+  <circle cx="170" cy="170" r="5" fill="#8b6b40"/><text x="170" y="200" fill="#8b6b40" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1852</text><text x="170" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">PhD under</text><text x="170" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Gauss</text>
+  <circle cx="280" cy="170" r="5" fill="#3e6252"/><text x="280" y="200" fill="#3e6252" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1862</text><text x="280" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Brunswick</text>
+  <circle cx="380" cy="170" r="5" fill="#6d5172"/><text x="380" y="200" fill="#6d5172" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1871</text><text x="380" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Ideal</text><text x="380" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">theory</text>
+  <circle cx="440" cy="170" r="7" fill="#405477"/><text x="440" y="200" fill="#405477" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1872</text><text x="440" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Dedekind</text><text x="440" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">cuts</text>
+  <circle cx="550" cy="170" r="5" fill="#9b5247"/><text x="550" y="200" fill="#9b5247" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1888</text><text x="550" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Natural</text><text x="550" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">numbers</text>
+  <circle cx="700" cy="170" r="5" fill="#9b5247"/><text x="700" y="200" fill="#9b5247" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1916</text><text x="700" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Dies at 84</text>
+  <rect x="280" y="230" width="420" height="6" rx="3" fill="#405477" opacity="0.3"/>
+  <text x="490" y="255" fill="#8f8676" font-size="9" font-family="DM Sans" text-anchor="middle">Brunswick years (1862&ndash;1916)</text>
 </svg>
 </div>
 </section>
@@ -355,10 +356,10 @@
 <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;">
 <div class="mandala-container">
 <svg viewBox="0 0 200 200">
-  <line x1="20" y1="100" x2="180" y2="100" stroke="#5b8cd4" stroke-width="1.5" opacity="0.4"/>
-  <circle cx="100" cy="100" r="5" fill="none" stroke="#5b8cd4" stroke-width="2" opacity="0.6"/>
-  <circle cx="100" cy="100" r="30" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.2"/>
-  <circle cx="100" cy="100" r="55" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.15"/>
+  <line x1="20" y1="100" x2="180" y2="100" stroke="#405477" stroke-width="1.5" opacity="0.4"/>
+  <circle cx="100" cy="100" r="5" fill="none" stroke="#405477" stroke-width="2" opacity="0.6"/>
+  <circle cx="100" cy="100" r="30" fill="none" stroke="#405477" stroke-width="0.5" opacity="0.2"/>
+  <circle cx="100" cy="100" r="55" fill="none" stroke="#405477" stroke-width="0.5" opacity="0.15"/>
 </svg>
 </div>
 <div class="quote-box" style="max-width:70%;"><p>"Numbers are free creations of the human mind; they serve as a means of apprehending more easily and more sharply the diversity of things."</p><span class="attribution">&mdash; Richard Dedekind</span></div>

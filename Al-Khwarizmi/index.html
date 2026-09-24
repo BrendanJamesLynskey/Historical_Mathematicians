@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Al-Khwarizmi — The Father of Algebra</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f;
-    --bg-secondary: #12121a;
-    --bg-card: #161622;
-    --accent: #d4a053;
-    --accent-amber: #d4a053;
-    --accent-green: #4ecca3;
-    --accent-purple: #9b72cf;
-    --accent-rose: #cf7272;
-    --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3;
-    --text-secondary: #9a9a9a;
-    --text-muted: #6a6a7a;
-    --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9;
+    --bg-secondary: #eae6db;
+    --bg-card: #e6e2d5;
+    --accent: #8b6b40;
+    --accent-amber: #8b6b40;
+    --accent-green: #3e6252;
+    --accent-purple: #6d5172;
+    --accent-rose: #9b5247;
+    --accent-blue: #405477;
+    --text-primary: #262019;
+    --text-secondary: #5c5549;
+    --text-muted: #8f8676;
+    --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
 .reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
@@ -41,7 +41,7 @@
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
 .subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
-.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
 .quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
 .quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
@@ -61,11 +61,11 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
-.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
-.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
-.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
-.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
 .section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
@@ -83,6 +83,7 @@
 .fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
 .fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -92,10 +93,10 @@
     <div class="mandala-container">
         <svg viewBox="0 0 200 200">
             <!-- Geometric star pattern -->
-            <polygon points="100,20 112,75 170,75 122,108 138,165 100,132 62,165 78,108 30,75 88,75" fill="none" stroke="#d4a053" stroke-width="1.2" opacity="0.4"/>
-            <polygon points="100,40 108,78 155,78 118,102 130,148 100,124 70,148 82,102 45,78 92,78" fill="none" stroke="#d4a053" stroke-width="0.8" opacity="0.3"/>
-            <circle cx="100" cy="100" r="70" fill="none" stroke="#d4a053" stroke-width="0.6" opacity="0.2"/>
-            <circle cx="100" cy="100" r="85" fill="none" stroke="#d4a053" stroke-width="0.6" opacity="0.15"/>
+            <polygon points="100,20 112,75 170,75 122,108 138,165 100,132 62,165 78,108 30,75 88,75" fill="none" stroke="#8b6b40" stroke-width="1.2" opacity="0.4"/>
+            <polygon points="100,40 108,78 155,78 118,102 130,148 100,124 70,148 82,102 45,78 92,78" fill="none" stroke="#8b6b40" stroke-width="0.8" opacity="0.3"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#8b6b40" stroke-width="0.6" opacity="0.2"/>
+            <circle cx="100" cy="100" r="85" fill="none" stroke="#8b6b40" stroke-width="0.6" opacity="0.15"/>
         </svg>
     </div>
     <h1>Al-Khwarizmi</h1>
@@ -216,31 +217,31 @@
             <div class="diagram-container">
                 <svg width="100%" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
                     <!-- Completing the square: x^2 + 10x = 39 -->
-                    <text x="180" y="25" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono'" font-size="14" font-weight="500">x&sup2; + 10x = 39</text>
+                    <text x="180" y="25" text-anchor="middle" fill="#8b6b40" font-family="'JetBrains Mono'" font-size="14" font-weight="500">x&sup2; + 10x = 39</text>
                     <!-- Main square x*x -->
-                    <rect x="40" y="50" width="140" height="140" fill="rgba(212,160,83,0.12)" stroke="#d4a053" stroke-width="2"/>
-                    <text x="110" y="128" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono'" font-size="18">x&sup2;</text>
-                    <text x="110" y="205" text-anchor="middle" fill="#9a9a9a" font-family="'JetBrains Mono'" font-size="12">x</text>
-                    <text x="22" y="125" text-anchor="middle" fill="#9a9a9a" font-family="'JetBrains Mono'" font-size="12">x</text>
+                    <rect x="40" y="50" width="140" height="140" fill="rgba(139,107,64,0.12)" stroke="#8b6b40" stroke-width="2"/>
+                    <text x="110" y="128" text-anchor="middle" fill="#8b6b40" font-family="'JetBrains Mono'" font-size="18">x&sup2;</text>
+                    <text x="110" y="205" text-anchor="middle" fill="#5c5549" font-family="'JetBrains Mono'" font-size="12">x</text>
+                    <text x="22" y="125" text-anchor="middle" fill="#5c5549" font-family="'JetBrains Mono'" font-size="12">x</text>
                     <!-- Right rectangle 5*x -->
-                    <rect x="180" y="50" width="50" height="140" fill="rgba(78,204,163,0.12)" stroke="#4ecca3" stroke-width="1.5"/>
-                    <text x="205" y="125" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono'" font-size="12">5x</text>
-                    <text x="205" y="205" text-anchor="middle" fill="#9a9a9a" font-family="'JetBrains Mono'" font-size="10">5</text>
+                    <rect x="180" y="50" width="50" height="140" fill="rgba(62,98,82,0.12)" stroke="#3e6252" stroke-width="1.5"/>
+                    <text x="205" y="125" text-anchor="middle" fill="#3e6252" font-family="'JetBrains Mono'" font-size="12">5x</text>
+                    <text x="205" y="205" text-anchor="middle" fill="#5c5549" font-family="'JetBrains Mono'" font-size="10">5</text>
                     <!-- Bottom rectangle 5*x -->
-                    <rect x="40" y="190" width="140" height="50" fill="rgba(78,204,163,0.12)" stroke="#4ecca3" stroke-width="1.5"/>
-                    <text x="110" y="220" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono'" font-size="12">5x</text>
-                    <text x="22" y="220" text-anchor="middle" fill="#9a9a9a" font-family="'JetBrains Mono'" font-size="10">5</text>
+                    <rect x="40" y="190" width="140" height="50" fill="rgba(62,98,82,0.12)" stroke="#3e6252" stroke-width="1.5"/>
+                    <text x="110" y="220" text-anchor="middle" fill="#3e6252" font-family="'JetBrains Mono'" font-size="12">5x</text>
+                    <text x="22" y="220" text-anchor="middle" fill="#5c5549" font-family="'JetBrains Mono'" font-size="10">5</text>
                     <!-- Corner square 5*5 = 25 -->
-                    <rect x="180" y="190" width="50" height="50" fill="rgba(155,114,207,0.15)" stroke="#9b72cf" stroke-width="1.5" stroke-dasharray="4,3"/>
-                    <text x="205" y="220" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono'" font-size="11">25</text>
+                    <rect x="180" y="190" width="50" height="50" fill="rgba(109,81,114,0.15)" stroke="#6d5172" stroke-width="1.5" stroke-dasharray="4,3"/>
+                    <text x="205" y="220" text-anchor="middle" fill="#6d5172" font-family="'JetBrains Mono'" font-size="11">25</text>
                     <!-- Annotations -->
-                    <text x="180" y="270" text-anchor="middle" fill="#e8e6e3" font-family="'JetBrains Mono'" font-size="11">x&sup2; + 10x + 25 = 64</text>
-                    <text x="180" y="292" text-anchor="middle" fill="#e8e6e3" font-family="'JetBrains Mono'" font-size="11">(x + 5)&sup2; = 64</text>
-                    <text x="180" y="314" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono'" font-size="13" font-weight="500">x + 5 = 8, so x = 3</text>
+                    <text x="180" y="270" text-anchor="middle" fill="#262019" font-family="'JetBrains Mono'" font-size="11">x&sup2; + 10x + 25 = 64</text>
+                    <text x="180" y="292" text-anchor="middle" fill="#262019" font-family="'JetBrains Mono'" font-size="11">(x + 5)&sup2; = 64</text>
+                    <text x="180" y="314" text-anchor="middle" fill="#8b6b40" font-family="'JetBrains Mono'" font-size="13" font-weight="500">x + 5 = 8, so x = 3</text>
                     <!-- Arrow pointing to corner -->
-                    <text x="260" y="215" fill="#9b72cf" font-family="'DM Sans'" font-size="10">add 25 to</text>
-                    <text x="260" y="228" fill="#9b72cf" font-family="'DM Sans'" font-size="10">complete</text>
-                    <text x="180" y="345" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans'" font-size="10">Geometric completing the square</text>
+                    <text x="260" y="215" fill="#6d5172" font-family="'DM Sans'" font-size="10">add 25 to</text>
+                    <text x="260" y="228" fill="#6d5172" font-family="'DM Sans'" font-size="10">complete</text>
+                    <text x="180" y="345" text-anchor="middle" fill="#8f8676" font-family="'DM Sans'" font-size="10">Geometric completing the square</text>
                 </svg>
             </div>
         </div>
@@ -298,29 +299,29 @@
             <div class="diagram-container">
                 <svg width="100%" viewBox="0 0 220 350" xmlns="http://www.w3.org/2000/svg">
                     <!-- Evolution of numerals -->
-                    <text x="170" y="25" text-anchor="middle" fill="#d4a053" font-family="'DM Sans'" font-size="13" font-weight="600">Transmission of Numerals</text>
+                    <text x="170" y="25" text-anchor="middle" fill="#8b6b40" font-family="'DM Sans'" font-size="13" font-weight="600">Transmission of Numerals</text>
                     <!-- Indian -->
-                    <rect x="20" y="45" width="300" height="50" rx="6" fill="rgba(212,160,83,0.08)" stroke="#d4a053" stroke-width="1"/>
-                    <text x="30" y="68" fill="#d4a053" font-family="'DM Sans'" font-size="11" font-weight="600">Brahmi / Indian</text>
-                    <text x="170" y="85" text-anchor="middle" fill="#e8e6e3" font-family="'JetBrains Mono'" font-size="16">0  1  2  3  4  5  6  7  8  9</text>
+                    <rect x="20" y="45" width="300" height="50" rx="6" fill="rgba(139,107,64,0.08)" stroke="#8b6b40" stroke-width="1"/>
+                    <text x="30" y="68" fill="#8b6b40" font-family="'DM Sans'" font-size="11" font-weight="600">Brahmi / Indian</text>
+                    <text x="170" y="85" text-anchor="middle" fill="#262019" font-family="'JetBrains Mono'" font-size="16">0  1  2  3  4  5  6  7  8  9</text>
                     <!-- Arrow -->
-                    <line x1="170" y1="95" x2="170" y2="120" stroke="#d4a053" stroke-width="1.5"/>
-                    <polygon points="170,125 165,118 175,118" fill="#d4a053"/>
+                    <line x1="170" y1="95" x2="170" y2="120" stroke="#8b6b40" stroke-width="1.5"/>
+                    <polygon points="170,125 165,118 175,118" fill="#8b6b40"/>
                     <!-- Arabic -->
-                    <rect x="20" y="130" width="300" height="50" rx="6" fill="rgba(78,204,163,0.08)" stroke="#4ecca3" stroke-width="1"/>
-                    <text x="30" y="152" fill="#4ecca3" font-family="'DM Sans'" font-size="11" font-weight="600">Arabic (Eastern)</text>
-                    <text x="170" y="170" text-anchor="middle" fill="#e8e6e3" font-family="'JetBrains Mono'" font-size="16">&#x0660; &#x0661; &#x0662; &#x0663; &#x0664; &#x0665; &#x0666; &#x0667; &#x0668; &#x0669;</text>
+                    <rect x="20" y="130" width="300" height="50" rx="6" fill="rgba(62,98,82,0.08)" stroke="#3e6252" stroke-width="1"/>
+                    <text x="30" y="152" fill="#3e6252" font-family="'DM Sans'" font-size="11" font-weight="600">Arabic (Eastern)</text>
+                    <text x="170" y="170" text-anchor="middle" fill="#262019" font-family="'JetBrains Mono'" font-size="16">&#x0660; &#x0661; &#x0662; &#x0663; &#x0664; &#x0665; &#x0666; &#x0667; &#x0668; &#x0669;</text>
                     <!-- Arrow -->
-                    <line x1="170" y1="180" x2="170" y2="205" stroke="#4ecca3" stroke-width="1.5"/>
-                    <polygon points="170,210 165,203 175,203" fill="#4ecca3"/>
+                    <line x1="170" y1="180" x2="170" y2="205" stroke="#3e6252" stroke-width="1.5"/>
+                    <polygon points="170,210 165,203 175,203" fill="#3e6252"/>
                     <!-- Latin/European -->
-                    <rect x="20" y="215" width="300" height="50" rx="6" fill="rgba(155,114,207,0.08)" stroke="#9b72cf" stroke-width="1"/>
-                    <text x="30" y="237" fill="#9b72cf" font-family="'DM Sans'" font-size="11" font-weight="600">Latin / European</text>
-                    <text x="170" y="255" text-anchor="middle" fill="#e8e6e3" font-family="'JetBrains Mono'" font-size="16">0  1  2  3  4  5  6  7  8  9</text>
+                    <rect x="20" y="215" width="300" height="50" rx="6" fill="rgba(109,81,114,0.08)" stroke="#6d5172" stroke-width="1"/>
+                    <text x="30" y="237" fill="#6d5172" font-family="'DM Sans'" font-size="11" font-weight="600">Latin / European</text>
+                    <text x="170" y="255" text-anchor="middle" fill="#262019" font-family="'JetBrains Mono'" font-size="16">0  1  2  3  4  5  6  7  8  9</text>
                     <!-- Key insight -->
-                    <rect x="20" y="285" width="300" height="50" rx="6" fill="rgba(201,123,75,0.05)" stroke="#2a2a3a" stroke-width="1"/>
-                    <text x="170" y="306" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="11" font-weight="600">Key Innovation: Positional Notation</text>
-                    <text x="170" y="325" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="10">The same digit means different values based on position</text>
+                    <rect x="20" y="285" width="300" height="50" rx="6" fill="rgba(162,119,83,0.05)" stroke="#cac3b2" stroke-width="1"/>
+                    <text x="170" y="306" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="11" font-weight="600">Key Innovation: Positional Notation</text>
+                    <text x="170" y="325" text-anchor="middle" fill="#5c5549" font-family="'DM Sans'" font-size="10">The same digit means different values based on position</text>
                 </svg>
             </div>
         </div>
@@ -440,47 +441,47 @@
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
             <!-- Central node -->
-            <circle cx="350" cy="170" r="42" fill="rgba(212,160,83,0.15)" stroke="#d4a053" stroke-width="2"/>
-            <text x="350" y="164" text-anchor="middle" fill="#d4a053" font-family="'Playfair Display'" font-size="12" font-weight="700">Al-</text>
-            <text x="350" y="180" text-anchor="middle" fill="#d4a053" font-family="'Playfair Display'" font-size="12" font-weight="700">Khwarizmi</text>
+            <circle cx="350" cy="170" r="42" fill="rgba(139,107,64,0.15)" stroke="#8b6b40" stroke-width="2"/>
+            <text x="350" y="164" text-anchor="middle" fill="#8b6b40" font-family="'Playfair Display'" font-size="12" font-weight="700">Al-</text>
+            <text x="350" y="180" text-anchor="middle" fill="#8b6b40" font-family="'Playfair Display'" font-size="12" font-weight="700">Khwarizmi</text>
             <!-- Sources (left) -->
-            <circle cx="90" cy="70" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
-            <text x="90" y="66" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="10" font-weight="600">Brahma-</text>
-            <text x="90" y="78" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="10" font-weight="600">gupta</text>
-            <line x1="122" y1="82" x2="310" y2="155" stroke="#5b8cd4" stroke-width="1" opacity="0.4"/>
+            <circle cx="90" cy="70" r="32" fill="rgba(64,84,119,0.1)" stroke="#405477" stroke-width="1.5"/>
+            <text x="90" y="66" text-anchor="middle" fill="#405477" font-family="'DM Sans'" font-size="10" font-weight="600">Brahma-</text>
+            <text x="90" y="78" text-anchor="middle" fill="#405477" font-family="'DM Sans'" font-size="10" font-weight="600">gupta</text>
+            <line x1="122" y1="82" x2="310" y2="155" stroke="#405477" stroke-width="1" opacity="0.4"/>
 
-            <circle cx="90" cy="170" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
-            <text x="90" y="168" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="11" font-weight="600">Euclid</text>
-            <line x1="122" y1="170" x2="308" y2="170" stroke="#5b8cd4" stroke-width="1" opacity="0.4"/>
+            <circle cx="90" cy="170" r="32" fill="rgba(64,84,119,0.1)" stroke="#405477" stroke-width="1.5"/>
+            <text x="90" y="168" text-anchor="middle" fill="#405477" font-family="'DM Sans'" font-size="11" font-weight="600">Euclid</text>
+            <line x1="122" y1="170" x2="308" y2="170" stroke="#405477" stroke-width="1" opacity="0.4"/>
 
-            <circle cx="90" cy="270" r="32" fill="rgba(91,140,212,0.1)" stroke="#5b8cd4" stroke-width="1.5"/>
-            <text x="90" y="268" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="11" font-weight="600">Ptolemy</text>
-            <line x1="122" y1="258" x2="315" y2="192" stroke="#5b8cd4" stroke-width="1" opacity="0.4"/>
+            <circle cx="90" cy="270" r="32" fill="rgba(64,84,119,0.1)" stroke="#405477" stroke-width="1.5"/>
+            <text x="90" y="268" text-anchor="middle" fill="#405477" font-family="'DM Sans'" font-size="11" font-weight="600">Ptolemy</text>
+            <line x1="122" y1="258" x2="315" y2="192" stroke="#405477" stroke-width="1" opacity="0.4"/>
 
             <!-- Successors (right) -->
-            <circle cx="610" cy="55" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
-            <text x="610" y="51" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Abu Kamil</text>
-            <text x="610" y="63" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="9">c. 850&ndash;930</text>
-            <line x1="390" y1="150" x2="578" y2="65" stroke="#4ecca3" stroke-width="1" opacity="0.4"/>
+            <circle cx="610" cy="55" r="32" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
+            <text x="610" y="51" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="10" font-weight="600">Abu Kamil</text>
+            <text x="610" y="63" text-anchor="middle" fill="#8f8676" font-family="'JetBrains Mono'" font-size="9">c. 850&ndash;930</text>
+            <line x1="390" y1="150" x2="578" y2="65" stroke="#3e6252" stroke-width="1" opacity="0.4"/>
 
-            <circle cx="610" cy="140" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
-            <text x="610" y="136" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Omar</text>
-            <text x="610" y="148" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Khayyam</text>
-            <line x1="392" y1="160" x2="578" y2="145" stroke="#4ecca3" stroke-width="1" opacity="0.4"/>
+            <circle cx="610" cy="140" r="32" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
+            <text x="610" y="136" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="10" font-weight="600">Omar</text>
+            <text x="610" y="148" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="10" font-weight="600">Khayyam</text>
+            <line x1="392" y1="160" x2="578" y2="145" stroke="#3e6252" stroke-width="1" opacity="0.4"/>
 
-            <circle cx="610" cy="220" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
-            <text x="610" y="218" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Fibonacci</text>
-            <text x="610" y="230" text-anchor="middle" fill="#6a6a7a" font-family="'JetBrains Mono'" font-size="9">c. 1170&ndash;1250</text>
-            <line x1="390" y1="185" x2="578" y2="215" stroke="#4ecca3" stroke-width="1" opacity="0.4"/>
+            <circle cx="610" cy="220" r="32" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
+            <text x="610" y="218" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="10" font-weight="600">Fibonacci</text>
+            <text x="610" y="230" text-anchor="middle" fill="#8f8676" font-family="'JetBrains Mono'" font-size="9">c. 1170&ndash;1250</text>
+            <line x1="390" y1="185" x2="578" y2="215" stroke="#3e6252" stroke-width="1" opacity="0.4"/>
 
-            <circle cx="610" cy="300" r="32" fill="rgba(78,204,163,0.1)" stroke="#4ecca3" stroke-width="1.5"/>
-            <text x="610" y="296" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Robert of</text>
-            <text x="610" y="308" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="10" font-weight="600">Chester</text>
-            <line x1="385" y1="195" x2="578" y2="290" stroke="#4ecca3" stroke-width="1" opacity="0.3"/>
+            <circle cx="610" cy="300" r="32" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
+            <text x="610" y="296" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="10" font-weight="600">Robert of</text>
+            <text x="610" y="308" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="10" font-weight="600">Chester</text>
+            <line x1="385" y1="195" x2="578" y2="290" stroke="#3e6252" stroke-width="1" opacity="0.3"/>
 
             <!-- Legend -->
-            <text x="90" y="25" text-anchor="middle" fill="#5b8cd4" font-family="'DM Sans'" font-size="11" font-weight="600">Sources</text>
-            <text x="610" y="25" text-anchor="middle" fill="#4ecca3" font-family="'DM Sans'" font-size="11" font-weight="600">Successors</text>
+            <text x="90" y="25" text-anchor="middle" fill="#405477" font-family="'DM Sans'" font-size="11" font-weight="600">Sources</text>
+            <text x="610" y="25" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="11" font-weight="600">Successors</text>
         </svg>
     </div>
     <p style="text-align:center; font-size:0.48em; color:var(--text-muted);">Robert of Chester's 1145 Latin translation of al-Jabr introduced algebra to Europe. Gerard of Cremona's translation followed. Together they launched the European algebraic tradition.</p>
@@ -588,45 +589,45 @@
     <div class="separator"></div>
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 750 330" xmlns="http://www.w3.org/2000/svg">
-            <line x1="50" y1="165" x2="710" y2="165" stroke="#d4a053" stroke-width="2" opacity="0.5"/>
+            <line x1="50" y1="165" x2="710" y2="165" stroke="#8b6b40" stroke-width="2" opacity="0.5"/>
             <!-- c. 780: Birth -->
-            <circle cx="75" cy="165" r="6" fill="#d4a053"/>
-            <text x="75" y="145" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.780</text>
-            <text x="75" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Born</text>
-            <text x="75" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Khwarezm</text>
+            <circle cx="75" cy="165" r="6" fill="#8b6b40"/>
+            <text x="75" y="145" text-anchor="middle" fill="#8b6b40" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.780</text>
+            <text x="75" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Born</text>
+            <text x="75" y="208" text-anchor="middle" fill="#5c5549" font-family="'DM Sans'" font-size="9">Khwarezm</text>
             <!-- c. 813: House of Wisdom -->
-            <circle cx="185" cy="165" r="6" fill="#5b8cd4"/>
-            <text x="185" y="145" text-anchor="middle" fill="#5b8cd4" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.813</text>
-            <text x="185" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">House of</text>
-            <text x="185" y="208" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Wisdom</text>
+            <circle cx="185" cy="165" r="6" fill="#405477"/>
+            <text x="185" y="145" text-anchor="middle" fill="#405477" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.813</text>
+            <text x="185" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">House of</text>
+            <text x="185" y="208" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Wisdom</text>
             <!-- c. 820: al-Jabr -->
-            <circle cx="290" cy="165" r="8" fill="#d4a053" stroke="#d4a053" stroke-width="2"/>
-            <text x="290" y="145" text-anchor="middle" fill="#d4a053" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.820</text>
-            <text x="290" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Kitab al-Jabr</text>
-            <text x="290" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Algebra founded</text>
+            <circle cx="290" cy="165" r="8" fill="#8b6b40" stroke="#8b6b40" stroke-width="2"/>
+            <text x="290" y="145" text-anchor="middle" fill="#8b6b40" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.820</text>
+            <text x="290" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Kitab al-Jabr</text>
+            <text x="290" y="208" text-anchor="middle" fill="#5c5549" font-family="'DM Sans'" font-size="9">Algebra founded</text>
             <!-- c. 825: Numerals -->
-            <circle cx="380" cy="165" r="6" fill="#4ecca3"/>
-            <text x="380" y="145" text-anchor="middle" fill="#4ecca3" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.825</text>
-            <text x="380" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Hindu</text>
-            <text x="380" y="208" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Numerals</text>
+            <circle cx="380" cy="165" r="6" fill="#3e6252"/>
+            <text x="380" y="145" text-anchor="middle" fill="#3e6252" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.825</text>
+            <text x="380" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Hindu</text>
+            <text x="380" y="208" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Numerals</text>
             <!-- c. 830: Zij -->
-            <circle cx="465" cy="165" r="6" fill="#9b72cf"/>
-            <text x="465" y="145" text-anchor="middle" fill="#9b72cf" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.830</text>
-            <text x="465" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Zij al-Sindhind</text>
-            <text x="465" y="208" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Astronomical tables</text>
+            <circle cx="465" cy="165" r="6" fill="#6d5172"/>
+            <text x="465" y="145" text-anchor="middle" fill="#6d5172" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.830</text>
+            <text x="465" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Zij al-Sindhind</text>
+            <text x="465" y="208" text-anchor="middle" fill="#5c5549" font-family="'DM Sans'" font-size="9">Astronomical tables</text>
             <!-- c. 850: Death -->
-            <circle cx="545" cy="165" r="6" fill="#cf7272"/>
-            <text x="545" y="145" text-anchor="middle" fill="#cf7272" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.850</text>
-            <text x="545" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Death</text>
+            <circle cx="545" cy="165" r="6" fill="#9b5247"/>
+            <text x="545" y="145" text-anchor="middle" fill="#9b5247" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.850</text>
+            <text x="545" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Death</text>
             <!-- 1145: Latin Translation -->
-            <circle cx="660" cy="165" r="6" fill="#cf7272" opacity="0.7"/>
-            <text x="660" y="145" text-anchor="middle" fill="#cf7272" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1145</text>
-            <text x="660" y="195" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Latin</text>
-            <text x="660" y="208" text-anchor="middle" fill="#e8e6e3" font-family="'DM Sans'" font-size="10" font-weight="600">Translation</text>
-            <text x="660" y="222" text-anchor="middle" fill="#9a9a9a" font-family="'DM Sans'" font-size="9">Robert of Chester</text>
+            <circle cx="660" cy="165" r="6" fill="#9b5247" opacity="0.7"/>
+            <text x="660" y="145" text-anchor="middle" fill="#9b5247" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1145</text>
+            <text x="660" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Latin</text>
+            <text x="660" y="208" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Translation</text>
+            <text x="660" y="222" text-anchor="middle" fill="#5c5549" font-family="'DM Sans'" font-size="9">Robert of Chester</text>
             <!-- Era bar -->
-            <rect x="50" y="270" width="660" height="24" rx="4" fill="rgba(212,160,83,0.08)" stroke="#2a2a3a" stroke-width="1"/>
-            <text x="380" y="286" text-anchor="middle" fill="#6a6a7a" font-family="'DM Sans'" font-size="10">Abbasid Caliphate &bull; Islamic Golden Age &bull; House of Wisdom</text>
+            <rect x="50" y="270" width="660" height="24" rx="4" fill="rgba(139,107,64,0.08)" stroke="#cac3b2" stroke-width="1"/>
+            <text x="380" y="286" text-anchor="middle" fill="#8f8676" font-family="'DM Sans'" font-size="10">Abbasid Caliphate &bull; Islamic Golden Age &bull; House of Wisdom</text>
         </svg>
     </div>
 </section>
@@ -669,8 +670,8 @@
     <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:60vh;">
         <div class="mandala-container" style="width:100px; height:100px;">
             <svg viewBox="0 0 200 200">
-                <polygon points="100,30 115,80 170,80 125,110 140,160 100,130 60,160 75,110 30,80 85,80" fill="none" stroke="#d4a053" stroke-width="1" opacity="0.3"/>
-                <circle cx="100" cy="100" r="65" fill="none" stroke="#d4a053" stroke-width="0.6" opacity="0.2"/>
+                <polygon points="100,30 115,80 170,80 125,110 140,160 100,130 60,160 75,110 30,80 85,80" fill="none" stroke="#8b6b40" stroke-width="1" opacity="0.3"/>
+                <circle cx="100" cy="100" r="65" fill="none" stroke="#8b6b40" stroke-width="0.6" opacity="0.2"/>
             </svg>
         </div>
         <div class="quote-box" style="max-width:70%;">

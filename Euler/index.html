@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Leonhard Euler — The Master of Us All</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #161622;
-    --accent: #5b8cd4;
-    --accent-amber: #d4a053; --accent-green: #4ecca3; --accent-purple: #9b72cf;
-    --accent-rose: #cf7272; --accent-blue: #5b8cd4;
-    --text-primary: #e8e6e3; --text-secondary: #9a9a9a; --text-muted: #6a6a7a; --border-subtle: #2a2a3a;
+    --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
+    --accent: #405477;
+    --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172;
+    --accent-rose: #9b5247; --accent-blue: #405477;
+    --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
 .reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
@@ -33,7 +33,7 @@
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
 .subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
-.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(255,255,255,0.02); border-radius: 0 6px 6px 0; }
+.quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
 .quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
 .quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
@@ -52,11 +52,11 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(155,114,207,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
-.tag.amber { background: rgba(212,160,83,0.12); color: var(--accent-amber); }
-.tag.green { background: rgba(78,204,163,0.12); color: var(--accent-green); }
-.tag.rose { background: rgba(207,114,114,0.12); color: var(--accent-rose); }
-.tag.blue { background: rgba(91,140,212,0.12); color: var(--accent-blue); }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
+.tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
+.tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
+.tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
 .section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
@@ -74,6 +74,7 @@
 .fullscreen-btn { position: fixed; top: 14px; right: 14px; z-index: 100; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; cursor: pointer; color: var(--text-muted); transition: border-color 0.3s, color 0.3s; display: flex; align-items: center; justify-content: center; }
 .fullscreen-btn:hover { border-color: var(--accent); color: var(--text-primary); }
 </style>
+<style>.reveal .slide-number{background-color:transparent}</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -84,25 +85,25 @@
         <svg viewBox="0 0 200 200">
             <defs>
                 <linearGradient id="euler-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style="stop-color:#5b8cd4;stop-opacity:0.9"/>
-                    <stop offset="100%" style="stop-color:#9b72cf;stop-opacity:0.4"/>
+                    <stop offset="0%" style="stop-color:#405477;stop-opacity:0.9"/>
+                    <stop offset="100%" style="stop-color:#6d5172;stop-opacity:0.4"/>
                 </linearGradient>
             </defs>
             <!-- Euler identity visualization -->
             <circle cx="100" cy="100" r="70" fill="none" stroke="url(#euler-grad)" stroke-width="1.5"/>
-            <circle cx="100" cy="100" r="50" fill="none" stroke="#5b8cd4" stroke-width="0.8" opacity="0.5"/>
-            <circle cx="100" cy="100" r="30" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="100" cy="100" r="50" fill="none" stroke="#405477" stroke-width="0.8" opacity="0.5"/>
+            <circle cx="100" cy="100" r="30" fill="none" stroke="#405477" stroke-width="0.5" opacity="0.3"/>
             <!-- e^(i*pi) point on unit circle -->
-            <circle cx="30" cy="100" r="4" fill="#cf7272"/>
-            <text x="15" y="95" fill="#cf7272" font-size="10" font-family="serif">-1</text>
-            <circle cx="170" cy="100" r="3" fill="#4ecca3"/>
-            <text x="175" y="97" fill="#4ecca3" font-size="10" font-family="serif">1</text>
-            <circle cx="100" cy="30" r="3" fill="#d4a053"/>
-            <text x="107" y="30" fill="#d4a053" font-size="10" font-family="serif">i</text>
-            <circle cx="100" cy="170" r="3" fill="#9b72cf"/>
-            <text x="107" y="173" fill="#9b72cf" font-size="10" font-family="serif">-i</text>
+            <circle cx="30" cy="100" r="4" fill="#9b5247"/>
+            <text x="15" y="95" fill="#9b5247" font-size="10" font-family="serif">-1</text>
+            <circle cx="170" cy="100" r="3" fill="#3e6252"/>
+            <text x="175" y="97" fill="#3e6252" font-size="10" font-family="serif">1</text>
+            <circle cx="100" cy="30" r="3" fill="#8b6b40"/>
+            <text x="107" y="30" fill="#8b6b40" font-size="10" font-family="serif">i</text>
+            <circle cx="100" cy="170" r="3" fill="#6d5172"/>
+            <text x="107" y="173" fill="#6d5172" font-size="10" font-family="serif">-i</text>
             <!-- Euler's identity -->
-            <text x="100" y="105" text-anchor="middle" fill="#5b8cd4" font-size="14" font-family="serif" font-style="italic">e<tspan baseline-shift="super" font-size="10">i&#960;</tspan> + 1 = 0</text>
+            <text x="100" y="105" text-anchor="middle" fill="#405477" font-size="14" font-family="serif" font-style="italic">e<tspan baseline-shift="super" font-size="10">i&#960;</tspan> + 1 = 0</text>
         </svg>
     </div>
     <h1>Leonhard Euler</h1>
@@ -217,41 +218,41 @@
                     <!-- Complex plane -->
                     <defs>
                         <pattern id="cgrid" width="30" height="30" patternUnits="userSpaceOnUse">
-                            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#2a2a3a" stroke-width="0.5"/>
+                            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#cac3b2" stroke-width="0.5"/>
                         </pattern>
                     </defs>
                     <rect width="380" height="320" fill="url(#cgrid)"/>
                     <!-- Axes -->
-                    <line x1="190" y1="10" x2="190" y2="310" stroke="#6a6a7a" stroke-width="1"/>
-                    <line x1="10" y1="160" x2="370" y2="160" stroke="#6a6a7a" stroke-width="1"/>
-                    <text x="375" y="157" fill="#9a9a9a" font-size="11" font-family="serif">Re</text>
-                    <text x="195" y="15" fill="#9a9a9a" font-size="11" font-family="serif">Im</text>
+                    <line x1="190" y1="10" x2="190" y2="310" stroke="#8f8676" stroke-width="1"/>
+                    <line x1="10" y1="160" x2="370" y2="160" stroke="#8f8676" stroke-width="1"/>
+                    <text x="375" y="157" fill="#5c5549" font-size="11" font-family="serif">Re</text>
+                    <text x="195" y="15" fill="#5c5549" font-size="11" font-family="serif">Im</text>
                     <!-- Unit circle -->
-                    <circle cx="190" cy="160" r="120" fill="none" stroke="#5b8cd4" stroke-width="2" opacity="0.6"/>
+                    <circle cx="190" cy="160" r="120" fill="none" stroke="#405477" stroke-width="2" opacity="0.6"/>
                     <!-- e^(ix) path — arc from 1 to e^(i*pi) = -1 -->
-                    <path d="M 310 160 A 120 120 0 1 0 70 160" fill="none" stroke="#5b8cd4" stroke-width="2.5"/>
+                    <path d="M 310 160 A 120 120 0 1 0 70 160" fill="none" stroke="#405477" stroke-width="2.5"/>
                     <!-- Arrow at -1 -->
-                    <polygon points="70,160 78,155 78,165" fill="#cf7272"/>
+                    <polygon points="70,160 78,155 78,165" fill="#9b5247"/>
                     <!-- Key points -->
-                    <circle cx="310" cy="160" r="5" fill="#4ecca3"/>
-                    <text x="318" y="155" fill="#4ecca3" font-size="12" font-family="serif" font-weight="bold">1</text>
-                    <circle cx="190" cy="40" r="5" fill="#d4a053"/>
-                    <text x="200" y="40" fill="#d4a053" font-size="12" font-family="serif" font-weight="bold">i</text>
-                    <circle cx="70" cy="160" r="6" fill="#cf7272"/>
-                    <text x="40" y="155" fill="#cf7272" font-size="12" font-family="serif" font-weight="bold">-1</text>
-                    <text x="40" y="170" fill="#cf7272" font-size="10" font-family="serif">= e^(i&#960;)</text>
-                    <circle cx="190" cy="280" r="5" fill="#9b72cf"/>
-                    <text x="200" y="283" fill="#9b72cf" font-size="12" font-family="serif" font-weight="bold">-i</text>
+                    <circle cx="310" cy="160" r="5" fill="#3e6252"/>
+                    <text x="318" y="155" fill="#3e6252" font-size="12" font-family="serif" font-weight="bold">1</text>
+                    <circle cx="190" cy="40" r="5" fill="#8b6b40"/>
+                    <text x="200" y="40" fill="#8b6b40" font-size="12" font-family="serif" font-weight="bold">i</text>
+                    <circle cx="70" cy="160" r="6" fill="#9b5247"/>
+                    <text x="40" y="155" fill="#9b5247" font-size="12" font-family="serif" font-weight="bold">-1</text>
+                    <text x="40" y="170" fill="#9b5247" font-size="10" font-family="serif">= e^(i&#960;)</text>
+                    <circle cx="190" cy="280" r="5" fill="#6d5172"/>
+                    <text x="200" y="283" fill="#6d5172" font-size="12" font-family="serif" font-weight="bold">-i</text>
                     <!-- Angle theta -->
-                    <path d="M 220 160 A 30 30 0 0 0 210 133" fill="none" stroke="#d4a053" stroke-width="1.5"/>
-                    <text x="228" y="143" fill="#d4a053" font-size="11" font-family="serif" font-style="italic">&#952;</text>
+                    <path d="M 220 160 A 30 30 0 0 0 210 133" fill="none" stroke="#8b6b40" stroke-width="1.5"/>
+                    <text x="228" y="143" fill="#8b6b40" font-size="11" font-family="serif" font-style="italic">&#952;</text>
                     <!-- cos/sin labels -->
-                    <line x1="250" y1="75" x2="250" y2="160" stroke="#9b72cf" stroke-width="1" stroke-dasharray="4,3"/>
-                    <line x1="190" y1="75" x2="250" y2="75" stroke="#4ecca3" stroke-width="1" stroke-dasharray="4,3"/>
-                    <circle cx="250" cy="75" r="4" fill="#5b8cd4"/>
-                    <text x="210" y="65" fill="#4ecca3" font-size="10" font-family="serif">cos &#952;</text>
-                    <text x="257" y="120" fill="#9b72cf" font-size="10" font-family="serif">sin &#952;</text>
-                    <text x="190" y="305" text-anchor="middle" fill="#5b8cd4" font-size="13" font-family="serif" font-style="italic">e^(i&#952;) = cos&#952; + i sin&#952;</text>
+                    <line x1="250" y1="75" x2="250" y2="160" stroke="#6d5172" stroke-width="1" stroke-dasharray="4,3"/>
+                    <line x1="190" y1="75" x2="250" y2="75" stroke="#3e6252" stroke-width="1" stroke-dasharray="4,3"/>
+                    <circle cx="250" cy="75" r="4" fill="#405477"/>
+                    <text x="210" y="65" fill="#3e6252" font-size="10" font-family="serif">cos &#952;</text>
+                    <text x="257" y="120" fill="#6d5172" font-size="10" font-family="serif">sin &#952;</text>
+                    <text x="190" y="305" text-anchor="middle" fill="#405477" font-size="13" font-family="serif" font-style="italic">e^(i&#952;) = cos&#952; + i sin&#952;</text>
                 </svg>
             </div>
         </div>
@@ -302,39 +303,39 @@
         <div>
             <div class="diagram-container">
                 <svg width="100%" viewBox="0 0 380 320" xmlns="http://www.w3.org/2000/svg">
-                    <text x="190" y="20" text-anchor="middle" fill="#e8e6e3" font-size="13" font-family="serif">The Seven Bridges of Konigsberg</text>
+                    <text x="190" y="20" text-anchor="middle" fill="#262019" font-size="13" font-family="serif">The Seven Bridges of Konigsberg</text>
                     <!-- River -->
-                    <path d="M 0 130 Q 90 110, 190 130 Q 290 150, 380 130" fill="none" stroke="#5b8cd4" stroke-width="20" opacity="0.15"/>
-                    <path d="M 0 190 Q 90 210, 190 190 Q 290 170, 380 190" fill="none" stroke="#5b8cd4" stroke-width="20" opacity="0.15"/>
+                    <path d="M 0 130 Q 90 110, 190 130 Q 290 150, 380 130" fill="none" stroke="#405477" stroke-width="20" opacity="0.15"/>
+                    <path d="M 0 190 Q 90 210, 190 190 Q 290 170, 380 190" fill="none" stroke="#405477" stroke-width="20" opacity="0.15"/>
                     <!-- Landmasses as vertices -->
                     <!-- A: top -->
-                    <circle cx="190" cy="60" r="22" fill="#161622" stroke="#5b8cd4" stroke-width="2"/>
-                    <text x="190" y="65" text-anchor="middle" fill="#5b8cd4" font-size="16" font-family="serif" font-weight="bold">A</text>
-                    <text x="190" y="78" text-anchor="middle" fill="#6a6a7a" font-size="8" font-family="monospace">deg=3</text>
+                    <circle cx="190" cy="60" r="22" fill="#e6e2d5" stroke="#405477" stroke-width="2"/>
+                    <text x="190" y="65" text-anchor="middle" fill="#405477" font-size="16" font-family="serif" font-weight="bold">A</text>
+                    <text x="190" y="78" text-anchor="middle" fill="#8f8676" font-size="8" font-family="monospace">deg=3</text>
                     <!-- B: middle (island) -->
-                    <circle cx="190" cy="160" r="22" fill="#161622" stroke="#cf7272" stroke-width="2"/>
-                    <text x="190" y="165" text-anchor="middle" fill="#cf7272" font-size="16" font-family="serif" font-weight="bold">B</text>
-                    <text x="190" y="178" text-anchor="middle" fill="#6a6a7a" font-size="8" font-family="monospace">deg=5</text>
+                    <circle cx="190" cy="160" r="22" fill="#e6e2d5" stroke="#9b5247" stroke-width="2"/>
+                    <text x="190" y="165" text-anchor="middle" fill="#9b5247" font-size="16" font-family="serif" font-weight="bold">B</text>
+                    <text x="190" y="178" text-anchor="middle" fill="#8f8676" font-size="8" font-family="monospace">deg=5</text>
                     <!-- C: left -->
-                    <circle cx="70" cy="160" r="22" fill="#161622" stroke="#d4a053" stroke-width="2"/>
-                    <text x="70" y="165" text-anchor="middle" fill="#d4a053" font-size="16" font-family="serif" font-weight="bold">C</text>
-                    <text x="70" y="178" text-anchor="middle" fill="#6a6a7a" font-size="8" font-family="monospace">deg=3</text>
+                    <circle cx="70" cy="160" r="22" fill="#e6e2d5" stroke="#8b6b40" stroke-width="2"/>
+                    <text x="70" y="165" text-anchor="middle" fill="#8b6b40" font-size="16" font-family="serif" font-weight="bold">C</text>
+                    <text x="70" y="178" text-anchor="middle" fill="#8f8676" font-size="8" font-family="monospace">deg=3</text>
                     <!-- D: bottom -->
-                    <circle cx="190" cy="260" r="22" fill="#161622" stroke="#4ecca3" stroke-width="2"/>
-                    <text x="190" y="265" text-anchor="middle" fill="#4ecca3" font-size="16" font-family="serif" font-weight="bold">D</text>
-                    <text x="190" y="278" text-anchor="middle" fill="#6a6a7a" font-size="8" font-family="monospace">deg=3</text>
+                    <circle cx="190" cy="260" r="22" fill="#e6e2d5" stroke="#3e6252" stroke-width="2"/>
+                    <text x="190" y="265" text-anchor="middle" fill="#3e6252" font-size="16" font-family="serif" font-weight="bold">D</text>
+                    <text x="190" y="278" text-anchor="middle" fill="#8f8676" font-size="8" font-family="monospace">deg=3</text>
                     <!-- 7 Bridges as edges -->
-                    <line x1="180" y1="82" x2="175" y2="138" stroke="#9a9a9a" stroke-width="2"/>
-                    <line x1="200" y1="82" x2="205" y2="138" stroke="#9a9a9a" stroke-width="2"/>
-                    <path d="M 92 155 L 168 155" stroke="#9a9a9a" stroke-width="2"/>
-                    <path d="M 92 165 L 168 165" stroke="#9a9a9a" stroke-width="2"/>
-                    <line x1="70" y1="138" x2="168" y2="70" stroke="#9a9a9a" stroke-width="2"/>
-                    <line x1="180" y1="182" x2="175" y2="238" stroke="#9a9a9a" stroke-width="2"/>
-                    <line x1="200" y1="182" x2="205" y2="238" stroke="#9a9a9a" stroke-width="2"/>
+                    <line x1="180" y1="82" x2="175" y2="138" stroke="#5c5549" stroke-width="2"/>
+                    <line x1="200" y1="82" x2="205" y2="138" stroke="#5c5549" stroke-width="2"/>
+                    <path d="M 92 155 L 168 155" stroke="#5c5549" stroke-width="2"/>
+                    <path d="M 92 165 L 168 165" stroke="#5c5549" stroke-width="2"/>
+                    <line x1="70" y1="138" x2="168" y2="70" stroke="#5c5549" stroke-width="2"/>
+                    <line x1="180" y1="182" x2="175" y2="238" stroke="#5c5549" stroke-width="2"/>
+                    <line x1="200" y1="182" x2="205" y2="238" stroke="#5c5549" stroke-width="2"/>
                     <!-- Result -->
-                    <rect x="260" y="230" width="110" height="50" rx="6" fill="#161622" stroke="#cf7272" stroke-width="1"/>
-                    <text x="315" y="252" text-anchor="middle" fill="#cf7272" font-size="11" font-family="serif" font-weight="bold">4 odd vertices</text>
-                    <text x="315" y="268" text-anchor="middle" fill="#cf7272" font-size="10" font-family="sans-serif">No Euler path!</text>
+                    <rect x="260" y="230" width="110" height="50" rx="6" fill="#e6e2d5" stroke="#9b5247" stroke-width="1"/>
+                    <text x="315" y="252" text-anchor="middle" fill="#9b5247" font-size="11" font-family="serif" font-weight="bold">4 odd vertices</text>
+                    <text x="315" y="268" text-anchor="middle" fill="#9b5247" font-size="10" font-family="sans-serif">No Euler path!</text>
                 </svg>
             </div>
         </div>
@@ -358,39 +359,39 @@
         <div>
             <div class="diagram-container">
                 <svg width="100%" viewBox="0 0 210 280" xmlns="http://www.w3.org/2000/svg">
-                    <text x="150" y="20" text-anchor="middle" fill="#e8e6e3" font-size="13" font-family="serif">V - E + F = 2</text>
+                    <text x="150" y="20" text-anchor="middle" fill="#262019" font-size="13" font-family="serif">V - E + F = 2</text>
                     <!-- Cube -->
                     <g transform="translate(30,50)">
-                        <polygon points="30,20 90,20 105,5 45,5" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
-                        <polygon points="30,20 30,80 90,80 90,20" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
-                        <polygon points="90,20 105,5 105,65 90,80" fill="none" stroke="#5b8cd4" stroke-width="1.5"/>
+                        <polygon points="30,20 90,20 105,5 45,5" fill="none" stroke="#405477" stroke-width="1.5"/>
+                        <polygon points="30,20 30,80 90,80 90,20" fill="none" stroke="#405477" stroke-width="1.5"/>
+                        <polygon points="90,20 105,5 105,65 90,80" fill="none" stroke="#405477" stroke-width="1.5"/>
                         <!-- Hidden edges -->
-                        <line x1="30" y1="80" x2="45" y2="65" stroke="#5b8cd4" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.4"/>
-                        <line x1="45" y1="5" x2="45" y2="65" stroke="#5b8cd4" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.4"/>
-                        <line x1="45" y1="65" x2="105" y2="65" stroke="#5b8cd4" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.4"/>
-                        <text x="60" y="105" text-anchor="middle" fill="#9a9a9a" font-size="10" font-family="sans-serif">Cube</text>
-                        <text x="60" y="118" text-anchor="middle" fill="#5b8cd4" font-size="9" font-family="monospace">8-12+6=2</text>
+                        <line x1="30" y1="80" x2="45" y2="65" stroke="#405477" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.4"/>
+                        <line x1="45" y1="5" x2="45" y2="65" stroke="#405477" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.4"/>
+                        <line x1="45" y1="65" x2="105" y2="65" stroke="#405477" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.4"/>
+                        <text x="60" y="105" text-anchor="middle" fill="#5c5549" font-size="10" font-family="sans-serif">Cube</text>
+                        <text x="60" y="118" text-anchor="middle" fill="#405477" font-size="9" font-family="monospace">8-12+6=2</text>
                     </g>
                     <!-- Tetrahedron -->
                     <g transform="translate(170,50)">
-                        <polygon points="50,5 10,80 90,80" fill="none" stroke="#d4a053" stroke-width="1.5"/>
-                        <line x1="50" y1="5" x2="55" y2="50" stroke="#d4a053" stroke-width="1.5"/>
-                        <line x1="10" y1="80" x2="55" y2="50" stroke="#d4a053" stroke-width="1.5"/>
-                        <line x1="90" y1="80" x2="55" y2="50" stroke="#d4a053" stroke-width="1.5"/>
-                        <text x="50" y="105" text-anchor="middle" fill="#9a9a9a" font-size="10" font-family="sans-serif">Tetrahedron</text>
-                        <text x="50" y="118" text-anchor="middle" fill="#d4a053" font-size="9" font-family="monospace">4-6+4=2</text>
+                        <polygon points="50,5 10,80 90,80" fill="none" stroke="#8b6b40" stroke-width="1.5"/>
+                        <line x1="50" y1="5" x2="55" y2="50" stroke="#8b6b40" stroke-width="1.5"/>
+                        <line x1="10" y1="80" x2="55" y2="50" stroke="#8b6b40" stroke-width="1.5"/>
+                        <line x1="90" y1="80" x2="55" y2="50" stroke="#8b6b40" stroke-width="1.5"/>
+                        <text x="50" y="105" text-anchor="middle" fill="#5c5549" font-size="10" font-family="sans-serif">Tetrahedron</text>
+                        <text x="50" y="118" text-anchor="middle" fill="#8b6b40" font-size="9" font-family="monospace">4-6+4=2</text>
                     </g>
                     <!-- Dodecahedron representation -->
                     <g transform="translate(60,170)">
-                        <polygon points="90,10 160,40 145,110 35,110 20,40" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
-                        <polygon points="90,30 135,50 125,95 55,95 45,50" fill="none" stroke="#4ecca3" stroke-width="1" opacity="0.6"/>
-                        <line x1="90" y1="10" x2="90" y2="30" stroke="#4ecca3" stroke-width="1"/>
-                        <line x1="160" y1="40" x2="135" y2="50" stroke="#4ecca3" stroke-width="1"/>
-                        <line x1="145" y1="110" x2="125" y2="95" stroke="#4ecca3" stroke-width="1"/>
-                        <line x1="35" y1="110" x2="55" y2="95" stroke="#4ecca3" stroke-width="1"/>
-                        <line x1="20" y1="40" x2="45" y2="50" stroke="#4ecca3" stroke-width="1"/>
-                        <text x="90" y="130" text-anchor="middle" fill="#9a9a9a" font-size="10" font-family="sans-serif">Dodecahedron</text>
-                        <text x="90" y="143" text-anchor="middle" fill="#4ecca3" font-size="9" font-family="monospace">20-30+12=2</text>
+                        <polygon points="90,10 160,40 145,110 35,110 20,40" fill="none" stroke="#3e6252" stroke-width="1.5"/>
+                        <polygon points="90,30 135,50 125,95 55,95 45,50" fill="none" stroke="#3e6252" stroke-width="1" opacity="0.6"/>
+                        <line x1="90" y1="10" x2="90" y2="30" stroke="#3e6252" stroke-width="1"/>
+                        <line x1="160" y1="40" x2="135" y2="50" stroke="#3e6252" stroke-width="1"/>
+                        <line x1="145" y1="110" x2="125" y2="95" stroke="#3e6252" stroke-width="1"/>
+                        <line x1="35" y1="110" x2="55" y2="95" stroke="#3e6252" stroke-width="1"/>
+                        <line x1="20" y1="40" x2="45" y2="50" stroke="#3e6252" stroke-width="1"/>
+                        <text x="90" y="130" text-anchor="middle" fill="#5c5549" font-size="10" font-family="sans-serif">Dodecahedron</text>
+                        <text x="90" y="143" text-anchor="middle" fill="#3e6252" font-size="9" font-family="monospace">20-30+12=2</text>
                     </g>
                 </svg>
             </div>
@@ -469,37 +470,37 @@
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
             <!-- Central Euler -->
-            <ellipse cx="350" cy="140" rx="60" ry="25" fill="#161622" stroke="#5b8cd4" stroke-width="2.5"/>
-            <text x="350" y="145" text-anchor="middle" fill="#5b8cd4" font-size="15" font-family="serif" font-weight="bold">Euler</text>
+            <ellipse cx="350" cy="140" rx="60" ry="25" fill="#e6e2d5" stroke="#405477" stroke-width="2.5"/>
+            <text x="350" y="145" text-anchor="middle" fill="#405477" font-size="15" font-family="serif" font-weight="bold">Euler</text>
             <!-- Johann Bernoulli -->
-            <ellipse cx="100" cy="60" rx="60" ry="20" fill="none" stroke="#cf7272" stroke-width="1.5"/>
-            <text x="100" y="64" text-anchor="middle" fill="#cf7272" font-size="11" font-family="serif">J. Bernoulli</text>
-            <line x1="160" y1="68" x2="290" y2="130" stroke="#cf7272" stroke-width="1" opacity="0.6"/>
-            <text x="210" y="90" fill="#cf7272" font-size="9" font-family="sans-serif">mentor</text>
+            <ellipse cx="100" cy="60" rx="60" ry="20" fill="none" stroke="#9b5247" stroke-width="1.5"/>
+            <text x="100" y="64" text-anchor="middle" fill="#9b5247" font-size="11" font-family="serif">J. Bernoulli</text>
+            <line x1="160" y1="68" x2="290" y2="130" stroke="#9b5247" stroke-width="1" opacity="0.6"/>
+            <text x="210" y="90" fill="#9b5247" font-size="9" font-family="sans-serif">mentor</text>
             <!-- Daniel Bernoulli -->
-            <ellipse cx="100" cy="140" rx="60" ry="20" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
-            <text x="100" y="144" text-anchor="middle" fill="#4ecca3" font-size="11" font-family="serif">D. Bernoulli</text>
-            <line x1="160" y1="140" x2="290" y2="140" stroke="#4ecca3" stroke-width="1.5"/>
-            <text x="225" y="135" fill="#4ecca3" font-size="9" font-family="sans-serif">friend &amp; collaborator</text>
+            <ellipse cx="100" cy="140" rx="60" ry="20" fill="none" stroke="#3e6252" stroke-width="1.5"/>
+            <text x="100" y="144" text-anchor="middle" fill="#3e6252" font-size="11" font-family="serif">D. Bernoulli</text>
+            <line x1="160" y1="140" x2="290" y2="140" stroke="#3e6252" stroke-width="1.5"/>
+            <text x="225" y="135" fill="#3e6252" font-size="9" font-family="sans-serif">friend &amp; collaborator</text>
             <!-- Goldbach -->
-            <ellipse cx="100" cy="220" rx="55" ry="20" fill="none" stroke="#d4a053" stroke-width="1.5"/>
-            <text x="100" y="224" text-anchor="middle" fill="#d4a053" font-size="11" font-family="serif">Goldbach</text>
-            <line x1="155" y1="215" x2="290" y2="155" stroke="#d4a053" stroke-width="1" opacity="0.6"/>
-            <text x="210" y="190" fill="#d4a053" font-size="9" font-family="sans-serif">196 letters</text>
+            <ellipse cx="100" cy="220" rx="55" ry="20" fill="none" stroke="#8b6b40" stroke-width="1.5"/>
+            <text x="100" y="224" text-anchor="middle" fill="#8b6b40" font-size="11" font-family="serif">Goldbach</text>
+            <line x1="155" y1="215" x2="290" y2="155" stroke="#8b6b40" stroke-width="1" opacity="0.6"/>
+            <text x="210" y="190" fill="#8b6b40" font-size="9" font-family="sans-serif">196 letters</text>
             <!-- Lagrange -->
-            <ellipse cx="600" cy="60" rx="55" ry="20" fill="none" stroke="#4ecca3" stroke-width="1.5"/>
-            <text x="600" y="64" text-anchor="middle" fill="#4ecca3" font-size="11" font-family="serif">Lagrange</text>
-            <line x1="545" y1="68" x2="410" y2="130" stroke="#4ecca3" stroke-width="1" opacity="0.6"/>
-            <text x="490" y="90" fill="#4ecca3" font-size="9" font-family="sans-serif">successor</text>
+            <ellipse cx="600" cy="60" rx="55" ry="20" fill="none" stroke="#3e6252" stroke-width="1.5"/>
+            <text x="600" y="64" text-anchor="middle" fill="#3e6252" font-size="11" font-family="serif">Lagrange</text>
+            <line x1="545" y1="68" x2="410" y2="130" stroke="#3e6252" stroke-width="1" opacity="0.6"/>
+            <text x="490" y="90" fill="#3e6252" font-size="9" font-family="sans-serif">successor</text>
             <!-- d'Alembert -->
-            <ellipse cx="600" cy="140" rx="55" ry="20" fill="none" stroke="#9b72cf" stroke-width="1.5"/>
-            <text x="600" y="144" text-anchor="middle" fill="#9b72cf" font-size="11" font-family="serif">d'Alembert</text>
-            <line x1="545" y1="140" x2="410" y2="140" stroke="#9b72cf" stroke-width="1" opacity="0.6"/>
-            <text x="480" y="135" fill="#9b72cf" font-size="9" font-family="sans-serif">rival &amp; colleague</text>
+            <ellipse cx="600" cy="140" rx="55" ry="20" fill="none" stroke="#6d5172" stroke-width="1.5"/>
+            <text x="600" y="144" text-anchor="middle" fill="#6d5172" font-size="11" font-family="serif">d'Alembert</text>
+            <line x1="545" y1="140" x2="410" y2="140" stroke="#6d5172" stroke-width="1" opacity="0.6"/>
+            <text x="480" y="135" fill="#6d5172" font-size="9" font-family="sans-serif">rival &amp; colleague</text>
             <!-- Clairaut -->
-            <ellipse cx="600" cy="220" rx="55" ry="20" fill="none" stroke="#d4a053" stroke-width="1.2"/>
-            <text x="600" y="224" text-anchor="middle" fill="#d4a053" font-size="11" font-family="serif">Clairaut</text>
-            <line x1="545" y1="215" x2="410" y2="155" stroke="#d4a053" stroke-width="0.8" opacity="0.5"/>
+            <ellipse cx="600" cy="220" rx="55" ry="20" fill="none" stroke="#8b6b40" stroke-width="1.2"/>
+            <text x="600" y="224" text-anchor="middle" fill="#8b6b40" font-size="11" font-family="serif">Clairaut</text>
+            <line x1="545" y1="215" x2="410" y2="155" stroke="#8b6b40" stroke-width="0.8" opacity="0.5"/>
         </svg>
     </div>
     <div class="card-grid cols-2" style="margin-top:0.3em;">
@@ -609,59 +610,59 @@
     <div class="diagram-container">
         <svg width="100%" viewBox="0 0 750 380" xmlns="http://www.w3.org/2000/svg">
             <!-- Main line -->
-            <line x1="50" y1="190" x2="720" y2="190" stroke="#2a2a3a" stroke-width="2"/>
+            <line x1="50" y1="190" x2="720" y2="190" stroke="#cac3b2" stroke-width="2"/>
             <!-- Events above line -->
-            <line x1="80" y1="180" x2="80" y2="120" stroke="#5b8cd4" stroke-width="1.5"/>
-            <circle cx="80" cy="190" r="4" fill="#5b8cd4"/>
-            <text x="80" y="112" text-anchor="middle" fill="#5b8cd4" font-size="10" font-family="monospace" font-weight="bold">1707</text>
-            <text x="80" y="100" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Born in Basel</text>
+            <line x1="80" y1="180" x2="80" y2="120" stroke="#405477" stroke-width="1.5"/>
+            <circle cx="80" cy="190" r="4" fill="#405477"/>
+            <text x="80" y="112" text-anchor="middle" fill="#405477" font-size="10" font-family="monospace" font-weight="bold">1707</text>
+            <text x="80" y="100" text-anchor="middle" fill="#5c5549" font-size="8" font-family="sans-serif">Born in Basel</text>
 
-            <line x1="155" y1="200" x2="155" y2="250" stroke="#d4a053" stroke-width="1.5"/>
-            <circle cx="155" cy="190" r="4" fill="#d4a053"/>
-            <text x="155" y="265" text-anchor="middle" fill="#d4a053" font-size="10" font-family="monospace" font-weight="bold">1727</text>
-            <text x="155" y="278" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">St. Petersburg</text>
+            <line x1="155" y1="200" x2="155" y2="250" stroke="#8b6b40" stroke-width="1.5"/>
+            <circle cx="155" cy="190" r="4" fill="#8b6b40"/>
+            <text x="155" y="265" text-anchor="middle" fill="#8b6b40" font-size="10" font-family="monospace" font-weight="bold">1727</text>
+            <text x="155" y="278" text-anchor="middle" fill="#5c5549" font-size="8" font-family="sans-serif">St. Petersburg</text>
 
-            <line x1="220" y1="180" x2="220" y2="120" stroke="#4ecca3" stroke-width="1.5"/>
-            <circle cx="220" cy="190" r="4" fill="#4ecca3"/>
-            <text x="220" y="112" text-anchor="middle" fill="#4ecca3" font-size="10" font-family="monospace" font-weight="bold">1735</text>
-            <text x="220" y="100" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Basel problem</text>
+            <line x1="220" y1="180" x2="220" y2="120" stroke="#3e6252" stroke-width="1.5"/>
+            <circle cx="220" cy="190" r="4" fill="#3e6252"/>
+            <text x="220" y="112" text-anchor="middle" fill="#3e6252" font-size="10" font-family="monospace" font-weight="bold">1735</text>
+            <text x="220" y="100" text-anchor="middle" fill="#5c5549" font-size="8" font-family="sans-serif">Basel problem</text>
 
-            <line x1="285" y1="200" x2="285" y2="250" stroke="#cf7272" stroke-width="1.5"/>
-            <circle cx="285" cy="190" r="4" fill="#cf7272"/>
-            <text x="285" y="265" text-anchor="middle" fill="#cf7272" font-size="10" font-family="monospace" font-weight="bold">1736</text>
-            <text x="285" y="278" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Konigsberg</text>
+            <line x1="285" y1="200" x2="285" y2="250" stroke="#9b5247" stroke-width="1.5"/>
+            <circle cx="285" cy="190" r="4" fill="#9b5247"/>
+            <text x="285" y="265" text-anchor="middle" fill="#9b5247" font-size="10" font-family="monospace" font-weight="bold">1736</text>
+            <text x="285" y="278" text-anchor="middle" fill="#5c5549" font-size="8" font-family="sans-serif">Konigsberg</text>
 
-            <line x1="350" y1="180" x2="350" y2="120" stroke="#9b72cf" stroke-width="1.5"/>
-            <circle cx="350" cy="190" r="4" fill="#9b72cf"/>
-            <text x="350" y="112" text-anchor="middle" fill="#9b72cf" font-size="10" font-family="monospace" font-weight="bold">1741</text>
-            <text x="350" y="100" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Berlin Academy</text>
+            <line x1="350" y1="180" x2="350" y2="120" stroke="#6d5172" stroke-width="1.5"/>
+            <circle cx="350" cy="190" r="4" fill="#6d5172"/>
+            <text x="350" y="112" text-anchor="middle" fill="#6d5172" font-size="10" font-family="monospace" font-weight="bold">1741</text>
+            <text x="350" y="100" text-anchor="middle" fill="#5c5549" font-size="8" font-family="sans-serif">Berlin Academy</text>
 
-            <line x1="430" y1="200" x2="430" y2="250" stroke="#5b8cd4" stroke-width="1.5"/>
-            <circle cx="430" cy="190" r="4" fill="#5b8cd4"/>
-            <text x="430" y="265" text-anchor="middle" fill="#5b8cd4" font-size="10" font-family="monospace" font-weight="bold">1748</text>
-            <text x="430" y="278" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Introductio</text>
+            <line x1="430" y1="200" x2="430" y2="250" stroke="#405477" stroke-width="1.5"/>
+            <circle cx="430" cy="190" r="4" fill="#405477"/>
+            <text x="430" y="265" text-anchor="middle" fill="#405477" font-size="10" font-family="monospace" font-weight="bold">1748</text>
+            <text x="430" y="278" text-anchor="middle" fill="#5c5549" font-size="8" font-family="sans-serif">Introductio</text>
 
-            <line x1="510" y1="180" x2="510" y2="120" stroke="#d4a053" stroke-width="1.5"/>
-            <circle cx="510" cy="190" r="4" fill="#d4a053"/>
-            <text x="510" y="112" text-anchor="middle" fill="#d4a053" font-size="10" font-family="monospace" font-weight="bold">1766</text>
-            <text x="510" y="100" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Return to Russia</text>
+            <line x1="510" y1="180" x2="510" y2="120" stroke="#8b6b40" stroke-width="1.5"/>
+            <circle cx="510" cy="190" r="4" fill="#8b6b40"/>
+            <text x="510" y="112" text-anchor="middle" fill="#8b6b40" font-size="10" font-family="monospace" font-weight="bold">1766</text>
+            <text x="510" y="100" text-anchor="middle" fill="#5c5549" font-size="8" font-family="sans-serif">Return to Russia</text>
 
-            <line x1="590" y1="200" x2="590" y2="250" stroke="#cf7272" stroke-width="1.5"/>
-            <circle cx="590" cy="190" r="4" fill="#cf7272"/>
-            <text x="590" y="265" text-anchor="middle" fill="#cf7272" font-size="10" font-family="monospace" font-weight="bold">1771</text>
-            <text x="590" y="278" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Total blindness</text>
+            <line x1="590" y1="200" x2="590" y2="250" stroke="#9b5247" stroke-width="1.5"/>
+            <circle cx="590" cy="190" r="4" fill="#9b5247"/>
+            <text x="590" y="265" text-anchor="middle" fill="#9b5247" font-size="10" font-family="monospace" font-weight="bold">1771</text>
+            <text x="590" y="278" text-anchor="middle" fill="#5c5549" font-size="8" font-family="sans-serif">Total blindness</text>
 
-            <line x1="670" y1="180" x2="670" y2="120" stroke="#6a6a7a" stroke-width="1.5"/>
-            <circle cx="670" cy="190" r="4" fill="#6a6a7a"/>
-            <text x="670" y="112" text-anchor="middle" fill="#6a6a7a" font-size="10" font-family="monospace" font-weight="bold">1783</text>
-            <text x="670" y="100" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">Dies in</text>
-            <text x="670" y="88" text-anchor="middle" fill="#9a9a9a" font-size="8" font-family="sans-serif">St. Petersburg</text>
+            <line x1="670" y1="180" x2="670" y2="120" stroke="#8f8676" stroke-width="1.5"/>
+            <circle cx="670" cy="190" r="4" fill="#8f8676"/>
+            <text x="670" y="112" text-anchor="middle" fill="#8f8676" font-size="10" font-family="monospace" font-weight="bold">1783</text>
+            <text x="670" y="100" text-anchor="middle" fill="#5c5549" font-size="8" font-family="sans-serif">Dies in</text>
+            <text x="670" y="88" text-anchor="middle" fill="#5c5549" font-size="8" font-family="sans-serif">St. Petersburg</text>
 
             <!-- Era bars -->
-            <rect x="80" y="330" width="270" height="8" rx="4" fill="#5b8cd4" opacity="0.3"/>
-            <text x="215" y="355" text-anchor="middle" fill="#5b8cd4" font-size="9" font-family="sans-serif">St. Petersburg I &amp; Berlin</text>
-            <rect x="510" y="330" width="160" height="8" rx="4" fill="#d4a053" opacity="0.3"/>
-            <text x="590" y="355" text-anchor="middle" fill="#d4a053" font-size="9" font-family="sans-serif">St. Petersburg II (blind)</text>
+            <rect x="80" y="330" width="270" height="8" rx="4" fill="#405477" opacity="0.3"/>
+            <text x="215" y="355" text-anchor="middle" fill="#405477" font-size="9" font-family="sans-serif">St. Petersburg I &amp; Berlin</text>
+            <rect x="510" y="330" width="160" height="8" rx="4" fill="#8b6b40" opacity="0.3"/>
+            <text x="590" y="355" text-anchor="middle" fill="#8b6b40" font-size="9" font-family="sans-serif">St. Petersburg II (blind)</text>
         </svg>
     </div>
 </section>
@@ -704,17 +705,17 @@
     <div style="display:flex; align-items:center; justify-content:center; min-height:60vh; flex-direction:column;">
         <div class="mandala-container">
             <svg viewBox="0 0 200 200">
-                <circle cx="100" cy="100" r="80" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.3"/>
-                <circle cx="100" cy="100" r="60" fill="none" stroke="#5b8cd4" stroke-width="0.5" opacity="0.4"/>
-                <circle cx="100" cy="100" r="40" fill="none" stroke="#5b8cd4" stroke-width="0.8" opacity="0.5"/>
+                <circle cx="100" cy="100" r="80" fill="none" stroke="#405477" stroke-width="0.5" opacity="0.3"/>
+                <circle cx="100" cy="100" r="60" fill="none" stroke="#405477" stroke-width="0.5" opacity="0.4"/>
+                <circle cx="100" cy="100" r="40" fill="none" stroke="#405477" stroke-width="0.8" opacity="0.5"/>
                 <!-- Graph motif -->
-                <circle cx="100" cy="60" r="5" fill="#5b8cd4" opacity="0.6"/>
-                <circle cx="60" cy="120" r="5" fill="#d4a053" opacity="0.6"/>
-                <circle cx="140" cy="120" r="5" fill="#4ecca3" opacity="0.6"/>
-                <line x1="100" y1="60" x2="60" y2="120" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
-                <line x1="100" y1="60" x2="140" y2="120" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
-                <line x1="60" y1="120" x2="140" y2="120" stroke="#5b8cd4" stroke-width="1" opacity="0.5"/>
-                <text x="100" y="155" text-anchor="middle" fill="#5b8cd4" font-size="12" font-family="serif" font-style="italic" opacity="0.7">V-E+F=2</text>
+                <circle cx="100" cy="60" r="5" fill="#405477" opacity="0.6"/>
+                <circle cx="60" cy="120" r="5" fill="#8b6b40" opacity="0.6"/>
+                <circle cx="140" cy="120" r="5" fill="#3e6252" opacity="0.6"/>
+                <line x1="100" y1="60" x2="60" y2="120" stroke="#405477" stroke-width="1" opacity="0.5"/>
+                <line x1="100" y1="60" x2="140" y2="120" stroke="#405477" stroke-width="1" opacity="0.5"/>
+                <line x1="60" y1="120" x2="140" y2="120" stroke="#405477" stroke-width="1" opacity="0.5"/>
+                <text x="100" y="155" text-anchor="middle" fill="#405477" font-size="12" font-family="serif" font-style="italic" opacity="0.7">V-E+F=2</text>
             </svg>
         </div>
         <div class="quote-box" style="max-width:70%;">
