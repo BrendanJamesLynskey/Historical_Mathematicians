@@ -6,7 +6,7 @@
 <title>Eudoxus of Cnidus — Exhaustion, Proportion & the Cosmos</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root {
     --bg-primary: #f4f1e9;
@@ -24,14 +24,14 @@
     --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
-.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
-.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal { font-family: 'Figtree', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Cormorant Garamond', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
 .reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
 .reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
 .reveal h3 { font-size: 1.15em; font-weight: 700; }
 .reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
-.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
-.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal code { font-family: 'Courier Prime', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'Courier Prime', monospace; font-size: 0.48em; }
 .reveal .controls { color: var(--accent); }
 .reveal .progress span { background: var(--accent); }
 .accent { color: var(--accent); }
@@ -40,20 +40,20 @@
 .accent-purple { color: var(--accent-purple); }
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
-.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.subtitle { font-family: 'Figtree', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
 .quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
-.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
-.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.quote-box p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
 .card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
 .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
 .card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
 .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
 .card:hover { border-color: var(--accent); }
-.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card h4 { font-family: 'Figtree', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
 .card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
 .timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
-.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .year { font-family: 'Courier Prime', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
 .timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
 .timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
 .diagram-container { margin: 0.6em auto; max-width: 85%; }
@@ -61,19 +61,19 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'Courier Prime', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
 .tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
 .tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
 .tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
 .tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
-.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.section-number { font-family: 'Courier Prime', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
 .mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
 @keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
 .process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
-.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step h4 { font-family: 'Figtree', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
 .process-step p { font-size: 0.40em !important; margin: 0; }
 .process-arrow { color: var(--accent); font-size: 1.0em; }
 .reveal ul { list-style: none; padding-left: 0; }
@@ -225,26 +225,26 @@
                 <circle cx="180" cy="100" r="80" fill="rgba(64,100,87,0.08)" stroke="#406457" stroke-width="2"/>
                 <!-- Inscribed square (4 sides) -->
                 <polygon points="180,20 260,100 180,180 100,100" fill="rgba(64,100,87,0.12)" stroke="#406457" stroke-width="1.5" opacity="0.5"/>
-                <text x="305" y="105" fill="#8f8676" font-family="'JetBrains Mono',monospace" font-size="10">n=4</text>
+                <text x="305" y="105" fill="#8f8676" font-family="'Courier Prime',monospace" font-size="10">n=4</text>
 
                 <!-- Circle 2 -->
                 <circle cx="180" cy="280" r="80" fill="rgba(64,100,87,0.08)" stroke="#406457" stroke-width="2"/>
                 <!-- Inscribed octagon (8 sides) -->
                 <polygon points="180,200 211,207 240,235 247,266 240,297 211,325 180,332 149,325 120,297 113,266 120,235 149,207"
                     fill="rgba(64,100,87,0.15)" stroke="#8b6b40" stroke-width="1.5"/>
-                <text x="305" y="285" fill="#8f8676" font-family="'JetBrains Mono',monospace" font-size="10">n=8</text>
+                <text x="305" y="285" fill="#8f8676" font-family="'Courier Prime',monospace" font-size="10">n=8</text>
 
                 <!-- Annotations -->
-                <text x="180" y="105" text-anchor="middle" fill="#406457" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">gap</text>
-                <text x="180" y="282" text-anchor="middle" fill="#8b6b40" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">smaller gap</text>
+                <text x="180" y="105" text-anchor="middle" fill="#406457" font-family="'Figtree',sans-serif" font-size="11" font-weight="700">gap</text>
+                <text x="180" y="282" text-anchor="middle" fill="#8b6b40" font-family="'Figtree',sans-serif" font-size="10" font-weight="700">smaller gap</text>
 
                 <!-- Arrow -->
                 <line x1="180" y1="185" x2="180" y2="195" stroke="#5c5549" stroke-width="1"/>
                 <polygon points="176,194 180,202 184,194" fill="#5c5549"/>
 
                 <!-- Caption -->
-                <text x="180" y="380" text-anchor="middle" fill="#5c5549" font-family="'DM Sans',sans-serif" font-size="11">Each doubling of sides removes &gt; half the gap</text>
-                <text x="180" y="396" text-anchor="middle" fill="#406457" font-family="'JetBrains Mono',monospace" font-size="10">A(circle) = &pi;r&sup2;</text>
+                <text x="180" y="380" text-anchor="middle" fill="#5c5549" font-family="'Figtree',sans-serif" font-size="11">Each doubling of sides removes &gt; half the gap</text>
+                <text x="180" y="396" text-anchor="middle" fill="#406457" font-family="'Courier Prime',monospace" font-size="10">A(circle) = &pi;r&sup2;</text>
             </svg>
         </div>
     </div>
@@ -297,49 +297,49 @@
         </div>
         <div class="diagram-container">
             <svg width="100%" viewBox="0 0 360 350" xmlns="http://www.w3.org/2000/svg">
-                <text x="180" y="20" text-anchor="middle" fill="#406457" font-family="'DM Sans',sans-serif" font-size="13" font-weight="700">Testing a:b = c:d</text>
+                <text x="180" y="20" text-anchor="middle" fill="#406457" font-family="'Figtree',sans-serif" font-size="13" font-weight="700">Testing a:b = c:d</text>
                 <!-- Number line for rationals n/m -->
                 <line x1="30" y1="70" x2="330" y2="70" stroke="#cac3b2" stroke-width="1.5"/>
-                <text x="180" y="55" text-anchor="middle" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="10">Rational numbers n/m</text>
+                <text x="180" y="55" text-anchor="middle" fill="#8f8676" font-family="'Figtree',sans-serif" font-size="10">Rational numbers n/m</text>
                 <!-- Tick marks -->
                 <line x1="60" y1="65" x2="60" y2="75" stroke="#8f8676" stroke-width="1"/>
-                <text x="60" y="88" text-anchor="middle" fill="#8f8676" font-family="'JetBrains Mono',monospace" font-size="8">1/3</text>
+                <text x="60" y="88" text-anchor="middle" fill="#8f8676" font-family="'Courier Prime',monospace" font-size="8">1/3</text>
                 <line x1="120" y1="65" x2="120" y2="75" stroke="#8f8676" stroke-width="1"/>
-                <text x="120" y="88" text-anchor="middle" fill="#8f8676" font-family="'JetBrains Mono',monospace" font-size="8">1/2</text>
+                <text x="120" y="88" text-anchor="middle" fill="#8f8676" font-family="'Courier Prime',monospace" font-size="8">1/2</text>
                 <line x1="180" y1="65" x2="180" y2="75" stroke="#8f8676" stroke-width="1"/>
-                <text x="180" y="88" text-anchor="middle" fill="#8f8676" font-family="'JetBrains Mono',monospace" font-size="8">1/1</text>
+                <text x="180" y="88" text-anchor="middle" fill="#8f8676" font-family="'Courier Prime',monospace" font-size="8">1/1</text>
                 <line x1="240" y1="65" x2="240" y2="75" stroke="#8f8676" stroke-width="1"/>
-                <text x="240" y="88" text-anchor="middle" fill="#8f8676" font-family="'JetBrains Mono',monospace" font-size="8">3/2</text>
+                <text x="240" y="88" text-anchor="middle" fill="#8f8676" font-family="'Courier Prime',monospace" font-size="8">3/2</text>
                 <line x1="300" y1="65" x2="300" y2="75" stroke="#8f8676" stroke-width="1"/>
-                <text x="300" y="88" text-anchor="middle" fill="#8f8676" font-family="'JetBrains Mono',monospace" font-size="8">2/1</text>
+                <text x="300" y="88" text-anchor="middle" fill="#8f8676" font-family="'Courier Prime',monospace" font-size="8">2/1</text>
 
                 <!-- Ratio a:b cuts the line -->
                 <line x1="200" y1="50" x2="200" y2="90" stroke="#406457" stroke-width="2"/>
-                <text x="200" y="105" text-anchor="middle" fill="#406457" font-family="'Playfair Display',serif" font-size="12" font-style="italic">a/b</text>
+                <text x="200" y="105" text-anchor="middle" fill="#406457" font-family="'Cormorant Garamond',serif" font-size="12" font-style="italic">a/b</text>
 
                 <!-- Left region -->
                 <rect x="30" y="62" width="170" height="16" fill="rgba(155,82,71,0.1)" rx="2"/>
-                <text x="100" y="130" text-anchor="middle" fill="#9b5247" font-family="'DM Sans',sans-serif" font-size="10">ma &lt; nb</text>
+                <text x="100" y="130" text-anchor="middle" fill="#9b5247" font-family="'Figtree',sans-serif" font-size="10">ma &lt; nb</text>
                 <!-- Right region -->
                 <rect x="200" y="62" width="130" height="16" fill="rgba(62,98,82,0.1)" rx="2"/>
-                <text x="265" y="130" text-anchor="middle" fill="#3e6252" font-family="'DM Sans',sans-serif" font-size="10">ma &gt; nb</text>
+                <text x="265" y="130" text-anchor="middle" fill="#3e6252" font-family="'Figtree',sans-serif" font-size="10">ma &gt; nb</text>
 
                 <!-- Separator -->
                 <line x1="30" y1="155" x2="330" y2="155" stroke="#cac3b2" stroke-width="0.5"/>
 
                 <!-- Same for c:d -->
-                <text x="180" y="175" text-anchor="middle" fill="#8b6b40" font-family="'DM Sans',sans-serif" font-size="12" font-weight="700">If c:d makes the SAME partition...</text>
+                <text x="180" y="175" text-anchor="middle" fill="#8b6b40" font-family="'Figtree',sans-serif" font-size="12" font-weight="700">If c:d makes the SAME partition...</text>
 
                 <line x1="30" y1="210" x2="330" y2="210" stroke="#cac3b2" stroke-width="1.5"/>
                 <line x1="200" y1="195" x2="200" y2="225" stroke="#8b6b40" stroke-width="2"/>
-                <text x="200" y="242" text-anchor="middle" fill="#8b6b40" font-family="'Playfair Display',serif" font-size="12" font-style="italic">c/d</text>
+                <text x="200" y="242" text-anchor="middle" fill="#8b6b40" font-family="'Cormorant Garamond',serif" font-size="12" font-style="italic">c/d</text>
                 <rect x="30" y="202" width="170" height="16" fill="rgba(155,82,71,0.1)" rx="2"/>
                 <rect x="200" y="202" width="130" height="16" fill="rgba(62,98,82,0.1)" rx="2"/>
 
                 <!-- Conclusion -->
-                <text x="180" y="280" text-anchor="middle" fill="#262019" font-family="'Playfair Display',serif" font-size="16" font-weight="700">...then a : b = c : d</text>
-                <text x="180" y="310" text-anchor="middle" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="11" font-style="italic">Works for all magnitudes -- rational or irrational</text>
-                <text x="180" y="335" text-anchor="middle" fill="#6d5172" font-family="'DM Sans',sans-serif" font-size="10">Anticipates Dedekind cuts by 2200 years</text>
+                <text x="180" y="280" text-anchor="middle" fill="#262019" font-family="'Cormorant Garamond',serif" font-size="16" font-weight="700">...then a : b = c : d</text>
+                <text x="180" y="310" text-anchor="middle" fill="#8f8676" font-family="'Figtree',sans-serif" font-size="11" font-style="italic">Works for all magnitudes -- rational or irrational</text>
+                <text x="180" y="335" text-anchor="middle" fill="#6d5172" font-family="'Figtree',sans-serif" font-size="10">Anticipates Dedekind cuts by 2200 years</text>
             </svg>
         </div>
     </div>
@@ -452,39 +452,39 @@
         <svg width="100%" viewBox="0 0 800 370" xmlns="http://www.w3.org/2000/svg">
             <!-- Central node -->
             <circle cx="400" cy="185" r="45" fill="rgba(64,100,87,0.15)" stroke="#406457" stroke-width="2"/>
-            <text x="400" y="180" text-anchor="middle" fill="#406457" font-family="'Playfair Display',serif" font-size="13" font-weight="700">Eudoxus</text>
-            <text x="400" y="197" text-anchor="middle" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="9">c. 408-355 BC</text>
+            <text x="400" y="180" text-anchor="middle" fill="#406457" font-family="'Cormorant Garamond',serif" font-size="13" font-weight="700">Eudoxus</text>
+            <text x="400" y="197" text-anchor="middle" fill="#8f8676" font-family="'Figtree',sans-serif" font-size="9">c. 408-355 BC</text>
             <!-- Teachers -->
             <line x1="290" y1="80" x2="365" y2="155" stroke="#8b6b40" stroke-width="1.2" opacity="0.5"/>
             <circle cx="250" cy="55" r="35" fill="rgba(139,107,64,0.1)" stroke="#8b6b40" stroke-width="1.5"/>
-            <text x="250" y="52" text-anchor="middle" fill="#8b6b40" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Archytas</text>
-            <text x="250" y="67" text-anchor="middle" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="8">Teacher</text>
+            <text x="250" y="52" text-anchor="middle" fill="#8b6b40" font-family="'Figtree',sans-serif" font-size="11" font-weight="700">Archytas</text>
+            <text x="250" y="67" text-anchor="middle" fill="#8f8676" font-family="'Figtree',sans-serif" font-size="8">Teacher</text>
 
             <line x1="160" y1="160" x2="355" y2="178" stroke="#6d5172" stroke-width="1.2" opacity="0.5"/>
             <circle cx="120" cy="155" r="32" fill="rgba(109,81,114,0.1)" stroke="#6d5172" stroke-width="1.5"/>
-            <text x="120" y="152" text-anchor="middle" fill="#6d5172" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Plato</text>
-            <text x="120" y="167" text-anchor="middle" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="8">Colleague &amp; rival</text>
+            <text x="120" y="152" text-anchor="middle" fill="#6d5172" font-family="'Figtree',sans-serif" font-size="11" font-weight="700">Plato</text>
+            <text x="120" y="167" text-anchor="middle" fill="#8f8676" font-family="'Figtree',sans-serif" font-size="8">Colleague &amp; rival</text>
 
             <!-- Successors -->
             <line x1="445" y1="170" x2="570" y2="75" stroke="#405477" stroke-width="1.2" opacity="0.5"/>
             <circle cx="610" cy="55" r="32" fill="rgba(64,84,119,0.1)" stroke="#405477" stroke-width="1.5"/>
-            <text x="610" y="52" text-anchor="middle" fill="#405477" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Euclid</text>
-            <text x="610" y="67" text-anchor="middle" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="8">Books V &amp; XII</text>
+            <text x="610" y="52" text-anchor="middle" fill="#405477" font-family="'Figtree',sans-serif" font-size="11" font-weight="700">Euclid</text>
+            <text x="610" y="67" text-anchor="middle" fill="#8f8676" font-family="'Figtree',sans-serif" font-size="8">Books V &amp; XII</text>
 
             <line x1="445" y1="195" x2="580" y2="170" stroke="#3e6252" stroke-width="1.2" opacity="0.5"/>
             <circle cx="620" cy="165" r="35" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
-            <text x="620" y="162" text-anchor="middle" fill="#3e6252" font-family="'DM Sans',sans-serif" font-size="11" font-weight="700">Archimedes</text>
-            <text x="620" y="177" text-anchor="middle" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="8">Extends exhaustion</text>
+            <text x="620" y="162" text-anchor="middle" fill="#3e6252" font-family="'Figtree',sans-serif" font-size="11" font-weight="700">Archimedes</text>
+            <text x="620" y="177" text-anchor="middle" fill="#8f8676" font-family="'Figtree',sans-serif" font-size="8">Extends exhaustion</text>
 
             <line x1="425" y1="225" x2="520" y2="290" stroke="#9b5247" stroke-width="1" opacity="0.5"/>
             <circle cx="550" cy="310" r="32" fill="rgba(155,82,71,0.1)" stroke="#9b5247" stroke-width="1.5"/>
-            <text x="550" y="307" text-anchor="middle" fill="#9b5247" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Callippus</text>
-            <text x="550" y="322" text-anchor="middle" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="8">Refines spheres</text>
+            <text x="550" y="307" text-anchor="middle" fill="#9b5247" font-family="'Figtree',sans-serif" font-size="10" font-weight="700">Callippus</text>
+            <text x="550" y="322" text-anchor="middle" fill="#8f8676" font-family="'Figtree',sans-serif" font-size="8">Refines spheres</text>
 
             <line x1="375" y1="225" x2="280" y2="300" stroke="#8b6b40" stroke-width="1" opacity="0.3" stroke-dasharray="4,3"/>
             <circle cx="250" cy="320" r="32" fill="rgba(139,107,64,0.08)" stroke="#8b6b40" stroke-width="1" stroke-dasharray="3,2"/>
-            <text x="250" y="317" text-anchor="middle" fill="#8b6b40" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Dedekind</text>
-            <text x="250" y="332" text-anchor="middle" fill="#8f8676" font-family="'DM Sans',sans-serif" font-size="8">2200 years later</text>
+            <text x="250" y="317" text-anchor="middle" fill="#8b6b40" font-family="'Figtree',sans-serif" font-size="10" font-weight="700">Dedekind</text>
+            <text x="250" y="332" text-anchor="middle" fill="#8f8676" font-family="'Figtree',sans-serif" font-size="8">2200 years later</text>
         </svg>
     </div>
 </section>
@@ -589,33 +589,33 @@
         <svg width="100%" viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg">
             <line x1="50" y1="110" x2="850" y2="110" stroke="#cac3b2" stroke-width="2"/>
             <circle cx="100" cy="110" r="6" fill="#406457"/>
-            <text x="100" y="95" text-anchor="middle" fill="#406457" font-family="'JetBrains Mono',monospace" font-size="11">~408 BC</text>
-            <text x="100" y="135" text-anchor="middle" fill="#262019" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Born in Cnidus</text>
+            <text x="100" y="95" text-anchor="middle" fill="#406457" font-family="'Courier Prime',monospace" font-size="11">~408 BC</text>
+            <text x="100" y="135" text-anchor="middle" fill="#262019" font-family="'Figtree',sans-serif" font-size="10" font-weight="700">Born in Cnidus</text>
 
             <circle cx="230" cy="110" r="6" fill="#8b6b40"/>
-            <text x="230" y="95" text-anchor="middle" fill="#8b6b40" font-family="'JetBrains Mono',monospace" font-size="11">~385 BC</text>
-            <text x="230" y="135" text-anchor="middle" fill="#262019" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Studies with</text>
-            <text x="230" y="148" text-anchor="middle" fill="#5c5549" font-family="'DM Sans',sans-serif" font-size="9">Archytas &amp; Plato</text>
+            <text x="230" y="95" text-anchor="middle" fill="#8b6b40" font-family="'Courier Prime',monospace" font-size="11">~385 BC</text>
+            <text x="230" y="135" text-anchor="middle" fill="#262019" font-family="'Figtree',sans-serif" font-size="10" font-weight="700">Studies with</text>
+            <text x="230" y="148" text-anchor="middle" fill="#5c5549" font-family="'Figtree',sans-serif" font-size="9">Archytas &amp; Plato</text>
 
             <circle cx="380" cy="110" r="6" fill="#6d5172"/>
-            <text x="380" y="95" text-anchor="middle" fill="#6d5172" font-family="'JetBrains Mono',monospace" font-size="11">~381 BC</text>
-            <text x="380" y="135" text-anchor="middle" fill="#262019" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Studies in Egypt</text>
-            <text x="380" y="148" text-anchor="middle" fill="#5c5549" font-family="'DM Sans',sans-serif" font-size="9">Heliopolis</text>
+            <text x="380" y="95" text-anchor="middle" fill="#6d5172" font-family="'Courier Prime',monospace" font-size="11">~381 BC</text>
+            <text x="380" y="135" text-anchor="middle" fill="#262019" font-family="'Figtree',sans-serif" font-size="10" font-weight="700">Studies in Egypt</text>
+            <text x="380" y="148" text-anchor="middle" fill="#5c5549" font-family="'Figtree',sans-serif" font-size="9">Heliopolis</text>
 
             <circle cx="520" cy="110" r="7" fill="#406457"/>
-            <text x="520" y="95" text-anchor="middle" fill="#406457" font-family="'JetBrains Mono',monospace" font-size="11">~370 BC</text>
-            <text x="520" y="135" text-anchor="middle" fill="#262019" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">School in Cyzicus</text>
-            <text x="520" y="148" text-anchor="middle" fill="#5c5549" font-family="'DM Sans',sans-serif" font-size="9">Major works</text>
+            <text x="520" y="95" text-anchor="middle" fill="#406457" font-family="'Courier Prime',monospace" font-size="11">~370 BC</text>
+            <text x="520" y="135" text-anchor="middle" fill="#262019" font-family="'Figtree',sans-serif" font-size="10" font-weight="700">School in Cyzicus</text>
+            <text x="520" y="148" text-anchor="middle" fill="#5c5549" font-family="'Figtree',sans-serif" font-size="9">Major works</text>
 
             <circle cx="660" cy="110" r="7" fill="#405477"/>
-            <text x="660" y="95" text-anchor="middle" fill="#405477" font-family="'JetBrains Mono',monospace" font-size="11">~365 BC</text>
-            <text x="660" y="135" text-anchor="middle" fill="#262019" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Returns to Athens</text>
-            <text x="660" y="148" text-anchor="middle" fill="#5c5549" font-family="'DM Sans',sans-serif" font-size="9">Leads at Academy</text>
+            <text x="660" y="95" text-anchor="middle" fill="#405477" font-family="'Courier Prime',monospace" font-size="11">~365 BC</text>
+            <text x="660" y="135" text-anchor="middle" fill="#262019" font-family="'Figtree',sans-serif" font-size="10" font-weight="700">Returns to Athens</text>
+            <text x="660" y="148" text-anchor="middle" fill="#5c5549" font-family="'Figtree',sans-serif" font-size="9">Leads at Academy</text>
 
             <circle cx="800" cy="110" r="6" fill="#8f8676"/>
-            <text x="800" y="95" text-anchor="middle" fill="#8f8676" font-family="'JetBrains Mono',monospace" font-size="11">~355 BC</text>
-            <text x="800" y="135" text-anchor="middle" fill="#262019" font-family="'DM Sans',sans-serif" font-size="10" font-weight="700">Dies in Cnidus</text>
-            <text x="800" y="148" text-anchor="middle" fill="#5c5549" font-family="'DM Sans',sans-serif" font-size="9">Lawgiver</text>
+            <text x="800" y="95" text-anchor="middle" fill="#8f8676" font-family="'Courier Prime',monospace" font-size="11">~355 BC</text>
+            <text x="800" y="135" text-anchor="middle" fill="#262019" font-family="'Figtree',sans-serif" font-size="10" font-weight="700">Dies in Cnidus</text>
+            <text x="800" y="148" text-anchor="middle" fill="#5c5549" font-family="'Figtree',sans-serif" font-size="9">Lawgiver</text>
         </svg>
     </div>
     <div style="max-width:80%;margin:0.3em auto;">

@@ -6,41 +6,41 @@
 <title>Peter Gustav Lejeune Dirichlet — Primes, Functions &amp; Boundaries</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root { --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5; --accent: #3e6252; --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172; --accent-rose: #9b5247; --accent-blue: #405477; --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2; }
 .reveal-viewport { background: var(--bg-primary); }
-.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
-.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal { font-family: 'Figtree', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Cormorant Garamond', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
 .reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
 .reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
 .reveal h3 { font-size: 1.15em; font-weight: 700; }
 .reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
-.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
-.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal code { font-family: 'Courier Prime', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'Courier Prime', monospace; font-size: 0.48em; }
 .reveal .controls { color: var(--accent); } .reveal .progress span { background: var(--accent); }
 .accent { color: var(--accent); } .accent-amber { color: #8b6b40; } .accent-green { color: #3e6252; } .accent-purple { color: #6d5172; } .accent-rose { color: #9b5247; } .accent-blue { color: #405477; }
-.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.subtitle { font-family: 'Figtree', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
 .quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
-.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
-.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.quote-box p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
 .card-grid.cols-2 { grid-template-columns: 1fr 1fr; } .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
 .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
 .card:hover { border-color: var(--accent); }
-.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card h4 { font-family: 'Figtree', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
 .card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
 .timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
-.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .year { font-family: 'Courier Prime', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
 .timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
 .timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
 .diagram-container { margin: 0.6em auto; max-width: 85%; }
 .two-col .diagram-container { max-width: 100%; margin: 0; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'Courier Prime', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
 .tag.amber { background: rgba(139,107,64,0.12); color: #8b6b40; } .tag.green { background: rgba(62,98,82,0.12); color: #3e6252; } .tag.rose { background: rgba(155,82,71,0.12); color: #9b5247; } .tag.blue { background: rgba(64,84,119,0.12); color: #405477; }
-.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.section-number { font-family: 'Courier Prime', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
 .mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
@@ -192,7 +192,7 @@
 <div class="two-col">
 <div>
 <p><strong class="accent">Dirichlet's theorem</strong> (1837): If <em>a</em> and <em>d</em> are coprime positive integers (gcd(a, d) = 1), then the arithmetic progression</p>
-<p style="text-align:center;font-size:0.75em;color:var(--accent);font-family:'Playfair Display',serif;margin:0.4em 0;">
+<p style="text-align:center;font-size:0.75em;color:var(--accent);font-family:'Cormorant Garamond',serif;margin:0.4em 0;">
 a, a+d, a+2d, a+3d, ...
 </p>
 <p>contains <strong>infinitely many primes</strong>.</p>
@@ -206,20 +206,20 @@ a, a+d, a+2d, a+3d, ...
 </div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 380 360" xmlns="http://www.w3.org/2000/svg">
-<text x="190" y="18" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="11">Primes in Progressions mod 4</text>
-<text x="190" y="35" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="9">Number line 1&ndash;100: highlighting primes by residue class</text>
+<text x="190" y="18" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="11">Primes in Progressions mod 4</text>
+<text x="190" y="35" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="9">Number line 1&ndash;100: highlighting primes by residue class</text>
 
 <!-- Legend -->
 <rect x="40" y="45" width="12" height="12" rx="2" fill="#3e6252" opacity="0.8"/>
-<text x="58" y="55" fill="#3e6252" font-family="JetBrains Mono" font-size="9">4n+1 primes</text>
+<text x="58" y="55" fill="#3e6252" font-family="Courier Prime" font-size="9">4n+1 primes</text>
 <rect x="170" y="45" width="12" height="12" rx="2" fill="#8b6b40" opacity="0.8"/>
-<text x="188" y="55" fill="#8b6b40" font-family="JetBrains Mono" font-size="9">4n+3 primes</text>
+<text x="188" y="55" fill="#8b6b40" font-family="Courier Prime" font-size="9">4n+3 primes</text>
 <rect x="310" y="45" width="12" height="12" rx="2" fill="#cac3b2"/>
-<text x="328" y="55" fill="#8f8676" font-family="JetBrains Mono" font-size="9">composite</text>
+<text x="328" y="55" fill="#8f8676" font-family="Courier Prime" font-size="9">composite</text>
 
 <!-- Number grid: 10 columns x 10 rows, numbers 1-100 -->
 <!-- Row 1: 1-10 -->
-<g font-family="JetBrains Mono" font-size="10">
+<g font-family="Courier Prime" font-size="10">
 <!-- 1: neither prime nor composite -->
 <rect x="10" y="68" width="32" height="24" rx="3" fill="#e6e2d5" stroke="#cac3b2" stroke-width="0.5"/>
 <text x="26" y="84" text-anchor="middle" fill="#8f8676">1</text>
@@ -353,12 +353,12 @@ a, a+d, a+2d, a+3d, ...
 </g>
 
 <!-- Summary counts -->
-<text x="60" y="230" text-anchor="start" fill="#3e6252" font-family="JetBrains Mono" font-size="10">4n+1 primes in 1&ndash;100: 11</text>
-<text x="60" y="248" text-anchor="start" fill="#8b6b40" font-family="JetBrains Mono" font-size="10">4n+3 primes in 1&ndash;100: 13</text>
-<text x="60" y="266" text-anchor="start" fill="#8f8676" font-family="DM Sans" font-size="9" font-style="italic">Nearly equal&mdash;as Dirichlet proved they must be!</text>
+<text x="60" y="230" text-anchor="start" fill="#3e6252" font-family="Courier Prime" font-size="10">4n+1 primes in 1&ndash;100: 11</text>
+<text x="60" y="248" text-anchor="start" fill="#8b6b40" font-family="Courier Prime" font-size="10">4n+3 primes in 1&ndash;100: 13</text>
+<text x="60" y="266" text-anchor="start" fill="#8f8676" font-family="Figtree" font-size="9" font-style="italic">Nearly equal&mdash;as Dirichlet proved they must be!</text>
 
 <!-- Arrow showing the pattern continues -->
-<text x="190" y="295" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="10">Both sequences continue to infinity...</text>
+<text x="190" y="295" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="10">Both sequences continue to infinity...</text>
 <line x1="120" y1="305" x2="180" y2="305" stroke="#3e6252" stroke-width="1" stroke-dasharray="3,3"/>
 <text x="190" y="309" text-anchor="middle" fill="#3e6252" font-size="14">&infin;</text>
 <line x1="200" y1="305" x2="260" y2="305" stroke="#8b6b40" stroke-width="1" stroke-dasharray="3,3"/>
@@ -377,7 +377,7 @@ a, a+d, a+2d, a+3d, ...
 <h3>The Key Innovation</h3>
 <p>Euler had shown that &Sigma; 1/p diverges (sum over primes), proving infinitely many primes. But this says nothing about primes in specific residue classes.</p>
 <p>Dirichlet introduced <strong class="accent">Dirichlet characters</strong> &chi;(n)&mdash;periodic multiplicative functions that &ldquo;filter&rdquo; residue classes&mdash;and defined the <strong>L-function</strong>:</p>
-<p style="text-align:center;font-size:0.7em;color:var(--accent);font-family:'Playfair Display',serif;margin:0.4em 0;">
+<p style="text-align:center;font-size:0.7em;color:var(--accent);font-family:'Cormorant Garamond',serif;margin:0.4em 0;">
 L(s, &chi;) = &Sigma;<sub>n=1</sub><sup>&infin;</sup> &chi;(n) / n<sup>s</sup>
 </p>
 <p>The crucial step was proving that <strong>L(1, &chi;) &ne; 0</strong> for non-principal characters. This non-vanishing result, combined with an Euler product, shows that &Sigma; 1/p over primes p &equiv; a (mod d) diverges&mdash;hence infinitely many such primes.</p>
@@ -422,28 +422,28 @@ L(s, &chi;) = &Sigma;<sub>n=1</sub><sup>&infin;</sup> &chi;(n) / n<sup>s</sup>
 </div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 340 320" xmlns="http://www.w3.org/2000/svg">
-<text x="170" y="18" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="11">Pigeonhole Principle: 5 pigeons, 4 holes</text>
+<text x="170" y="18" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="11">Pigeonhole Principle: 5 pigeons, 4 holes</text>
 <!-- 4 boxes (holes) -->
 <rect x="30" y="180" width="60" height="80" rx="6" fill="rgba(62,98,82,0.08)" stroke="#3e6252" stroke-width="1.5"/>
-<text x="60" y="275" text-anchor="middle" fill="#3e6252" font-family="JetBrains Mono" font-size="10">Hole 1</text>
+<text x="60" y="275" text-anchor="middle" fill="#3e6252" font-family="Courier Prime" font-size="10">Hole 1</text>
 <rect x="105" y="180" width="60" height="80" rx="6" fill="rgba(62,98,82,0.08)" stroke="#3e6252" stroke-width="1.5"/>
-<text x="135" y="275" text-anchor="middle" fill="#3e6252" font-family="JetBrains Mono" font-size="10">Hole 2</text>
+<text x="135" y="275" text-anchor="middle" fill="#3e6252" font-family="Courier Prime" font-size="10">Hole 2</text>
 <rect x="180" y="180" width="60" height="80" rx="6" fill="rgba(62,98,82,0.08)" stroke="#3e6252" stroke-width="1.5"/>
-<text x="210" y="275" text-anchor="middle" fill="#3e6252" font-family="JetBrains Mono" font-size="10">Hole 3</text>
+<text x="210" y="275" text-anchor="middle" fill="#3e6252" font-family="Courier Prime" font-size="10">Hole 3</text>
 <rect x="255" y="180" width="60" height="80" rx="6" fill="rgba(155,82,71,0.12)" stroke="#9b5247" stroke-width="2"/>
-<text x="285" y="275" text-anchor="middle" fill="#9b5247" font-family="JetBrains Mono" font-size="10">Hole 4</text>
+<text x="285" y="275" text-anchor="middle" fill="#9b5247" font-family="Courier Prime" font-size="10">Hole 4</text>
 
 <!-- 5 pigeons (circles) -->
 <circle cx="60" cy="80" r="18" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
-<text x="60" y="85" text-anchor="middle" fill="#8b6b40" font-family="DM Sans" font-size="11" font-weight="700">P1</text>
+<text x="60" y="85" text-anchor="middle" fill="#8b6b40" font-family="Figtree" font-size="11" font-weight="700">P1</text>
 <circle cx="120" cy="80" r="18" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
-<text x="120" y="85" text-anchor="middle" fill="#8b6b40" font-family="DM Sans" font-size="11" font-weight="700">P2</text>
+<text x="120" y="85" text-anchor="middle" fill="#8b6b40" font-family="Figtree" font-size="11" font-weight="700">P2</text>
 <circle cx="180" cy="80" r="18" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
-<text x="180" y="85" text-anchor="middle" fill="#8b6b40" font-family="DM Sans" font-size="11" font-weight="700">P3</text>
+<text x="180" y="85" text-anchor="middle" fill="#8b6b40" font-family="Figtree" font-size="11" font-weight="700">P3</text>
 <circle cx="240" cy="80" r="18" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
-<text x="240" y="85" text-anchor="middle" fill="#8b6b40" font-family="DM Sans" font-size="11" font-weight="700">P4</text>
+<text x="240" y="85" text-anchor="middle" fill="#8b6b40" font-family="Figtree" font-size="11" font-weight="700">P4</text>
 <circle cx="300" cy="80" r="18" fill="#e6e2d5" stroke="#9b5247" stroke-width="2"/>
-<text x="300" y="85" text-anchor="middle" fill="#9b5247" font-family="DM Sans" font-size="11" font-weight="700">P5</text>
+<text x="300" y="85" text-anchor="middle" fill="#9b5247" font-family="Figtree" font-size="11" font-weight="700">P5</text>
 
 <!-- Arrows from pigeons to holes -->
 <line x1="60" y1="100" x2="60" y2="178" stroke="#cac3b2" stroke-width="1"/>
@@ -458,7 +458,7 @@ L(s, &chi;) = &Sigma;<sub>n=1</sub><sup>&infin;</sup> &chi;(n) / n<sup>s</sup>
 <polygon points="287,175 290,183 293,175" fill="#9b5247"/>
 
 <!-- Highlight: collision! -->
-<text x="285" y="300" text-anchor="middle" fill="#9b5247" font-family="DM Sans" font-size="11" font-weight="700">At least one hole must contain &ge; 2!</text>
+<text x="285" y="300" text-anchor="middle" fill="#9b5247" font-family="Figtree" font-size="11" font-weight="700">At least one hole must contain &ge; 2!</text>
 </svg>
 </div>
 </div>
@@ -575,42 +575,42 @@ L(s, &chi;) = &Sigma;<sub>n=1</sub><sup>&infin;</sup> &chi;(n) / n<sup>s</sup>
 
 <!-- Dirichlet (center) -->
 <circle cx="350" cy="190" r="32" fill="#e6e2d5" stroke="#3e6252" stroke-width="2.5"/>
-<text x="350" y="188" text-anchor="middle" fill="#3e6252" font-family="Playfair Display" font-size="11" font-weight="700">Dirichlet</text>
+<text x="350" y="188" text-anchor="middle" fill="#3e6252" font-family="Cormorant Garamond" font-size="11" font-weight="700">Dirichlet</text>
 
 <!-- Gauss -->
 <circle cx="130" cy="70" r="26" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
-<text x="130" y="66" text-anchor="middle" fill="#8b6b40" font-family="DM Sans" font-size="10" font-weight="700">Gauss</text>
-<text x="130" y="80" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Predecessor</text>
+<text x="130" y="66" text-anchor="middle" fill="#8b6b40" font-family="Figtree" font-size="10" font-weight="700">Gauss</text>
+<text x="130" y="80" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Predecessor</text>
 
 <!-- Fourier -->
 <circle cx="350" cy="50" r="26" fill="#e6e2d5" stroke="#405477" stroke-width="1.5"/>
-<text x="350" y="46" text-anchor="middle" fill="#405477" font-family="DM Sans" font-size="10" font-weight="700">Fourier</text>
-<text x="350" y="60" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Paris mentor</text>
+<text x="350" y="46" text-anchor="middle" fill="#405477" font-family="Figtree" font-size="10" font-weight="700">Fourier</text>
+<text x="350" y="60" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Paris mentor</text>
 
 <!-- Jacobi -->
 <circle cx="570" cy="70" r="26" fill="#e6e2d5" stroke="#6d5172" stroke-width="1.5"/>
-<text x="570" y="66" text-anchor="middle" fill="#6d5172" font-family="DM Sans" font-size="10" font-weight="700">Jacobi</text>
-<text x="570" y="80" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Close friend</text>
+<text x="570" y="66" text-anchor="middle" fill="#6d5172" font-family="Figtree" font-size="10" font-weight="700">Jacobi</text>
+<text x="570" y="80" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Close friend</text>
 
 <!-- Riemann -->
 <circle cx="130" cy="310" r="26" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5"/>
-<text x="130" y="306" text-anchor="middle" fill="#9b5247" font-family="DM Sans" font-size="10" font-weight="700">Riemann</text>
-<text x="130" y="320" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Student</text>
+<text x="130" y="306" text-anchor="middle" fill="#9b5247" font-family="Figtree" font-size="10" font-weight="700">Riemann</text>
+<text x="130" y="320" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Student</text>
 
 <!-- Dedekind -->
 <circle cx="350" cy="340" r="26" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
-<text x="350" y="336" text-anchor="middle" fill="#3e6252" font-family="DM Sans" font-size="10" font-weight="700">Dedekind</text>
-<text x="350" y="350" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Student &amp; editor</text>
+<text x="350" y="336" text-anchor="middle" fill="#3e6252" font-family="Figtree" font-size="10" font-weight="700">Dedekind</text>
+<text x="350" y="350" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Student &amp; editor</text>
 
 <!-- Kronecker -->
 <circle cx="570" cy="310" r="26" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
-<text x="570" y="306" text-anchor="middle" fill="#8b6b40" font-family="DM Sans" font-size="10" font-weight="700">Kronecker</text>
-<text x="570" y="320" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Student</text>
+<text x="570" y="306" text-anchor="middle" fill="#8b6b40" font-family="Figtree" font-size="10" font-weight="700">Kronecker</text>
+<text x="570" y="320" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Student</text>
 
 <!-- Edge labels -->
-<text x="220" y="115" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="8" font-style="italic">succeeded at G&ouml;ttingen</text>
-<text x="365" y="115" text-anchor="start" fill="#8f8676" font-family="DM Sans" font-size="8" font-style="italic">Fourier series rigor</text>
-<text x="220" y="270" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="8" font-style="italic">L-functions &rarr; zeta</text>
+<text x="220" y="115" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="8" font-style="italic">succeeded at G&ouml;ttingen</text>
+<text x="365" y="115" text-anchor="start" fill="#8f8676" font-family="Figtree" font-size="8" font-style="italic">Fourier series rigor</text>
+<text x="220" y="270" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="8" font-style="italic">L-functions &rarr; zeta</text>
 </svg>
 </div>
 <p style="text-align:center;">Dirichlet was the crucial link between Gauss's era and the modern period. Through Riemann and Dedekind, his ideas shaped 20th-century mathematics profoundly.</p>
@@ -746,54 +746,54 @@ L(s, &chi;) = &Sigma;<sub>n=1</sub><sup>&infin;</sup> &chi;(n) / n<sup>s</sup>
 </div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg">
-<text x="140" y="15" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="10">Career Trajectory</text>
+<text x="140" y="15" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="10">Career Trajectory</text>
 <!-- Vertical timeline -->
 <line x1="40" y1="30" x2="40" y2="410" stroke="#cac3b2" stroke-width="2"/>
 
 <circle cx="40" cy="40" r="4" fill="#3e6252"/>
-<text x="30" y="44" text-anchor="end" fill="#3e6252" font-family="JetBrains Mono" font-size="9">1805</text>
+<text x="30" y="44" text-anchor="end" fill="#3e6252" font-family="Courier Prime" font-size="9">1805</text>
 <rect x="52" y="33" width="40" height="14" rx="2" fill="rgba(62,98,82,0.2)"/>
-<text x="58" y="44" fill="#5c5549" font-family="DM Sans" font-size="8">Born</text>
+<text x="58" y="44" fill="#5c5549" font-family="Figtree" font-size="8">Born</text>
 
 <circle cx="40" cy="80" r="4" fill="#405477"/>
-<text x="30" y="84" text-anchor="end" fill="#405477" font-family="JetBrains Mono" font-size="9">1822</text>
+<text x="30" y="84" text-anchor="end" fill="#405477" font-family="Courier Prime" font-size="9">1822</text>
 <rect x="52" y="73" width="90" height="14" rx="2" fill="rgba(64,84,119,0.15)"/>
-<text x="58" y="84" fill="#5c5549" font-family="DM Sans" font-size="8">Paris studies</text>
+<text x="58" y="84" fill="#5c5549" font-family="Figtree" font-size="8">Paris studies</text>
 
 <circle cx="40" cy="120" r="4" fill="#8b6b40"/>
-<text x="30" y="124" text-anchor="end" fill="#8b6b40" font-family="JetBrains Mono" font-size="9">1825</text>
+<text x="30" y="124" text-anchor="end" fill="#8b6b40" font-family="Courier Prime" font-size="9">1825</text>
 <rect x="52" y="113" width="110" height="14" rx="2" fill="rgba(139,107,64,0.15)"/>
-<text x="58" y="124" fill="#5c5549" font-family="DM Sans" font-size="8">FLT for n = 5</text>
+<text x="58" y="124" fill="#5c5549" font-family="Figtree" font-size="8">FLT for n = 5</text>
 
 <circle cx="40" cy="165" r="4" fill="#6d5172"/>
-<text x="30" y="169" text-anchor="end" fill="#6d5172" font-family="JetBrains Mono" font-size="9">1829</text>
+<text x="30" y="169" text-anchor="end" fill="#6d5172" font-family="Courier Prime" font-size="9">1829</text>
 <rect x="52" y="158" width="160" height="14" rx="2" fill="rgba(109,81,114,0.15)"/>
-<text x="58" y="169" fill="#5c5549" font-family="DM Sans" font-size="8">Fourier convergence + Berlin</text>
+<text x="58" y="169" fill="#5c5549" font-family="Figtree" font-size="8">Fourier convergence + Berlin</text>
 
 <circle cx="40" cy="215" r="4" fill="#3e6252"/>
-<text x="30" y="219" text-anchor="end" fill="#3e6252" font-family="JetBrains Mono" font-size="9">1837</text>
+<text x="30" y="219" text-anchor="end" fill="#3e6252" font-family="Courier Prime" font-size="9">1837</text>
 <rect x="52" y="208" width="200" height="14" rx="2" fill="rgba(62,98,82,0.25)"/>
-<text x="58" y="219" fill="#262019" font-family="DM Sans" font-size="8" font-weight="700">Primes in arithmetic progressions</text>
+<text x="58" y="219" fill="#262019" font-family="Figtree" font-size="8" font-weight="700">Primes in arithmetic progressions</text>
 
 <circle cx="40" cy="260" r="4" fill="#8b6b40"/>
-<text x="30" y="264" text-anchor="end" fill="#8b6b40" font-family="JetBrains Mono" font-size="9">1842</text>
+<text x="30" y="264" text-anchor="end" fill="#8b6b40" font-family="Courier Prime" font-size="9">1842</text>
 <rect x="52" y="253" width="120" height="14" rx="2" fill="rgba(139,107,64,0.15)"/>
-<text x="58" y="264" fill="#5c5549" font-family="DM Sans" font-size="8">Dirichlet unit theorem</text>
+<text x="58" y="264" fill="#5c5549" font-family="Figtree" font-size="8">Dirichlet unit theorem</text>
 
 <circle cx="40" cy="310" r="4" fill="#9b5247"/>
-<text x="30" y="314" text-anchor="end" fill="#9b5247" font-family="JetBrains Mono" font-size="9">1850</text>
+<text x="30" y="314" text-anchor="end" fill="#9b5247" font-family="Courier Prime" font-size="9">1850</text>
 <rect x="52" y="303" width="140" height="14" rx="2" fill="rgba(155,82,71,0.15)"/>
-<text x="58" y="314" fill="#5c5549" font-family="DM Sans" font-size="8">Dirichlet principle (PDEs)</text>
+<text x="58" y="314" fill="#5c5549" font-family="Figtree" font-size="8">Dirichlet principle (PDEs)</text>
 
 <circle cx="40" cy="355" r="4" fill="#405477"/>
-<text x="30" y="359" text-anchor="end" fill="#405477" font-family="JetBrains Mono" font-size="9">1855</text>
+<text x="30" y="359" text-anchor="end" fill="#405477" font-family="Courier Prime" font-size="9">1855</text>
 <rect x="52" y="348" width="150" height="14" rx="2" fill="rgba(64,84,119,0.2)"/>
-<text x="58" y="359" fill="#262019" font-family="DM Sans" font-size="8" font-weight="700">Succeeds Gauss at G&ouml;ttingen</text>
+<text x="58" y="359" fill="#262019" font-family="Figtree" font-size="8" font-weight="700">Succeeds Gauss at G&ouml;ttingen</text>
 
 <circle cx="40" cy="400" r="4" fill="#3e6252"/>
-<text x="30" y="404" text-anchor="end" fill="#3e6252" font-family="JetBrains Mono" font-size="9">1859</text>
+<text x="30" y="404" text-anchor="end" fill="#3e6252" font-family="Courier Prime" font-size="9">1859</text>
 <rect x="52" y="393" width="50" height="14" rx="2" fill="rgba(62,98,82,0.2)"/>
-<text x="58" y="404" fill="#5c5549" font-family="DM Sans" font-size="8">Death</text>
+<text x="58" y="404" fill="#5c5549" font-family="Figtree" font-size="8">Death</text>
 </svg>
 </div>
 </div>
@@ -846,16 +846,16 @@ L(s, &chi;) = &Sigma;<sub>n=1</sub><sup>&infin;</sup> &chi;(n) / n<sup>s</sup>
 <circle cx="70" cy="70" r="55" fill="none" stroke="#3e6252" stroke-width="0.5" opacity="0.3"/>
 <circle cx="70" cy="70" r="40" fill="none" stroke="#3e6252" stroke-width="0.5" opacity="0.4"/>
 <!-- Primes scattered -->
-<text x="30" y="55" fill="#3e6252" font-family="JetBrains Mono" font-size="8" opacity="0.5">2</text>
-<text x="50" y="40" fill="#3e6252" font-family="JetBrains Mono" font-size="8" opacity="0.5">3</text>
-<text x="75" y="35" fill="#3e6252" font-family="JetBrains Mono" font-size="8" opacity="0.5">5</text>
-<text x="100" y="45" fill="#3e6252" font-family="JetBrains Mono" font-size="8" opacity="0.5">7</text>
-<text x="110" y="65" fill="#3e6252" font-family="JetBrains Mono" font-size="8" opacity="0.5">11</text>
-<text x="108" y="85" fill="#3e6252" font-family="JetBrains Mono" font-size="8" opacity="0.5">13</text>
-<text x="95" y="105" fill="#3e6252" font-family="JetBrains Mono" font-size="8" opacity="0.5">17</text>
-<text x="70" y="115" fill="#3e6252" font-family="JetBrains Mono" font-size="8" opacity="0.5">19</text>
-<text x="42" y="105" fill="#3e6252" font-family="JetBrains Mono" font-size="8" opacity="0.5">23</text>
-<text x="25" y="85" fill="#3e6252" font-family="JetBrains Mono" font-size="8" opacity="0.5">29</text>
+<text x="30" y="55" fill="#3e6252" font-family="Courier Prime" font-size="8" opacity="0.5">2</text>
+<text x="50" y="40" fill="#3e6252" font-family="Courier Prime" font-size="8" opacity="0.5">3</text>
+<text x="75" y="35" fill="#3e6252" font-family="Courier Prime" font-size="8" opacity="0.5">5</text>
+<text x="100" y="45" fill="#3e6252" font-family="Courier Prime" font-size="8" opacity="0.5">7</text>
+<text x="110" y="65" fill="#3e6252" font-family="Courier Prime" font-size="8" opacity="0.5">11</text>
+<text x="108" y="85" fill="#3e6252" font-family="Courier Prime" font-size="8" opacity="0.5">13</text>
+<text x="95" y="105" fill="#3e6252" font-family="Courier Prime" font-size="8" opacity="0.5">17</text>
+<text x="70" y="115" fill="#3e6252" font-family="Courier Prime" font-size="8" opacity="0.5">19</text>
+<text x="42" y="105" fill="#3e6252" font-family="Courier Prime" font-size="8" opacity="0.5">23</text>
+<text x="25" y="85" fill="#3e6252" font-family="Courier Prime" font-size="8" opacity="0.5">29</text>
 </svg>
 </div>
 <div class="quote-box" style="border-left-width:3px;max-width:90%;">

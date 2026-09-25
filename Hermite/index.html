@@ -6,7 +6,7 @@
 <title>Charles Hermite — Transcendence, Polynomials &amp; the Beauty of Form</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root {
     --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
@@ -16,14 +16,14 @@
     --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
-.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
-.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal { font-family: 'Figtree', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Cormorant Garamond', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
 .reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
 .reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
 .reveal h3 { font-size: 1.15em; font-weight: 700; }
 .reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
-.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
-.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal code { font-family: 'Courier Prime', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'Courier Prime', monospace; font-size: 0.48em; }
 .reveal .controls { color: var(--accent); }
 .reveal .progress span { background: var(--accent); }
 .accent { color: var(--accent); }
@@ -32,19 +32,19 @@
 .accent-purple { color: var(--accent-purple); }
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
-.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.subtitle { font-family: 'Figtree', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
 .quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
-.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
-.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.quote-box p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
 .card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
 .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
 .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
 .card:hover { border-color: var(--accent); }
-.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card h4 { font-family: 'Figtree', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
 .card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
 .timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
-.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .year { font-family: 'Courier Prime', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
 .timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
 .timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
 .diagram-container { margin: 0.6em auto; max-width: 85%; }
@@ -52,19 +52,19 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'Courier Prime', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
 .tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
 .tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
 .tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
 .tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
-.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.section-number { font-family: 'Courier Prime', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
 .mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
 @keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
 .process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
-.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step h4 { font-family: 'Figtree', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
 .process-step p { font-size: 0.40em !important; margin: 0; }
 .process-arrow { color: var(--accent); font-size: 1.0em; }
 .reveal ul { list-style: none; padding-left: 0; }
@@ -179,36 +179,36 @@
 <div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg">
-  <text x="140" y="18" fill="#6d5172" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Number Classification</text>
+  <text x="140" y="18" fill="#6d5172" font-size="11" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Number Classification</text>
   <!-- Nested sets -->
   <ellipse cx="140" cy="170" rx="125" ry="110" fill="none" stroke="#9b5247" stroke-width="1.5"/>
-  <text x="250" y="80" fill="#9b5247" font-size="10" font-family="DM Sans">Transcendental</text>
+  <text x="250" y="80" fill="#9b5247" font-size="10" font-family="Figtree">Transcendental</text>
 
   <ellipse cx="120" cy="170" rx="90" ry="80" fill="none" stroke="#8b6b40" stroke-width="1.5"/>
-  <text x="40" y="105" fill="#8b6b40" font-size="10" font-family="DM Sans">Algebraic</text>
+  <text x="40" y="105" fill="#8b6b40" font-size="10" font-family="Figtree">Algebraic</text>
 
   <ellipse cx="110" cy="170" rx="60" ry="55" fill="none" stroke="#3e6252" stroke-width="1.5"/>
-  <text x="75" y="135" fill="#3e6252" font-size="10" font-family="DM Sans">Rational</text>
+  <text x="75" y="135" fill="#3e6252" font-size="10" font-family="Figtree">Rational</text>
 
   <ellipse cx="105" cy="170" rx="35" ry="30" fill="none" stroke="#405477" stroke-width="1.5"/>
-  <text x="90" y="165" fill="#405477" font-size="10" font-family="DM Sans">Z</text>
+  <text x="90" y="165" fill="#405477" font-size="10" font-family="Figtree">Z</text>
 
   <!-- Examples -->
-  <text x="105" y="178" fill="#405477" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1, 2, -3</text>
-  <text x="135" y="210" fill="#3e6252" font-size="9" font-family="JetBrains Mono">1/2, 3/7</text>
-  <text x="60" y="230" fill="#8b6b40" font-size="9" font-family="JetBrains Mono">&radic;2, &radic;5</text>
-  <text x="30" y="250" fill="#8b6b40" font-size="9" font-family="JetBrains Mono">i</text>
+  <text x="105" y="178" fill="#405477" font-size="9" font-family="Courier Prime" text-anchor="middle">1, 2, -3</text>
+  <text x="135" y="210" fill="#3e6252" font-size="9" font-family="Courier Prime">1/2, 3/7</text>
+  <text x="60" y="230" fill="#8b6b40" font-size="9" font-family="Courier Prime">&radic;2, &radic;5</text>
+  <text x="30" y="250" fill="#8b6b40" font-size="9" font-family="Courier Prime">i</text>
 
   <!-- Transcendental examples - highlighted -->
   <circle cx="230" cy="140" r="15" fill="#6d5172" fill-opacity="0.15" stroke="#6d5172" stroke-width="1.5"/>
-  <text x="230" y="144" fill="#6d5172" font-size="12" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">e</text>
-  <text x="230" y="165" fill="#8f8676" font-size="8" font-family="DM Sans" text-anchor="middle">Hermite, 1873</text>
+  <text x="230" y="144" fill="#6d5172" font-size="12" font-family="Courier Prime" font-weight="bold" text-anchor="middle">e</text>
+  <text x="230" y="165" fill="#8f8676" font-size="8" font-family="Figtree" text-anchor="middle">Hermite, 1873</text>
 
   <circle cx="230" cy="210" r="15" fill="#9b5247" fill-opacity="0.15" stroke="#9b5247" stroke-width="1.5"/>
-  <text x="230" y="214" fill="#9b5247" font-size="12" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">&pi;</text>
-  <text x="230" y="235" fill="#8f8676" font-size="8" font-family="DM Sans" text-anchor="middle">Lindemann, 1882</text>
+  <text x="230" y="214" fill="#9b5247" font-size="12" font-family="Courier Prime" font-weight="bold" text-anchor="middle">&pi;</text>
+  <text x="230" y="235" fill="#8f8676" font-size="8" font-family="Figtree" text-anchor="middle">Lindemann, 1882</text>
 
-  <text x="230" y="260" fill="#8f8676" font-size="8" font-family="DM Sans" text-anchor="middle">e^&pi;, 2^&radic;2</text>
+  <text x="230" y="260" fill="#8f8676" font-size="8" font-family="Figtree" text-anchor="middle">e^&pi;, 2^&radic;2</text>
 </svg>
 </div>
 </div>
@@ -247,7 +247,7 @@
 <div>
 <p>The <strong class="accent">Hermite polynomials</strong> H_n(x) are a classical family of orthogonal polynomials defined by:</p>
 <div class="card">
-<p style="font-family:'JetBrains Mono';font-size:0.45em !important;color:#6d5172;">H_n(x) = (-1)^n e^{x^2} (d^n/dx^n) e^{-x^2}</p>
+<p style="font-family:'Courier Prime';font-size:0.45em !important;color:#6d5172;">H_n(x) = (-1)^n e^{x^2} (d^n/dx^n) e^{-x^2}</p>
 </div>
 <p>They satisfy the orthogonality relation:</p>
 <p style="text-align:center;"><code>&int; H_m(x) H_n(x) e^{-x^2} dx = sqrt(pi) 2^n n! &delta;_{mn}</code></p>
@@ -256,28 +256,28 @@
 <div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
-  <text x="150" y="18" fill="#6d5172" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Hermite Polynomials H_n(x)</text>
+  <text x="150" y="18" fill="#6d5172" font-size="11" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Hermite Polynomials H_n(x)</text>
   <!-- Axes -->
   <line x1="30" y1="140" x2="280" y2="140" stroke="#cac3b2" stroke-width="1"/>
   <line x1="150" y1="25" x2="150" y2="255" stroke="#cac3b2" stroke-width="1"/>
-  <text x="275" y="155" fill="#8f8676" font-size="9" font-family="JetBrains Mono">x</text>
+  <text x="275" y="155" fill="#8f8676" font-size="9" font-family="Courier Prime">x</text>
   <!-- H_0 = 1 (constant) -->
   <line x1="40" y1="120" x2="260" y2="120" stroke="#3e6252" stroke-width="1.5" opacity="0.7"/>
-  <text x="265" y="118" fill="#3e6252" font-size="9" font-family="JetBrains Mono">H0</text>
+  <text x="265" y="118" fill="#3e6252" font-size="9" font-family="Courier Prime">H0</text>
   <!-- H_1 = 2x (linear) -->
   <line x1="80" y1="200" x2="220" y2="80" stroke="#8b6b40" stroke-width="1.5" opacity="0.7"/>
-  <text x="225" y="78" fill="#8b6b40" font-size="9" font-family="JetBrains Mono">H1</text>
+  <text x="225" y="78" fill="#8b6b40" font-size="9" font-family="Courier Prime">H1</text>
   <!-- H_2 = 4x^2 - 2 (parabola) -->
   <path d="M50,60 Q100,220 150,175 Q200,220 250,60" fill="none" stroke="#9b5247" stroke-width="1.5" opacity="0.7"/>
-  <text x="255" y="58" fill="#9b5247" font-size="9" font-family="JetBrains Mono">H2</text>
+  <text x="255" y="58" fill="#9b5247" font-size="9" font-family="Courier Prime">H2</text>
   <!-- H_3 = 8x^3 - 12x (cubic) -->
   <path d="M60,100 Q90,220 120,155 Q135,120 150,140 Q165,160 180,125 Q210,30 240,180" fill="none" stroke="#405477" stroke-width="1.5" opacity="0.7"/>
-  <text x="245" y="182" fill="#405477" font-size="9" font-family="JetBrains Mono">H3</text>
+  <text x="245" y="182" fill="#405477" font-size="9" font-family="Courier Prime">H3</text>
   <!-- Gaussian envelope (dashed) -->
   <path d="M40,140 Q60,138 80,130 Q100,110 120,80 Q140,45 150,40 Q160,45 180,80 Q200,110 220,130 Q240,138 260,140" fill="none" stroke="#6d5172" stroke-width="1" stroke-dasharray="4,3" opacity="0.3"/>
-  <text x="170" y="38" fill="#6d5172" font-size="8" font-family="DM Sans" opacity="0.5">Gaussian weight</text>
+  <text x="170" y="38" fill="#6d5172" font-size="8" font-family="Figtree" opacity="0.5">Gaussian weight</text>
   <!-- Annotation -->
-  <text x="150" y="275" fill="#5c5549" font-size="9" font-family="DM Sans" text-anchor="middle">Orthogonal with respect to weight e^{-x^2}</text>
+  <text x="150" y="275" fill="#5c5549" font-size="9" font-family="Figtree" text-anchor="middle">Orthogonal with respect to weight e^{-x^2}</text>
 </svg>
 </div>
 </div>
@@ -370,35 +370,35 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
   <circle cx="350" cy="140" r="35" fill="#6d5172" fill-opacity="0.15" stroke="#6d5172" stroke-width="2"/>
-  <text x="350" y="145" fill="#6d5172" font-size="14" font-family="Playfair Display" font-weight="700" text-anchor="middle">Hermite</text>
+  <text x="350" y="145" fill="#6d5172" font-size="14" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Hermite</text>
 
   <circle cx="120" cy="60" r="28" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
-  <text x="120" y="64" fill="#8b6b40" font-size="11" font-family="DM Sans" text-anchor="middle">Jacobi</text>
+  <text x="120" y="64" fill="#8b6b40" font-size="11" font-family="Figtree" text-anchor="middle">Jacobi</text>
   <line x1="148" y1="72" x2="315" y2="130" stroke="#8b6b40" stroke-width="1" opacity="0.5"/>
 
   <circle cx="120" cy="220" r="28" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
-  <text x="120" y="224" fill="#3e6252" font-size="11" font-family="DM Sans" text-anchor="middle">Cauchy</text>
+  <text x="120" y="224" fill="#3e6252" font-size="11" font-family="Figtree" text-anchor="middle">Cauchy</text>
   <line x1="148" y1="210" x2="315" y2="150" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
 
   <circle cx="580" cy="55" r="28" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5"/>
-  <text x="580" y="59" fill="#9b5247" font-size="11" font-family="DM Sans" text-anchor="middle">Poincare</text>
+  <text x="580" y="59" fill="#9b5247" font-size="11" font-family="Figtree" text-anchor="middle">Poincare</text>
   <line x1="552" y1="68" x2="385" y2="130" stroke="#9b5247" stroke-width="1" opacity="0.5"/>
 
   <circle cx="580" cy="140" r="28" fill="#e6e2d5" stroke="#405477" stroke-width="1.5"/>
-  <text x="580" y="144" fill="#405477" font-size="11" font-family="DM Sans" text-anchor="middle">Picard</text>
+  <text x="580" y="144" fill="#405477" font-size="11" font-family="Figtree" text-anchor="middle">Picard</text>
   <line x1="552" y1="140" x2="385" y2="140" stroke="#405477" stroke-width="1" opacity="0.5"/>
 
   <circle cx="580" cy="225" r="28" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
-  <text x="580" y="229" fill="#3e6252" font-size="11" font-family="DM Sans" text-anchor="middle">Stieltjes</text>
+  <text x="580" y="229" fill="#3e6252" font-size="11" font-family="Figtree" text-anchor="middle">Stieltjes</text>
   <line x1="552" y1="215" x2="385" y2="150" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
 
   <circle cx="350" cy="260" r="28" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
-  <text x="350" y="264" fill="#8b6b40" font-size="11" font-family="DM Sans" text-anchor="middle">Lindemann</text>
+  <text x="350" y="264" fill="#8b6b40" font-size="11" font-family="Figtree" text-anchor="middle">Lindemann</text>
   <line x1="350" y1="232" x2="350" y2="175" stroke="#8b6b40" stroke-width="1" opacity="0.5"/>
 
   <circle cx="250" cy="45" r="28" fill="#e6e2d5" stroke="#6d5172" stroke-width="1.5"/>
-  <text x="250" y="41" fill="#6d5172" font-size="10" font-family="DM Sans" text-anchor="middle">Weier-</text>
-  <text x="250" y="53" fill="#6d5172" font-size="10" font-family="DM Sans" text-anchor="middle">strass</text>
+  <text x="250" y="41" fill="#6d5172" font-size="10" font-family="Figtree" text-anchor="middle">Weier-</text>
+  <text x="250" y="53" fill="#6d5172" font-size="10" font-family="Figtree" text-anchor="middle">strass</text>
   <line x1="268" y1="66" x2="330" y2="112" stroke="#6d5172" stroke-width="1" opacity="0.5"/>
 </svg>
 </div>
@@ -509,42 +509,42 @@
   <line x1="50" y1="170" x2="750" y2="170" stroke="#cac3b2" stroke-width="2"/>
 
   <circle cx="70" cy="170" r="5" fill="#6d5172"/>
-  <text x="70" y="200" fill="#6d5172" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1822</text>
-  <text x="70" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Born in</text>
-  <text x="70" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Dieuze</text>
+  <text x="70" y="200" fill="#6d5172" font-size="11" font-family="Courier Prime" text-anchor="middle">1822</text>
+  <text x="70" y="155" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Born in</text>
+  <text x="70" y="145" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Dieuze</text>
 
   <circle cx="180" cy="170" r="5" fill="#8b6b40"/>
-  <text x="180" y="200" fill="#8b6b40" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1842</text>
-  <text x="180" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Ecole</text>
-  <text x="180" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Polytechnique</text>
+  <text x="180" y="200" fill="#8b6b40" font-size="11" font-family="Courier Prime" text-anchor="middle">1842</text>
+  <text x="180" y="155" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Ecole</text>
+  <text x="180" y="145" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Polytechnique</text>
 
   <circle cx="290" cy="170" r="5" fill="#3e6252"/>
-  <text x="290" y="200" fill="#3e6252" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1856</text>
-  <text x="290" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Academie</text>
-  <text x="290" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">elected</text>
+  <text x="290" y="200" fill="#3e6252" font-size="11" font-family="Courier Prime" text-anchor="middle">1856</text>
+  <text x="290" y="155" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Academie</text>
+  <text x="290" y="145" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">elected</text>
 
   <circle cx="400" cy="170" r="5" fill="#405477"/>
-  <text x="400" y="200" fill="#405477" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1869</text>
-  <text x="400" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Sorbonne</text>
-  <text x="400" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">professor</text>
+  <text x="400" y="200" fill="#405477" font-size="11" font-family="Courier Prime" text-anchor="middle">1869</text>
+  <text x="400" y="155" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Sorbonne</text>
+  <text x="400" y="145" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">professor</text>
 
   <circle cx="490" cy="170" r="7" fill="#6d5172"/>
-  <text x="490" y="200" fill="#6d5172" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1873</text>
-  <text x="490" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">e is</text>
-  <text x="490" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">transcendental</text>
+  <text x="490" y="200" fill="#6d5172" font-size="11" font-family="Courier Prime" text-anchor="middle">1873</text>
+  <text x="490" y="155" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">e is</text>
+  <text x="490" y="145" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">transcendental</text>
 
   <circle cx="600" cy="170" r="5" fill="#8b6b40"/>
-  <text x="600" y="200" fill="#8b6b40" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1892</text>
-  <text x="600" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">70th birthday</text>
-  <text x="600" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">celebration</text>
+  <text x="600" y="200" fill="#8b6b40" font-size="11" font-family="Courier Prime" text-anchor="middle">1892</text>
+  <text x="600" y="155" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">70th birthday</text>
+  <text x="600" y="145" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">celebration</text>
 
   <circle cx="710" cy="170" r="5" fill="#9b5247"/>
-  <text x="710" y="200" fill="#9b5247" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1901</text>
-  <text x="710" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Dies in</text>
-  <text x="710" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Paris</text>
+  <text x="710" y="200" fill="#9b5247" font-size="11" font-family="Courier Prime" text-anchor="middle">1901</text>
+  <text x="710" y="155" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Dies in</text>
+  <text x="710" y="145" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Paris</text>
 
   <rect x="400" y="230" width="310" height="6" rx="3" fill="#6d5172" opacity="0.3"/>
-  <text x="555" y="255" fill="#8f8676" font-size="9" font-family="DM Sans" text-anchor="middle">Sorbonne era (1869&ndash;1897)</text>
+  <text x="555" y="255" fill="#8f8676" font-size="9" font-family="Figtree" text-anchor="middle">Sorbonne era (1869&ndash;1897)</text>
 </svg>
 </div>
 </section>

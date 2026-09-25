@@ -6,48 +6,48 @@
 <title>Scipione del Ferro — The Secret Solver of the Cubic</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root { --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5; --accent: #7a591d; --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172; --accent-rose: #9b5247; --accent-blue: #405477; --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2; }
 .reveal-viewport { background: var(--bg-primary); }
-.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
-.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal { font-family: 'Figtree', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Cormorant Garamond', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
 .reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
 .reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
 .reveal h3 { font-size: 1.15em; font-weight: 700; }
 .reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
-.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
-.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal code { font-family: 'Courier Prime', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'Courier Prime', monospace; font-size: 0.48em; }
 .reveal .controls { color: var(--accent); } .reveal .progress span { background: var(--accent); }
 .accent { color: var(--accent); } .accent-amber { color: var(--accent-amber); } .accent-green { color: var(--accent-green); } .accent-purple { color: var(--accent-purple); } .accent-rose { color: var(--accent-rose); } .accent-blue { color: var(--accent-blue); }
-.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.subtitle { font-family: 'Figtree', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
 .quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
-.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
-.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.quote-box p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
 .card-grid.cols-2 { grid-template-columns: 1fr 1fr; } .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; } .card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
 .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
 .card:hover { border-color: var(--accent); }
-.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card h4 { font-family: 'Figtree', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
 .card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
 .timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
-.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .year { font-family: 'Courier Prime', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
 .timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
 .timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
 .diagram-container { margin: 0.6em auto; max-width: 85%; }
 .two-col .diagram-container { max-width: 100%; margin: 0; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'Courier Prime', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
 .tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); } .tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); } .tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); } .tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
-.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.section-number { font-family: 'Courier Prime', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
 .mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
 @keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
 .process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
-.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step h4 { font-family: 'Figtree', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
 .process-step p { font-size: 0.40em !important; margin: 0; }
 .process-arrow { color: var(--accent); font-size: 1.0em; }
 .reveal ul { list-style: none; padding-left: 0; }
@@ -177,7 +177,7 @@
 <div class="two-col">
 <div>
 <p>Del Ferro's crowning achievement was finding a general algebraic solution to the <span class="accent">depressed cubic equation</span>:</p>
-<p style="text-align: center; font-size: 0.72em !important; color: var(--accent); font-family: 'Playfair Display', serif; margin: 0.5em 0;">x&sup3; + px = q</p>
+<p style="text-align: center; font-size: 0.72em !important; color: var(--accent); font-family: 'Cormorant Garamond', serif; margin: 0.5em 0;">x&sup3; + px = q</p>
 <p>This is called "depressed" because it lacks an x&sup2; term. Del Ferro showed that any such equation could be solved by an explicit formula involving cube roots and square roots — the first time anyone had extended algebraic solution techniques beyond the quadratic.</p>
 <p>This was not merely an incremental advance. The <span class="accent-green">quadratic formula</span> had been known since Babylonian times (c. 2000 BCE). For over <span class="accent-amber">3,500 years</span>, no one had managed to go further. Del Ferro broke through that barrier around 1515.</p>
 <p>His method handled the specific case x&sup3; + px = q where p and q are positive. In the notation of his era, negative coefficients were avoided, so the cases x&sup3; = px + q and x&sup3; + q = px required separate treatment.</p>
@@ -207,33 +207,33 @@
 <svg width="100%" viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto;">
 <!-- Background boxes -->
 <rect x="20" y="10" width="860" height="80" rx="8" fill="#e6e2d5" stroke="#cac3b2"/>
-<text x="450" y="40" text-anchor="middle" fill="#7a591d" font-family="Playfair Display, serif" font-size="18" font-style="italic">Del Ferro's Equation</text>
-<text x="450" y="68" text-anchor="middle" fill="#262019" font-family="JetBrains Mono, monospace" font-size="22">x&sup3; + px = q</text>
+<text x="450" y="40" text-anchor="middle" fill="#7a591d" font-family="Cormorant Garamond, serif" font-size="18" font-style="italic">Del Ferro's Equation</text>
+<text x="450" y="68" text-anchor="middle" fill="#262019" font-family="Courier Prime, monospace" font-size="22">x&sup3; + px = q</text>
 
 <!-- Solution formula box -->
 <rect x="20" y="110" width="860" height="90" rx="8" fill="#e6e2d5" stroke="#cac3b2"/>
-<text x="450" y="138" text-anchor="middle" fill="#3e6252" font-family="Playfair Display, serif" font-size="16">Del Ferro's Solution (modern notation)</text>
-<text x="450" y="175" text-anchor="middle" fill="#262019" font-family="JetBrains Mono, monospace" font-size="18">x = &sup3;&radic;( q/2 + &radic;(q&sup2;/4 + p&sup3;/27) ) + &sup3;&radic;( q/2 - &radic;(q&sup2;/4 + p&sup3;/27) )</text>
+<text x="450" y="138" text-anchor="middle" fill="#3e6252" font-family="Cormorant Garamond, serif" font-size="16">Del Ferro's Solution (modern notation)</text>
+<text x="450" y="175" text-anchor="middle" fill="#262019" font-family="Courier Prime, monospace" font-size="18">x = &sup3;&radic;( q/2 + &radic;(q&sup2;/4 + p&sup3;/27) ) + &sup3;&radic;( q/2 - &radic;(q&sup2;/4 + p&sup3;/27) )</text>
 
 <!-- Step boxes -->
 <rect x="20" y="220" width="270" height="100" rx="8" fill="#e6e2d5" stroke="#7a591d" stroke-width="1"/>
-<text x="155" y="248" text-anchor="middle" fill="#7a591d" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Step 1: Substitution</text>
-<text x="155" y="272" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="11">Let x = u + v, then expand</text>
-<text x="155" y="292" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="11">x&sup3; = u&sup3; + v&sup3; + 3uv(u+v)</text>
+<text x="155" y="248" text-anchor="middle" fill="#7a591d" font-family="Figtree, sans-serif" font-size="13" font-weight="700">Step 1: Substitution</text>
+<text x="155" y="272" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="11">Let x = u + v, then expand</text>
+<text x="155" y="292" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="11">x&sup3; = u&sup3; + v&sup3; + 3uv(u+v)</text>
 
 <text x="310" y="270" text-anchor="middle" fill="#7a591d" font-size="22">&rarr;</text>
 
 <rect x="320" y="220" width="260" height="100" rx="8" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1"/>
-<text x="450" y="248" text-anchor="middle" fill="#8b6b40" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Step 2: System of Equations</text>
-<text x="450" y="272" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="11">Set 3uv = -p and</text>
-<text x="450" y="292" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="11">u&sup3; + v&sup3; = q</text>
+<text x="450" y="248" text-anchor="middle" fill="#8b6b40" font-family="Figtree, sans-serif" font-size="13" font-weight="700">Step 2: System of Equations</text>
+<text x="450" y="272" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="11">Set 3uv = -p and</text>
+<text x="450" y="292" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="11">u&sup3; + v&sup3; = q</text>
 
 <text x="600" y="270" text-anchor="middle" fill="#7a591d" font-size="22">&rarr;</text>
 
 <rect x="610" y="220" width="270" height="100" rx="8" fill="#e6e2d5" stroke="#3e6252" stroke-width="1"/>
-<text x="745" y="248" text-anchor="middle" fill="#3e6252" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Step 3: Solve via Quadratic</text>
-<text x="745" y="272" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="11">u&sup3; and v&sup3; are roots of</text>
-<text x="745" y="292" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="11">t&sup2; - qt - p&sup3;/27 = 0</text>
+<text x="745" y="248" text-anchor="middle" fill="#3e6252" font-family="Figtree, sans-serif" font-size="13" font-weight="700">Step 3: Solve via Quadratic</text>
+<text x="745" y="272" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="11">u&sup3; and v&sup3; are roots of</text>
+<text x="745" y="292" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="11">t&sup2; - qt - p&sup3;/27 = 0</text>
 </svg>
 </div>
 <p style="text-align: center; max-width: 75%; margin: 0.4em auto;">The key insight was to decompose x into a sum of two unknowns (u + v), reducing the cubic to a quadratic in u&sup3; and v&sup3;. This technique — now called <span class="accent">Cardano's formula</span> due to its later publication — originated with del Ferro.</p>
@@ -248,7 +248,7 @@
 <div>
 <p>Beyond the cubic, del Ferro also made contributions to the problem of <span class="accent">rationalising fractions</span> whose denominators contain cube roots.</p>
 <p>Just as one can rationalise 1/&radic;2 by multiplying by &radic;2/&radic;2 to get &radic;2/2, del Ferro developed techniques to eliminate cube roots from denominators such as:</p>
-<p style="text-align: center; font-size: 0.68em !important; color: var(--accent-green); font-family: 'JetBrains Mono', monospace;">1 / (&sup3;&radic;a + &sup3;&radic;b)</p>
+<p style="text-align: center; font-size: 0.68em !important; color: var(--accent-green); font-family: 'Courier Prime', monospace;">1 / (&sup3;&radic;a + &sup3;&radic;b)</p>
 <p>This work was practical as well as theoretical — it simplified calculations and demonstrated mastery over irrational quantities that many contemporaries found deeply unsettling.</p>
 <p>His approach exploited the algebraic identity for the sum of cubes, foreshadowing techniques that would become standard in later algebra.</p>
 </div>
@@ -274,20 +274,20 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto;">
 <rect x="20" y="10" width="860" height="70" rx="8" fill="#e6e2d5" stroke="#cac3b2"/>
-<text x="450" y="35" text-anchor="middle" fill="#6d5172" font-family="Playfair Display, serif" font-size="16">Goal: Rationalise the denominator</text>
-<text x="450" y="60" text-anchor="middle" fill="#262019" font-family="JetBrains Mono, monospace" font-size="18">1 / (&sup3;&radic;a + &sup3;&radic;b)</text>
+<text x="450" y="35" text-anchor="middle" fill="#6d5172" font-family="Cormorant Garamond, serif" font-size="16">Goal: Rationalise the denominator</text>
+<text x="450" y="60" text-anchor="middle" fill="#262019" font-family="Courier Prime, monospace" font-size="18">1 / (&sup3;&radic;a + &sup3;&radic;b)</text>
 
 <rect x="20" y="100" width="420" height="70" rx="8" fill="#e6e2d5" stroke="#6d5172" stroke-width="1"/>
-<text x="230" y="125" text-anchor="middle" fill="#6d5172" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Multiply by conjugate factor</text>
-<text x="230" y="150" text-anchor="middle" fill="#5c5549" font-family="JetBrains Mono, monospace" font-size="12">&sup3;&radic;a&sup2; - &sup3;&radic;(ab) + &sup3;&radic;b&sup2;</text>
+<text x="230" y="125" text-anchor="middle" fill="#6d5172" font-family="Figtree, sans-serif" font-size="13" font-weight="700">Multiply by conjugate factor</text>
+<text x="230" y="150" text-anchor="middle" fill="#5c5549" font-family="Courier Prime, monospace" font-size="12">&sup3;&radic;a&sup2; - &sup3;&radic;(ab) + &sup3;&radic;b&sup2;</text>
 
 <rect x="460" y="100" width="420" height="70" rx="8" fill="#e6e2d5" stroke="#3e6252" stroke-width="1"/>
-<text x="670" y="125" text-anchor="middle" fill="#3e6252" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Result</text>
-<text x="670" y="150" text-anchor="middle" fill="#5c5549" font-family="JetBrains Mono, monospace" font-size="12">(&sup3;&radic;a&sup2; - &sup3;&radic;(ab) + &sup3;&radic;b&sup2;) / (a + b)</text>
+<text x="670" y="125" text-anchor="middle" fill="#3e6252" font-family="Figtree, sans-serif" font-size="13" font-weight="700">Result</text>
+<text x="670" y="150" text-anchor="middle" fill="#5c5549" font-family="Courier Prime, monospace" font-size="12">(&sup3;&radic;a&sup2; - &sup3;&radic;(ab) + &sup3;&radic;b&sup2;) / (a + b)</text>
 
 <rect x="20" y="190" width="860" height="55" rx="8" fill="#e6e2d5" stroke="#7a591d" stroke-width="1"/>
-<text x="450" y="215" text-anchor="middle" fill="#7a591d" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Key Identity Used</text>
-<text x="450" y="235" text-anchor="middle" fill="#262019" font-family="JetBrains Mono, monospace" font-size="14">(&sup3;&radic;a + &sup3;&radic;b)(&sup3;&radic;a&sup2; - &sup3;&radic;(ab) + &sup3;&radic;b&sup2;) = a + b</text>
+<text x="450" y="215" text-anchor="middle" fill="#7a591d" font-family="Figtree, sans-serif" font-size="13" font-weight="700">Key Identity Used</text>
+<text x="450" y="235" text-anchor="middle" fill="#262019" font-family="Courier Prime, monospace" font-size="14">(&sup3;&radic;a + &sup3;&radic;b)(&sup3;&radic;a&sup2; - &sup3;&radic;(ab) + &sup3;&radic;b&sup2;) = a + b</text>
 </svg>
 </div>
 <p style="text-align: center; max-width: 75%; margin: 0.4em auto;">Del Ferro's rationalisation technique extended the classical method (used for square roots since Euclid) to the more challenging realm of cube roots. The denominator becomes a simple sum of rational numbers — <span class="accent">a + b</span> — free of any radicals.</p>
@@ -303,37 +303,37 @@
 <svg width="100%" viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto;">
 <!-- Chain of inheritance -->
 <rect x="10" y="60" width="150" height="80" rx="8" fill="#e6e2d5" stroke="#7a591d" stroke-width="1.5"/>
-<text x="85" y="90" text-anchor="middle" fill="#7a591d" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Del Ferro</text>
-<text x="85" y="108" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="10">Solves depressed</text>
-<text x="85" y="122" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="10">cubic (c. 1515)</text>
+<text x="85" y="90" text-anchor="middle" fill="#7a591d" font-family="Figtree, sans-serif" font-size="13" font-weight="700">Del Ferro</text>
+<text x="85" y="108" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="10">Solves depressed</text>
+<text x="85" y="122" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="10">cubic (c. 1515)</text>
 
 <line x1="160" y1="100" x2="190" y2="100" stroke="#7a591d" stroke-width="1.5" marker-end="url(#arrow)"/>
 
 <rect x="190" y="60" width="140" height="80" rx="8" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
-<text x="260" y="90" text-anchor="middle" fill="#8b6b40" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Fior</text>
-<text x="260" y="108" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="10">Inherits method</text>
-<text x="260" y="122" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="10">(1526)</text>
+<text x="260" y="90" text-anchor="middle" fill="#8b6b40" font-family="Figtree, sans-serif" font-size="13" font-weight="700">Fior</text>
+<text x="260" y="108" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="10">Inherits method</text>
+<text x="260" y="122" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="10">(1526)</text>
 
 <line x1="330" y1="100" x2="360" y2="100" stroke="#7a591d" stroke-width="1.5" marker-end="url(#arrow)"/>
 
 <rect x="360" y="60" width="150" height="80" rx="8" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
-<text x="435" y="90" text-anchor="middle" fill="#3e6252" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Tartaglia</text>
-<text x="435" y="108" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="10">Independently solves</text>
-<text x="435" y="122" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="10">cubic (1535)</text>
+<text x="435" y="90" text-anchor="middle" fill="#3e6252" font-family="Figtree, sans-serif" font-size="13" font-weight="700">Tartaglia</text>
+<text x="435" y="108" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="10">Independently solves</text>
+<text x="435" y="122" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="10">cubic (1535)</text>
 
 <line x1="510" y1="100" x2="540" y2="100" stroke="#7a591d" stroke-width="1.5" marker-end="url(#arrow)"/>
 
 <rect x="540" y="60" width="150" height="80" rx="8" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5"/>
-<text x="615" y="90" text-anchor="middle" fill="#9b5247" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Cardano</text>
-<text x="615" y="108" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="10">Publishes in</text>
-<text x="615" y="122" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="10">Ars Magna (1545)</text>
+<text x="615" y="90" text-anchor="middle" fill="#9b5247" font-family="Figtree, sans-serif" font-size="13" font-weight="700">Cardano</text>
+<text x="615" y="108" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="10">Publishes in</text>
+<text x="615" y="122" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="10">Ars Magna (1545)</text>
 
 <line x1="690" y1="100" x2="720" y2="100" stroke="#7a591d" stroke-width="1.5" marker-end="url(#arrow)"/>
 
 <rect x="720" y="60" width="160" height="80" rx="8" fill="#e6e2d5" stroke="#405477" stroke-width="1.5"/>
-<text x="800" y="90" text-anchor="middle" fill="#405477" font-family="DM Sans, sans-serif" font-size="13" font-weight="700">Ferrari</text>
-<text x="800" y="108" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="10">Solves the quartic</text>
-<text x="800" y="122" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="10">(c. 1540)</text>
+<text x="800" y="90" text-anchor="middle" fill="#405477" font-family="Figtree, sans-serif" font-size="13" font-weight="700">Ferrari</text>
+<text x="800" y="108" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="10">Solves the quartic</text>
+<text x="800" y="122" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="10">(c. 1540)</text>
 
 <defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#7a591d"/></marker></defs>
 </svg>
@@ -577,7 +577,7 @@
 <span class="attribution">— On del Ferro's legacy</span>
 </div>
 <div class="separator" style="margin: 1em auto;"></div>
-<p style="text-align: center; color: var(--accent); font-family: 'Playfair Display', serif; font-size: 0.7em;">Scipione del Ferro</p>
+<p style="text-align: center; color: var(--accent); font-family: 'Cormorant Garamond', serif; font-size: 0.7em;">Scipione del Ferro</p>
 <p style="text-align: center; color: var(--text-muted); font-size: 0.45em;">6 February 1465 – 5 November 1526</p>
 <p style="text-align: center; color: var(--text-muted); font-size: 0.40em; margin-top: 0.3em;">The man who broke a 3,500-year silence in algebra</p>
 </div>

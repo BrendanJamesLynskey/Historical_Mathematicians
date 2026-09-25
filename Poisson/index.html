@@ -6,41 +6,41 @@
 <title>Sim&eacute;on Denis Poisson — The Mathematics of Chance &amp; Force</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root { --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5; --accent: #405477; --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172; --accent-rose: #9b5247; --accent-blue: #405477; --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2; }
 .reveal-viewport { background: var(--bg-primary); }
-.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
-.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal { font-family: 'Figtree', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Cormorant Garamond', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
 .reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
 .reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
 .reveal h3 { font-size: 1.15em; font-weight: 700; }
 .reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
-.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
-.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal code { font-family: 'Courier Prime', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'Courier Prime', monospace; font-size: 0.48em; }
 .reveal .controls { color: var(--accent); } .reveal .progress span { background: var(--accent); }
 .accent { color: var(--accent); } .accent-amber { color: #8b6b40; } .accent-green { color: #3e6252; } .accent-purple { color: #6d5172; } .accent-rose { color: #9b5247; } .accent-blue { color: #405477; }
-.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.subtitle { font-family: 'Figtree', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
 .quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
-.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
-.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.quote-box p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
 .card-grid.cols-2 { grid-template-columns: 1fr 1fr; } .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
 .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
 .card:hover { border-color: var(--accent); }
-.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card h4 { font-family: 'Figtree', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
 .card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
 .timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
-.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .year { font-family: 'Courier Prime', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
 .timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
 .timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
 .diagram-container { margin: 0.6em auto; max-width: 85%; }
 .two-col .diagram-container { max-width: 100%; margin: 0; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'Courier Prime', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
 .tag.amber { background: rgba(139,107,64,0.12); color: #8b6b40; } .tag.green { background: rgba(62,98,82,0.12); color: #3e6252; } .tag.rose { background: rgba(155,82,71,0.12); color: #9b5247; } .tag.blue { background: rgba(64,84,119,0.12); color: #405477; }
-.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.section-number { font-family: 'Courier Prime', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
 .mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
@@ -183,7 +183,7 @@
 <div class="two-col">
 <div>
 <p>Published in his 1837 work <em>Recherches sur la probabilit&eacute; des jugements</em>, the <strong class="accent">Poisson distribution</strong> models the probability of a given number of events occurring in a fixed interval:</p>
-<p style="text-align:center;font-size:0.75em;color:var(--accent);font-family:'Playfair Display',serif;margin:0.5em 0;">
+<p style="text-align:center;font-size:0.75em;color:var(--accent);font-family:'Cormorant Garamond',serif;margin:0.5em 0;">
 P(k; &lambda;) = &lambda;<sup>k</sup> e<sup>&minus;&lambda;</sup> / k!
 </p>
 <p>where <strong>&lambda;</strong> is the average rate of events and <strong>k</strong> is the number of occurrences.</p>
@@ -192,43 +192,43 @@ P(k; &lambda;) = &lambda;<sup>k</sup> e<sup>&minus;&lambda;</sup> / k!
 </div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg">
-<text x="200" y="18" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="11">Poisson PMF: P(k; &lambda;) for &lambda; = 1, 4, 10</text>
+<text x="200" y="18" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="11">Poisson PMF: P(k; &lambda;) for &lambda; = 1, 4, 10</text>
 <!-- Axes -->
 <line x1="50" y1="290" x2="380" y2="290" stroke="#cac3b2" stroke-width="1.5"/>
 <line x1="50" y1="290" x2="50" y2="35" stroke="#cac3b2" stroke-width="1.5"/>
 <!-- Y axis labels -->
-<text x="45" y="293" text-anchor="end" fill="#8f8676" font-family="JetBrains Mono" font-size="8">0</text>
-<text x="45" y="240" text-anchor="end" fill="#8f8676" font-family="JetBrains Mono" font-size="8">0.10</text>
-<text x="45" y="190" text-anchor="end" fill="#8f8676" font-family="JetBrains Mono" font-size="8">0.20</text>
-<text x="45" y="140" text-anchor="end" fill="#8f8676" font-family="JetBrains Mono" font-size="8">0.30</text>
-<text x="45" y="90" text-anchor="end" fill="#8f8676" font-family="JetBrains Mono" font-size="8">0.40</text>
+<text x="45" y="293" text-anchor="end" fill="#8f8676" font-family="Courier Prime" font-size="8">0</text>
+<text x="45" y="240" text-anchor="end" fill="#8f8676" font-family="Courier Prime" font-size="8">0.10</text>
+<text x="45" y="190" text-anchor="end" fill="#8f8676" font-family="Courier Prime" font-size="8">0.20</text>
+<text x="45" y="140" text-anchor="end" fill="#8f8676" font-family="Courier Prime" font-size="8">0.30</text>
+<text x="45" y="90" text-anchor="end" fill="#8f8676" font-family="Courier Prime" font-size="8">0.40</text>
 <!-- Grid lines -->
 <line x1="50" y1="240" x2="380" y2="240" stroke="#cac3b2" stroke-width="0.5" stroke-dasharray="3,3"/>
 <line x1="50" y1="190" x2="380" y2="190" stroke="#cac3b2" stroke-width="0.5" stroke-dasharray="3,3"/>
 <line x1="50" y1="140" x2="380" y2="140" stroke="#cac3b2" stroke-width="0.5" stroke-dasharray="3,3"/>
 <line x1="50" y1="90" x2="380" y2="90" stroke="#cac3b2" stroke-width="0.5" stroke-dasharray="3,3"/>
 <!-- X axis labels (k = 0..18) -->
-<text x="60" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">0</text>
-<text x="78" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">1</text>
-<text x="96" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">2</text>
-<text x="114" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">3</text>
-<text x="132" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">4</text>
-<text x="150" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">5</text>
-<text x="168" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">6</text>
-<text x="186" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">7</text>
-<text x="204" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">8</text>
-<text x="222" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">9</text>
-<text x="240" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">10</text>
-<text x="258" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">11</text>
-<text x="276" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">12</text>
-<text x="294" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">13</text>
-<text x="312" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">14</text>
-<text x="330" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">15</text>
-<text x="348" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">16</text>
-<text x="366" y="305" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">17</text>
+<text x="60" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">0</text>
+<text x="78" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">1</text>
+<text x="96" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">2</text>
+<text x="114" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">3</text>
+<text x="132" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">4</text>
+<text x="150" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">5</text>
+<text x="168" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">6</text>
+<text x="186" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">7</text>
+<text x="204" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">8</text>
+<text x="222" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">9</text>
+<text x="240" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">10</text>
+<text x="258" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">11</text>
+<text x="276" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">12</text>
+<text x="294" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">13</text>
+<text x="312" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">14</text>
+<text x="330" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">15</text>
+<text x="348" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">16</text>
+<text x="366" y="305" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">17</text>
 <!-- X and Y axis titles -->
-<text x="210" y="325" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="9">k (number of events)</text>
-<text x="15" y="165" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="9" transform="rotate(-90,15,165)">P(k; &lambda;)</text>
+<text x="210" y="325" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="9">k (number of events)</text>
+<text x="15" y="165" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="9" transform="rotate(-90,15,165)">P(k; &lambda;)</text>
 
 <!-- lambda=1: 0.368, 0.368, 0.184, 0.061, 0.015, 0.003 -->
 <!-- Heights scaled: 0.368 -> 184px from bottom = y=106 -->
@@ -278,11 +278,11 @@ P(k; &lambda;) = &lambda;<sup>k</sup> e<sup>&minus;&lambda;</sup> / k!
 
 <!-- Legend -->
 <circle cx="80" y="40" r="5" fill="#9b5247" opacity="0.7" cy="40"/>
-<text x="90" y="44" fill="#9b5247" font-family="JetBrains Mono" font-size="9">&lambda; = 1</text>
+<text x="90" y="44" fill="#9b5247" font-family="Courier Prime" font-size="9">&lambda; = 1</text>
 <circle cx="155" cy="40" r="5" fill="#405477" opacity="0.7"/>
-<text x="165" y="44" fill="#405477" font-family="JetBrains Mono" font-size="9">&lambda; = 4</text>
+<text x="165" y="44" fill="#405477" font-family="Courier Prime" font-size="9">&lambda; = 4</text>
 <circle cx="230" cy="40" r="5" fill="#3e6252" opacity="0.7"/>
-<text x="240" y="44" fill="#3e6252" font-family="JetBrains Mono" font-size="9">&lambda; = 10</text>
+<text x="240" y="44" fill="#3e6252" font-family="Courier Prime" font-size="9">&lambda; = 10</text>
 </svg>
 </div>
 </div>
@@ -331,7 +331,7 @@ P(k; &lambda;) = &lambda;<sup>k</sup> e<sup>&minus;&lambda;</sup> / k!
 <div class="two-col">
 <div>
 <p><strong class="accent">Poisson's equation</strong> generalizes Laplace's equation by including a source term:</p>
-<p style="text-align:center;font-size:0.8em;color:var(--accent);font-family:'Playfair Display',serif;margin:0.5em 0;">
+<p style="text-align:center;font-size:0.8em;color:var(--accent);font-family:'Cormorant Garamond',serif;margin:0.5em 0;">
 &nabla;<sup>2</sup>&phi; = &rho;
 </p>
 <p>where &phi; is the potential and &rho; is the source density (charge, mass, etc.).</p>
@@ -340,11 +340,11 @@ P(k; &lambda;) = &lambda;<sup>k</sup> e<sup>&minus;&lambda;</sup> / k!
 </div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 350 300" xmlns="http://www.w3.org/2000/svg">
-<text x="175" y="18" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="11">Poisson's Equation: Source &rarr; Potential</text>
+<text x="175" y="18" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="11">Poisson's Equation: Source &rarr; Potential</text>
 <!-- Source region (rho) -->
 <circle cx="175" cy="155" r="40" fill="rgba(64,84,119,0.1)" stroke="#405477" stroke-width="1.5"/>
-<text x="175" y="150" text-anchor="middle" fill="#405477" font-family="Playfair Display" font-size="14" font-weight="700">&rho;</text>
-<text x="175" y="168" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="9">source</text>
+<text x="175" y="150" text-anchor="middle" fill="#405477" font-family="Cormorant Garamond" font-size="14" font-weight="700">&rho;</text>
+<text x="175" y="168" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="9">source</text>
 <!-- Equipotential lines -->
 <ellipse cx="175" cy="155" rx="65" ry="60" fill="none" stroke="#405477" stroke-width="0.8" opacity="0.5"/>
 <ellipse cx="175" cy="155" rx="90" ry="82" fill="none" stroke="#405477" stroke-width="0.6" opacity="0.4"/>
@@ -369,8 +369,8 @@ P(k; &lambda;) = &lambda;<sup>k</sup> e<sup>&minus;&lambda;</sup> / k!
 <line x1="290" y1="255" x2="255" y2="225" stroke="#9b5247" stroke-width="1" opacity="0.5"/>
 <polygon points="258,229 250,220 262,222" fill="#9b5247" opacity="0.5"/>
 <!-- Labels -->
-<text x="175" y="295" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="9">Ellipses: equipotential lines &phi; = const</text>
-<text x="30" y="140" text-anchor="start" fill="#9b5247" font-family="DM Sans" font-size="9">&minus;&nabla;&phi;</text>
+<text x="175" y="295" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="9">Ellipses: equipotential lines &phi; = const</text>
+<text x="30" y="140" text-anchor="start" fill="#9b5247" font-family="Figtree" font-size="9">&minus;&nabla;&phi;</text>
 </svg>
 </div>
 </div>
@@ -413,7 +413,7 @@ P(k; &lambda;) = &lambda;<sup>k</sup> e<sup>&minus;&lambda;</sup> / k!
 <div>
 <h3>The Poisson Bracket</h3>
 <p>Introduced in his work on celestial mechanics, the <strong class="accent">Poisson bracket</strong> of two functions <em>f</em> and <em>g</em> of generalized coordinates <em>q<sub>i</sub></em> and momenta <em>p<sub>i</sub></em> is:</p>
-<p style="text-align:center;font-size:0.7em;color:var(--accent);font-family:'Playfair Display',serif;margin:0.4em 0;">
+<p style="text-align:center;font-size:0.7em;color:var(--accent);font-family:'Cormorant Garamond',serif;margin:0.4em 0;">
 {f, g} = &Sigma;<sub>i</sub> (&part;f/&part;q<sub>i</sub> &middot; &part;g/&part;p<sub>i</sub> &minus; &part;f/&part;p<sub>i</sub> &middot; &part;g/&part;q<sub>i</sub>)
 </p>
 <p>This algebraic structure encodes the geometry of phase space. A quantity <em>f</em> is conserved if and only if <strong>{f, H} = 0</strong>, where <em>H</em> is the Hamiltonian.</p>
@@ -422,7 +422,7 @@ P(k; &lambda;) = &lambda;<sup>k</sup> e<sup>&minus;&lambda;</sup> / k!
 <div>
 <h3>Poisson's Ratio</h3>
 <p>In elasticity theory, <strong class="accent">Poisson's ratio</strong> &nu; measures how a material contracts laterally when stretched:</p>
-<p style="text-align:center;font-size:0.7em;color:var(--accent);font-family:'Playfair Display',serif;margin:0.4em 0;">
+<p style="text-align:center;font-size:0.7em;color:var(--accent);font-family:'Cormorant Garamond',serif;margin:0.4em 0;">
 &nu; = &minus;&epsilon;<sub>lateral</sub> / &epsilon;<sub>axial</sub>
 </p>
 <div class="card" style="margin-top:0.5em;margin-bottom:0.45em;">
@@ -486,43 +486,43 @@ P(k; &lambda;) = &lambda;<sup>k</sup> e<sup>&minus;&lambda;</sup> / k!
 
 <!-- Poisson (center) -->
 <circle cx="350" cy="190" r="32" fill="#e6e2d5" stroke="#405477" stroke-width="2.5"/>
-<text x="350" y="186" text-anchor="middle" fill="#405477" font-family="Playfair Display" font-size="11" font-weight="700">Sim&eacute;on</text>
-<text x="350" y="200" text-anchor="middle" fill="#405477" font-family="Playfair Display" font-size="11" font-weight="700">Poisson</text>
+<text x="350" y="186" text-anchor="middle" fill="#405477" font-family="Cormorant Garamond" font-size="11" font-weight="700">Sim&eacute;on</text>
+<text x="350" y="200" text-anchor="middle" fill="#405477" font-family="Cormorant Garamond" font-size="11" font-weight="700">Poisson</text>
 
 <!-- Laplace -->
 <circle cx="130" cy="70" r="26" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
-<text x="130" y="66" text-anchor="middle" fill="#8b6b40" font-family="DM Sans" font-size="10" font-weight="700">Laplace</text>
-<text x="130" y="80" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Mentor</text>
+<text x="130" y="66" text-anchor="middle" fill="#8b6b40" font-family="Figtree" font-size="10" font-weight="700">Laplace</text>
+<text x="130" y="80" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Mentor</text>
 
 <!-- Lagrange -->
 <circle cx="350" cy="50" r="26" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
-<text x="350" y="46" text-anchor="middle" fill="#3e6252" font-family="DM Sans" font-size="10" font-weight="700">Lagrange</text>
-<text x="350" y="60" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Teacher</text>
+<text x="350" y="46" text-anchor="middle" fill="#3e6252" font-family="Figtree" font-size="10" font-weight="700">Lagrange</text>
+<text x="350" y="60" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Teacher</text>
 
 <!-- Fourier -->
 <circle cx="570" cy="70" r="26" fill="#e6e2d5" stroke="#6d5172" stroke-width="1.5"/>
-<text x="570" y="66" text-anchor="middle" fill="#6d5172" font-family="DM Sans" font-size="10" font-weight="700">Fourier</text>
-<text x="570" y="80" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Rival</text>
+<text x="570" y="66" text-anchor="middle" fill="#6d5172" font-family="Figtree" font-size="10" font-weight="700">Fourier</text>
+<text x="570" y="80" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Rival</text>
 
 <!-- Cauchy -->
 <circle cx="130" cy="310" r="26" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5"/>
-<text x="130" y="306" text-anchor="middle" fill="#9b5247" font-family="DM Sans" font-size="10" font-weight="700">Cauchy</text>
-<text x="130" y="320" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Contemporary</text>
+<text x="130" y="306" text-anchor="middle" fill="#9b5247" font-family="Figtree" font-size="10" font-weight="700">Cauchy</text>
+<text x="130" y="320" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Contemporary</text>
 
 <!-- Germain -->
 <circle cx="350" cy="340" r="26" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5" stroke-dasharray="4,3"/>
-<text x="350" y="336" text-anchor="middle" fill="#9b5247" font-family="DM Sans" font-size="10" font-weight="700">Germain</text>
-<text x="350" y="350" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Complicated</text>
+<text x="350" y="336" text-anchor="middle" fill="#9b5247" font-family="Figtree" font-size="10" font-weight="700">Germain</text>
+<text x="350" y="350" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Complicated</text>
 
 <!-- Liouville -->
 <circle cx="570" cy="310" r="26" fill="#e6e2d5" stroke="#405477" stroke-width="1.5"/>
-<text x="570" y="306" text-anchor="middle" fill="#405477" font-family="DM Sans" font-size="10" font-weight="700">Liouville</text>
-<text x="570" y="320" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Successor</text>
+<text x="570" y="306" text-anchor="middle" fill="#405477" font-family="Figtree" font-size="10" font-weight="700">Liouville</text>
+<text x="570" y="320" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Successor</text>
 
 <!-- Edge labels -->
-<text x="220" y="115" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="8" font-style="italic">potential theory patron</text>
-<text x="365" y="115" text-anchor="start" fill="#8f8676" font-family="DM Sans" font-size="8" font-style="italic">analytical mechanics</text>
-<text x="475" y="115" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="8" font-style="italic">heat theory dispute</text>
+<text x="220" y="115" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="8" font-style="italic">potential theory patron</text>
+<text x="365" y="115" text-anchor="start" fill="#8f8676" font-family="Figtree" font-size="8" font-style="italic">analytical mechanics</text>
+<text x="475" y="115" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="8" font-style="italic">heat theory dispute</text>
 </svg>
 </div>
 <p style="text-align:center;">Poisson sat at the intersection of the Laplacian school and the emerging rigorous analysis of Cauchy. His relationship with Germain was marked by his appropriation of her elasticity work.</p>
@@ -662,54 +662,54 @@ P(k; &lambda;) = &lambda;<sup>k</sup> e<sup>&minus;&lambda;</sup> / k!
 </div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg">
-<text x="140" y="15" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="10">Career Trajectory</text>
+<text x="140" y="15" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="10">Career Trajectory</text>
 <!-- Vertical timeline -->
 <line x1="40" y1="30" x2="40" y2="410" stroke="#cac3b2" stroke-width="2"/>
 
 <circle cx="40" cy="40" r="4" fill="#405477"/>
-<text x="30" y="44" text-anchor="end" fill="#405477" font-family="JetBrains Mono" font-size="9">1781</text>
+<text x="30" y="44" text-anchor="end" fill="#405477" font-family="Courier Prime" font-size="9">1781</text>
 <rect x="52" y="33" width="30" height="14" rx="2" fill="rgba(64,84,119,0.2)"/>
-<text x="58" y="44" fill="#5c5549" font-family="DM Sans" font-size="8">Born</text>
+<text x="58" y="44" fill="#5c5549" font-family="Figtree" font-size="8">Born</text>
 
 <circle cx="40" cy="80" r="4" fill="#3e6252"/>
-<text x="30" y="84" text-anchor="end" fill="#3e6252" font-family="JetBrains Mono" font-size="9">1798</text>
+<text x="30" y="84" text-anchor="end" fill="#3e6252" font-family="Courier Prime" font-size="9">1798</text>
 <rect x="52" y="73" width="120" height="14" rx="2" fill="rgba(62,98,82,0.15)"/>
-<text x="58" y="84" fill="#5c5549" font-family="DM Sans" font-size="8">&Eacute;cole Polytechnique</text>
+<text x="58" y="84" fill="#5c5549" font-family="Figtree" font-size="8">&Eacute;cole Polytechnique</text>
 
 <circle cx="40" cy="120" r="4" fill="#8b6b40"/>
-<text x="30" y="124" text-anchor="end" fill="#8b6b40" font-family="JetBrains Mono" font-size="9">1802</text>
+<text x="30" y="124" text-anchor="end" fill="#8b6b40" font-family="Courier Prime" font-size="9">1802</text>
 <rect x="52" y="113" width="130" height="14" rx="2" fill="rgba(139,107,64,0.15)"/>
-<text x="58" y="124" fill="#5c5549" font-family="DM Sans" font-size="8">Full professor at age 21</text>
+<text x="58" y="124" fill="#5c5549" font-family="Figtree" font-size="8">Full professor at age 21</text>
 
 <circle cx="40" cy="165" r="4" fill="#405477"/>
-<text x="30" y="169" text-anchor="end" fill="#405477" font-family="JetBrains Mono" font-size="9">1811</text>
+<text x="30" y="169" text-anchor="end" fill="#405477" font-family="Courier Prime" font-size="9">1811</text>
 <rect x="52" y="158" width="160" height="14" rx="2" fill="rgba(64,84,119,0.2)"/>
-<text x="58" y="169" fill="#262019" font-family="DM Sans" font-size="8" font-weight="700">Poisson's equation published</text>
+<text x="58" y="169" fill="#262019" font-family="Figtree" font-size="8" font-weight="700">Poisson's equation published</text>
 
 <circle cx="40" cy="205" r="4" fill="#6d5172"/>
-<text x="30" y="209" text-anchor="end" fill="#6d5172" font-family="JetBrains Mono" font-size="9">1812</text>
+<text x="30" y="209" text-anchor="end" fill="#6d5172" font-family="Courier Prime" font-size="9">1812</text>
 <rect x="52" y="198" width="100" height="14" rx="2" fill="rgba(109,81,114,0.15)"/>
-<text x="58" y="209" fill="#5c5549" font-family="DM Sans" font-size="8">Acad&eacute;mie member</text>
+<text x="58" y="209" fill="#5c5549" font-family="Figtree" font-size="8">Acad&eacute;mie member</text>
 
 <circle cx="40" cy="245" r="4" fill="#9b5247"/>
-<text x="30" y="249" text-anchor="end" fill="#9b5247" font-family="JetBrains Mono" font-size="9">1814</text>
+<text x="30" y="249" text-anchor="end" fill="#9b5247" font-family="Courier Prime" font-size="9">1814</text>
 <rect x="52" y="238" width="140" height="14" rx="2" fill="rgba(155,82,71,0.15)"/>
-<text x="58" y="249" fill="#5c5549" font-family="DM Sans" font-size="8">Elasticity memoir (controversial)</text>
+<text x="58" y="249" fill="#5c5549" font-family="Figtree" font-size="8">Elasticity memoir (controversial)</text>
 
 <circle cx="40" cy="285" r="4" fill="#8b6b40"/>
-<text x="30" y="289" text-anchor="end" fill="#8b6b40" font-family="JetBrains Mono" font-size="9">1825</text>
+<text x="30" y="289" text-anchor="end" fill="#8b6b40" font-family="Courier Prime" font-size="9">1825</text>
 <rect x="52" y="278" width="80" height="14" rx="2" fill="rgba(139,107,64,0.15)"/>
-<text x="58" y="289" fill="#5c5549" font-family="DM Sans" font-size="8">Made baron</text>
+<text x="58" y="289" fill="#5c5549" font-family="Figtree" font-size="8">Made baron</text>
 
 <circle cx="40" cy="330" r="4" fill="#3e6252"/>
-<text x="30" y="334" text-anchor="end" fill="#3e6252" font-family="JetBrains Mono" font-size="9">1837</text>
+<text x="30" y="334" text-anchor="end" fill="#3e6252" font-family="Courier Prime" font-size="9">1837</text>
 <rect x="52" y="323" width="190" height="14" rx="2" fill="rgba(62,98,82,0.25)"/>
-<text x="58" y="334" fill="#262019" font-family="DM Sans" font-size="8" font-weight="700">Poisson distribution published</text>
+<text x="58" y="334" fill="#262019" font-family="Figtree" font-size="8" font-weight="700">Poisson distribution published</text>
 
 <circle cx="40" cy="395" r="4" fill="#405477"/>
-<text x="30" y="399" text-anchor="end" fill="#405477" font-family="JetBrains Mono" font-size="9">1840</text>
+<text x="30" y="399" text-anchor="end" fill="#405477" font-family="Courier Prime" font-size="9">1840</text>
 <rect x="52" y="388" width="50" height="14" rx="2" fill="rgba(64,84,119,0.2)"/>
-<text x="58" y="399" fill="#5c5549" font-family="DM Sans" font-size="8">Death</text>
+<text x="58" y="399" fill="#5c5549" font-family="Figtree" font-size="8">Death</text>
 </svg>
 </div>
 </div>

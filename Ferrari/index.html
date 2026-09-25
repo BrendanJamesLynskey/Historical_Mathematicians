@@ -6,48 +6,48 @@
 <title>Lodovico Ferrari — The Servant Who Conquered the Quartic</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root { --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5; --accent: #7a591d; --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172; --accent-rose: #9b5247; --accent-blue: #405477; --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2; }
 .reveal-viewport { background: var(--bg-primary); }
-.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
-.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal { font-family: 'Figtree', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Cormorant Garamond', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
 .reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
 .reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
 .reveal h3 { font-size: 1.15em; font-weight: 700; }
 .reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
-.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
-.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal code { font-family: 'Courier Prime', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'Courier Prime', monospace; font-size: 0.48em; }
 .reveal .controls { color: var(--accent); } .reveal .progress span { background: var(--accent); }
 .accent { color: var(--accent); } .accent-amber { color: var(--accent-amber); } .accent-green { color: var(--accent-green); } .accent-purple { color: var(--accent-purple); } .accent-rose { color: var(--accent-rose); } .accent-blue { color: var(--accent-blue); }
-.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.subtitle { font-family: 'Figtree', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
 .quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
-.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
-.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.quote-box p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
 .card-grid.cols-2 { grid-template-columns: 1fr 1fr; } .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; } .card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
 .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
 .card:hover { border-color: var(--accent); }
-.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card h4 { font-family: 'Figtree', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
 .card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
 .timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
-.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .year { font-family: 'Courier Prime', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
 .timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
 .timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
 .diagram-container { margin: 0.6em auto; max-width: 85%; }
 .two-col .diagram-container { max-width: 100%; margin: 0; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'Courier Prime', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
 .tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); } .tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); } .tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); } .tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
-.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.section-number { font-family: 'Courier Prime', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
 .mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
 @keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
 .process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
-.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step h4 { font-family: 'Figtree', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
 .process-step p { font-size: 0.40em !important; margin: 0; }
 .process-arrow { color: var(--accent); font-size: 1.0em; }
 .reveal ul { list-style: none; padding-left: 0; }
@@ -230,63 +230,63 @@
 <svg width="100%" viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
 <!-- Background boxes -->
 <rect x="10" y="20" width="200" height="80" rx="8" fill="#e6e2d5" stroke="#cac3b2"/>
-<text x="110" y="50" text-anchor="middle" fill="#7a591d" font-family="JetBrains Mono" font-size="11">GENERAL QUARTIC</text>
-<text x="110" y="72" text-anchor="middle" fill="#5c5549" font-family="JetBrains Mono" font-size="10">x⁴+bx³+cx²+dx+e=0</text>
+<text x="110" y="50" text-anchor="middle" fill="#7a591d" font-family="Courier Prime" font-size="11">GENERAL QUARTIC</text>
+<text x="110" y="72" text-anchor="middle" fill="#5c5549" font-family="Courier Prime" font-size="10">x⁴+bx³+cx²+dx+e=0</text>
 
 <!-- Arrow 1 -->
 <line x1="210" y1="60" x2="260" y2="60" stroke="#7a591d" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<text x="235" y="50" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="8">x=t−b/4</text>
+<text x="235" y="50" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="8">x=t−b/4</text>
 
 <!-- Box 2: Depressed quartic -->
 <rect x="260" y="20" width="200" height="80" rx="8" fill="#e6e2d5" stroke="#cac3b2"/>
-<text x="360" y="50" text-anchor="middle" fill="#3e6252" font-family="JetBrains Mono" font-size="11">DEPRESSED QUARTIC</text>
-<text x="360" y="72" text-anchor="middle" fill="#5c5549" font-family="JetBrains Mono" font-size="10">t⁴+pt²+qt+r=0</text>
+<text x="360" y="50" text-anchor="middle" fill="#3e6252" font-family="Courier Prime" font-size="11">DEPRESSED QUARTIC</text>
+<text x="360" y="72" text-anchor="middle" fill="#5c5549" font-family="Courier Prime" font-size="10">t⁴+pt²+qt+r=0</text>
 
 <!-- Arrow 2 -->
 <line x1="460" y1="60" x2="510" y2="60" stroke="#7a591d" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<text x="485" y="50" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="8">add y param</text>
+<text x="485" y="50" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="8">add y param</text>
 
 <!-- Box 3: Rearranged -->
 <rect x="510" y="20" width="200" height="80" rx="8" fill="#e6e2d5" stroke="#cac3b2"/>
-<text x="610" y="45" text-anchor="middle" fill="#6d5172" font-family="JetBrains Mono" font-size="11">COMPLETING SQUARE</text>
-<text x="610" y="65" text-anchor="middle" fill="#5c5549" font-family="JetBrains Mono" font-size="9.5">(t²+p/2+y)² =</text>
-<text x="610" y="80" text-anchor="middle" fill="#5c5549" font-family="JetBrains Mono" font-size="9.5">(2y−p)t²−qt+(y²+py+p²/4−r)</text>
+<text x="610" y="45" text-anchor="middle" fill="#6d5172" font-family="Courier Prime" font-size="11">COMPLETING SQUARE</text>
+<text x="610" y="65" text-anchor="middle" fill="#5c5549" font-family="Courier Prime" font-size="9.5">(t²+p/2+y)² =</text>
+<text x="610" y="80" text-anchor="middle" fill="#5c5549" font-family="Courier Prime" font-size="9.5">(2y−p)t²−qt+(y²+py+p²/4−r)</text>
 
 <!-- Arrow down from box 3 -->
 <line x1="610" y1="100" x2="610" y2="150" stroke="#7a591d" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<text x="630" y="130" fill="#8f8676" font-family="DM Sans" font-size="8">discriminant=0</text>
+<text x="630" y="130" fill="#8f8676" font-family="Figtree" font-size="8">discriminant=0</text>
 
 <!-- Box 4: Resolvent cubic -->
 <rect x="510" y="150" width="200" height="80" rx="8" fill="#e6e2d5" stroke="#7a591d" stroke-width="1.5"/>
-<text x="610" y="178" text-anchor="middle" fill="#7a591d" font-family="JetBrains Mono" font-size="11">RESOLVENT CUBIC</text>
-<text x="610" y="200" text-anchor="middle" fill="#7a591d" font-family="JetBrains Mono" font-size="10">8y³+…= 0</text>
-<text x="610" y="218" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="8">(solve via Cardano's formula)</text>
+<text x="610" y="178" text-anchor="middle" fill="#7a591d" font-family="Courier Prime" font-size="11">RESOLVENT CUBIC</text>
+<text x="610" y="200" text-anchor="middle" fill="#7a591d" font-family="Courier Prime" font-size="10">8y³+…= 0</text>
+<text x="610" y="218" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="8">(solve via Cardano's formula)</text>
 
 <!-- Arrow left from resolvent cubic -->
 <line x1="510" y1="190" x2="460" y2="190" stroke="#7a591d" stroke-width="1.5" marker-end="url(#arrowhead2)"/>
-<text x="485" y="183" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="8">find y₀</text>
+<text x="485" y="183" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="8">find y₀</text>
 
 <!-- Box 5: Factor -->
 <rect x="260" y="150" width="200" height="80" rx="8" fill="#e6e2d5" stroke="#cac3b2"/>
-<text x="360" y="178" text-anchor="middle" fill="#3e6252" font-family="JetBrains Mono" font-size="11">FACTORED FORM</text>
-<text x="360" y="198" text-anchor="middle" fill="#5c5549" font-family="JetBrains Mono" font-size="9.5">(t²+p/2+y₀) = ±√(…)·t + …</text>
+<text x="360" y="178" text-anchor="middle" fill="#3e6252" font-family="Courier Prime" font-size="11">FACTORED FORM</text>
+<text x="360" y="198" text-anchor="middle" fill="#5c5549" font-family="Courier Prime" font-size="9.5">(t²+p/2+y₀) = ±√(…)·t + …</text>
 
 <!-- Arrow left from factor -->
 <line x1="260" y1="190" x2="210" y2="190" stroke="#7a591d" stroke-width="1.5" marker-end="url(#arrowhead2)"/>
-<text x="235" y="183" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="8">quadratics</text>
+<text x="235" y="183" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="8">quadratics</text>
 
 <!-- Box 6: Solutions -->
 <rect x="10" y="150" width="200" height="80" rx="8" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
-<text x="110" y="178" text-anchor="middle" fill="#3e6252" font-family="JetBrains Mono" font-size="11">FOUR ROOTS</text>
-<text x="110" y="198" text-anchor="middle" fill="#5c5549" font-family="JetBrains Mono" font-size="10">x₁, x₂, x₃, x₄</text>
-<text x="110" y="218" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="8">(all four solutions by radicals)</text>
+<text x="110" y="178" text-anchor="middle" fill="#3e6252" font-family="Courier Prime" font-size="11">FOUR ROOTS</text>
+<text x="110" y="198" text-anchor="middle" fill="#5c5549" font-family="Courier Prime" font-size="10">x₁, x₂, x₃, x₄</text>
+<text x="110" y="218" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="8">(all four solutions by radicals)</text>
 
 <!-- Summary annotation -->
 <rect x="120" y="280" width="660" height="55" rx="8" fill="rgba(122,89,29,0.06)" stroke="#7a591d" stroke-width="0.5"/>
-<text x="450" y="305" text-anchor="middle" fill="#7a591d" font-family="Playfair Display" font-size="13" font-style="italic">
+<text x="450" y="305" text-anchor="middle" fill="#7a591d" font-family="Cormorant Garamond" font-size="13" font-style="italic">
 The quartic is reduced to a cubic, which is reduced to quadratics — a cascade of reductions.
 </text>
-<text x="450" y="322" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="10">
+<text x="450" y="322" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="10">
 degree 4 → degree 3 → degree 2 → explicit roots
 </text>
 

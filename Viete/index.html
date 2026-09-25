@@ -6,7 +6,7 @@
 <title>Viete — Father of Modern Algebra</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root {
     --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
@@ -16,14 +16,14 @@
     --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
-.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
-.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal { font-family: 'Figtree', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Cormorant Garamond', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
 .reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
 .reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
 .reveal h3 { font-size: 1.15em; font-weight: 700; }
 .reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
-.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
-.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal code { font-family: 'Courier Prime', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'Courier Prime', monospace; font-size: 0.48em; }
 .reveal .controls { color: var(--accent); }
 .reveal .progress span { background: var(--accent); }
 .accent { color: var(--accent); }
@@ -32,19 +32,19 @@
 .accent-purple { color: var(--accent-purple); }
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
-.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.subtitle { font-family: 'Figtree', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
 .quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
-.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
-.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.quote-box p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
 .card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
 .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
 .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
 .card:hover { border-color: var(--accent); }
-.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card h4 { font-family: 'Figtree', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
 .card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
 .timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
-.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .year { font-family: 'Courier Prime', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
 .timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
 .timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
 .diagram-container { margin: 0.6em auto; max-width: 85%; }
@@ -52,19 +52,19 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'Courier Prime', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
 .tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
 .tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
 .tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
 .tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
-.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.section-number { font-family: 'Courier Prime', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
 .mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
 @keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
 .process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
-.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step h4 { font-family: 'Figtree', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
 .process-step p { font-size: 0.40em !important; margin: 0; }
 .process-arrow { color: var(--accent); font-size: 1.0em; }
 .reveal ul { list-style: none; padding-left: 0; }
@@ -85,10 +85,10 @@
 <svg viewBox="0 0 200 200">
   <defs><linearGradient id="vg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#6d5172;stop-opacity:0.9"/><stop offset="100%" style="stop-color:#6d5172;stop-opacity:0.2"/></linearGradient></defs>
   <!-- Algebraic notation symbols -->
-  <text x="100" y="55" text-anchor="middle" font-family="Playfair Display, serif" font-size="28" fill="#6d5172" opacity="0.8">A</text>
-  <text x="60" y="110" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" fill="#6d5172" opacity="0.5">B</text>
-  <text x="140" y="110" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" fill="#6d5172" opacity="0.5">C</text>
-  <text x="100" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" fill="#6d5172" opacity="0.4">+ &minus; =</text>
+  <text x="100" y="55" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="28" fill="#6d5172" opacity="0.8">A</text>
+  <text x="60" y="110" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" fill="#6d5172" opacity="0.5">B</text>
+  <text x="140" y="110" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" fill="#6d5172" opacity="0.5">C</text>
+  <text x="100" y="160" text-anchor="middle" font-family="Courier Prime, monospace" font-size="16" fill="#6d5172" opacity="0.4">+ &minus; =</text>
   <!-- Connecting arcs -->
   <path d="M 85 50 Q 50 80 60 100" fill="none" stroke="url(#vg1)" stroke-width="1.5"/>
   <path d="M 115 50 Q 150 80 140 100" fill="none" stroke="url(#vg1)" stroke-width="1.5"/>
@@ -191,39 +191,39 @@
 <p>Viete's most revolutionary contribution: using vowels (A, E, I, O, U) for unknowns and consonants (B, C, D, ...) for known quantities.</p>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 340" style="width:100%; max-width:800px;">
-  <text x="400" y="30" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="16" fill="#262019">Evolution of Algebraic Notation</text>
+  <text x="400" y="30" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" fill="#262019">Evolution of Algebraic Notation</text>
   <!-- Before Viete -->
   <rect x="30" y="50" width="350" height="260" rx="10" fill="#e6e2d5" stroke="#cac3b2" stroke-width="1"/>
-  <text x="205" y="78" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="700" fill="#9b5247">Before Viete</text>
+  <text x="205" y="78" text-anchor="middle" font-family="Figtree, sans-serif" font-size="14" font-weight="700" fill="#9b5247">Before Viete</text>
   <!-- Rhetorical -->
-  <text x="50" y="110" font-family="DM Sans, sans-serif" font-size="12" fill="#8b6b40">Rhetorical (al-Khwarizmi, c. 820):</text>
-  <text x="50" y="130" font-family="Playfair Display, serif" font-style="italic" font-size="11" fill="#5c5549">"A square and ten things equal thirty-nine"</text>
+  <text x="50" y="110" font-family="Figtree, sans-serif" font-size="12" fill="#8b6b40">Rhetorical (al-Khwarizmi, c. 820):</text>
+  <text x="50" y="130" font-family="Cormorant Garamond, serif" font-style="italic" font-size="11" fill="#5c5549">"A square and ten things equal thirty-nine"</text>
   <!-- Syncopated -->
-  <text x="50" y="165" font-family="DM Sans, sans-serif" font-size="12" fill="#8b6b40">Syncopated (Diophantus / medieval):</text>
-  <text x="50" y="185" font-family="JetBrains Mono, monospace" font-size="12" fill="#5c5549">1Q p. 10N aequatur 39</text>
+  <text x="50" y="165" font-family="Figtree, sans-serif" font-size="12" fill="#8b6b40">Syncopated (Diophantus / medieval):</text>
+  <text x="50" y="185" font-family="Courier Prime, monospace" font-size="12" fill="#5c5549">1Q p. 10N aequatur 39</text>
   <!-- Cardano-era -->
-  <text x="50" y="220" font-family="DM Sans, sans-serif" font-size="12" fill="#8b6b40">Italian abbacists (Cardano, 1545):</text>
-  <text x="50" y="240" font-family="JetBrains Mono, monospace" font-size="12" fill="#5c5549">cubus p. 6 rebus aequalis 20</text>
-  <text x="205" y="280" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#8f8676">Each equation was a unique problem</text>
-  <text x="205" y="296" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#8f8676">No general theory possible</text>
+  <text x="50" y="220" font-family="Figtree, sans-serif" font-size="12" fill="#8b6b40">Italian abbacists (Cardano, 1545):</text>
+  <text x="50" y="240" font-family="Courier Prime, monospace" font-size="12" fill="#5c5549">cubus p. 6 rebus aequalis 20</text>
+  <text x="205" y="280" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="#8f8676">Each equation was a unique problem</text>
+  <text x="205" y="296" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="#8f8676">No general theory possible</text>
 
   <!-- Arrow -->
-  <text x="405" y="185" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="28" fill="#6d5172">&rarr;</text>
+  <text x="405" y="185" text-anchor="middle" font-family="Figtree, sans-serif" font-size="28" fill="#6d5172">&rarr;</text>
 
   <!-- After Viete -->
   <rect x="420" y="50" width="350" height="260" rx="10" fill="rgba(109,81,114,0.06)" stroke="#6d5172" stroke-width="1.5"/>
-  <text x="595" y="78" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="700" fill="#6d5172">Viete's Innovation (1591)</text>
+  <text x="595" y="78" text-anchor="middle" font-family="Figtree, sans-serif" font-size="14" font-weight="700" fill="#6d5172">Viete's Innovation (1591)</text>
   <!-- Vowels = unknowns -->
-  <text x="440" y="110" font-family="DM Sans, sans-serif" font-size="12" fill="#3e6252">Vowels = unknowns:</text>
-  <text x="440" y="130" font-family="JetBrains Mono, monospace" font-size="14" fill="#262019">A, E, I, O, U</text>
+  <text x="440" y="110" font-family="Figtree, sans-serif" font-size="12" fill="#3e6252">Vowels = unknowns:</text>
+  <text x="440" y="130" font-family="Courier Prime, monospace" font-size="14" fill="#262019">A, E, I, O, U</text>
   <!-- Consonants = knowns -->
-  <text x="440" y="165" font-family="DM Sans, sans-serif" font-size="12" fill="#3e6252">Consonants = known parameters:</text>
-  <text x="440" y="185" font-family="JetBrains Mono, monospace" font-size="14" fill="#262019">B, C, D, F, G, ...</text>
+  <text x="440" y="165" font-family="Figtree, sans-serif" font-size="12" fill="#3e6252">Consonants = known parameters:</text>
+  <text x="440" y="185" font-family="Courier Prime, monospace" font-size="14" fill="#262019">B, C, D, F, G, ...</text>
   <!-- Example -->
-  <text x="440" y="220" font-family="DM Sans, sans-serif" font-size="12" fill="#3e6252">General equation:</text>
-  <text x="440" y="245" font-family="JetBrains Mono, monospace" font-size="14" fill="#262019">A cubus + B3 in A aequatur C</text>
-  <text x="440" y="268" font-family="JetBrains Mono, monospace" font-size="12" fill="#6d5172">Modern: x&sup3; + 3Bx = C</text>
-  <text x="595" y="296" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#6d5172">One formula covers all cases!</text>
+  <text x="440" y="220" font-family="Figtree, sans-serif" font-size="12" fill="#3e6252">General equation:</text>
+  <text x="440" y="245" font-family="Courier Prime, monospace" font-size="14" fill="#262019">A cubus + B3 in A aequatur C</text>
+  <text x="440" y="268" font-family="Courier Prime, monospace" font-size="12" fill="#6d5172">Modern: x&sup3; + 3Bx = C</text>
+  <text x="595" y="296" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="#6d5172">One formula covers all cases!</text>
 </svg>
 </div>
 </section>
@@ -262,23 +262,23 @@
 <svg width="100%" viewBox="0 0 800 320" style="width:100%; max-width:800px;">
   <rect x="30" y="10" width="740" height="300" rx="12" fill="#e6e2d5" stroke="#cac3b2" stroke-width="1"/>
   <!-- Quadratic -->
-  <text x="400" y="45" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" font-weight="700" fill="#6d5172">For x&sup2; + bx + c = 0 with roots r&sub1;, r&sub2;:</text>
+  <text x="400" y="45" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" font-weight="700" fill="#6d5172">For x&sup2; + bx + c = 0 with roots r&sub1;, r&sub2;:</text>
   <rect x="100" y="60" width="260" height="50" rx="8" fill="rgba(109,81,114,0.08)" stroke="#6d5172" stroke-width="1"/>
-  <text x="230" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" fill="#262019">r&sub1; + r&sub2; = &minus;b</text>
+  <text x="230" y="90" text-anchor="middle" font-family="Courier Prime, monospace" font-size="16" fill="#262019">r&sub1; + r&sub2; = &minus;b</text>
   <rect x="440" y="60" width="260" height="50" rx="8" fill="rgba(109,81,114,0.08)" stroke="#6d5172" stroke-width="1"/>
-  <text x="570" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" fill="#262019">r&sub1; &middot; r&sub2; = c</text>
+  <text x="570" y="90" text-anchor="middle" font-family="Courier Prime, monospace" font-size="16" fill="#262019">r&sub1; &middot; r&sub2; = c</text>
   <!-- Cubic -->
-  <text x="400" y="145" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" font-weight="700" fill="#8b6b40">For x&sup3; + bx&sup2; + cx + d = 0 with roots r&sub1;, r&sub2;, r&sub3;:</text>
+  <text x="400" y="145" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" font-weight="700" fill="#8b6b40">For x&sup3; + bx&sup2; + cx + d = 0 with roots r&sub1;, r&sub2;, r&sub3;:</text>
   <rect x="50" y="160" width="220" height="50" rx="8" fill="rgba(139,107,64,0.08)" stroke="#8b6b40" stroke-width="1"/>
-  <text x="160" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#262019">&sum;r&sub1; = &minus;b</text>
+  <text x="160" y="190" text-anchor="middle" font-family="Courier Prime, monospace" font-size="14" fill="#262019">&sum;r&sub1; = &minus;b</text>
   <rect x="290" y="160" width="220" height="50" rx="8" fill="rgba(139,107,64,0.08)" stroke="#8b6b40" stroke-width="1"/>
-  <text x="400" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#262019">&sum;r&sub1;r&sub2; = c</text>
+  <text x="400" y="190" text-anchor="middle" font-family="Courier Prime, monospace" font-size="14" fill="#262019">&sum;r&sub1;r&sub2; = c</text>
   <rect x="530" y="160" width="220" height="50" rx="8" fill="rgba(139,107,64,0.08)" stroke="#8b6b40" stroke-width="1"/>
-  <text x="640" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#262019">r&sub1;r&sub2;r&sub3; = &minus;d</text>
+  <text x="640" y="190" text-anchor="middle" font-family="Courier Prime, monospace" font-size="14" fill="#262019">r&sub1;r&sub2;r&sub3; = &minus;d</text>
   <!-- General -->
-  <text x="400" y="245" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" font-weight="700" fill="#3e6252">General pattern (degree n):</text>
-  <text x="400" y="275" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#262019">e&sub;k;(r&sub1;,...,r&sub;n;) = (&minus;1)&sup;k; &middot; a&sub;n&minus;k; / a&sub;n;</text>
-  <text x="400" y="298" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#8f8676">where e&sub;k; is the k-th elementary symmetric polynomial in the roots</text>
+  <text x="400" y="245" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" font-weight="700" fill="#3e6252">General pattern (degree n):</text>
+  <text x="400" y="275" text-anchor="middle" font-family="Courier Prime, monospace" font-size="14" fill="#262019">e&sub;k;(r&sub1;,...,r&sub;n;) = (&minus;1)&sup;k; &middot; a&sub;n&minus;k; / a&sub;n;</text>
+  <text x="400" y="298" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" fill="#8f8676">where e&sub;k; is the k-th elementary symmetric polynomial in the roots</text>
 </svg>
 </div>
 <p>These formulas established that the coefficients of a polynomial are (up to sign) the <strong>elementary symmetric polynomials</strong> of its roots &mdash; a cornerstone of algebra.</p>
@@ -317,7 +317,7 @@
 <div>
 <h3>Viete's Product (1593)</h3>
 <p>The first known infinite product in mathematics:</p>
-<p style="font-size:0.55em; color:var(--text-primary); font-family:'JetBrains Mono',monospace;">2/&pi; = &radic;2/2 &middot; &radic;(2+&radic;2)/2 &middot; &radic;(2+&radic;(2+&radic;2))/2 &middot; ...</p>
+<p style="font-size:0.55em; color:var(--text-primary); font-family:'Courier Prime',monospace;">2/&pi; = &radic;2/2 &middot; &radic;(2+&radic;2)/2 &middot; &radic;(2+&radic;(2+&radic;2))/2 &middot; ...</p>
 <p>Derived by inscribing regular polygons with 4, 8, 16, 32, ... sides in a circle and taking the limit. Each factor involves nested square roots corresponding to the half-angle formula for cosine.</p>
 <p>This was the first exact, non-geometric expression for &pi; &mdash; a milestone in the transition from geometry to analysis.</p>
 </div>
@@ -380,39 +380,39 @@
 <svg width="100%" viewBox="0 0 800 350" style="width:100%; max-width:800px;">
   <!-- Central node -->
   <circle cx="400" cy="175" r="45" fill="rgba(109,81,114,0.15)" stroke="#6d5172" stroke-width="2"/>
-  <text x="400" y="180" text-anchor="middle" font-family="Playfair Display, serif" font-size="16" fill="#6d5172">Viete</text>
+  <text x="400" y="180" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" fill="#6d5172">Viete</text>
   <!-- Predecessors -->
   <circle cx="120" cy="80" r="35" fill="rgba(139,107,64,0.1)" stroke="#8b6b40" stroke-width="1.5"/>
-  <text x="120" y="85" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#8b6b40">Cardano</text>
+  <text x="120" y="85" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" fill="#8b6b40">Cardano</text>
   <line x1="155" y1="95" x2="358" y2="160" stroke="#8b6b40" stroke-width="1" stroke-dasharray="4,3"/>
-  <text x="230" y="115" font-family="DM Sans, sans-serif" font-size="10" fill="#8f8676">cubic solutions</text>
+  <text x="230" y="115" font-family="Figtree, sans-serif" font-size="10" fill="#8f8676">cubic solutions</text>
 
   <circle cx="120" cy="270" r="35" fill="rgba(139,107,64,0.1)" stroke="#8b6b40" stroke-width="1.5"/>
-  <text x="120" y="265" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#8b6b40">Diophantus</text>
+  <text x="120" y="265" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="#8b6b40">Diophantus</text>
   <line x1="155" y1="255" x2="358" y2="195" stroke="#8b6b40" stroke-width="1" stroke-dasharray="4,3"/>
-  <text x="220" y="240" font-family="DM Sans, sans-serif" font-size="10" fill="#8f8676">syncopated algebra</text>
+  <text x="220" y="240" font-family="Figtree, sans-serif" font-size="10" fill="#8f8676">syncopated algebra</text>
 
   <!-- Successors -->
   <circle cx="680" cy="80" r="35" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
-  <text x="680" y="85" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#3e6252">Descartes</text>
+  <text x="680" y="85" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" fill="#3e6252">Descartes</text>
   <line x1="442" y1="158" x2="645" y2="95" stroke="#3e6252" stroke-width="1.5"/>
-  <text x="560" y="110" font-family="DM Sans, sans-serif" font-size="10" fill="#8f8676">notation refined</text>
+  <text x="560" y="110" font-family="Figtree, sans-serif" font-size="10" fill="#8f8676">notation refined</text>
 
   <circle cx="680" cy="175" r="35" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
-  <text x="680" y="180" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#3e6252">Fermat</text>
+  <text x="680" y="180" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" fill="#3e6252">Fermat</text>
   <line x1="445" y1="175" x2="645" y2="175" stroke="#3e6252" stroke-width="1.5"/>
-  <text x="545" y="168" font-family="DM Sans, sans-serif" font-size="10" fill="#8f8676">algebraic methods</text>
+  <text x="545" y="168" font-family="Figtree, sans-serif" font-size="10" fill="#8f8676">algebraic methods</text>
 
   <circle cx="680" cy="270" r="35" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
-  <text x="680" y="275" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#3e6252">Newton</text>
+  <text x="680" y="275" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" fill="#3e6252">Newton</text>
   <line x1="442" y1="195" x2="645" y2="255" stroke="#3e6252" stroke-width="1.5"/>
-  <text x="560" y="240" font-family="DM Sans, sans-serif" font-size="10" fill="#8f8676">symbolic calculus</text>
+  <text x="560" y="240" font-family="Figtree, sans-serif" font-size="10" fill="#8f8676">symbolic calculus</text>
 
   <!-- Contemporary -->
   <circle cx="400" cy="330" r="32" fill="rgba(64,84,119,0.1)" stroke="#405477" stroke-width="1"/>
-  <text x="400" y="326" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#405477">van Roomen</text>
+  <text x="400" y="326" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="#405477">van Roomen</text>
   <line x1="400" y1="220" x2="400" y2="298" stroke="#405477" stroke-width="1" stroke-dasharray="4,3"/>
-  <text x="440" y="268" font-family="DM Sans, sans-serif" font-size="10" fill="#8f8676">45th-degree challenge</text>
+  <text x="440" y="268" font-family="Figtree, sans-serif" font-size="10" fill="#8f8676">45th-degree challenge</text>
 </svg>
 </div>
 <p>Viete's notation was the bridge between the rhetorical algebra of the Islamic and Italian traditions and the fully symbolic algebra of Descartes, Fermat, and Newton.</p>
@@ -510,40 +510,40 @@
   <line x1="80" y1="30" x2="80" y2="370" stroke="#cac3b2" stroke-width="2"/>
 
   <circle cx="80" cy="40" r="5" fill="#6d5172"/>
-  <text x="100" y="38" font-family="JetBrains Mono, monospace" font-size="13" fill="#6d5172">1540</text>
-  <text x="170" y="38" font-family="DM Sans, sans-serif" font-size="12" fill="#262019">Born in Fontenay-le-Comte, France</text>
+  <text x="100" y="38" font-family="Courier Prime, monospace" font-size="13" fill="#6d5172">1540</text>
+  <text x="170" y="38" font-family="Figtree, sans-serif" font-size="12" fill="#262019">Born in Fontenay-le-Comte, France</text>
 
   <circle cx="80" cy="80" r="5" fill="#6d5172"/>
-  <text x="100" y="78" font-family="JetBrains Mono, monospace" font-size="13" fill="#6d5172">1560</text>
-  <text x="170" y="78" font-family="DM Sans, sans-serif" font-size="12" fill="#262019">Earns law degree from University of Poitiers</text>
+  <text x="100" y="78" font-family="Courier Prime, monospace" font-size="13" fill="#6d5172">1560</text>
+  <text x="170" y="78" font-family="Figtree, sans-serif" font-size="12" fill="#262019">Earns law degree from University of Poitiers</text>
 
   <circle cx="80" cy="120" r="5" fill="#6d5172"/>
-  <text x="100" y="118" font-family="JetBrains Mono, monospace" font-size="13" fill="#6d5172">1564</text>
-  <text x="170" y="118" font-family="DM Sans, sans-serif" font-size="12" fill="#262019">Becomes tutor to Catherine de Parthenay</text>
+  <text x="100" y="118" font-family="Courier Prime, monospace" font-size="13" fill="#6d5172">1564</text>
+  <text x="170" y="118" font-family="Figtree, sans-serif" font-size="12" fill="#262019">Becomes tutor to Catherine de Parthenay</text>
 
   <circle cx="80" cy="160" r="5" fill="#8b6b40"/>
-  <text x="100" y="158" font-family="JetBrains Mono, monospace" font-size="13" fill="#8b6b40">1579</text>
-  <text x="170" y="158" font-family="DM Sans, sans-serif" font-size="12" fill="#262019">Publishes Canon Mathematicus (trigonometric tables)</text>
+  <text x="100" y="158" font-family="Courier Prime, monospace" font-size="13" fill="#8b6b40">1579</text>
+  <text x="170" y="158" font-family="Figtree, sans-serif" font-size="12" fill="#262019">Publishes Canon Mathematicus (trigonometric tables)</text>
 
   <circle cx="80" cy="200" r="5" fill="#6d5172"/>
-  <text x="100" y="198" font-family="JetBrains Mono, monospace" font-size="13" fill="#6d5172">1584</text>
-  <text x="170" y="198" font-family="DM Sans, sans-serif" font-size="12" fill="#262019">Exiled from court; devotes himself to mathematics</text>
+  <text x="100" y="198" font-family="Courier Prime, monospace" font-size="13" fill="#6d5172">1584</text>
+  <text x="170" y="198" font-family="Figtree, sans-serif" font-size="12" fill="#262019">Exiled from court; devotes himself to mathematics</text>
 
   <circle cx="80" cy="240" r="5" fill="#6d5172" stroke="#6d5172" stroke-width="3"/>
-  <text x="100" y="238" font-family="JetBrains Mono, monospace" font-size="13" fill="#6d5172" font-weight="700">1591</text>
-  <text x="170" y="238" font-family="DM Sans, sans-serif" font-size="12" fill="#262019" font-weight="700">In Artem Analyticem Isagoge &mdash; literal algebraic notation</text>
+  <text x="100" y="238" font-family="Courier Prime, monospace" font-size="13" fill="#6d5172" font-weight="700">1591</text>
+  <text x="170" y="238" font-family="Figtree, sans-serif" font-size="12" fill="#262019" font-weight="700">In Artem Analyticem Isagoge &mdash; literal algebraic notation</text>
 
   <circle cx="80" cy="280" r="5" fill="#3e6252"/>
-  <text x="100" y="278" font-family="JetBrains Mono, monospace" font-size="13" fill="#3e6252">1593</text>
-  <text x="170" y="278" font-family="DM Sans, sans-serif" font-size="12" fill="#262019">Viete's product for &pi;; solves the Belgian Problem</text>
+  <text x="100" y="278" font-family="Courier Prime, monospace" font-size="13" fill="#3e6252">1593</text>
+  <text x="170" y="278" font-family="Figtree, sans-serif" font-size="12" fill="#262019">Viete's product for &pi;; solves the Belgian Problem</text>
 
   <circle cx="80" cy="320" r="5" fill="#8b6b40"/>
-  <text x="100" y="318" font-family="JetBrains Mono, monospace" font-size="13" fill="#8b6b40">~1590</text>
-  <text x="170" y="318" font-family="DM Sans, sans-serif" font-size="12" fill="#262019">Breaks the Spanish cipher for Henry IV</text>
+  <text x="100" y="318" font-family="Courier Prime, monospace" font-size="13" fill="#8b6b40">~1590</text>
+  <text x="170" y="318" font-family="Figtree, sans-serif" font-size="12" fill="#262019">Breaks the Spanish cipher for Henry IV</text>
 
   <circle cx="80" cy="360" r="5" fill="#6d5172"/>
-  <text x="100" y="358" font-family="JetBrains Mono, monospace" font-size="13" fill="#6d5172">1603</text>
-  <text x="170" y="358" font-family="DM Sans, sans-serif" font-size="12" fill="#262019">Dies in Paris on February 23</text>
+  <text x="100" y="358" font-family="Courier Prime, monospace" font-size="13" fill="#6d5172">1603</text>
+  <text x="170" y="358" font-family="Figtree, sans-serif" font-size="12" fill="#262019">Dies in Paris on February 23</text>
 </svg>
 </div>
 </section>

@@ -6,7 +6,7 @@
 <title>Rafael Bombelli — The Father of Complex Numbers</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root {
     --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
@@ -16,45 +16,45 @@
     --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
-.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
-.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal { font-family: 'Figtree', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Cormorant Garamond', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
 .reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
 .reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
 .reveal h3 { font-size: 1.15em; font-weight: 700; }
 .reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
-.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
-.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal code { font-family: 'Courier Prime', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'Courier Prime', monospace; font-size: 0.48em; }
 .reveal .controls { color: var(--accent); }
 .reveal .progress span { background: var(--accent); }
 .accent { color: var(--accent); } .accent-amber { color: var(--accent-amber); } .accent-green { color: var(--accent-green); } .accent-purple { color: var(--accent-purple); } .accent-rose { color: var(--accent-rose); } .accent-blue { color: var(--accent-blue); }
-.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.subtitle { font-family: 'Figtree', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
 .quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
-.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
-.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.quote-box p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
 .card-grid.cols-2 { grid-template-columns: 1fr 1fr; } .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; } .card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
 .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
 .card:hover { border-color: var(--accent); }
-.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card h4 { font-family: 'Figtree', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
 .card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
 .timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
-.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .year { font-family: 'Courier Prime', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
 .timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
 .timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
 .diagram-container { margin: 0.6em auto; max-width: 85%; }
 .two-col .diagram-container { max-width: 100%; margin: 0; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'Courier Prime', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
 .tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); } .tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); } .tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); } .tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
-.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.section-number { font-family: 'Courier Prime', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
 .mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
 @keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
 .process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
-.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step h4 { font-family: 'Figtree', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
 .process-step p { font-size: 0.40em !important; margin: 0; }
 .process-arrow { color: var(--accent); font-size: 1.0em; }
 .reveal ul { list-style: none; padding-left: 0; }
@@ -96,7 +96,7 @@
             <!-- Inner star -->
             <polygon points="100,20 108,45 135,45 113,60 121,85 100,70 79,85 87,60 65,45 92,45" fill="none" stroke="#7a591d" stroke-width="0.7" opacity="0.5"/>
             <!-- i symbol at center -->
-            <text x="100" y="106" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" font-style="italic" fill="#7a591d" opacity="0.8">i</text>
+            <text x="100" y="106" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" font-style="italic" fill="#7a591d" opacity="0.8">i</text>
         </svg>
     </div>
     <h1>Rafael Bombelli</h1>
@@ -248,28 +248,28 @@
             <line x1="50" y1="95" x2="550" y2="95" stroke="#cac3b2" stroke-width="0.5"/>
             <line x1="50" y1="285" x2="550" y2="285" stroke="#cac3b2" stroke-width="0.5"/>
             <!-- Axis labels -->
-            <text x="545" y="210" font-family="DM Sans, sans-serif" font-size="13" fill="#5c5549">Real</text>
-            <text x="310" y="32" font-family="DM Sans, sans-serif" font-size="13" fill="#5c5549">Imaginary</text>
+            <text x="545" y="210" font-family="Figtree, sans-serif" font-size="13" fill="#5c5549">Real</text>
+            <text x="310" y="32" font-family="Figtree, sans-serif" font-size="13" fill="#5c5549">Imaginary</text>
             <!-- Tick labels -->
-            <text x="420" y="210" font-family="JetBrains Mono, monospace" font-size="11" fill="#8f8676">2</text>
-            <text x="170" y="210" font-family="JetBrains Mono, monospace" font-size="11" fill="#8f8676">−2</text>
-            <text x="308" y="100" font-family="JetBrains Mono, monospace" font-size="11" fill="#8f8676">i</text>
-            <text x="305" y="295" font-family="JetBrains Mono, monospace" font-size="11" fill="#8f8676">−i</text>
+            <text x="420" y="210" font-family="Courier Prime, monospace" font-size="11" fill="#8f8676">2</text>
+            <text x="170" y="210" font-family="Courier Prime, monospace" font-size="11" fill="#8f8676">−2</text>
+            <text x="308" y="100" font-family="Courier Prime, monospace" font-size="11" fill="#8f8676">i</text>
+            <text x="305" y="295" font-family="Courier Prime, monospace" font-size="11" fill="#8f8676">−i</text>
             <!-- Point: 2+i -->
             <circle cx="425" cy="95" r="6" fill="#7a591d" opacity="0.9"/>
             <line x1="300" y1="190" x2="425" y2="95" stroke="#7a591d" stroke-width="1.5" stroke-dasharray="4,3"/>
-            <text x="435" y="90" font-family="JetBrains Mono, monospace" font-size="12" fill="#7a591d">2 + i</text>
+            <text x="435" y="90" font-family="Courier Prime, monospace" font-size="12" fill="#7a591d">2 + i</text>
             <!-- Point: 2-i -->
             <circle cx="425" cy="285" r="6" fill="#3e6252" opacity="0.9"/>
             <line x1="300" y1="190" x2="425" y2="285" stroke="#3e6252" stroke-width="1.5" stroke-dasharray="4,3"/>
-            <text x="435" y="295" font-family="JetBrains Mono, monospace" font-size="12" fill="#3e6252">2 − i</text>
+            <text x="435" y="295" font-family="Courier Prime, monospace" font-size="12" fill="#3e6252">2 − i</text>
             <!-- Conjugate line -->
             <line x1="425" y1="95" x2="425" y2="285" stroke="#6d5172" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
-            <text x="440" y="195" font-family="DM Sans, sans-serif" font-size="10" fill="#6d5172" opacity="0.7">conjugates</text>
+            <text x="440" y="195" font-family="Figtree, sans-serif" font-size="10" fill="#6d5172" opacity="0.7">conjugates</text>
             <!-- Bombelli's key pair annotation -->
             <rect x="60" y="30" width="180" height="55" rx="6" fill="#e6e2d5" stroke="#cac3b2" stroke-width="1"/>
-            <text x="70" y="50" font-family="DM Sans, sans-serif" font-size="11" fill="#262019">Bombelli's key pair:</text>
-            <text x="70" y="70" font-family="JetBrains Mono, monospace" font-size="11" fill="#7a591d">(2+√−1)³ + (2−√−1)³ = 4</text>
+            <text x="70" y="50" font-family="Figtree, sans-serif" font-size="11" fill="#262019">Bombelli's key pair:</text>
+            <text x="70" y="70" font-family="Courier Prime, monospace" font-size="11" fill="#7a591d">(2+√−1)³ + (2−√−1)³ = 4</text>
         </svg>
     </div>
     <p style="max-width: 80%; margin: 0.3em auto; text-align: center;">The conjugate pair <code>2 + √(−1)</code> and <code>2 − √(−1)</code> was central to Bombelli's most famous demonstration.</p>
@@ -311,35 +311,35 @@
             <!-- Step boxes -->
             <!-- Step 1 -->
             <rect x="10" y="10" width="220" height="70" rx="8" fill="#e6e2d5" stroke="#cac3b2" stroke-width="1"/>
-            <text x="20" y="32" font-family="DM Sans, sans-serif" font-size="11" fill="#7a591d" font-weight="700">Step 1: Cardano's Formula</text>
-            <text x="20" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#262019">x = ³√(2+√−121)</text>
-            <text x="20" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="#262019">  + ³√(2−√−121)</text>
+            <text x="20" y="32" font-family="Figtree, sans-serif" font-size="11" fill="#7a591d" font-weight="700">Step 1: Cardano's Formula</text>
+            <text x="20" y="52" font-family="Courier Prime, monospace" font-size="10" fill="#262019">x = ³√(2+√−121)</text>
+            <text x="20" y="68" font-family="Courier Prime, monospace" font-size="10" fill="#262019">  + ³√(2−√−121)</text>
             <!-- Arrow -->
-            <text x="240" y="50" font-family="DM Sans, sans-serif" font-size="18" fill="#7a591d">&#8594;</text>
+            <text x="240" y="50" font-family="Figtree, sans-serif" font-size="18" fill="#7a591d">&#8594;</text>
             <!-- Step 2 -->
             <rect x="265" y="10" width="200" height="70" rx="8" fill="#e6e2d5" stroke="#cac3b2" stroke-width="1"/>
-            <text x="275" y="32" font-family="DM Sans, sans-serif" font-size="11" fill="#3e6252" font-weight="700">Step 2: Bombelli's Guess</text>
-            <text x="275" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#262019">Suppose ³√(2+11i) = 2+i</text>
-            <text x="275" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="#262019">and     ³√(2−11i) = 2−i</text>
+            <text x="275" y="32" font-family="Figtree, sans-serif" font-size="11" fill="#3e6252" font-weight="700">Step 2: Bombelli's Guess</text>
+            <text x="275" y="52" font-family="Courier Prime, monospace" font-size="10" fill="#262019">Suppose ³√(2+11i) = 2+i</text>
+            <text x="275" y="68" font-family="Courier Prime, monospace" font-size="10" fill="#262019">and     ³√(2−11i) = 2−i</text>
             <!-- Arrow -->
-            <text x="475" y="50" font-family="DM Sans, sans-serif" font-size="18" fill="#7a591d">&#8594;</text>
+            <text x="475" y="50" font-family="Figtree, sans-serif" font-size="18" fill="#7a591d">&#8594;</text>
             <!-- Step 3 -->
             <rect x="495" y="10" width="195" height="70" rx="8" fill="#e6e2d5" stroke="#cac3b2" stroke-width="1"/>
-            <text x="505" y="32" font-family="DM Sans, sans-serif" font-size="11" fill="#6d5172" font-weight="700">Step 3: Verify</text>
-            <text x="505" y="52" font-family="JetBrains Mono, monospace" font-size="10" fill="#262019">(2+i)³ = 8+12i−6−i</text>
-            <text x="505" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="#262019">      = 2 + 11i  ✓</text>
+            <text x="505" y="32" font-family="Figtree, sans-serif" font-size="11" fill="#6d5172" font-weight="700">Step 3: Verify</text>
+            <text x="505" y="52" font-family="Courier Prime, monospace" font-size="10" fill="#262019">(2+i)³ = 8+12i−6−i</text>
+            <text x="505" y="68" font-family="Courier Prime, monospace" font-size="10" fill="#262019">      = 2 + 11i  ✓</text>
 
             <!-- Detailed expansion -->
             <rect x="10" y="100" width="680" height="110" rx="8" fill="#e6e2d5" stroke="#7a591d" stroke-width="1" opacity="0.8"/>
-            <text x="25" y="125" font-family="DM Sans, sans-serif" font-size="12" fill="#7a591d" font-weight="700">Detailed Verification: (2 + i)³</text>
-            <text x="25" y="150" font-family="JetBrains Mono, monospace" font-size="11" fill="#5c5549">(2+i)² = 4 + 4i + i² = 4 + 4i − 1 = 3 + 4i</text>
-            <text x="25" y="172" font-family="JetBrains Mono, monospace" font-size="11" fill="#5c5549">(2+i)³ = (3+4i)(2+i) = 6 + 3i + 8i + 4i² = 6 + 11i − 4 = <tspan fill="#3e6252" font-weight="700">2 + 11i</tspan></text>
-            <text x="25" y="198" font-family="JetBrains Mono, monospace" font-size="11" fill="#262019">Therefore: x = (2+i) + (2−i) = <tspan fill="#7a591d" font-weight="700" font-size="13">4</tspan></text>
+            <text x="25" y="125" font-family="Figtree, sans-serif" font-size="12" fill="#7a591d" font-weight="700">Detailed Verification: (2 + i)³</text>
+            <text x="25" y="150" font-family="Courier Prime, monospace" font-size="11" fill="#5c5549">(2+i)² = 4 + 4i + i² = 4 + 4i − 1 = 3 + 4i</text>
+            <text x="25" y="172" font-family="Courier Prime, monospace" font-size="11" fill="#5c5549">(2+i)³ = (3+4i)(2+i) = 6 + 3i + 8i + 4i² = 6 + 11i − 4 = <tspan fill="#3e6252" font-weight="700">2 + 11i</tspan></text>
+            <text x="25" y="198" font-family="Courier Prime, monospace" font-size="11" fill="#262019">Therefore: x = (2+i) + (2−i) = <tspan fill="#7a591d" font-weight="700" font-size="13">4</tspan></text>
 
             <!-- Result box -->
             <rect x="10" y="230" width="680" height="70" rx="8" fill="rgba(62,98,82,0.06)" stroke="#3e6252" stroke-width="1"/>
-            <text x="25" y="258" font-family="Playfair Display, serif" font-size="14" fill="#3e6252" font-style="italic">The imaginary parts cancel, leaving the real root x = 4.</text>
-            <text x="25" y="282" font-family="DM Sans, sans-serif" font-size="11" fill="#5c5549">Complex numbers were not a dead end — they were a tunnel through which real solutions could be reached.</text>
+            <text x="25" y="258" font-family="Cormorant Garamond, serif" font-size="14" fill="#3e6252" font-style="italic">The imaginary parts cancel, leaving the real root x = 4.</text>
+            <text x="25" y="282" font-family="Figtree, sans-serif" font-size="11" fill="#5c5549">Complex numbers were not a dead end — they were a tunnel through which real solutions could be reached.</text>
         </svg>
     </div>
 </section>
@@ -620,7 +620,7 @@
                 <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(270 100 100)"/>
                 <ellipse cx="100" cy="35" rx="6" ry="20" fill="none" stroke="#7a591d" stroke-width="0.6" transform="rotate(315 100 100)"/>
             </g>
-            <text x="100" y="106" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" font-style="italic" fill="#7a591d" opacity="0.8">i</text>
+            <text x="100" y="106" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" font-style="italic" fill="#7a591d" opacity="0.8">i</text>
         </svg>
     </div>
     <div class="quote-box" style="max-width: 70%; margin: 1em auto;">

@@ -6,7 +6,7 @@
 <title>George Boole — The Laws of Thought &amp; the Algebra of Logic</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root {
     --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
@@ -16,14 +16,14 @@
     --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
-.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
-.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal { font-family: 'Figtree', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Cormorant Garamond', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
 .reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
 .reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
 .reveal h3 { font-size: 1.15em; font-weight: 700; }
 .reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
-.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
-.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal code { font-family: 'Courier Prime', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'Courier Prime', monospace; font-size: 0.48em; }
 .reveal .controls { color: var(--accent); }
 .reveal .progress span { background: var(--accent); }
 .accent { color: var(--accent); }
@@ -32,19 +32,19 @@
 .accent-purple { color: var(--accent-purple); }
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
-.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.subtitle { font-family: 'Figtree', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
 .quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
-.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
-.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.quote-box p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
 .card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
 .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
 .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
 .card:hover { border-color: var(--accent); }
-.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card h4 { font-family: 'Figtree', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
 .card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
 .timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
-.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .year { font-family: 'Courier Prime', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
 .timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
 .timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
 .diagram-container { margin: 0.6em auto; max-width: 85%; }
@@ -52,19 +52,19 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'Courier Prime', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
 .tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
 .tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
 .tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
 .tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
-.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.section-number { font-family: 'Courier Prime', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
 .mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
 @keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
 .process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
-.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step h4 { font-family: 'Figtree', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
 .process-step p { font-size: 0.40em !important; margin: 0; }
 .process-arrow { color: var(--accent); font-size: 1.0em; }
 .reveal ul { list-style: none; padding-left: 0; }
@@ -85,15 +85,15 @@
 <svg viewBox="0 0 200 200">
   <!-- Logic gates pattern -->
   <rect x="60" y="40" width="80" height="40" rx="4" fill="none" stroke="#3e6252" stroke-width="1.5" opacity="0.6"/>
-  <text x="100" y="65" fill="#3e6252" font-size="14" font-family="JetBrains Mono" text-anchor="middle">AND</text>
+  <text x="100" y="65" fill="#3e6252" font-size="14" font-family="Courier Prime" text-anchor="middle">AND</text>
   <rect x="30" y="100" width="60" height="35" rx="4" fill="none" stroke="#8b6b40" stroke-width="1" opacity="0.4"/>
-  <text x="60" y="122" fill="#8b6b40" font-size="11" font-family="JetBrains Mono" text-anchor="middle">OR</text>
+  <text x="60" y="122" fill="#8b6b40" font-size="11" font-family="Courier Prime" text-anchor="middle">OR</text>
   <rect x="110" y="100" width="60" height="35" rx="4" fill="none" stroke="#9b5247" stroke-width="1" opacity="0.4"/>
-  <text x="140" y="122" fill="#9b5247" font-size="11" font-family="JetBrains Mono" text-anchor="middle">NOT</text>
+  <text x="140" y="122" fill="#9b5247" font-size="11" font-family="Courier Prime" text-anchor="middle">NOT</text>
   <line x1="100" y1="80" x2="60" y2="100" stroke="#3e6252" stroke-width="0.8" opacity="0.3"/>
   <line x1="100" y1="80" x2="140" y2="100" stroke="#3e6252" stroke-width="0.8" opacity="0.3"/>
   <circle cx="100" cy="155" r="20" fill="none" stroke="#3e6252" stroke-width="1" opacity="0.3"/>
-  <text x="100" y="160" fill="#3e6252" font-size="10" font-family="JetBrains Mono" text-anchor="middle">0 | 1</text>
+  <text x="100" y="160" fill="#3e6252" font-size="10" font-family="Courier Prime" text-anchor="middle">0 | 1</text>
 </svg>
 </div>
 <h1>George Boole</h1>
@@ -190,55 +190,55 @@
 <div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
-  <text x="150" y="18" fill="#3e6252" font-size="12" font-family="Playfair Display" font-weight="700" text-anchor="middle">Logic Gates &amp; Boolean Algebra</text>
+  <text x="150" y="18" fill="#3e6252" font-size="12" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Logic Gates &amp; Boolean Algebra</text>
 
   <!-- AND gate -->
   <rect x="20" y="35" width="120" height="75" rx="4" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
-  <text x="80" y="55" fill="#3e6252" font-size="11" font-family="JetBrains Mono" text-anchor="middle">AND Gate</text>
+  <text x="80" y="55" fill="#3e6252" font-size="11" font-family="Courier Prime" text-anchor="middle">AND Gate</text>
   <!-- AND gate symbol -->
   <path d="M50,70 L50,95 L70,95 A15,15 0 0,0 70,70 Z" fill="none" stroke="#3e6252" stroke-width="1.5"/>
   <line x1="35" y1="75" x2="50" y2="75" stroke="#3e6252" stroke-width="1"/>
   <line x1="35" y1="90" x2="50" y2="90" stroke="#3e6252" stroke-width="1"/>
   <line x1="85" y1="82" x2="100" y2="82" stroke="#3e6252" stroke-width="1"/>
-  <text x="105" y="86" fill="#5c5549" font-size="9" font-family="JetBrains Mono">x&middot;y</text>
+  <text x="105" y="86" fill="#5c5549" font-size="9" font-family="Courier Prime">x&middot;y</text>
 
   <!-- OR gate -->
   <rect x="160" y="35" width="120" height="75" rx="4" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
-  <text x="220" y="55" fill="#8b6b40" font-size="11" font-family="JetBrains Mono" text-anchor="middle">OR Gate</text>
+  <text x="220" y="55" fill="#8b6b40" font-size="11" font-family="Courier Prime" text-anchor="middle">OR Gate</text>
   <path d="M190,70 Q195,82 190,95 Q210,82 230,95 Q225,82 230,70 Q210,82 190,70 Z" fill="none" stroke="#8b6b40" stroke-width="1.5"/>
   <line x1="175" y1="75" x2="195" y2="75" stroke="#8b6b40" stroke-width="1"/>
   <line x1="175" y1="90" x2="195" y2="90" stroke="#8b6b40" stroke-width="1"/>
   <line x1="230" y1="82" x2="245" y2="82" stroke="#8b6b40" stroke-width="1"/>
-  <text x="248" y="86" fill="#5c5549" font-size="9" font-family="JetBrains Mono">x+y</text>
+  <text x="248" y="86" fill="#5c5549" font-size="9" font-family="Courier Prime">x+y</text>
 
   <!-- NOT gate -->
   <rect x="20" y="125" width="120" height="75" rx="4" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5"/>
-  <text x="80" y="145" fill="#9b5247" font-size="11" font-family="JetBrains Mono" text-anchor="middle">NOT Gate</text>
+  <text x="80" y="145" fill="#9b5247" font-size="11" font-family="Courier Prime" text-anchor="middle">NOT Gate</text>
   <polygon points="50,160 50,185 80,172" fill="none" stroke="#9b5247" stroke-width="1.5"/>
   <circle cx="83" cy="172" r="3" fill="none" stroke="#9b5247" stroke-width="1.5"/>
   <line x1="35" y1="172" x2="50" y2="172" stroke="#9b5247" stroke-width="1"/>
   <line x1="86" y1="172" x2="100" y2="172" stroke="#9b5247" stroke-width="1"/>
-  <text x="105" y="176" fill="#5c5549" font-size="9" font-family="JetBrains Mono">x'</text>
+  <text x="105" y="176" fill="#5c5549" font-size="9" font-family="Courier Prime">x'</text>
 
   <!-- Truth table -->
   <rect x="160" y="125" width="120" height="75" rx="4" fill="#e6e2d5" stroke="#6d5172" stroke-width="1.5"/>
-  <text x="220" y="145" fill="#6d5172" font-size="11" font-family="JetBrains Mono" text-anchor="middle">Truth Table (AND)</text>
-  <text x="180" y="162" fill="#8f8676" font-size="9" font-family="JetBrains Mono">x  y  x&middot;y</text>
-  <text x="180" y="174" fill="#262019" font-size="9" font-family="JetBrains Mono">0  0   0</text>
-  <text x="180" y="184" fill="#262019" font-size="9" font-family="JetBrains Mono">0  1   0</text>
-  <text x="180" y="194" fill="#262019" font-size="9" font-family="JetBrains Mono">1  0   0</text>
-  <text x="180" y="204" fill="#3e6252" font-size="9" font-family="JetBrains Mono">1  1   1</text>
+  <text x="220" y="145" fill="#6d5172" font-size="11" font-family="Courier Prime" text-anchor="middle">Truth Table (AND)</text>
+  <text x="180" y="162" fill="#8f8676" font-size="9" font-family="Courier Prime">x  y  x&middot;y</text>
+  <text x="180" y="174" fill="#262019" font-size="9" font-family="Courier Prime">0  0   0</text>
+  <text x="180" y="184" fill="#262019" font-size="9" font-family="Courier Prime">0  1   0</text>
+  <text x="180" y="194" fill="#262019" font-size="9" font-family="Courier Prime">1  0   0</text>
+  <text x="180" y="204" fill="#3e6252" font-size="9" font-family="Courier Prime">1  1   1</text>
 
   <!-- Key laws -->
   <rect x="20" y="220" width="260" height="85" rx="6" fill="#e6e2d5" stroke="#3e6252" stroke-width="1"/>
-  <text x="150" y="240" fill="#262019" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Boolean Laws</text>
-  <text x="40" y="258" fill="#3e6252" font-size="9" font-family="JetBrains Mono">x&middot;x = x</text>
-  <text x="130" y="258" fill="#8b6b40" font-size="9" font-family="JetBrains Mono">x+x = x</text>
-  <text x="220" y="258" fill="#9b5247" font-size="9" font-family="JetBrains Mono">x&middot;x' = 0</text>
-  <text x="40" y="275" fill="#3e6252" font-size="9" font-family="JetBrains Mono">x&middot;0 = 0</text>
-  <text x="130" y="275" fill="#8b6b40" font-size="9" font-family="JetBrains Mono">x+1 = 1</text>
-  <text x="220" y="275" fill="#9b5247" font-size="9" font-family="JetBrains Mono">x+x' = 1</text>
-  <text x="150" y="295" fill="#6d5172" font-size="9" font-family="JetBrains Mono" text-anchor="middle">De Morgan: (x&middot;y)' = x'+y'</text>
+  <text x="150" y="240" fill="#262019" font-size="11" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Boolean Laws</text>
+  <text x="40" y="258" fill="#3e6252" font-size="9" font-family="Courier Prime">x&middot;x = x</text>
+  <text x="130" y="258" fill="#8b6b40" font-size="9" font-family="Courier Prime">x+x = x</text>
+  <text x="220" y="258" fill="#9b5247" font-size="9" font-family="Courier Prime">x&middot;x' = 0</text>
+  <text x="40" y="275" fill="#3e6252" font-size="9" font-family="Courier Prime">x&middot;0 = 0</text>
+  <text x="130" y="275" fill="#8b6b40" font-size="9" font-family="Courier Prime">x+1 = 1</text>
+  <text x="220" y="275" fill="#9b5247" font-size="9" font-family="Courier Prime">x+x' = 1</text>
+  <text x="150" y="295" fill="#6d5172" font-size="9" font-family="Courier Prime" text-anchor="middle">De Morgan: (x&middot;y)' = x'+y'</text>
 </svg>
 </div>
 </div>
@@ -286,32 +286,32 @@
 <div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg">
-  <text x="140" y="18" fill="#3e6252" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Syllogism as Algebra</text>
+  <text x="140" y="18" fill="#3e6252" font-size="11" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Syllogism as Algebra</text>
   <!-- Aristotelian form -->
   <rect x="20" y="30" width="240" height="100" rx="6" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1"/>
-  <text x="140" y="50" fill="#8b6b40" font-size="10" font-family="DM Sans" text-anchor="middle">Classical Syllogism</text>
-  <text x="40" y="70" fill="#262019" font-size="10" font-family="DM Sans">All men are mortal</text>
-  <text x="40" y="85" fill="#262019" font-size="10" font-family="DM Sans">Socrates is a man</text>
+  <text x="140" y="50" fill="#8b6b40" font-size="10" font-family="Figtree" text-anchor="middle">Classical Syllogism</text>
+  <text x="40" y="70" fill="#262019" font-size="10" font-family="Figtree">All men are mortal</text>
+  <text x="40" y="85" fill="#262019" font-size="10" font-family="Figtree">Socrates is a man</text>
   <line x1="40" y1="92" x2="200" y2="92" stroke="#8b6b40" stroke-width="0.5"/>
-  <text x="40" y="108" fill="#8b6b40" font-size="10" font-family="DM Sans" font-weight="700">Therefore: Socrates is mortal</text>
+  <text x="40" y="108" fill="#8b6b40" font-size="10" font-family="Figtree" font-weight="700">Therefore: Socrates is mortal</text>
 
   <!-- Arrow -->
   <text x="140" y="148" fill="#3e6252" font-size="14" text-anchor="middle">&darr;</text>
-  <text x="175" y="148" fill="#8f8676" font-size="9" font-family="DM Sans">Boole's translation</text>
+  <text x="175" y="148" fill="#8f8676" font-size="9" font-family="Figtree">Boole's translation</text>
 
   <!-- Boolean form -->
   <rect x="20" y="158" width="240" height="120" rx="6" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
-  <text x="140" y="178" fill="#3e6252" font-size="10" font-family="DM Sans" text-anchor="middle">Boolean Algebra Form</text>
-  <text x="40" y="198" fill="#3e6252" font-size="10" font-family="JetBrains Mono">Let M = "man", R = "mortal"</text>
-  <text x="40" y="215" fill="#3e6252" font-size="10" font-family="JetBrains Mono">M &middot; (1-R) = 0</text>
-  <text x="170" y="215" fill="#8f8676" font-size="8" font-family="DM Sans">(no man is not-mortal)</text>
-  <text x="40" y="232" fill="#3e6252" font-size="10" font-family="JetBrains Mono">s &middot; (1-M) = 0</text>
-  <text x="170" y="232" fill="#8f8676" font-size="8" font-family="DM Sans">(Socrates is man)</text>
+  <text x="140" y="178" fill="#3e6252" font-size="10" font-family="Figtree" text-anchor="middle">Boolean Algebra Form</text>
+  <text x="40" y="198" fill="#3e6252" font-size="10" font-family="Courier Prime">Let M = "man", R = "mortal"</text>
+  <text x="40" y="215" fill="#3e6252" font-size="10" font-family="Courier Prime">M &middot; (1-R) = 0</text>
+  <text x="170" y="215" fill="#8f8676" font-size="8" font-family="Figtree">(no man is not-mortal)</text>
+  <text x="40" y="232" fill="#3e6252" font-size="10" font-family="Courier Prime">s &middot; (1-M) = 0</text>
+  <text x="170" y="232" fill="#8f8676" font-size="8" font-family="Figtree">(Socrates is man)</text>
   <line x1="40" y1="240" x2="230" y2="240" stroke="#3e6252" stroke-width="0.5"/>
-  <text x="40" y="258" fill="#3e6252" font-size="10" font-family="JetBrains Mono" font-weight="700">s &middot; (1-R) = 0</text>
-  <text x="170" y="258" fill="#8f8676" font-size="8" font-family="DM Sans">(Socrates is mortal)</text>
+  <text x="40" y="258" fill="#3e6252" font-size="10" font-family="Courier Prime" font-weight="700">s &middot; (1-R) = 0</text>
+  <text x="170" y="258" fill="#8f8676" font-size="8" font-family="Figtree">(Socrates is mortal)</text>
 
-  <text x="140" y="295" fill="#5c5549" font-size="9" font-family="DM Sans" text-anchor="middle">Logic becomes mechanical algebra</text>
+  <text x="140" y="295" fill="#5c5549" font-size="9" font-family="Figtree" text-anchor="middle">Logic becomes mechanical algebra</text>
 </svg>
 </div>
 </div>
@@ -404,36 +404,36 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
   <circle cx="350" cy="140" r="35" fill="#3e6252" fill-opacity="0.15" stroke="#3e6252" stroke-width="2"/>
-  <text x="350" y="145" fill="#3e6252" font-size="14" font-family="Playfair Display" font-weight="700" text-anchor="middle">Boole</text>
+  <text x="350" y="145" fill="#3e6252" font-size="14" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Boole</text>
 
   <circle cx="120" cy="70" r="28" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
-  <text x="120" y="66" fill="#8b6b40" font-size="10" font-family="DM Sans" text-anchor="middle">De</text>
-  <text x="120" y="78" fill="#8b6b40" font-size="10" font-family="DM Sans" text-anchor="middle">Morgan</text>
+  <text x="120" y="66" fill="#8b6b40" font-size="10" font-family="Figtree" text-anchor="middle">De</text>
+  <text x="120" y="78" fill="#8b6b40" font-size="10" font-family="Figtree" text-anchor="middle">Morgan</text>
   <line x1="148" y1="80" x2="315" y2="130" stroke="#8b6b40" stroke-width="1" opacity="0.5"/>
 
   <circle cx="120" cy="210" r="28" fill="#e6e2d5" stroke="#405477" stroke-width="1.5"/>
-  <text x="120" y="214" fill="#405477" font-size="11" font-family="DM Sans" text-anchor="middle">Cayley</text>
+  <text x="120" y="214" fill="#405477" font-size="11" font-family="Figtree" text-anchor="middle">Cayley</text>
   <line x1="148" y1="200" x2="315" y2="150" stroke="#405477" stroke-width="1" opacity="0.5"/>
 
   <circle cx="580" cy="55" r="28" fill="#e6e2d5" stroke="#6d5172" stroke-width="1.5"/>
-  <text x="580" y="59" fill="#6d5172" font-size="11" font-family="DM Sans" text-anchor="middle">Jevons</text>
+  <text x="580" y="59" fill="#6d5172" font-size="11" font-family="Figtree" text-anchor="middle">Jevons</text>
   <line x1="552" y1="65" x2="385" y2="130" stroke="#6d5172" stroke-width="1" opacity="0.5"/>
 
   <circle cx="580" cy="140" r="28" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5"/>
-  <text x="580" y="144" fill="#9b5247" font-size="11" font-family="DM Sans" text-anchor="middle">Peirce</text>
+  <text x="580" y="144" fill="#9b5247" font-size="11" font-family="Figtree" text-anchor="middle">Peirce</text>
   <line x1="552" y1="140" x2="385" y2="140" stroke="#9b5247" stroke-width="1" opacity="0.5"/>
 
   <circle cx="580" cy="225" r="28" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
-  <text x="580" y="229" fill="#3e6252" font-size="11" font-family="DM Sans" text-anchor="middle">Shannon</text>
+  <text x="580" y="229" fill="#3e6252" font-size="11" font-family="Figtree" text-anchor="middle">Shannon</text>
   <line x1="552" y1="215" x2="385" y2="150" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
-  <text x="490" y="200" fill="#8f8676" font-size="8" font-family="DM Sans">1937: circuits</text>
+  <text x="490" y="200" fill="#8f8676" font-size="8" font-family="Figtree">1937: circuits</text>
 
   <circle cx="350" cy="260" r="28" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
-  <text x="350" y="264" fill="#8b6b40" font-size="11" font-family="DM Sans" text-anchor="middle">Frege</text>
+  <text x="350" y="264" fill="#8b6b40" font-size="11" font-family="Figtree" text-anchor="middle">Frege</text>
   <line x1="350" y1="232" x2="350" y2="175" stroke="#8b6b40" stroke-width="1" opacity="0.5"/>
 
   <circle cx="250" cy="40" r="28" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5"/>
-  <text x="250" y="44" fill="#9b5247" font-size="11" font-family="DM Sans" text-anchor="middle">Hamilton</text>
+  <text x="250" y="44" fill="#9b5247" font-size="11" font-family="Figtree" text-anchor="middle">Hamilton</text>
   <line x1="268" y1="62" x2="330" y2="110" stroke="#9b5247" stroke-width="1" opacity="0.5"/>
 </svg>
 </div>
@@ -544,42 +544,42 @@
   <line x1="50" y1="170" x2="750" y2="170" stroke="#cac3b2" stroke-width="2"/>
 
   <circle cx="70" cy="170" r="5" fill="#3e6252"/>
-  <text x="70" y="200" fill="#3e6252" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1815</text>
-  <text x="70" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Born in</text>
-  <text x="70" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Lincoln</text>
+  <text x="70" y="200" fill="#3e6252" font-size="11" font-family="Courier Prime" text-anchor="middle">1815</text>
+  <text x="70" y="155" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Born in</text>
+  <text x="70" y="145" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Lincoln</text>
 
   <circle cx="180" cy="170" r="5" fill="#8b6b40"/>
-  <text x="180" y="200" fill="#8b6b40" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1834</text>
-  <text x="180" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Opens own</text>
-  <text x="180" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">school</text>
+  <text x="180" y="200" fill="#8b6b40" font-size="11" font-family="Courier Prime" text-anchor="middle">1834</text>
+  <text x="180" y="155" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Opens own</text>
+  <text x="180" y="145" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">school</text>
 
   <circle cx="290" cy="170" r="5" fill="#6d5172"/>
-  <text x="290" y="200" fill="#6d5172" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1844</text>
-  <text x="290" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Royal</text>
-  <text x="290" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Medal</text>
+  <text x="290" y="200" fill="#6d5172" font-size="11" font-family="Courier Prime" text-anchor="middle">1844</text>
+  <text x="290" y="155" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Royal</text>
+  <text x="290" y="145" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Medal</text>
 
   <circle cx="370" cy="170" r="5" fill="#405477"/>
-  <text x="370" y="200" fill="#405477" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1847</text>
-  <text x="370" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Mathematical</text>
-  <text x="370" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Analysis of Logic</text>
+  <text x="370" y="200" fill="#405477" font-size="11" font-family="Courier Prime" text-anchor="middle">1847</text>
+  <text x="370" y="155" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Mathematical</text>
+  <text x="370" y="145" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Analysis of Logic</text>
 
   <circle cx="450" cy="170" r="5" fill="#3e6252"/>
-  <text x="450" y="200" fill="#3e6252" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1849</text>
-  <text x="450" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Cork</text>
-  <text x="450" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">professor</text>
+  <text x="450" y="200" fill="#3e6252" font-size="11" font-family="Courier Prime" text-anchor="middle">1849</text>
+  <text x="450" y="155" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Cork</text>
+  <text x="450" y="145" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">professor</text>
 
   <circle cx="560" cy="170" r="7" fill="#3e6252"/>
-  <text x="560" y="200" fill="#3e6252" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1854</text>
-  <text x="560" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Laws of</text>
-  <text x="560" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Thought</text>
+  <text x="560" y="200" fill="#3e6252" font-size="11" font-family="Courier Prime" text-anchor="middle">1854</text>
+  <text x="560" y="155" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Laws of</text>
+  <text x="560" y="145" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Thought</text>
 
   <circle cx="700" cy="170" r="5" fill="#9b5247"/>
-  <text x="700" y="200" fill="#9b5247" font-size="11" font-family="JetBrains Mono" text-anchor="middle">1864</text>
-  <text x="700" y="155" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">Dies of</text>
-  <text x="700" y="145" fill="#262019" font-size="9" font-family="DM Sans" text-anchor="middle">pneumonia</text>
+  <text x="700" y="200" fill="#9b5247" font-size="11" font-family="Courier Prime" text-anchor="middle">1864</text>
+  <text x="700" y="155" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">Dies of</text>
+  <text x="700" y="145" fill="#262019" font-size="9" font-family="Figtree" text-anchor="middle">pneumonia</text>
 
   <rect x="450" y="230" width="250" height="6" rx="3" fill="#3e6252" opacity="0.3"/>
-  <text x="575" y="255" fill="#8f8676" font-size="9" font-family="DM Sans" text-anchor="middle">Cork years (1849&ndash;1864)</text>
+  <text x="575" y="255" fill="#8f8676" font-size="9" font-family="Figtree" text-anchor="middle">Cork years (1849&ndash;1864)</text>
 </svg>
 </div>
 </section>
@@ -620,10 +620,10 @@
   <rect x="50" y="50" width="100" height="100" rx="4" fill="none" stroke="#3e6252" stroke-width="1" opacity="0.3"/>
   <line x1="100" y1="50" x2="100" y2="150" stroke="#3e6252" stroke-width="0.5" opacity="0.3"/>
   <line x1="50" y1="100" x2="150" y2="100" stroke="#3e6252" stroke-width="0.5" opacity="0.3"/>
-  <text x="75" y="80" fill="#3e6252" font-size="16" font-family="JetBrains Mono" text-anchor="middle" opacity="0.5">0</text>
-  <text x="125" y="80" fill="#3e6252" font-size="16" font-family="JetBrains Mono" text-anchor="middle" opacity="0.5">1</text>
-  <text x="75" y="130" fill="#3e6252" font-size="16" font-family="JetBrains Mono" text-anchor="middle" opacity="0.5">1</text>
-  <text x="125" y="130" fill="#3e6252" font-size="16" font-family="JetBrains Mono" text-anchor="middle" opacity="0.5">0</text>
+  <text x="75" y="80" fill="#3e6252" font-size="16" font-family="Courier Prime" text-anchor="middle" opacity="0.5">0</text>
+  <text x="125" y="80" fill="#3e6252" font-size="16" font-family="Courier Prime" text-anchor="middle" opacity="0.5">1</text>
+  <text x="75" y="130" fill="#3e6252" font-size="16" font-family="Courier Prime" text-anchor="middle" opacity="0.5">1</text>
+  <text x="125" y="130" fill="#3e6252" font-size="16" font-family="Courier Prime" text-anchor="middle" opacity="0.5">0</text>
   <circle cx="100" cy="100" r="4" fill="#3e6252"/>
 </svg>
 </div>

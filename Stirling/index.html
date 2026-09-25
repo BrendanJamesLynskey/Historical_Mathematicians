@@ -6,49 +6,49 @@
 <title>James Stirling — The Venetian Mathematician</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root { --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5; --accent: #7a591d; --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172; --accent-rose: #9b5247; --accent-blue: #405477; --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2; }
 .reveal-viewport { background: var(--bg-primary); }
-.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
-.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal { font-family: 'Figtree', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Cormorant Garamond', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
 .reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
 .reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
 .reveal h3 { font-size: 1.15em; font-weight: 700; }
 .reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
-.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
-.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal code { font-family: 'Courier Prime', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'Courier Prime', monospace; font-size: 0.48em; }
 .reveal .controls { color: var(--accent); }
 .reveal .progress span { background: var(--accent); }
 .accent { color: var(--accent); } .accent-amber { color: #8b6b40; } .accent-green { color: #3e6252; } .accent-purple { color: #6d5172; } .accent-rose { color: #9b5247; } .accent-blue { color: #405477; }
-.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.subtitle { font-family: 'Figtree', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
 .quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
-.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
-.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.quote-box p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
 .card-grid.cols-2 { grid-template-columns: 1fr 1fr; } .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
 .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
 .card:hover { border-color: var(--accent); }
-.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card h4 { font-family: 'Figtree', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
 .card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
 .timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
-.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .year { font-family: 'Courier Prime', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
 .timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
 .timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
 .diagram-container { margin: 0.6em auto; max-width: 85%; }
 .two-col .diagram-container { max-width: 100%; margin: 0; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'Courier Prime', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
 .tag.amber { background: rgba(139,107,64,0.12); color: #8b6b40; } .tag.green { background: rgba(62,98,82,0.12); color: #3e6252; } .tag.rose { background: rgba(155,82,71,0.12); color: #9b5247; } .tag.blue { background: rgba(64,84,119,0.12); color: #405477; }
-.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.section-number { font-family: 'Courier Prime', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
 .mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
 @keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
 .process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
-.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step h4 { font-family: 'Figtree', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
 .process-step p { font-size: 0.40em !important; margin: 0; }
 .process-arrow { color: var(--accent); font-size: 1.0em; }
 .reveal ul { list-style: none; padding-left: 0; }
@@ -206,45 +206,45 @@
         <svg width="100%" viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
           <rect x="30" y="10" width="380" height="320" fill="none" stroke="#cac3b2" stroke-width="0.5" rx="4"/>
           <!-- Title -->
-          <text x="220" y="30" fill="#7a591d" font-size="12" font-family="Playfair Display" text-anchor="middle">Stirling's Approximation vs Actual n!</text>
+          <text x="220" y="30" fill="#7a591d" font-size="12" font-family="Cormorant Garamond" text-anchor="middle">Stirling's Approximation vs Actual n!</text>
           <!-- Axes -->
           <line x1="70" y1="290" x2="390" y2="290" stroke="#cac3b2" stroke-width="1"/>
           <line x1="70" y1="290" x2="70" y2="45" stroke="#cac3b2" stroke-width="1"/>
-          <text x="395" y="293" fill="#8f8676" font-size="9" font-family="JetBrains Mono">n</text>
-          <text x="55" y="48" fill="#8f8676" font-size="9" font-family="JetBrains Mono">n!</text>
+          <text x="395" y="293" fill="#8f8676" font-size="9" font-family="Courier Prime">n</text>
+          <text x="55" y="48" fill="#8f8676" font-size="9" font-family="Courier Prime">n!</text>
           <!-- Bar groups: actual n! (left bar) vs Stirling (right bar) -->
           <!-- n=1: 1! = 1, Stirling ≈ 0.92 -->
           <rect x="88" y="284" width="16" height="6" fill="#262019" opacity="0.8" rx="1"/>
           <rect x="106" y="284.5" width="16" height="5.5" fill="#7a591d" opacity="0.7" rx="1"/>
-          <text x="105" y="302" fill="#8f8676" font-size="8" font-family="JetBrains Mono" text-anchor="middle">1</text>
+          <text x="105" y="302" fill="#8f8676" font-size="8" font-family="Courier Prime" text-anchor="middle">1</text>
           <!-- n=2: 2! = 2, Stirling ≈ 1.92 -->
           <rect x="138" y="278" width="16" height="12" fill="#262019" opacity="0.8" rx="1"/>
           <rect x="156" y="278.5" width="16" height="11.5" fill="#7a591d" opacity="0.7" rx="1"/>
-          <text x="155" y="302" fill="#8f8676" font-size="8" font-family="JetBrains Mono" text-anchor="middle">2</text>
+          <text x="155" y="302" fill="#8f8676" font-size="8" font-family="Courier Prime" text-anchor="middle">2</text>
           <!-- n=3: 3! = 6, Stirling ≈ 5.84 -->
           <rect x="188" y="258" width="16" height="32" fill="#262019" opacity="0.8" rx="1"/>
           <rect x="206" y="259" width="16" height="31" fill="#7a591d" opacity="0.7" rx="1"/>
-          <text x="205" y="302" fill="#8f8676" font-size="8" font-family="JetBrains Mono" text-anchor="middle">3</text>
+          <text x="205" y="302" fill="#8f8676" font-size="8" font-family="Courier Prime" text-anchor="middle">3</text>
           <!-- n=5: 5! = 120, Stirling ≈ 118.02 (scaled) -->
           <rect x="238" y="218" width="16" height="72" fill="#262019" opacity="0.8" rx="1"/>
           <rect x="256" y="219" width="16" height="71" fill="#7a591d" opacity="0.7" rx="1"/>
-          <text x="255" y="302" fill="#8f8676" font-size="8" font-family="JetBrains Mono" text-anchor="middle">5</text>
+          <text x="255" y="302" fill="#8f8676" font-size="8" font-family="Courier Prime" text-anchor="middle">5</text>
           <!-- n=7: 5040, Stirling ≈ 4980 -->
           <rect x="288" y="158" width="16" height="132" fill="#262019" opacity="0.8" rx="1"/>
           <rect x="306" y="160" width="16" height="130" fill="#7a591d" opacity="0.7" rx="1"/>
-          <text x="305" y="302" fill="#8f8676" font-size="8" font-family="JetBrains Mono" text-anchor="middle">7</text>
+          <text x="305" y="302" fill="#8f8676" font-size="8" font-family="Courier Prime" text-anchor="middle">7</text>
           <!-- n=10: 3628800, Stirling ≈ 3598696 -->
           <rect x="338" y="58" width="16" height="232" fill="#262019" opacity="0.8" rx="1"/>
           <rect x="356" y="60" width="16" height="230" fill="#7a591d" opacity="0.7" rx="1"/>
-          <text x="355" y="302" fill="#8f8676" font-size="8" font-family="JetBrains Mono" text-anchor="middle">10</text>
+          <text x="355" y="302" fill="#8f8676" font-size="8" font-family="Courier Prime" text-anchor="middle">10</text>
           <!-- Legend -->
           <rect x="100" y="42" width="140" height="42" rx="6" fill="#e6e2d5" stroke="#cac3b2" stroke-width="1"/>
           <rect x="110" y="52" width="12" height="8" fill="#262019" opacity="0.8" rx="1"/>
-          <text x="128" y="60" fill="#262019" font-size="9" font-family="DM Sans">Actual n!</text>
+          <text x="128" y="60" fill="#262019" font-size="9" font-family="Figtree">Actual n!</text>
           <rect x="110" y="68" width="12" height="8" fill="#7a591d" opacity="0.7" rx="1"/>
-          <text x="128" y="76" fill="#7a591d" font-size="9" font-family="DM Sans">Stirling approx.</text>
+          <text x="128" y="76" fill="#7a591d" font-size="9" font-family="Figtree">Stirling approx.</text>
           <!-- Error annotation -->
-          <text x="220" y="320" fill="#8f8676" font-size="9" font-family="DM Sans" text-anchor="middle">Bars nearly identical &mdash; error &lt; 1% for n &ge; 10</text>
+          <text x="220" y="320" fill="#8f8676" font-size="9" font-family="Figtree" text-anchor="middle">Bars nearly identical &mdash; error &lt; 1% for n &ge; 10</text>
         </svg>
       </div>
     </div>
@@ -310,51 +310,51 @@
       <div class="diagram-container">
         <svg width="100%" viewBox="0 0 380 320" xmlns="http://www.w3.org/2000/svg">
           <rect x="10" y="5" width="360" height="310" fill="none" stroke="#cac3b2" stroke-width="0.5" rx="4"/>
-          <text x="190" y="28" fill="#7a591d" font-size="12" font-family="Playfair Display" text-anchor="middle">Stirling Numbers (2nd kind)</text>
-          <text x="190" y="45" fill="#8f8676" font-size="9" font-family="DM Sans" text-anchor="middle">S(n,k) = partitions of n into k subsets</text>
+          <text x="190" y="28" fill="#7a591d" font-size="12" font-family="Cormorant Garamond" text-anchor="middle">Stirling Numbers (2nd kind)</text>
+          <text x="190" y="45" fill="#8f8676" font-size="9" font-family="Figtree" text-anchor="middle">S(n,k) = partitions of n into k subsets</text>
           <!-- Triangle display -->
           <!-- Row n=0 -->
-          <text x="190" y="75" fill="#262019" font-size="13" font-family="JetBrains Mono" text-anchor="middle">1</text>
-          <text x="30" y="75" fill="#8f8676" font-size="10" font-family="DM Sans">n=0</text>
+          <text x="190" y="75" fill="#262019" font-size="13" font-family="Courier Prime" text-anchor="middle">1</text>
+          <text x="30" y="75" fill="#8f8676" font-size="10" font-family="Figtree">n=0</text>
           <!-- Row n=1 -->
-          <text x="170" y="100" fill="#262019" font-size="13" font-family="JetBrains Mono" text-anchor="middle">0</text>
-          <text x="210" y="100" fill="#7a591d" font-size="13" font-family="JetBrains Mono" text-anchor="middle">1</text>
-          <text x="30" y="100" fill="#8f8676" font-size="10" font-family="DM Sans">n=1</text>
+          <text x="170" y="100" fill="#262019" font-size="13" font-family="Courier Prime" text-anchor="middle">0</text>
+          <text x="210" y="100" fill="#7a591d" font-size="13" font-family="Courier Prime" text-anchor="middle">1</text>
+          <text x="30" y="100" fill="#8f8676" font-size="10" font-family="Figtree">n=1</text>
           <!-- Row n=2 -->
-          <text x="150" y="125" fill="#262019" font-size="13" font-family="JetBrains Mono" text-anchor="middle">0</text>
-          <text x="190" y="125" fill="#7a591d" font-size="13" font-family="JetBrains Mono" text-anchor="middle">1</text>
-          <text x="230" y="125" fill="#7a591d" font-size="13" font-family="JetBrains Mono" text-anchor="middle">1</text>
-          <text x="30" y="125" fill="#8f8676" font-size="10" font-family="DM Sans">n=2</text>
+          <text x="150" y="125" fill="#262019" font-size="13" font-family="Courier Prime" text-anchor="middle">0</text>
+          <text x="190" y="125" fill="#7a591d" font-size="13" font-family="Courier Prime" text-anchor="middle">1</text>
+          <text x="230" y="125" fill="#7a591d" font-size="13" font-family="Courier Prime" text-anchor="middle">1</text>
+          <text x="30" y="125" fill="#8f8676" font-size="10" font-family="Figtree">n=2</text>
           <!-- Row n=3 -->
-          <text x="130" y="150" fill="#262019" font-size="13" font-family="JetBrains Mono" text-anchor="middle">0</text>
-          <text x="170" y="150" fill="#7a591d" font-size="13" font-family="JetBrains Mono" text-anchor="middle">1</text>
-          <text x="210" y="150" fill="#8b6b40" font-size="13" font-family="JetBrains Mono" text-anchor="middle">3</text>
-          <text x="250" y="150" fill="#7a591d" font-size="13" font-family="JetBrains Mono" text-anchor="middle">1</text>
-          <text x="30" y="150" fill="#8f8676" font-size="10" font-family="DM Sans">n=3</text>
+          <text x="130" y="150" fill="#262019" font-size="13" font-family="Courier Prime" text-anchor="middle">0</text>
+          <text x="170" y="150" fill="#7a591d" font-size="13" font-family="Courier Prime" text-anchor="middle">1</text>
+          <text x="210" y="150" fill="#8b6b40" font-size="13" font-family="Courier Prime" text-anchor="middle">3</text>
+          <text x="250" y="150" fill="#7a591d" font-size="13" font-family="Courier Prime" text-anchor="middle">1</text>
+          <text x="30" y="150" fill="#8f8676" font-size="10" font-family="Figtree">n=3</text>
           <!-- Row n=4 -->
-          <text x="110" y="175" fill="#262019" font-size="13" font-family="JetBrains Mono" text-anchor="middle">0</text>
-          <text x="150" y="175" fill="#7a591d" font-size="13" font-family="JetBrains Mono" text-anchor="middle">1</text>
-          <text x="190" y="175" fill="#8b6b40" font-size="13" font-family="JetBrains Mono" text-anchor="middle">7</text>
-          <text x="230" y="175" fill="#8b6b40" font-size="13" font-family="JetBrains Mono" text-anchor="middle">6</text>
-          <text x="270" y="175" fill="#7a591d" font-size="13" font-family="JetBrains Mono" text-anchor="middle">1</text>
-          <text x="30" y="175" fill="#8f8676" font-size="10" font-family="DM Sans">n=4</text>
+          <text x="110" y="175" fill="#262019" font-size="13" font-family="Courier Prime" text-anchor="middle">0</text>
+          <text x="150" y="175" fill="#7a591d" font-size="13" font-family="Courier Prime" text-anchor="middle">1</text>
+          <text x="190" y="175" fill="#8b6b40" font-size="13" font-family="Courier Prime" text-anchor="middle">7</text>
+          <text x="230" y="175" fill="#8b6b40" font-size="13" font-family="Courier Prime" text-anchor="middle">6</text>
+          <text x="270" y="175" fill="#7a591d" font-size="13" font-family="Courier Prime" text-anchor="middle">1</text>
+          <text x="30" y="175" fill="#8f8676" font-size="10" font-family="Figtree">n=4</text>
           <!-- Row n=5 -->
-          <text x="90" y="200" fill="#262019" font-size="13" font-family="JetBrains Mono" text-anchor="middle">0</text>
-          <text x="130" y="200" fill="#7a591d" font-size="13" font-family="JetBrains Mono" text-anchor="middle">1</text>
-          <text x="170" y="200" fill="#9b5247" font-size="13" font-family="JetBrains Mono" text-anchor="middle">15</text>
-          <text x="210" y="200" fill="#9b5247" font-size="13" font-family="JetBrains Mono" text-anchor="middle">25</text>
-          <text x="250" y="200" fill="#8b6b40" font-size="13" font-family="JetBrains Mono" text-anchor="middle">10</text>
-          <text x="290" y="200" fill="#7a591d" font-size="13" font-family="JetBrains Mono" text-anchor="middle">1</text>
-          <text x="30" y="200" fill="#8f8676" font-size="10" font-family="DM Sans">n=5</text>
+          <text x="90" y="200" fill="#262019" font-size="13" font-family="Courier Prime" text-anchor="middle">0</text>
+          <text x="130" y="200" fill="#7a591d" font-size="13" font-family="Courier Prime" text-anchor="middle">1</text>
+          <text x="170" y="200" fill="#9b5247" font-size="13" font-family="Courier Prime" text-anchor="middle">15</text>
+          <text x="210" y="200" fill="#9b5247" font-size="13" font-family="Courier Prime" text-anchor="middle">25</text>
+          <text x="250" y="200" fill="#8b6b40" font-size="13" font-family="Courier Prime" text-anchor="middle">10</text>
+          <text x="290" y="200" fill="#7a591d" font-size="13" font-family="Courier Prime" text-anchor="middle">1</text>
+          <text x="30" y="200" fill="#8f8676" font-size="10" font-family="Figtree">n=5</text>
           <!-- Column labels -->
-          <text x="130" y="225" fill="#8f8676" font-size="8" font-family="JetBrains Mono" text-anchor="middle">k=1</text>
-          <text x="170" y="225" fill="#8f8676" font-size="8" font-family="JetBrains Mono" text-anchor="middle">k=2</text>
-          <text x="210" y="225" fill="#8f8676" font-size="8" font-family="JetBrains Mono" text-anchor="middle">k=3</text>
-          <text x="250" y="225" fill="#8f8676" font-size="8" font-family="JetBrains Mono" text-anchor="middle">k=4</text>
+          <text x="130" y="225" fill="#8f8676" font-size="8" font-family="Courier Prime" text-anchor="middle">k=1</text>
+          <text x="170" y="225" fill="#8f8676" font-size="8" font-family="Courier Prime" text-anchor="middle">k=2</text>
+          <text x="210" y="225" fill="#8f8676" font-size="8" font-family="Courier Prime" text-anchor="middle">k=3</text>
+          <text x="250" y="225" fill="#8f8676" font-size="8" font-family="Courier Prime" text-anchor="middle">k=4</text>
           <!-- Recurrence -->
           <rect x="40" y="240" width="300" height="60" rx="6" fill="#e6e2d5" stroke="#cac3b2" stroke-width="1"/>
-          <text x="190" y="260" fill="#262019" font-size="10" font-family="DM Sans" text-anchor="middle">Recurrence: S(n,k) = k&middot;S(n&minus;1,k) + S(n&minus;1,k&minus;1)</text>
-          <text x="190" y="280" fill="#8f8676" font-size="9" font-family="DM Sans" text-anchor="middle">Analogous to Pascal's triangle for binomial coefficients</text>
+          <text x="190" y="260" fill="#262019" font-size="10" font-family="Figtree" text-anchor="middle">Recurrence: S(n,k) = k&middot;S(n&minus;1,k) + S(n&minus;1,k&minus;1)</text>
+          <text x="190" y="280" fill="#8f8676" font-size="9" font-family="Figtree" text-anchor="middle">Analogous to Pascal's triangle for binomial coefficients</text>
         </svg>
       </div>
     </div>
@@ -484,38 +484,38 @@
       <line x1="590" y1="80" x2="630" y2="280" stroke="#cac3b2" stroke-width="0.8" stroke-dasharray="4,4"/>
       <!-- Central node -->
       <circle cx="375" cy="180" r="35" fill="#e6e2d5" stroke="#7a591d" stroke-width="2.5"/>
-      <text x="375" y="175" fill="#7a591d" font-size="12" font-family="Playfair Display" font-weight="700" text-anchor="middle">James</text>
-      <text x="375" y="192" fill="#7a591d" font-size="12" font-family="Playfair Display" font-weight="700" text-anchor="middle">Stirling</text>
+      <text x="375" y="175" fill="#7a591d" font-size="12" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">James</text>
+      <text x="375" y="192" fill="#7a591d" font-size="12" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Stirling</text>
       <!-- Newton -->
       <circle cx="160" cy="80" r="28" fill="#e6e2d5" stroke="#8b6b40" stroke-width="2"/>
-      <text x="160" y="76" fill="#8b6b40" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Isaac</text>
-      <text x="160" y="90" fill="#8b6b40" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Newton</text>
-      <text x="160" y="120" fill="#8f8676" font-size="9" font-family="DM Sans" text-anchor="middle">Patron, cubic curves</text>
+      <text x="160" y="76" fill="#8b6b40" font-size="11" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Isaac</text>
+      <text x="160" y="90" fill="#8b6b40" font-size="11" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Newton</text>
+      <text x="160" y="120" fill="#8f8676" font-size="9" font-family="Figtree" text-anchor="middle">Patron, cubic curves</text>
       <!-- Euler -->
       <circle cx="590" cy="80" r="28" fill="#e6e2d5" stroke="#3e6252" stroke-width="2"/>
-      <text x="590" y="76" fill="#3e6252" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Leonhard</text>
-      <text x="590" y="90" fill="#3e6252" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Euler</text>
-      <text x="590" y="120" fill="#8f8676" font-size="9" font-family="DM Sans" text-anchor="middle">Correspondent on series</text>
+      <text x="590" y="76" fill="#3e6252" font-size="11" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Leonhard</text>
+      <text x="590" y="90" fill="#3e6252" font-size="11" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Euler</text>
+      <text x="590" y="120" fill="#8f8676" font-size="9" font-family="Figtree" text-anchor="middle">Correspondent on series</text>
       <!-- De Moivre -->
       <circle cx="120" cy="280" r="28" fill="#e6e2d5" stroke="#406457" stroke-width="2"/>
-      <text x="120" y="276" fill="#406457" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Abraham</text>
-      <text x="120" y="290" fill="#406457" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">de Moivre</text>
-      <text x="120" y="318" fill="#8f8676" font-size="9" font-family="DM Sans" text-anchor="middle">Co-creator of n! formula</text>
+      <text x="120" y="276" fill="#406457" font-size="11" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Abraham</text>
+      <text x="120" y="290" fill="#406457" font-size="11" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">de Moivre</text>
+      <text x="120" y="318" fill="#8f8676" font-size="9" font-family="Figtree" text-anchor="middle">Co-creator of n! formula</text>
       <!-- Maclaurin -->
       <circle cx="630" cy="280" r="28" fill="#e6e2d5" stroke="#6d5172" stroke-width="2"/>
-      <text x="630" y="276" fill="#6d5172" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Colin</text>
-      <text x="630" y="290" fill="#6d5172" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Maclaurin</text>
-      <text x="630" y="318" fill="#8f8676" font-size="9" font-family="DM Sans" text-anchor="middle">Scottish colleague</text>
+      <text x="630" y="276" fill="#6d5172" font-size="11" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Colin</text>
+      <text x="630" y="290" fill="#6d5172" font-size="11" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Maclaurin</text>
+      <text x="630" y="318" fill="#8f8676" font-size="9" font-family="Figtree" text-anchor="middle">Scottish colleague</text>
       <!-- Taylor -->
       <circle cx="250" cy="370" r="28" fill="#e6e2d5" stroke="#9b5247" stroke-width="2"/>
-      <text x="250" y="366" fill="#9b5247" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Brook</text>
-      <text x="250" y="380" fill="#9b5247" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Taylor</text>
-      <text x="250" y="408" fill="#8f8676" font-size="9" font-family="DM Sans" text-anchor="middle">Finite differences pioneer</text>
+      <text x="250" y="366" fill="#9b5247" font-size="11" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Brook</text>
+      <text x="250" y="380" fill="#9b5247" font-size="11" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Taylor</text>
+      <text x="250" y="408" fill="#8f8676" font-size="9" font-family="Figtree" text-anchor="middle">Finite differences pioneer</text>
       <!-- Cramer -->
       <circle cx="500" cy="370" r="28" fill="#e6e2d5" stroke="#405477" stroke-width="2"/>
-      <text x="500" y="366" fill="#405477" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Gabriel</text>
-      <text x="500" y="380" fill="#405477" font-size="11" font-family="Playfair Display" font-weight="700" text-anchor="middle">Cramer</text>
-      <text x="500" y="408" fill="#8f8676" font-size="9" font-family="DM Sans" text-anchor="middle">Algebraic curves exchange</text>
+      <text x="500" y="366" fill="#405477" font-size="11" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Gabriel</text>
+      <text x="500" y="380" fill="#405477" font-size="11" font-family="Cormorant Garamond" font-weight="700" text-anchor="middle">Cramer</text>
+      <text x="500" y="408" fill="#8f8676" font-size="9" font-family="Figtree" text-anchor="middle">Algebraic curves exchange</text>
     </svg>
   </div>
 </section>
@@ -621,36 +621,36 @@
     <svg width="100%" viewBox="0 0 800 80" xmlns="http://www.w3.org/2000/svg">
       <rect x="40" y="35" width="720" height="4" rx="2" fill="#cac3b2"/>
       <circle cx="60" cy="37" r="6" fill="#7a591d"/>
-      <text x="60" y="25" fill="#7a591d" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1692</text>
-      <text x="60" y="60" fill="#5c5549" font-size="7" font-family="DM Sans" text-anchor="middle">Born</text>
+      <text x="60" y="25" fill="#7a591d" font-size="9" font-family="Courier Prime" text-anchor="middle">1692</text>
+      <text x="60" y="60" fill="#5c5549" font-size="7" font-family="Figtree" text-anchor="middle">Born</text>
 
       <circle cx="150" cy="37" r="6" fill="#8b6b40"/>
-      <text x="150" y="25" fill="#8b6b40" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1710</text>
-      <text x="150" y="60" fill="#5c5549" font-size="7" font-family="DM Sans" text-anchor="middle">Oxford</text>
+      <text x="150" y="25" fill="#8b6b40" font-size="9" font-family="Courier Prime" text-anchor="middle">1710</text>
+      <text x="150" y="60" fill="#5c5549" font-size="7" font-family="Figtree" text-anchor="middle">Oxford</text>
 
       <circle cx="230" cy="37" r="6" fill="#9b5247"/>
-      <text x="230" y="25" fill="#9b5247" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1717</text>
-      <text x="230" y="60" fill="#5c5549" font-size="7" font-family="DM Sans" text-anchor="middle">Venice exile; Lineae</text>
+      <text x="230" y="25" fill="#9b5247" font-size="9" font-family="Courier Prime" text-anchor="middle">1717</text>
+      <text x="230" y="60" fill="#5c5549" font-size="7" font-family="Figtree" text-anchor="middle">Venice exile; Lineae</text>
 
       <circle cx="340" cy="37" r="6" fill="#3e6252"/>
-      <text x="340" y="25" fill="#3e6252" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1725</text>
-      <text x="340" y="60" fill="#5c5549" font-size="7" font-family="DM Sans" text-anchor="middle">Return to London</text>
+      <text x="340" y="25" fill="#3e6252" font-size="9" font-family="Courier Prime" text-anchor="middle">1725</text>
+      <text x="340" y="60" fill="#5c5549" font-size="7" font-family="Figtree" text-anchor="middle">Return to London</text>
 
       <circle cx="420" cy="37" r="6" fill="#6d5172"/>
-      <text x="420" y="25" fill="#6d5172" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1726</text>
-      <text x="420" y="60" fill="#5c5549" font-size="7" font-family="DM Sans" text-anchor="middle">FRS</text>
+      <text x="420" y="25" fill="#6d5172" font-size="9" font-family="Courier Prime" text-anchor="middle">1726</text>
+      <text x="420" y="60" fill="#5c5549" font-size="7" font-family="Figtree" text-anchor="middle">FRS</text>
 
       <circle cx="490" cy="37" r="8" fill="#7a591d" stroke="#262019" stroke-width="1"/>
-      <text x="490" y="25" fill="#7a591d" font-size="9" font-family="JetBrains Mono" font-weight="700" text-anchor="middle">1730</text>
-      <text x="490" y="60" fill="#262019" font-size="7" font-family="DM Sans" text-anchor="middle" font-weight="700">Methodus Differentialis</text>
+      <text x="490" y="25" fill="#7a591d" font-size="9" font-family="Courier Prime" font-weight="700" text-anchor="middle">1730</text>
+      <text x="490" y="60" fill="#262019" font-size="7" font-family="Figtree" text-anchor="middle" font-weight="700">Methodus Differentialis</text>
 
       <circle cx="580" cy="37" r="6" fill="#405477"/>
-      <text x="580" y="25" fill="#405477" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1735</text>
-      <text x="580" y="60" fill="#5c5549" font-size="7" font-family="DM Sans" text-anchor="middle">Leadhills mine</text>
+      <text x="580" y="25" fill="#405477" font-size="9" font-family="Courier Prime" text-anchor="middle">1735</text>
+      <text x="580" y="60" fill="#5c5549" font-size="7" font-family="Figtree" text-anchor="middle">Leadhills mine</text>
 
       <circle cx="740" cy="37" r="6" fill="#8f8676"/>
-      <text x="740" y="25" fill="#8f8676" font-size="9" font-family="JetBrains Mono" text-anchor="middle">1770</text>
-      <text x="740" y="60" fill="#8f8676" font-size="7" font-family="DM Sans" text-anchor="middle">Died</text>
+      <text x="740" y="25" fill="#8f8676" font-size="9" font-family="Courier Prime" text-anchor="middle">1770</text>
+      <text x="740" y="60" fill="#8f8676" font-size="7" font-family="Figtree" text-anchor="middle">Died</text>
     </svg>
   </div>
   <div style="max-width:85%; margin:0.3em auto;">

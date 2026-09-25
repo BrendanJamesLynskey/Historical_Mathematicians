@@ -6,7 +6,7 @@
 <title>Augustus De Morgan — Laws of Logic and Complements</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root {
     --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
@@ -16,14 +16,14 @@
     --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
-.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
-.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal { font-family: 'Figtree', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Cormorant Garamond', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
 .reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
 .reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
 .reveal h3 { font-size: 1.15em; font-weight: 700; }
 .reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
-.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
-.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal code { font-family: 'Courier Prime', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'Courier Prime', monospace; font-size: 0.48em; }
 .reveal .controls { color: var(--accent); }
 .reveal .progress span { background: var(--accent); }
 .accent { color: var(--accent); }
@@ -32,19 +32,19 @@
 .accent-purple { color: var(--accent-purple); }
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
-.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.subtitle { font-family: 'Figtree', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
 .quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
-.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
-.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.quote-box p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
 .card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
 .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
 .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
 .card:hover { border-color: var(--accent); }
-.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card h4 { font-family: 'Figtree', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
 .card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
 .timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
-.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .year { font-family: 'Courier Prime', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
 .timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
 .timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
 .diagram-container { margin: 0.6em auto; max-width: 85%; }
@@ -52,19 +52,19 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'Courier Prime', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
 .tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
 .tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
 .tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
 .tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
-.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.section-number { font-family: 'Courier Prime', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
 .mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
 @keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
 .process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
-.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step h4 { font-family: 'Figtree', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
 .process-step p { font-size: 0.40em !important; margin: 0; }
 .process-arrow { color: var(--accent); font-size: 1.0em; }
 .reveal ul { list-style: none; padding-left: 0; }
@@ -88,7 +88,7 @@
 <circle cx="85" cy="65" r="30" fill="rgba(62,98,82,0.08)" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
 <!-- Complement overlay -->
 <rect x="15" y="25" width="110" height="80" rx="4" fill="none" stroke="#6d5172" stroke-width="0.5" opacity="0.3" stroke-dasharray="3,2"/>
-<text x="70" y="115" text-anchor="middle" fill="#6d5172" font-family="JetBrains Mono" font-size="7" opacity="0.6">(A&cup;B)' = A'&cap;B'</text>
+<text x="70" y="115" text-anchor="middle" fill="#6d5172" font-family="Courier Prime" font-size="7" opacity="0.6">(A&cup;B)' = A'&cap;B'</text>
 </svg>
 </div>
 <h1>Augustus De Morgan</h1>
@@ -211,57 +211,57 @@
 <div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 380 420" xmlns="http://www.w3.org/2000/svg">
-<text x="190" y="20" text-anchor="middle" fill="#6d5172" font-family="Playfair Display" font-size="13" font-weight="700">De Morgan's Laws</text>
+<text x="190" y="20" text-anchor="middle" fill="#6d5172" font-family="Cormorant Garamond" font-size="13" font-weight="700">De Morgan's Laws</text>
 <!-- Law 1: (A ∪ B)' = A' ∩ B' -->
-<text x="190" y="48" text-anchor="middle" fill="#262019" font-family="DM Sans" font-size="10" font-weight="700">Law 1: (A &cup; B)&apos; = A&apos; &cap; B&apos;</text>
+<text x="190" y="48" text-anchor="middle" fill="#262019" font-family="Figtree" font-size="10" font-weight="700">Law 1: (A &cup; B)&apos; = A&apos; &cap; B&apos;</text>
 <!-- Universe box -->
 <rect x="20" y="60" width="155" height="110" rx="4" fill="rgba(109,81,114,0.04)" stroke="#cac3b2" stroke-width="1"/>
-<text x="28" y="74" fill="#8f8676" font-family="JetBrains Mono" font-size="7">U</text>
+<text x="28" y="74" fill="#8f8676" font-family="Courier Prime" font-size="7">U</text>
 <!-- A ∪ B shaded, complement highlighted -->
 <circle cx="75" cy="115" r="28" fill="rgba(109,81,114,0.15)" stroke="#6d5172" stroke-width="1.2"/>
 <circle cx="110" cy="115" r="28" fill="rgba(62,98,82,0.15)" stroke="#3e6252" stroke-width="1.2"/>
-<text x="67" y="118" text-anchor="middle" fill="#6d5172" font-family="Playfair Display" font-size="11" font-style="italic">A</text>
-<text x="118" y="118" text-anchor="middle" fill="#3e6252" font-family="Playfair Display" font-size="11" font-style="italic">B</text>
+<text x="67" y="118" text-anchor="middle" fill="#6d5172" font-family="Cormorant Garamond" font-size="11" font-style="italic">A</text>
+<text x="118" y="118" text-anchor="middle" fill="#3e6252" font-family="Cormorant Garamond" font-size="11" font-style="italic">B</text>
 <!-- Shading for complement (outside A∪B) -->
-<text x="38" y="165" fill="#7a591d" font-family="JetBrains Mono" font-size="7">shaded = (A&cup;B)&apos;</text>
+<text x="38" y="165" fill="#7a591d" font-family="Courier Prime" font-size="7">shaded = (A&cup;B)&apos;</text>
 <!-- = sign -->
-<text x="190" y="120" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="18">=</text>
+<text x="190" y="120" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="18">=</text>
 <!-- Right side: A' ∩ B' -->
 <rect x="210" y="60" width="155" height="110" rx="4" fill="rgba(122,89,29,0.06)" stroke="#cac3b2" stroke-width="1"/>
-<text x="218" y="74" fill="#8f8676" font-family="JetBrains Mono" font-size="7">U</text>
+<text x="218" y="74" fill="#8f8676" font-family="Courier Prime" font-size="7">U</text>
 <circle cx="265" cy="115" r="28" fill="none" stroke="#6d5172" stroke-width="1.2" stroke-dasharray="3,2"/>
 <circle cx="300" cy="115" r="28" fill="none" stroke="#3e6252" stroke-width="1.2" stroke-dasharray="3,2"/>
-<text x="257" y="118" text-anchor="middle" fill="#6d5172" font-family="Playfair Display" font-size="11" font-style="italic">A</text>
-<text x="308" y="118" text-anchor="middle" fill="#3e6252" font-family="Playfair Display" font-size="11" font-style="italic">B</text>
-<text x="228" y="165" fill="#7a591d" font-family="JetBrains Mono" font-size="7">shaded = A&apos;&cap;B&apos;</text>
+<text x="257" y="118" text-anchor="middle" fill="#6d5172" font-family="Cormorant Garamond" font-size="11" font-style="italic">A</text>
+<text x="308" y="118" text-anchor="middle" fill="#3e6252" font-family="Cormorant Garamond" font-size="11" font-style="italic">B</text>
+<text x="228" y="165" fill="#7a591d" font-family="Courier Prime" font-size="7">shaded = A&apos;&cap;B&apos;</text>
 
 <!-- Law 2: (A ∩ B)' = A' ∪ B' -->
-<text x="190" y="208" text-anchor="middle" fill="#262019" font-family="DM Sans" font-size="10" font-weight="700">Law 2: (A &cap; B)&apos; = A&apos; &cup; B&apos;</text>
+<text x="190" y="208" text-anchor="middle" fill="#262019" font-family="Figtree" font-size="10" font-weight="700">Law 2: (A &cap; B)&apos; = A&apos; &cup; B&apos;</text>
 <!-- Left diagram -->
 <rect x="20" y="220" width="155" height="110" rx="4" fill="rgba(109,81,114,0.04)" stroke="#cac3b2" stroke-width="1"/>
-<text x="28" y="234" fill="#8f8676" font-family="JetBrains Mono" font-size="7">U</text>
+<text x="28" y="234" fill="#8f8676" font-family="Courier Prime" font-size="7">U</text>
 <circle cx="75" cy="275" r="28" fill="none" stroke="#6d5172" stroke-width="1.2"/>
 <circle cx="110" cy="275" r="28" fill="none" stroke="#3e6252" stroke-width="1.2"/>
 <!-- Intersection highlight -->
 <path d="M92 250 A28 28 0 0 1 92 300 A28 28 0 0 1 92 250Z" fill="rgba(122,89,29,0.2)" stroke="none"/>
-<text x="67" y="278" text-anchor="middle" fill="#6d5172" font-family="Playfair Display" font-size="11" font-style="italic">A</text>
-<text x="118" y="278" text-anchor="middle" fill="#3e6252" font-family="Playfair Display" font-size="11" font-style="italic">B</text>
-<text x="38" y="325" fill="#7a591d" font-family="JetBrains Mono" font-size="7">shaded = (A&cap;B)&apos;</text>
+<text x="67" y="278" text-anchor="middle" fill="#6d5172" font-family="Cormorant Garamond" font-size="11" font-style="italic">A</text>
+<text x="118" y="278" text-anchor="middle" fill="#3e6252" font-family="Cormorant Garamond" font-size="11" font-style="italic">B</text>
+<text x="38" y="325" fill="#7a591d" font-family="Courier Prime" font-size="7">shaded = (A&cap;B)&apos;</text>
 <!-- = sign -->
-<text x="190" y="280" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="18">=</text>
+<text x="190" y="280" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="18">=</text>
 <!-- Right diagram -->
 <rect x="210" y="220" width="155" height="110" rx="4" fill="rgba(122,89,29,0.06)" stroke="#cac3b2" stroke-width="1"/>
-<text x="218" y="234" fill="#8f8676" font-family="JetBrains Mono" font-size="7">U</text>
+<text x="218" y="234" fill="#8f8676" font-family="Courier Prime" font-size="7">U</text>
 <circle cx="265" cy="275" r="28" fill="none" stroke="#6d5172" stroke-width="1.2" stroke-dasharray="3,2"/>
 <circle cx="300" cy="275" r="28" fill="none" stroke="#3e6252" stroke-width="1.2" stroke-dasharray="3,2"/>
-<text x="257" y="278" text-anchor="middle" fill="#6d5172" font-family="Playfair Display" font-size="11" font-style="italic">A</text>
-<text x="308" y="278" text-anchor="middle" fill="#3e6252" font-family="Playfair Display" font-size="11" font-style="italic">B</text>
-<text x="228" y="325" fill="#7a591d" font-family="JetBrains Mono" font-size="7">shaded = A&apos;&cup;B&apos;</text>
+<text x="257" y="278" text-anchor="middle" fill="#6d5172" font-family="Cormorant Garamond" font-size="11" font-style="italic">A</text>
+<text x="308" y="278" text-anchor="middle" fill="#3e6252" font-family="Cormorant Garamond" font-size="11" font-style="italic">B</text>
+<text x="228" y="325" fill="#7a591d" font-family="Courier Prime" font-size="7">shaded = A&apos;&cup;B&apos;</text>
 
 <!-- Summary box -->
 <rect x="45" y="355" width="290" height="50" rx="6" fill="rgba(109,81,114,0.08)" stroke="#6d5172" stroke-width="0.8"/>
-<text x="190" y="375" text-anchor="middle" fill="#262019" font-family="DM Sans" font-size="9">Negation swaps AND/OR (or &cap;/&cup;)</text>
-<text x="190" y="393" text-anchor="middle" fill="#6d5172" font-family="JetBrains Mono" font-size="9">Duality: complement exchanges join and meet</text>
+<text x="190" y="375" text-anchor="middle" fill="#262019" font-family="Figtree" font-size="9">Negation swaps AND/OR (or &cap;/&cup;)</text>
+<text x="190" y="393" text-anchor="middle" fill="#6d5172" font-family="Courier Prime" font-size="9">Duality: complement exchanges join and meet</text>
 </svg>
 </div>
 </div>
@@ -323,30 +323,30 @@
 <div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 205 360" xmlns="http://www.w3.org/2000/svg">
-<text x="155" y="20" text-anchor="middle" fill="#6d5172" font-family="Playfair Display" font-size="13" font-weight="700">Logic: Aristotle to De Morgan</text>
+<text x="155" y="20" text-anchor="middle" fill="#6d5172" font-family="Cormorant Garamond" font-size="13" font-weight="700">Logic: Aristotle to De Morgan</text>
 <!-- Aristotelian box -->
 <rect x="20" y="40" width="270" height="90" rx="6" fill="rgba(155,82,71,0.06)" stroke="#9b5247" stroke-width="1"/>
-<text x="155" y="60" text-anchor="middle" fill="#9b5247" font-family="DM Sans" font-size="10" font-weight="700">Aristotelian Syllogistic</text>
-<text x="155" y="78" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">All M are P, All S are M &rArr; All S are P</text>
-<text x="155" y="95" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Only properties, no relations</text>
-<text x="155" y="112" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="7">~350 BC &mdash; 1847</text>
+<text x="155" y="60" text-anchor="middle" fill="#9b5247" font-family="Figtree" font-size="10" font-weight="700">Aristotelian Syllogistic</text>
+<text x="155" y="78" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="8">All M are P, All S are M &rArr; All S are P</text>
+<text x="155" y="95" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="8">Only properties, no relations</text>
+<text x="155" y="112" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="7">~350 BC &mdash; 1847</text>
 <!-- Arrow -->
 <line x1="155" y1="130" x2="155" y2="155" stroke="#6d5172" stroke-width="1.5" marker-end="url(#arrDM)"/>
 <defs><marker id="arrDM" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto"><path d="M0,0 L6,2 L0,4" fill="#6d5172"/></marker></defs>
 <!-- De Morgan's extensions -->
 <rect x="20" y="160" width="270" height="110" rx="6" fill="rgba(109,81,114,0.06)" stroke="#6d5172" stroke-width="1.5"/>
-<text x="155" y="180" text-anchor="middle" fill="#6d5172" font-family="DM Sans" font-size="10" font-weight="700">De Morgan's Extensions</text>
-<text x="40" y="200" fill="#3e6252" font-family="JetBrains Mono" font-size="8">+ Universe of discourse</text>
-<text x="40" y="218" fill="#3e6252" font-family="JetBrains Mono" font-size="8">+ Quantified relations</text>
-<text x="40" y="236" fill="#3e6252" font-family="JetBrains Mono" font-size="8">+ Relation algebra (R;S, R&macr;)</text>
-<text x="40" y="254" fill="#3e6252" font-family="JetBrains Mono" font-size="8">+ Negation laws (De Morgan)</text>
+<text x="155" y="180" text-anchor="middle" fill="#6d5172" font-family="Figtree" font-size="10" font-weight="700">De Morgan's Extensions</text>
+<text x="40" y="200" fill="#3e6252" font-family="Courier Prime" font-size="8">+ Universe of discourse</text>
+<text x="40" y="218" fill="#3e6252" font-family="Courier Prime" font-size="8">+ Quantified relations</text>
+<text x="40" y="236" fill="#3e6252" font-family="Courier Prime" font-size="8">+ Relation algebra (R;S, R&macr;)</text>
+<text x="40" y="254" fill="#3e6252" font-family="Courier Prime" font-size="8">+ Negation laws (De Morgan)</text>
 <!-- Arrow -->
 <line x1="155" y1="275" x2="155" y2="300" stroke="#405477" stroke-width="1.5" marker-end="url(#arrDM2)"/>
 <defs><marker id="arrDM2" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto"><path d="M0,0 L6,2 L0,4" fill="#405477"/></marker></defs>
 <!-- Modern logic -->
 <rect x="20" y="305" width="270" height="45" rx="6" fill="rgba(64,84,119,0.06)" stroke="#405477" stroke-width="1"/>
-<text x="155" y="325" text-anchor="middle" fill="#405477" font-family="DM Sans" font-size="10" font-weight="700">Modern Predicate Logic &amp; Set Theory</text>
-<text x="155" y="342" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Frege, Peirce, Russell &mdash; built on De Morgan</text>
+<text x="155" y="325" text-anchor="middle" fill="#405477" font-family="Figtree" font-size="10" font-weight="700">Modern Predicate Logic &amp; Set Theory</text>
+<text x="155" y="342" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="8">Frege, Peirce, Russell &mdash; built on De Morgan</text>
 </svg>
 </div>
 </div>
@@ -460,35 +460,35 @@
 <svg width="100%" viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
 <!-- Central node -->
 <circle cx="350" cy="150" r="36" fill="rgba(109,81,114,0.12)" stroke="#6d5172" stroke-width="2"/>
-<text x="350" y="145" text-anchor="middle" fill="#6d5172" font-family="Playfair Display" font-size="10" font-weight="700">De Morgan</text>
-<text x="350" y="162" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">1806-1871</text>
+<text x="350" y="145" text-anchor="middle" fill="#6d5172" font-family="Cormorant Garamond" font-size="10" font-weight="700">De Morgan</text>
+<text x="350" y="162" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="8">1806-1871</text>
 <!-- Boole -->
 <circle cx="140" cy="70" r="28" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.2"/>
-<text x="140" y="67" text-anchor="middle" fill="#3e6252" font-family="DM Sans" font-size="9" font-weight="700">Boole</text>
-<text x="140" y="80" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="7">Correspondent</text>
+<text x="140" y="67" text-anchor="middle" fill="#3e6252" font-family="Figtree" font-size="9" font-weight="700">Boole</text>
+<text x="140" y="80" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="7">Correspondent</text>
 <line x1="168" y1="83" x2="318" y2="135" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
 <!-- Hamilton -->
 <circle cx="140" cy="230" r="28" fill="rgba(64,84,119,0.1)" stroke="#405477" stroke-width="1.2"/>
-<text x="140" y="227" text-anchor="middle" fill="#405477" font-family="DM Sans" font-size="9" font-weight="700">Hamilton</text>
-<text x="140" y="240" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="7">Close friend</text>
+<text x="140" y="227" text-anchor="middle" fill="#405477" font-family="Figtree" font-size="9" font-weight="700">Hamilton</text>
+<text x="140" y="240" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="7">Close friend</text>
 <line x1="168" y1="217" x2="318" y2="165" stroke="#405477" stroke-width="1" opacity="0.5"/>
 <!-- Babbage -->
 <circle cx="560" cy="70" r="28" fill="rgba(139,107,64,0.1)" stroke="#8b6b40" stroke-width="1.2"/>
-<text x="560" y="67" text-anchor="middle" fill="#8b6b40" font-family="DM Sans" font-size="9" font-weight="700">Babbage</text>
-<text x="560" y="80" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="7">Colleague</text>
+<text x="560" y="67" text-anchor="middle" fill="#8b6b40" font-family="Figtree" font-size="9" font-weight="700">Babbage</text>
+<text x="560" y="80" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="7">Colleague</text>
 <line x1="532" y1="83" x2="382" y2="135" stroke="#8b6b40" stroke-width="1" opacity="0.5"/>
 <!-- Lovelace -->
 <circle cx="560" cy="230" r="28" fill="rgba(155,82,71,0.1)" stroke="#9b5247" stroke-width="1.2"/>
-<text x="560" y="227" text-anchor="middle" fill="#9b5247" font-family="DM Sans" font-size="9" font-weight="700">Lovelace</text>
-<text x="560" y="240" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="7">Tutored her</text>
+<text x="560" y="227" text-anchor="middle" fill="#9b5247" font-family="Figtree" font-size="9" font-weight="700">Lovelace</text>
+<text x="560" y="240" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="7">Tutored her</text>
 <line x1="532" y1="217" x2="382" y2="165" stroke="#9b5247" stroke-width="1" opacity="0.5"/>
 <!-- Peirce -->
 <circle cx="350" cy="280" r="24" fill="rgba(122,89,29,0.1)" stroke="#7a591d" stroke-width="1"/>
-<text x="350" y="283" text-anchor="middle" fill="#7a591d" font-family="DM Sans" font-size="9" font-weight="700">Peirce</text>
+<text x="350" y="283" text-anchor="middle" fill="#7a591d" font-family="Figtree" font-size="9" font-weight="700">Peirce</text>
 <line x1="350" y1="256" x2="350" y2="186" stroke="#7a591d" stroke-width="0.8" opacity="0.4"/>
 <!-- Peacock -->
 <circle cx="350" cy="30" r="22" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="0.8"/>
-<text x="350" y="33" text-anchor="middle" fill="#3e6252" font-family="DM Sans" font-size="8" font-weight="700">Peacock</text>
+<text x="350" y="33" text-anchor="middle" fill="#3e6252" font-family="Figtree" font-size="8" font-weight="700">Peacock</text>
 <line x1="350" y1="52" x2="350" y2="114" stroke="#3e6252" stroke-width="0.8" opacity="0.3"/>
 </svg>
 </div>
@@ -590,46 +590,46 @@
 <line x1="50" y1="170" x2="710" y2="170" stroke="#cac3b2" stroke-width="2"/>
 
 <circle cx="80" cy="170" r="5" fill="#6d5172"/>
-<text x="80" y="155" text-anchor="middle" fill="#6d5172" font-family="JetBrains Mono" font-size="9" font-weight="500">1806</text>
-<text x="80" y="195" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Born in</text>
-<text x="80" y="207" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Madurai, India</text>
+<text x="80" y="155" text-anchor="middle" fill="#6d5172" font-family="Courier Prime" font-size="9" font-weight="500">1806</text>
+<text x="80" y="195" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="8">Born in</text>
+<text x="80" y="207" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="8">Madurai, India</text>
 
 <circle cx="175" cy="170" r="5" fill="#3e6252"/>
-<text x="175" y="155" text-anchor="middle" fill="#3e6252" font-family="JetBrains Mono" font-size="9" font-weight="500">1828</text>
-<text x="175" y="195" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Professor at</text>
-<text x="175" y="207" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">UCL (age 21)</text>
+<text x="175" y="155" text-anchor="middle" fill="#3e6252" font-family="Courier Prime" font-size="9" font-weight="500">1828</text>
+<text x="175" y="195" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="8">Professor at</text>
+<text x="175" y="207" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="8">UCL (age 21)</text>
 
 <circle cx="280" cy="170" r="5" fill="#8b6b40"/>
-<text x="280" y="155" text-anchor="middle" fill="#8b6b40" font-family="JetBrains Mono" font-size="9" font-weight="500">1838</text>
-<text x="280" y="195" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Coined "math.</text>
-<text x="280" y="207" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">induction"</text>
+<text x="280" y="155" text-anchor="middle" fill="#8b6b40" font-family="Courier Prime" font-size="9" font-weight="500">1838</text>
+<text x="280" y="195" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="8">Coined "math.</text>
+<text x="280" y="207" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="8">induction"</text>
 
 <circle cx="385" cy="170" r="6" fill="#6d5172"/>
-<text x="385" y="155" text-anchor="middle" fill="#6d5172" font-family="JetBrains Mono" font-size="10" font-weight="700">1847</text>
-<text x="385" y="195" text-anchor="middle" fill="#262019" font-family="DM Sans" font-size="8" font-weight="700">Published</text>
-<text x="385" y="207" text-anchor="middle" fill="#262019" font-family="DM Sans" font-size="8" font-weight="700">Formal Logic</text>
+<text x="385" y="155" text-anchor="middle" fill="#6d5172" font-family="Courier Prime" font-size="10" font-weight="700">1847</text>
+<text x="385" y="195" text-anchor="middle" fill="#262019" font-family="Figtree" font-size="8" font-weight="700">Published</text>
+<text x="385" y="207" text-anchor="middle" fill="#262019" font-family="Figtree" font-size="8" font-weight="700">Formal Logic</text>
 
 <circle cx="490" cy="170" r="5" fill="#405477"/>
-<text x="490" y="155" text-anchor="middle" fill="#405477" font-family="JetBrains Mono" font-size="9" font-weight="500">1860</text>
-<text x="490" y="195" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Syllabus of a</text>
-<text x="490" y="207" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Logic System</text>
+<text x="490" y="155" text-anchor="middle" fill="#405477" font-family="Courier Prime" font-size="9" font-weight="500">1860</text>
+<text x="490" y="195" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="8">Syllabus of a</text>
+<text x="490" y="207" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="8">Logic System</text>
 
 <circle cx="580" cy="170" r="5" fill="#7a591d"/>
-<text x="580" y="155" text-anchor="middle" fill="#7a591d" font-family="JetBrains Mono" font-size="9" font-weight="500">1866</text>
-<text x="580" y="195" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Founded</text>
-<text x="580" y="207" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">LMS</text>
+<text x="580" y="155" text-anchor="middle" fill="#7a591d" font-family="Courier Prime" font-size="9" font-weight="500">1866</text>
+<text x="580" y="195" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="8">Founded</text>
+<text x="580" y="207" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="8">LMS</text>
 
 <circle cx="670" cy="170" r="5" fill="#9b5247"/>
-<text x="670" y="155" text-anchor="middle" fill="#9b5247" font-family="JetBrains Mono" font-size="9" font-weight="500">1871</text>
-<text x="670" y="195" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">Died in</text>
-<text x="670" y="207" text-anchor="middle" fill="#5c5549" font-family="DM Sans" font-size="8">London</text>
+<text x="670" y="155" text-anchor="middle" fill="#9b5247" font-family="Courier Prime" font-size="9" font-weight="500">1871</text>
+<text x="670" y="195" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="8">Died in</text>
+<text x="670" y="207" text-anchor="middle" fill="#5c5549" font-family="Figtree" font-size="8">London</text>
 
 <rect x="80" y="240" width="190" height="22" rx="4" fill="rgba(62,98,82,0.08)" stroke="#3e6252" stroke-width="0.5"/>
-<text x="175" y="255" text-anchor="middle" fill="#3e6252" font-family="DM Sans" font-size="8">Teaching &amp; Early Work</text>
+<text x="175" y="255" text-anchor="middle" fill="#3e6252" font-family="Figtree" font-size="8">Teaching &amp; Early Work</text>
 <rect x="290" y="240" width="190" height="22" rx="4" fill="rgba(109,81,114,0.08)" stroke="#6d5172" stroke-width="0.5"/>
-<text x="385" y="255" text-anchor="middle" fill="#6d5172" font-family="DM Sans" font-size="8">Logic &amp; Relations</text>
+<text x="385" y="255" text-anchor="middle" fill="#6d5172" font-family="Figtree" font-size="8">Logic &amp; Relations</text>
 <rect x="500" y="240" width="180" height="22" rx="4" fill="rgba(139,107,64,0.08)" stroke="#8b6b40" stroke-width="0.5"/>
-<text x="590" y="255" text-anchor="middle" fill="#8b6b40" font-family="DM Sans" font-size="8">LMS &amp; Late Career</text>
+<text x="590" y="255" text-anchor="middle" fill="#8b6b40" font-family="Figtree" font-size="8">LMS &amp; Late Career</text>
 </svg>
 </div>
 </section>

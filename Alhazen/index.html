@@ -6,7 +6,7 @@
 <title>Alhazen — The First Scientist</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root {
     --bg-primary: #f4f1e9;
@@ -24,14 +24,14 @@
     --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
-.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
-.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal { font-family: 'Figtree', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Cormorant Garamond', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
 .reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
 .reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
 .reveal h3 { font-size: 1.15em; font-weight: 700; }
 .reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
-.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
-.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal code { font-family: 'Courier Prime', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'Courier Prime', monospace; font-size: 0.48em; }
 .reveal .controls { color: var(--accent); }
 .reveal .progress span { background: var(--accent); }
 .accent { color: var(--accent); }
@@ -40,20 +40,20 @@
 .accent-purple { color: var(--accent-purple); }
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
-.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.subtitle { font-family: 'Figtree', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
 .quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
-.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
-.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.quote-box p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
 .card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
 .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
 .card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
 .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; transition: border-color 0.3s; }
 .card:hover { border-color: var(--accent); }
-.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card h4 { font-family: 'Figtree', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
 .card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
 .timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
-.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .year { font-family: 'Courier Prime', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
 .timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
 .timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
 .diagram-container { margin: 0.6em auto; max-width: 85%; }
@@ -61,19 +61,19 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'Courier Prime', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
 .tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
 .tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
 .tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
 .tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
-.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.section-number { font-family: 'Courier Prime', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
 .mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
 @keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
 .process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
-.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step h4 { font-family: 'Figtree', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
 .process-step p { font-size: 0.40em !important; margin: 0; }
 .process-arrow { color: var(--accent); font-size: 1.0em; }
 .reveal ul { list-style: none; padding-left: 0; }
@@ -224,14 +224,14 @@
         <div>
             <div class="diagram-container">
                 <svg width="100%" viewBox="0 0 360 380" xmlns="http://www.w3.org/2000/svg">
-                    <text x="180" y="20" text-anchor="middle" fill="#a27753" font-family="'DM Sans'" font-size="13" font-weight="600">Camera Obscura &mdash; Alhazen's Analysis</text>
+                    <text x="180" y="20" text-anchor="middle" fill="#a27753" font-family="'Figtree'" font-size="13" font-weight="600">Camera Obscura &mdash; Alhazen's Analysis</text>
                     <!-- Wall with pinhole -->
                     <rect x="170" y="50" width="10" height="280" fill="#cac3b2"/>
                     <rect x="170" y="165" width="10" height="20" fill="#f4f1e9"/>
                     <!-- Object (candle) on left -->
                     <line x1="60" y1="120" x2="60" y2="230" stroke="#8b6b40" stroke-width="3"/>
                     <circle cx="60" cy="115" r="8" fill="#8b6b40" opacity="0.6"/>
-                    <text x="60" y="252" text-anchor="middle" fill="#8b6b40" font-family="'DM Sans'" font-size="11">Object</text>
+                    <text x="60" y="252" text-anchor="middle" fill="#8b6b40" font-family="'Figtree'" font-size="11">Object</text>
                     <!-- Light rays through pinhole -->
                     <!-- Top of object to bottom of image -->
                     <line x1="60" y1="120" x2="175" y2="175" stroke="#a27753" stroke-width="1.2" opacity="0.6"/>
@@ -245,13 +245,13 @@
                     <!-- Inverted image on right -->
                     <line x1="310" y1="110" x2="310" y2="240" stroke="#3e6252" stroke-width="3"/>
                     <circle cx="310" cy="245" r="8" fill="#3e6252" opacity="0.6"/>
-                    <text x="310" y="268" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="11">Inverted</text>
-                    <text x="310" y="282" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="11">Image</text>
+                    <text x="310" y="268" text-anchor="middle" fill="#3e6252" font-family="'Figtree'" font-size="11">Inverted</text>
+                    <text x="310" y="282" text-anchor="middle" fill="#3e6252" font-family="'Figtree'" font-size="11">Image</text>
                     <!-- Pinhole label -->
-                    <text x="175" y="310" text-anchor="middle" fill="#5c5549" font-family="'DM Sans'" font-size="10">Pinhole</text>
+                    <text x="175" y="310" text-anchor="middle" fill="#5c5549" font-family="'Figtree'" font-size="10">Pinhole</text>
                     <!-- Key insight -->
-                    <text x="180" y="345" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Light travels in straight lines from object</text>
-                    <text x="180" y="362" text-anchor="middle" fill="#5c5549" font-family="'DM Sans'" font-size="10">Image inverted because rays cross at pinhole</text>
+                    <text x="180" y="345" text-anchor="middle" fill="#262019" font-family="'Figtree'" font-size="10" font-weight="600">Light travels in straight lines from object</text>
+                    <text x="180" y="362" text-anchor="middle" fill="#5c5549" font-family="'Figtree'" font-size="10">Image inverted because rays cross at pinhole</text>
                 </svg>
             </div>
         </div>
@@ -303,38 +303,38 @@
         <div>
             <div class="diagram-container">
                 <svg width="100%" viewBox="0 0 360 380" xmlns="http://www.w3.org/2000/svg">
-                    <text x="180" y="20" text-anchor="middle" fill="#a27753" font-family="'DM Sans'" font-size="13" font-weight="600">Alhazen's Billiard Problem</text>
+                    <text x="180" y="20" text-anchor="middle" fill="#a27753" font-family="'Figtree'" font-size="13" font-weight="600">Alhazen's Billiard Problem</text>
                     <!-- Circular mirror -->
                     <circle cx="180" cy="200" r="130" fill="none" stroke="#a27753" stroke-width="2"/>
                     <!-- Source point A (inside circle) -->
                     <circle cx="120" cy="230" r="5" fill="#8b6b40"/>
-                    <text x="105" y="245" fill="#8b6b40" font-family="'Playfair Display'" font-size="14" font-weight="700">A</text>
+                    <text x="105" y="245" fill="#8b6b40" font-family="'Cormorant Garamond'" font-size="14" font-weight="700">A</text>
                     <!-- Observer point B (inside circle) -->
                     <circle cx="230" cy="180" r="5" fill="#3e6252"/>
-                    <text x="240" y="175" fill="#3e6252" font-family="'Playfair Display'" font-size="14" font-weight="700">B</text>
+                    <text x="240" y="175" fill="#3e6252" font-family="'Cormorant Garamond'" font-size="14" font-weight="700">B</text>
                     <!-- Reflection point P on circle -->
                     <circle cx="219" cy="76" r="6" fill="#a27753"/>
-                    <text x="230" y="68" fill="#a27753" font-family="'Playfair Display'" font-size="14" font-weight="700">P</text>
+                    <text x="230" y="68" fill="#a27753" font-family="'Cormorant Garamond'" font-size="14" font-weight="700">P</text>
                     <!-- Incident ray A to P -->
                     <line x1="120" y1="230" x2="219" y2="76" stroke="#8b6b40" stroke-width="1.5"/>
                     <!-- Reflected ray P to B -->
                     <line x1="219" y1="76" x2="230" y2="180" stroke="#3e6252" stroke-width="1.5"/>
                     <!-- Normal at P -->
                     <line x1="180" y1="200" x2="219" y2="76" stroke="#8f8676" stroke-width="0.8" stroke-dasharray="4,3"/>
-                    <text x="190" y="130" fill="#8f8676" font-family="'DM Sans'" font-size="9">normal</text>
+                    <text x="190" y="130" fill="#8f8676" font-family="'Figtree'" font-size="9">normal</text>
                     <!-- Tangent at P (perpendicular to normal) -->
                     <line x1="180" y1="50" x2="260" y2="100" stroke="#6d5172" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.5"/>
                     <!-- Angle marks (simplified) -->
                     <path d="M 200,97 A 15,15 0 0,1 212,85" fill="none" stroke="#8b6b40" stroke-width="1"/>
-                    <text x="195" y="92" fill="#8b6b40" font-family="'JetBrains Mono'" font-size="9">i</text>
+                    <text x="195" y="92" fill="#8b6b40" font-family="'Courier Prime'" font-size="9">i</text>
                     <path d="M 222,87 A 15,15 0 0,1 226,101" fill="none" stroke="#3e6252" stroke-width="1"/>
-                    <text x="230" y="96" fill="#3e6252" font-family="'JetBrains Mono'" font-size="9">r</text>
+                    <text x="230" y="96" fill="#3e6252" font-family="'Courier Prime'" font-size="9">r</text>
                     <!-- Centre -->
                     <circle cx="180" cy="200" r="2" fill="#8f8676"/>
-                    <text x="165" y="212" fill="#8f8676" font-family="'DM Sans'" font-size="9">centre</text>
+                    <text x="165" y="212" fill="#8f8676" font-family="'Figtree'" font-size="9">centre</text>
                     <!-- Constraint -->
-                    <text x="180" y="360" text-anchor="middle" fill="#262019" font-family="'JetBrains Mono'" font-size="11">angle i = angle r</text>
-                    <text x="180" y="378" text-anchor="middle" fill="#5c5549" font-family="'DM Sans'" font-size="10">Find P on circle: leads to degree-4 equation</text>
+                    <text x="180" y="360" text-anchor="middle" fill="#262019" font-family="'Courier Prime'" font-size="11">angle i = angle r</text>
+                    <text x="180" y="378" text-anchor="middle" fill="#5c5549" font-family="'Figtree'" font-size="10">Find P on circle: leads to degree-4 equation</text>
                 </svg>
             </div>
         </div>
@@ -445,46 +445,46 @@
         <svg width="100%" viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
             <!-- Central node -->
             <circle cx="350" cy="170" r="42" fill="rgba(162,119,83,0.15)" stroke="#a27753" stroke-width="2"/>
-            <text x="350" y="166" text-anchor="middle" fill="#a27753" font-family="'Playfair Display'" font-size="13" font-weight="700">Alhazen</text>
-            <text x="350" y="182" text-anchor="middle" fill="#8f8676" font-family="'JetBrains Mono'" font-size="9">Ibn al-Haytham</text>
+            <text x="350" y="166" text-anchor="middle" fill="#a27753" font-family="'Cormorant Garamond'" font-size="13" font-weight="700">Alhazen</text>
+            <text x="350" y="182" text-anchor="middle" fill="#8f8676" font-family="'Courier Prime'" font-size="9">Ibn al-Haytham</text>
             <!-- Predecessors -->
             <circle cx="90" cy="70" r="32" fill="rgba(64,84,119,0.1)" stroke="#405477" stroke-width="1.5"/>
-            <text x="90" y="68" text-anchor="middle" fill="#405477" font-family="'DM Sans'" font-size="11" font-weight="600">Euclid</text>
+            <text x="90" y="68" text-anchor="middle" fill="#405477" font-family="'Figtree'" font-size="11" font-weight="600">Euclid</text>
             <line x1="122" y1="82" x2="310" y2="155" stroke="#405477" stroke-width="1" opacity="0.4"/>
 
             <circle cx="90" cy="170" r="32" fill="rgba(64,84,119,0.1)" stroke="#405477" stroke-width="1.5"/>
-            <text x="90" y="168" text-anchor="middle" fill="#405477" font-family="'DM Sans'" font-size="11" font-weight="600">Ptolemy</text>
+            <text x="90" y="168" text-anchor="middle" fill="#405477" font-family="'Figtree'" font-size="11" font-weight="600">Ptolemy</text>
             <line x1="122" y1="170" x2="308" y2="170" stroke="#405477" stroke-width="1" opacity="0.4"/>
 
             <circle cx="90" cy="270" r="32" fill="rgba(64,84,119,0.1)" stroke="#405477" stroke-width="1.5"/>
-            <text x="90" y="264" text-anchor="middle" fill="#405477" font-family="'DM Sans'" font-size="10" font-weight="600">Archi-</text>
-            <text x="90" y="276" text-anchor="middle" fill="#405477" font-family="'DM Sans'" font-size="10" font-weight="600">medes</text>
+            <text x="90" y="264" text-anchor="middle" fill="#405477" font-family="'Figtree'" font-size="10" font-weight="600">Archi-</text>
+            <text x="90" y="276" text-anchor="middle" fill="#405477" font-family="'Figtree'" font-size="10" font-weight="600">medes</text>
             <line x1="122" y1="258" x2="315" y2="192" stroke="#405477" stroke-width="1" opacity="0.4"/>
 
             <!-- Successors -->
             <circle cx="610" cy="55" r="32" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
-            <text x="610" y="49" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="10" font-weight="600">Roger</text>
-            <text x="610" y="61" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="10" font-weight="600">Bacon</text>
-            <text x="610" y="73" text-anchor="middle" fill="#8f8676" font-family="'JetBrains Mono'" font-size="8">c. 1220&ndash;1292</text>
+            <text x="610" y="49" text-anchor="middle" fill="#3e6252" font-family="'Figtree'" font-size="10" font-weight="600">Roger</text>
+            <text x="610" y="61" text-anchor="middle" fill="#3e6252" font-family="'Figtree'" font-size="10" font-weight="600">Bacon</text>
+            <text x="610" y="73" text-anchor="middle" fill="#8f8676" font-family="'Courier Prime'" font-size="8">c. 1220&ndash;1292</text>
             <line x1="390" y1="150" x2="578" y2="62" stroke="#3e6252" stroke-width="1" opacity="0.4"/>
 
             <circle cx="610" cy="140" r="32" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
-            <text x="610" y="136" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="10" font-weight="600">Kepler</text>
-            <text x="610" y="148" text-anchor="middle" fill="#8f8676" font-family="'JetBrains Mono'" font-size="8">1571&ndash;1630</text>
+            <text x="610" y="136" text-anchor="middle" fill="#3e6252" font-family="'Figtree'" font-size="10" font-weight="600">Kepler</text>
+            <text x="610" y="148" text-anchor="middle" fill="#8f8676" font-family="'Courier Prime'" font-size="8">1571&ndash;1630</text>
             <line x1="392" y1="160" x2="578" y2="142" stroke="#3e6252" stroke-width="1" opacity="0.4"/>
 
             <circle cx="610" cy="220" r="32" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
-            <text x="610" y="218" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="10" font-weight="600">Descartes</text>
-            <text x="610" y="230" text-anchor="middle" fill="#8f8676" font-family="'JetBrains Mono'" font-size="8">1596&ndash;1650</text>
+            <text x="610" y="218" text-anchor="middle" fill="#3e6252" font-family="'Figtree'" font-size="10" font-weight="600">Descartes</text>
+            <text x="610" y="230" text-anchor="middle" fill="#8f8676" font-family="'Courier Prime'" font-size="8">1596&ndash;1650</text>
             <line x1="390" y1="185" x2="578" y2="218" stroke="#3e6252" stroke-width="1" opacity="0.4"/>
 
             <circle cx="610" cy="300" r="32" fill="rgba(62,98,82,0.1)" stroke="#3e6252" stroke-width="1.5"/>
-            <text x="610" y="298" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="10" font-weight="600">Newton</text>
-            <text x="610" y="310" text-anchor="middle" fill="#8f8676" font-family="'JetBrains Mono'" font-size="8">1643&ndash;1727</text>
+            <text x="610" y="298" text-anchor="middle" fill="#3e6252" font-family="'Figtree'" font-size="10" font-weight="600">Newton</text>
+            <text x="610" y="310" text-anchor="middle" fill="#8f8676" font-family="'Courier Prime'" font-size="8">1643&ndash;1727</text>
             <line x1="385" y1="198" x2="578" y2="292" stroke="#3e6252" stroke-width="1" opacity="0.3"/>
 
-            <text x="90" y="25" text-anchor="middle" fill="#405477" font-family="'DM Sans'" font-size="11" font-weight="600">Sources</text>
-            <text x="610" y="25" text-anchor="middle" fill="#3e6252" font-family="'DM Sans'" font-size="11" font-weight="600">Successors</text>
+            <text x="90" y="25" text-anchor="middle" fill="#405477" font-family="'Figtree'" font-size="11" font-weight="600">Sources</text>
+            <text x="610" y="25" text-anchor="middle" fill="#3e6252" font-family="'Figtree'" font-size="11" font-weight="600">Successors</text>
         </svg>
     </div>
     <p style="text-align:center; font-size:0.48em; color:var(--text-muted);">The Latin translation <em>De Aspectibus</em> (c. 1200) influenced every major European optician from Bacon to Kepler. Newton owned and annotated a copy.</p>
@@ -594,37 +594,37 @@
             <line x1="50" y1="165" x2="710" y2="165" stroke="#a27753" stroke-width="2" opacity="0.5"/>
             <!-- c. 965: Birth -->
             <circle cx="75" cy="165" r="6" fill="#a27753"/>
-            <text x="75" y="145" text-anchor="middle" fill="#a27753" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.965</text>
-            <text x="75" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Born</text>
-            <text x="75" y="208" text-anchor="middle" fill="#5c5549" font-family="'DM Sans'" font-size="9">Basra, Iraq</text>
+            <text x="75" y="145" text-anchor="middle" fill="#a27753" font-family="'Courier Prime'" font-size="11" font-weight="500">c.965</text>
+            <text x="75" y="195" text-anchor="middle" fill="#262019" font-family="'Figtree'" font-size="10" font-weight="600">Born</text>
+            <text x="75" y="208" text-anchor="middle" fill="#5c5549" font-family="'Figtree'" font-size="9">Basra, Iraq</text>
             <!-- c. 1011: Cairo / House Arrest -->
             <circle cx="210" cy="165" r="6" fill="#9b5247"/>
-            <text x="210" y="145" text-anchor="middle" fill="#9b5247" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.1011</text>
-            <text x="210" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">House Arrest</text>
-            <text x="210" y="208" text-anchor="middle" fill="#5c5549" font-family="'DM Sans'" font-size="9">Cairo, feigns madness</text>
+            <text x="210" y="145" text-anchor="middle" fill="#9b5247" font-family="'Courier Prime'" font-size="11" font-weight="500">c.1011</text>
+            <text x="210" y="195" text-anchor="middle" fill="#262019" font-family="'Figtree'" font-size="10" font-weight="600">House Arrest</text>
+            <text x="210" y="208" text-anchor="middle" fill="#5c5549" font-family="'Figtree'" font-size="9">Cairo, feigns madness</text>
             <!-- c. 1011-1021: Book of Optics -->
             <circle cx="350" cy="165" r="8" fill="#a27753" stroke="#a27753" stroke-width="2"/>
-            <text x="350" y="142" text-anchor="middle" fill="#a27753" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1011&ndash;21</text>
-            <text x="350" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Book of Optics</text>
-            <text x="350" y="208" text-anchor="middle" fill="#5c5549" font-family="'DM Sans'" font-size="9">Kitab al-Manazir</text>
+            <text x="350" y="142" text-anchor="middle" fill="#a27753" font-family="'Courier Prime'" font-size="11" font-weight="500">1011&ndash;21</text>
+            <text x="350" y="195" text-anchor="middle" fill="#262019" font-family="'Figtree'" font-size="10" font-weight="600">Book of Optics</text>
+            <text x="350" y="208" text-anchor="middle" fill="#5c5549" font-family="'Figtree'" font-size="9">Kitab al-Manazir</text>
             <!-- 1021: Release -->
             <circle cx="470" cy="165" r="6" fill="#3e6252"/>
-            <text x="470" y="145" text-anchor="middle" fill="#3e6252" font-family="'JetBrains Mono'" font-size="11" font-weight="500">1021</text>
-            <text x="470" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Released</text>
-            <text x="470" y="208" text-anchor="middle" fill="#5c5549" font-family="'DM Sans'" font-size="9">al-Hakim vanishes</text>
+            <text x="470" y="145" text-anchor="middle" fill="#3e6252" font-family="'Courier Prime'" font-size="11" font-weight="500">1021</text>
+            <text x="470" y="195" text-anchor="middle" fill="#262019" font-family="'Figtree'" font-size="10" font-weight="600">Released</text>
+            <text x="470" y="208" text-anchor="middle" fill="#5c5549" font-family="'Figtree'" font-size="9">al-Hakim vanishes</text>
             <!-- c. 1028: Doubts on Ptolemy -->
             <circle cx="565" cy="165" r="6" fill="#6d5172"/>
-            <text x="565" y="145" text-anchor="middle" fill="#6d5172" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.1028</text>
-            <text x="565" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Doubts on</text>
-            <text x="565" y="208" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Ptolemy</text>
+            <text x="565" y="145" text-anchor="middle" fill="#6d5172" font-family="'Courier Prime'" font-size="11" font-weight="500">c.1028</text>
+            <text x="565" y="195" text-anchor="middle" fill="#262019" font-family="'Figtree'" font-size="10" font-weight="600">Doubts on</text>
+            <text x="565" y="208" text-anchor="middle" fill="#262019" font-family="'Figtree'" font-size="10" font-weight="600">Ptolemy</text>
             <!-- c. 1040: Death -->
             <circle cx="660" cy="165" r="6" fill="#9b5247"/>
-            <text x="660" y="145" text-anchor="middle" fill="#9b5247" font-family="'JetBrains Mono'" font-size="11" font-weight="500">c.1040</text>
-            <text x="660" y="195" text-anchor="middle" fill="#262019" font-family="'DM Sans'" font-size="10" font-weight="600">Death</text>
-            <text x="660" y="208" text-anchor="middle" fill="#5c5549" font-family="'DM Sans'" font-size="9">Cairo, age ~75</text>
+            <text x="660" y="145" text-anchor="middle" fill="#9b5247" font-family="'Courier Prime'" font-size="11" font-weight="500">c.1040</text>
+            <text x="660" y="195" text-anchor="middle" fill="#262019" font-family="'Figtree'" font-size="10" font-weight="600">Death</text>
+            <text x="660" y="208" text-anchor="middle" fill="#5c5549" font-family="'Figtree'" font-size="9">Cairo, age ~75</text>
             <!-- Era bar -->
             <rect x="50" y="270" width="660" height="24" rx="4" fill="rgba(162,119,83,0.08)" stroke="#cac3b2" stroke-width="1"/>
-            <text x="380" y="286" text-anchor="middle" fill="#8f8676" font-family="'DM Sans'" font-size="10">Fatimid Caliphate &bull; Buyid Dynasty &bull; First Crusade (1096)</text>
+            <text x="380" y="286" text-anchor="middle" fill="#8f8676" font-family="'Figtree'" font-size="10">Fatimid Caliphate &bull; Buyid Dynasty &bull; First Crusade (1096)</text>
         </svg>
     </div>
 </section>

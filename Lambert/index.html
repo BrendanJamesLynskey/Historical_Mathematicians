@@ -6,7 +6,7 @@
 <title>Johann Lambert — The Irrationality of Pi and Beyond</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root {
     --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
@@ -16,14 +16,14 @@
     --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
-.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
-.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal { font-family: 'Figtree', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Cormorant Garamond', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
 .reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
 .reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
 .reveal h3 { font-size: 1.15em; font-weight: 700; }
 .reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
-.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
-.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal code { font-family: 'Courier Prime', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'Courier Prime', monospace; font-size: 0.48em; }
 .reveal .controls { color: var(--accent); }
 .reveal .progress span { background: var(--accent); }
 .accent { color: var(--accent); }
@@ -32,19 +32,19 @@
 .accent-purple { color: var(--accent-purple); }
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
-.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.subtitle { font-family: 'Figtree', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
 .quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
-.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
-.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.quote-box p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
 .card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
 .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
 .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
 .card:hover { border-color: var(--accent); }
-.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card h4 { font-family: 'Figtree', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
 .card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
 .timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
-.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .year { font-family: 'Courier Prime', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
 .timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
 .timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
 .diagram-container { margin: 0.6em auto; max-width: 85%; }
@@ -52,19 +52,19 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'Courier Prime', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
 .tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
 .tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
 .tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
 .tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
-.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.section-number { font-family: 'Courier Prime', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
 .mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
 @keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
 .process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
-.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step h4 { font-family: 'Figtree', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
 .process-step p { font-size: 0.40em !important; margin: 0; }
 .process-arrow { color: var(--accent); font-size: 1.0em; }
 .reveal ul { list-style: none; padding-left: 0; }
@@ -200,42 +200,42 @@
 <p style="max-width:85%;margin:0.3em auto;">Lambert proved in 1761 that if <code>x</code> is a nonzero rational number, then <code>tan(x)</code> is irrational. Since <code>tan(&pi;/4) = 1</code> is rational, it follows that <code>&pi;/4</code> &mdash; and hence <code>&pi;</code> &mdash; must be irrational.</p>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
-  <text x="400" y="25" text-anchor="middle" font-family="Playfair Display" font-size="15" fill="#a27753" font-weight="700">Lambert's Continued Fraction for tan(x)</text>
+  <text x="400" y="25" text-anchor="middle" font-family="Cormorant Garamond" font-size="15" fill="#a27753" font-weight="700">Lambert's Continued Fraction for tan(x)</text>
   <!-- The continued fraction display -->
   <rect x="80" y="40" width="640" height="80" rx="8" fill="#e6e2d5" stroke="#cac3b2" stroke-width="1"/>
-  <text x="400" y="72" text-anchor="middle" font-family="JetBrains Mono" font-size="16" fill="#262019">
+  <text x="400" y="72" text-anchor="middle" font-family="Courier Prime" font-size="16" fill="#262019">
     tan(x) = x / (1 - x&sup2; / (3 - x&sup2; / (5 - x&sup2; / (7 - ...))))
   </text>
-  <text x="400" y="105" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#8f8676">Generalised continued fraction representation</text>
+  <text x="400" y="105" text-anchor="middle" font-family="Figtree" font-size="11" fill="#8f8676">Generalised continued fraction representation</text>
   <!-- Proof logic flow -->
-  <text x="80" y="155" font-family="DM Sans" font-size="13" fill="#a27753" font-weight="700">Proof Structure (by contradiction):</text>
+  <text x="80" y="155" font-family="Figtree" font-size="13" fill="#a27753" font-weight="700">Proof Structure (by contradiction):</text>
   <!-- Step 1 -->
   <rect x="80" y="170" width="280" height="60" rx="6" fill="#e6e2d5" stroke="#a27753" stroke-width="1" opacity="0.8"/>
-  <text x="90" y="190" font-family="JetBrains Mono" font-size="10" fill="#a27753">STEP 1: ASSUME</text>
-  <text x="90" y="210" font-family="DM Sans" font-size="12" fill="#262019">Suppose x = p/q is rational, x &ne; 0</text>
+  <text x="90" y="190" font-family="Courier Prime" font-size="10" fill="#a27753">STEP 1: ASSUME</text>
+  <text x="90" y="210" font-family="Figtree" font-size="12" fill="#262019">Suppose x = p/q is rational, x &ne; 0</text>
   <!-- Arrow -->
   <line x1="360" y1="200" x2="420" y2="200" stroke="#a27753" stroke-width="1.5" marker-end="url(#arrowLambert)"/>
   <defs><marker id="arrowLambert" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#a27753"/></marker></defs>
   <!-- Step 2 -->
   <rect x="430" y="170" width="290" height="60" rx="6" fill="#e6e2d5" stroke="#a27753" stroke-width="1" opacity="0.8"/>
-  <text x="440" y="190" font-family="JetBrains Mono" font-size="10" fill="#a27753">STEP 2: EXPAND</text>
-  <text x="440" y="210" font-family="DM Sans" font-size="12" fill="#262019">Write tan(p/q) as continued fraction</text>
+  <text x="440" y="190" font-family="Courier Prime" font-size="10" fill="#a27753">STEP 2: EXPAND</text>
+  <text x="440" y="210" font-family="Figtree" font-size="12" fill="#262019">Write tan(p/q) as continued fraction</text>
   <!-- Step 3 -->
   <rect x="80" y="250" width="280" height="60" rx="6" fill="#e6e2d5" stroke="#3e6252" stroke-width="1" opacity="0.8"/>
-  <text x="90" y="270" font-family="JetBrains Mono" font-size="10" fill="#3e6252">STEP 3: KEY LEMMA</text>
-  <text x="90" y="290" font-family="DM Sans" font-size="12" fill="#262019">The continued fraction is infinite &amp; does</text>
-  <text x="90" y="303" font-family="DM Sans" font-size="12" fill="#262019">not terminate &rArr; represents irrational value</text>
+  <text x="90" y="270" font-family="Courier Prime" font-size="10" fill="#3e6252">STEP 3: KEY LEMMA</text>
+  <text x="90" y="290" font-family="Figtree" font-size="12" fill="#262019">The continued fraction is infinite &amp; does</text>
+  <text x="90" y="303" font-family="Figtree" font-size="12" fill="#262019">not terminate &rArr; represents irrational value</text>
   <!-- Arrow -->
   <line x1="360" y1="280" x2="420" y2="280" stroke="#3e6252" stroke-width="1.5" marker-end="url(#arrowLambert2)"/>
   <defs><marker id="arrowLambert2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#3e6252"/></marker></defs>
   <!-- Step 4 -->
   <rect x="430" y="250" width="290" height="60" rx="6" fill="#e6e2d5" stroke="#9b5247" stroke-width="1" opacity="0.8"/>
-  <text x="440" y="270" font-family="JetBrains Mono" font-size="10" fill="#9b5247">STEP 4: CONTRADICTION</text>
-  <text x="440" y="290" font-family="DM Sans" font-size="12" fill="#262019">tan(&pi;/4) = 1 is rational, so &pi;/4</text>
-  <text x="440" y="303" font-family="DM Sans" font-size="12" fill="#262019">cannot be rational &rArr; &pi; is irrational</text>
+  <text x="440" y="270" font-family="Courier Prime" font-size="10" fill="#9b5247">STEP 4: CONTRADICTION</text>
+  <text x="440" y="290" font-family="Figtree" font-size="12" fill="#262019">tan(&pi;/4) = 1 is rational, so &pi;/4</text>
+  <text x="440" y="303" font-family="Figtree" font-size="12" fill="#262019">cannot be rational &rArr; &pi; is irrational</text>
   <!-- Final result -->
   <rect x="220" y="325" width="360" height="30" rx="6" fill="#a27753" opacity="0.15" stroke="#a27753" stroke-width="1.5"/>
-  <text x="400" y="345" text-anchor="middle" font-family="Playfair Display" font-size="14" fill="#a27753" font-weight="700">&pi; &notin; Q &mdash; Pi is irrational &bull; Q.E.D.</text>
+  <text x="400" y="345" text-anchor="middle" font-family="Cormorant Garamond" font-size="14" fill="#a27753" font-weight="700">&pi; &notin; Q &mdash; Pi is irrational &bull; Q.E.D.</text>
 </svg>
 </div>
 </section>
@@ -282,8 +282,8 @@
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
   <!-- Left: unit circle for trig -->
-  <text x="180" y="20" text-anchor="middle" font-family="DM Sans" font-size="13" fill="#405477" font-weight="700">Circular Functions</text>
-  <text x="180" y="36" text-anchor="middle" font-family="DM Sans" font-size="10" fill="#8f8676">x&sup2; + y&sup2; = 1</text>
+  <text x="180" y="20" text-anchor="middle" font-family="Figtree" font-size="13" fill="#405477" font-weight="700">Circular Functions</text>
+  <text x="180" y="36" text-anchor="middle" font-family="Figtree" font-size="10" fill="#8f8676">x&sup2; + y&sup2; = 1</text>
   <!-- Unit circle -->
   <circle cx="180" cy="170" r="100" fill="none" stroke="#405477" stroke-width="1.5" opacity="0.4"/>
   <!-- Angle arc -->
@@ -292,15 +292,15 @@
   <line x1="180" y1="170" x2="250" y2="83" stroke="#262019" stroke-width="1.5"/>
   <line x1="250" y1="170" x2="250" y2="83" stroke="#9b5247" stroke-width="2" stroke-dasharray="4,2"/>
   <line x1="180" y1="170" x2="250" y2="170" stroke="#3e6252" stroke-width="2" stroke-dasharray="4,2"/>
-  <text x="215" y="188" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#3e6252">cos &theta;</text>
-  <text x="268" y="130" font-family="JetBrains Mono" font-size="11" fill="#9b5247">sin &theta;</text>
+  <text x="215" y="188" text-anchor="middle" font-family="Courier Prime" font-size="11" fill="#3e6252">cos &theta;</text>
+  <text x="268" y="130" font-family="Courier Prime" font-size="11" fill="#9b5247">sin &theta;</text>
   <circle cx="250" cy="83" r="3" fill="#a27753"/>
   <!-- Axes -->
   <line x1="60" y1="170" x2="300" y2="170" stroke="#cac3b2" stroke-width="0.8"/>
   <line x1="180" y1="50" x2="180" y2="290" stroke="#cac3b2" stroke-width="0.8"/>
   <!-- Right: unit hyperbola -->
-  <text x="600" y="20" text-anchor="middle" font-family="DM Sans" font-size="13" fill="#a27753" font-weight="700">Hyperbolic Functions</text>
-  <text x="600" y="36" text-anchor="middle" font-family="DM Sans" font-size="10" fill="#8f8676">x&sup2; - y&sup2; = 1</text>
+  <text x="600" y="20" text-anchor="middle" font-family="Figtree" font-size="13" fill="#a27753" font-weight="700">Hyperbolic Functions</text>
+  <text x="600" y="36" text-anchor="middle" font-family="Figtree" font-size="10" fill="#8f8676">x&sup2; - y&sup2; = 1</text>
   <!-- Hyperbola right branch -->
   <path d="M520,50 Q530,80 540,100 Q555,140 570,160 Q575,165 580,170 Q590,180 600,190 Q620,210 640,230 Q660,248 680,262 Q700,275 720,285" fill="none" stroke="#a27753" stroke-width="1.5" opacity="0.4"/>
   <!-- Hyperbola reflected -->
@@ -310,19 +310,19 @@
   <line x1="500" y1="170" x2="640" y2="110" stroke="#262019" stroke-width="1.5"/>
   <line x1="640" y1="170" x2="640" y2="110" stroke="#9b5247" stroke-width="2" stroke-dasharray="4,2"/>
   <line x1="500" y1="170" x2="640" y2="170" stroke="#3e6252" stroke-width="2" stroke-dasharray="4,2"/>
-  <text x="570" y="188" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#3e6252">cosh t</text>
-  <text x="658" y="145" font-family="JetBrains Mono" font-size="11" fill="#9b5247">sinh t</text>
+  <text x="570" y="188" text-anchor="middle" font-family="Courier Prime" font-size="11" fill="#3e6252">cosh t</text>
+  <text x="658" y="145" font-family="Courier Prime" font-size="11" fill="#9b5247">sinh t</text>
   <circle cx="640" cy="110" r="3" fill="#a27753"/>
   <!-- Axes -->
   <line x1="480" y1="170" x2="740" y2="170" stroke="#cac3b2" stroke-width="0.8"/>
   <line x1="500" y1="50" x2="500" y2="290" stroke="#cac3b2" stroke-width="0.8"/>
   <!-- Central analogy arrow -->
-  <text x="400" y="160" text-anchor="middle" font-family="DM Sans" font-size="28" fill="#a27753" opacity="0.4">&harr;</text>
-  <text x="400" y="185" text-anchor="middle" font-family="DM Sans" font-size="10" fill="#8f8676">Lambert's</text>
-  <text x="400" y="198" text-anchor="middle" font-family="DM Sans" font-size="10" fill="#8f8676">analogy</text>
+  <text x="400" y="160" text-anchor="middle" font-family="Figtree" font-size="28" fill="#a27753" opacity="0.4">&harr;</text>
+  <text x="400" y="185" text-anchor="middle" font-family="Figtree" font-size="10" fill="#8f8676">Lambert's</text>
+  <text x="400" y="198" text-anchor="middle" font-family="Figtree" font-size="10" fill="#8f8676">analogy</text>
   <!-- Formulas -->
-  <text x="180" y="310" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#405477">cos&sup2;&theta; + sin&sup2;&theta; = 1</text>
-  <text x="600" y="310" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#a27753">cosh&sup2;t - sinh&sup2;t = 1</text>
+  <text x="180" y="310" text-anchor="middle" font-family="Courier Prime" font-size="10" fill="#405477">cos&sup2;&theta; + sin&sup2;&theta; = 1</text>
+  <text x="600" y="310" text-anchor="middle" font-family="Courier Prime" font-size="10" fill="#a27753">cosh&sup2;t - sinh&sup2;t = 1</text>
 </svg>
 </div>
 </section>
@@ -430,38 +430,38 @@
 <svg width="100%" viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
   <!-- Central node: Lambert -->
   <circle cx="400" cy="160" r="42" fill="#a27753" opacity="0.15" stroke="#a27753" stroke-width="2"/>
-  <text x="400" y="155" text-anchor="middle" font-family="Playfair Display" font-size="13" fill="#a27753" font-weight="700">Johann</text>
-  <text x="400" y="173" text-anchor="middle" font-family="Playfair Display" font-size="13" fill="#a27753" font-weight="700">Lambert</text>
+  <text x="400" y="155" text-anchor="middle" font-family="Cormorant Garamond" font-size="13" fill="#a27753" font-weight="700">Johann</text>
+  <text x="400" y="173" text-anchor="middle" font-family="Cormorant Garamond" font-size="13" fill="#a27753" font-weight="700">Lambert</text>
   <!-- Euler -->
   <circle cx="140" cy="80" r="32" fill="#405477" opacity="0.12" stroke="#405477" stroke-width="1.5"/>
-  <text x="140" y="77" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#405477" font-weight="700">Leonhard</text>
-  <text x="140" y="92" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#405477" font-weight="700">Euler</text>
+  <text x="140" y="77" text-anchor="middle" font-family="Figtree" font-size="11" fill="#405477" font-weight="700">Leonhard</text>
+  <text x="140" y="92" text-anchor="middle" font-family="Figtree" font-size="11" fill="#405477" font-weight="700">Euler</text>
   <line x1="175" y1="98" x2="360" y2="145" stroke="#405477" stroke-width="1" opacity="0.5"/>
-  <text x="250" y="110" font-family="DM Sans" font-size="9" fill="#8f8676">Met 1756; tools for proof</text>
+  <text x="250" y="110" font-family="Figtree" font-size="9" fill="#8f8676">Met 1756; tools for proof</text>
   <!-- Kant -->
   <circle cx="140" cy="240" r="32" fill="#6d5172" opacity="0.12" stroke="#6d5172" stroke-width="1.5"/>
-  <text x="140" y="237" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#6d5172" font-weight="700">Immanuel</text>
-  <text x="140" y="252" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#6d5172" font-weight="700">Kant</text>
+  <text x="140" y="237" text-anchor="middle" font-family="Figtree" font-size="11" fill="#6d5172" font-weight="700">Immanuel</text>
+  <text x="140" y="252" text-anchor="middle" font-family="Figtree" font-size="11" fill="#6d5172" font-weight="700">Kant</text>
   <line x1="175" y1="225" x2="360" y2="175" stroke="#6d5172" stroke-width="1" opacity="0.5"/>
-  <text x="245" y="215" font-family="DM Sans" font-size="9" fill="#8f8676">Correspondence on cosmology</text>
+  <text x="245" y="215" font-family="Figtree" font-size="9" fill="#8f8676">Correspondence on cosmology</text>
   <!-- Legendre -->
   <circle cx="660" cy="80" r="32" fill="#6d5172" opacity="0.12" stroke="#6d5172" stroke-width="1.5"/>
-  <text x="660" y="77" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#6d5172" font-weight="700">Adrien-Marie</text>
-  <text x="660" y="92" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#6d5172" font-weight="700">Legendre</text>
+  <text x="660" y="77" text-anchor="middle" font-family="Figtree" font-size="11" fill="#6d5172" font-weight="700">Adrien-Marie</text>
+  <text x="660" y="92" text-anchor="middle" font-family="Figtree" font-size="11" fill="#6d5172" font-weight="700">Legendre</text>
   <line x1="625" y1="100" x2="440" y2="145" stroke="#6d5172" stroke-width="1" opacity="0.5"/>
-  <text x="545" y="108" font-family="DM Sans" font-size="9" fill="#8f8676">Rigourised &pi; proof</text>
+  <text x="545" y="108" font-family="Figtree" font-size="9" fill="#8f8676">Rigourised &pi; proof</text>
   <!-- d'Alembert -->
   <circle cx="660" cy="240" r="32" fill="#3e6252" opacity="0.12" stroke="#3e6252" stroke-width="1.5"/>
-  <text x="660" y="237" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#3e6252" font-weight="700">Jean le Rond</text>
-  <text x="660" y="252" text-anchor="middle" font-family="DM Sans" font-size="11" fill="#3e6252" font-weight="700">d'Alembert</text>
+  <text x="660" y="237" text-anchor="middle" font-family="Figtree" font-size="11" fill="#3e6252" font-weight="700">Jean le Rond</text>
+  <text x="660" y="252" text-anchor="middle" font-family="Figtree" font-size="11" fill="#3e6252" font-weight="700">d'Alembert</text>
   <line x1="625" y1="225" x2="440" y2="175" stroke="#3e6252" stroke-width="1" opacity="0.5"/>
-  <text x="545" y="215" font-family="DM Sans" font-size="9" fill="#8f8676">Met on grand tour 1757</text>
+  <text x="545" y="215" font-family="Figtree" font-size="9" fill="#8f8676">Met on grand tour 1757</text>
   <!-- Frederick the Great -->
   <circle cx="400" cy="30" r="25" fill="#a27753" opacity="0.08" stroke="#a27753" stroke-width="1"/>
-  <text x="400" y="28" text-anchor="middle" font-family="DM Sans" font-size="9" fill="#a27753">Frederick</text>
-  <text x="400" y="40" text-anchor="middle" font-family="DM Sans" font-size="9" fill="#a27753">the Great</text>
+  <text x="400" y="28" text-anchor="middle" font-family="Figtree" font-size="9" fill="#a27753">Frederick</text>
+  <text x="400" y="40" text-anchor="middle" font-family="Figtree" font-size="9" fill="#a27753">the Great</text>
   <line x1="400" y1="55" x2="400" y2="118" stroke="#a27753" stroke-width="1" opacity="0.3"/>
-  <text x="420" y="90" font-family="DM Sans" font-size="9" fill="#8f8676">Patron</text>
+  <text x="420" y="90" font-family="Figtree" font-size="9" fill="#8f8676">Patron</text>
 </svg>
 </div>
 <p style="text-align:center;max-width:80%;margin:0.3em auto;">Lambert's European tour and Berlin position connected him with the leading minds of the Enlightenment. His philosophical correspondence with Kant influenced both men's thinking about space and cosmology.</p>
@@ -567,48 +567,48 @@
   <line x1="80" y1="30" x2="80" y2="400" stroke="#cac3b2" stroke-width="2"/>
   <!-- 1728 -->
   <circle cx="80" cy="35" r="5" fill="#a27753"/>
-  <text x="100" y="33" font-family="JetBrains Mono" font-size="12" fill="#a27753" font-weight="500">1728</text>
-  <text x="165" y="33" font-family="DM Sans" font-size="11" fill="#262019">Born in M&uuml;lhausen, Alsace</text>
+  <text x="100" y="33" font-family="Courier Prime" font-size="12" fill="#a27753" font-weight="500">1728</text>
+  <text x="165" y="33" font-family="Figtree" font-size="11" fill="#262019">Born in M&uuml;lhausen, Alsace</text>
   <!-- 1740 -->
   <circle cx="80" cy="70" r="4" fill="#a27753" opacity="0.7"/>
-  <text x="100" y="68" font-family="JetBrains Mono" font-size="12" fill="#a27753" font-weight="500">1740</text>
-  <text x="165" y="68" font-family="DM Sans" font-size="11" fill="#5c5549">Leaves school at 12; begins self-education</text>
+  <text x="100" y="68" font-family="Courier Prime" font-size="12" fill="#a27753" font-weight="500">1740</text>
+  <text x="165" y="68" font-family="Figtree" font-size="11" fill="#5c5549">Leaves school at 12; begins self-education</text>
   <!-- 1748 -->
   <circle cx="80" cy="105" r="4" fill="#a27753" opacity="0.7"/>
-  <text x="100" y="103" font-family="JetBrains Mono" font-size="12" fill="#a27753" font-weight="500">1748</text>
-  <text x="165" y="103" font-family="DM Sans" font-size="11" fill="#5c5549">Becomes tutor to von Salis family in Chur</text>
+  <text x="100" y="103" font-family="Courier Prime" font-size="12" fill="#a27753" font-weight="500">1748</text>
+  <text x="165" y="103" font-family="Figtree" font-size="11" fill="#5c5549">Becomes tutor to von Salis family in Chur</text>
   <!-- 1756 -->
   <circle cx="80" cy="140" r="4" fill="#a27753" opacity="0.7"/>
-  <text x="100" y="138" font-family="JetBrains Mono" font-size="12" fill="#a27753" font-weight="500">1756</text>
-  <text x="165" y="138" font-family="DM Sans" font-size="11" fill="#5c5549">Grand tour of Europe; meets Euler and d'Alembert</text>
+  <text x="100" y="138" font-family="Courier Prime" font-size="12" fill="#a27753" font-weight="500">1756</text>
+  <text x="165" y="138" font-family="Figtree" font-size="11" fill="#5c5549">Grand tour of Europe; meets Euler and d'Alembert</text>
   <!-- 1760 -->
   <circle cx="80" cy="180" r="5" fill="#a27753"/>
-  <text x="100" y="178" font-family="JetBrains Mono" font-size="12" fill="#a27753" font-weight="500">1760</text>
-  <text x="165" y="178" font-family="DM Sans" font-size="11" fill="#262019" font-weight="700">Publishes <tspan font-style="italic">Photometria</tspan> &mdash; founds quantitative photometry</text>
+  <text x="100" y="178" font-family="Courier Prime" font-size="12" fill="#a27753" font-weight="500">1760</text>
+  <text x="165" y="178" font-family="Figtree" font-size="11" fill="#262019" font-weight="700">Publishes <tspan font-style="italic">Photometria</tspan> &mdash; founds quantitative photometry</text>
   <!-- 1761 -->
   <circle cx="80" cy="215" r="6" fill="#a27753"/>
-  <text x="100" y="213" font-family="JetBrains Mono" font-size="12" fill="#a27753" font-weight="700">1761</text>
-  <text x="165" y="213" font-family="DM Sans" font-size="11" fill="#262019" font-weight="700">Proves &pi; is irrational</text>
+  <text x="100" y="213" font-family="Courier Prime" font-size="12" fill="#a27753" font-weight="700">1761</text>
+  <text x="165" y="213" font-family="Figtree" font-size="11" fill="#262019" font-weight="700">Proves &pi; is irrational</text>
   <!-- 1764 -->
   <circle cx="80" cy="250" r="5" fill="#a27753"/>
-  <text x="100" y="248" font-family="JetBrains Mono" font-size="12" fill="#a27753" font-weight="500">1764</text>
-  <text x="165" y="248" font-family="DM Sans" font-size="11" fill="#262019">Joins Berlin Academy; publishes <tspan font-style="italic">Neues Organon</tspan></text>
+  <text x="100" y="248" font-family="Courier Prime" font-size="12" fill="#a27753" font-weight="500">1764</text>
+  <text x="165" y="248" font-family="Figtree" font-size="11" fill="#262019">Joins Berlin Academy; publishes <tspan font-style="italic">Neues Organon</tspan></text>
   <!-- 1768-72 -->
   <circle cx="80" cy="285" r="4" fill="#a27753" opacity="0.7"/>
-  <text x="100" y="283" font-family="JetBrains Mono" font-size="12" fill="#a27753" font-weight="500">1772</text>
-  <text x="165" y="283" font-family="DM Sans" font-size="11" fill="#5c5549">Publishes map projections and work on W function</text>
+  <text x="100" y="283" font-family="Courier Prime" font-size="12" fill="#a27753" font-weight="500">1772</text>
+  <text x="165" y="283" font-family="Figtree" font-size="11" fill="#5c5549">Publishes map projections and work on W function</text>
   <!-- 1777 -->
   <circle cx="80" cy="320" r="5" fill="#9b5247"/>
-  <text x="100" y="318" font-family="JetBrains Mono" font-size="12" fill="#9b5247" font-weight="500">1777</text>
-  <text x="165" y="318" font-family="DM Sans" font-size="11" fill="#262019">Dies in Berlin, aged 49</text>
+  <text x="100" y="318" font-family="Courier Prime" font-size="12" fill="#9b5247" font-weight="500">1777</text>
+  <text x="165" y="318" font-family="Figtree" font-size="11" fill="#262019">Dies in Berlin, aged 49</text>
   <!-- 1882 -->
   <circle cx="80" cy="360" r="4" fill="#405477" opacity="0.7"/>
-  <text x="100" y="358" font-family="JetBrains Mono" font-size="12" fill="#405477" font-weight="500">1882</text>
-  <text x="165" y="358" font-family="DM Sans" font-size="11" fill="#5c5549">Lindemann proves &pi; is transcendental, confirming Lambert's conjecture</text>
+  <text x="100" y="358" font-family="Courier Prime" font-size="12" fill="#405477" font-weight="500">1882</text>
+  <text x="165" y="358" font-family="Figtree" font-size="11" fill="#5c5549">Lindemann proves &pi; is transcendental, confirming Lambert's conjecture</text>
   <!-- 1996 -->
   <circle cx="80" cy="395" r="4" fill="#405477" opacity="0.7"/>
-  <text x="100" y="393" font-family="JetBrains Mono" font-size="12" fill="#405477" font-weight="500">1996</text>
-  <text x="165" y="393" font-family="DM Sans" font-size="11" fill="#5c5549">Lambert W function systematised by Corless et al.</text>
+  <text x="100" y="393" font-family="Courier Prime" font-size="12" fill="#405477" font-weight="500">1996</text>
+  <text x="165" y="393" font-family="Figtree" font-size="11" fill="#5c5549">Lambert W function systematised by Corless et al.</text>
 </svg>
 </div>
 </section>

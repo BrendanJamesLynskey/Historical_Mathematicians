@@ -6,41 +6,41 @@
 <title>Sophie Germain — Resilience in Numbers</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root { --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5; --accent: #9b5247; --accent-amber: #8b6b40; --accent-green: #3e6252; --accent-purple: #6d5172; --accent-rose: #9b5247; --accent-blue: #405477; --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2; }
 .reveal-viewport { background: var(--bg-primary); }
-.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
-.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal { font-family: 'Figtree', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Cormorant Garamond', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
 .reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
 .reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
 .reveal h3 { font-size: 1.15em; font-weight: 700; }
 .reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
-.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
-.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal code { font-family: 'Courier Prime', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'Courier Prime', monospace; font-size: 0.48em; }
 .reveal .controls { color: var(--accent); } .reveal .progress span { background: var(--accent); }
 .accent { color: var(--accent); } .accent-amber { color: #8b6b40; } .accent-green { color: #3e6252; } .accent-purple { color: #6d5172; } .accent-rose { color: #9b5247; } .accent-blue { color: #405477; }
-.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.subtitle { font-family: 'Figtree', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
 .quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
-.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
-.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.quote-box p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
 .card-grid.cols-2 { grid-template-columns: 1fr 1fr; } .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
 .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
 .card:hover { border-color: var(--accent); }
-.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card h4 { font-family: 'Figtree', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
 .card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
 .timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
-.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .year { font-family: 'Courier Prime', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
 .timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
 .timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
 .diagram-container { margin: 0.6em auto; max-width: 85%; }
 .two-col .diagram-container { max-width: 100%; margin: 0; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; } .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'Courier Prime', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
 .tag.amber { background: rgba(139,107,64,0.12); color: #8b6b40; } .tag.green { background: rgba(62,98,82,0.12); color: #3e6252; } .tag.rose { background: rgba(155,82,71,0.12); color: #9b5247; } .tag.blue { background: rgba(64,84,119,0.12); color: #405477; }
-.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.section-number { font-family: 'Courier Prime', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
 .mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
@@ -174,13 +174,13 @@
 </div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 380 320" xmlns="http://www.w3.org/2000/svg">
-<text x="190" y="20" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="11">Germain Primes &amp; Their Safe Prime Partners</text>
+<text x="190" y="20" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="11">Germain Primes &amp; Their Safe Prime Partners</text>
 <!-- p column header -->
-<text x="100" y="50" text-anchor="middle" fill="#9b5247" font-family="JetBrains Mono" font-size="12" font-weight="700">p</text>
+<text x="100" y="50" text-anchor="middle" fill="#9b5247" font-family="Courier Prime" font-size="12" font-weight="700">p</text>
 <!-- 2p+1 column header -->
-<text x="280" y="50" text-anchor="middle" fill="#8b6b40" font-family="JetBrains Mono" font-size="12" font-weight="700">2p + 1</text>
+<text x="280" y="50" text-anchor="middle" fill="#8b6b40" font-family="Courier Prime" font-size="12" font-weight="700">2p + 1</text>
 <!-- Pairs -->
-<g font-family="JetBrains Mono" font-size="14">
+<g font-family="Courier Prime" font-size="14">
 <rect x="60" y="60" width="80" height="28" rx="4" fill="rgba(155,82,71,0.12)" stroke="#9b5247" stroke-width="0.5"/>
 <text x="100" y="79" text-anchor="middle" fill="#9b5247">2</text>
 <line x1="140" y1="74" x2="230" y2="74" stroke="#cac3b2" stroke-width="1.5" stroke-dasharray="4,3"/>
@@ -279,30 +279,30 @@
 <p>In <strong class="accent">1808</strong>, Ernst Chladni demonstrated vibrating metal plates before Napoleon. Sand sprinkled on the plates settled along <strong>nodal lines</strong>&mdash;regions of zero displacement&mdash;forming beautiful symmetric patterns.</p>
 <p>Napoleon offered a <strong>prix extraordinaire</strong> (1 kg gold medal) for a mathematical theory explaining these patterns. Germain was the only person to attempt it.</p>
 <p>After two rejected submissions (1811, 1813), she won the prize in <strong>1816</strong> with her theory describing the vibration of elastic surfaces using a fourth-order partial differential equation:</p>
-<p style="text-align:center;font-size:0.7em;color:var(--accent);font-family:'Playfair Display',serif;margin:0.5em 0;">
+<p style="text-align:center;font-size:0.7em;color:var(--accent);font-family:'Cormorant Garamond',serif;margin:0.5em 0;">
 N<sup>2</sup> &nabla;<sup>4</sup> w + &rho; &part;<sup>2</sup>w / &part;t<sup>2</sup> = 0
 </p>
 </div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 360 340" xmlns="http://www.w3.org/2000/svg">
-<text x="180" y="18" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="11">Chladni Nodal Patterns on Vibrating Plates</text>
+<text x="180" y="18" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="11">Chladni Nodal Patterns on Vibrating Plates</text>
 <!-- Plate 1: Mode (1,1) - cross pattern -->
 <rect x="20" y="35" width="100" height="100" rx="3" fill="none" stroke="#cac3b2" stroke-width="1"/>
 <line x1="70" y1="35" x2="70" y2="135" stroke="#9b5247" stroke-width="2" opacity="0.9"/>
 <line x1="20" y1="85" x2="120" y2="85" stroke="#9b5247" stroke-width="2" opacity="0.9"/>
-<text x="70" y="155" text-anchor="middle" fill="#5c5549" font-family="JetBrains Mono" font-size="10">Mode (1,1)</text>
+<text x="70" y="155" text-anchor="middle" fill="#5c5549" font-family="Courier Prime" font-size="10">Mode (1,1)</text>
 <!-- + and - regions -->
-<text x="45" y="65" text-anchor="middle" fill="#9b5247" font-family="JetBrains Mono" font-size="12" opacity="0.5">+</text>
-<text x="95" y="65" text-anchor="middle" fill="#405477" font-family="JetBrains Mono" font-size="12" opacity="0.5">&minus;</text>
-<text x="45" y="115" text-anchor="middle" fill="#405477" font-family="JetBrains Mono" font-size="12" opacity="0.5">&minus;</text>
-<text x="95" y="115" text-anchor="middle" fill="#9b5247" font-family="JetBrains Mono" font-size="12" opacity="0.5">+</text>
+<text x="45" y="65" text-anchor="middle" fill="#9b5247" font-family="Courier Prime" font-size="12" opacity="0.5">+</text>
+<text x="95" y="65" text-anchor="middle" fill="#405477" font-family="Courier Prime" font-size="12" opacity="0.5">&minus;</text>
+<text x="45" y="115" text-anchor="middle" fill="#405477" font-family="Courier Prime" font-size="12" opacity="0.5">&minus;</text>
+<text x="95" y="115" text-anchor="middle" fill="#9b5247" font-family="Courier Prime" font-size="12" opacity="0.5">+</text>
 
 <!-- Plate 2: Mode (2,1) - three vertical lines -->
 <rect x="135" y="35" width="100" height="100" rx="3" fill="none" stroke="#cac3b2" stroke-width="1"/>
 <line x1="160" y1="35" x2="160" y2="135" stroke="#9b5247" stroke-width="2" opacity="0.9"/>
 <line x1="185" y1="35" x2="185" y2="135" stroke="#9b5247" stroke-width="2" opacity="0.9"/>
 <line x1="210" y1="35" x2="210" y2="135" stroke="#9b5247" stroke-width="2" opacity="0.9"/>
-<text x="185" y="155" text-anchor="middle" fill="#5c5549" font-family="JetBrains Mono" font-size="10">Mode (3,0)</text>
+<text x="185" y="155" text-anchor="middle" fill="#5c5549" font-family="Courier Prime" font-size="10">Mode (3,0)</text>
 
 <!-- Plate 3: Mode (2,2) - grid pattern -->
 <rect x="250" y="35" width="100" height="100" rx="3" fill="none" stroke="#cac3b2" stroke-width="1"/>
@@ -310,20 +310,20 @@ N<sup>2</sup> &nabla;<sup>4</sup> w + &rho; &part;<sup>2</sup>w / &part;t<sup>2<
 <line x1="317" y1="35" x2="317" y2="135" stroke="#9b5247" stroke-width="2" opacity="0.9"/>
 <line x1="250" y1="68" x2="350" y2="68" stroke="#9b5247" stroke-width="2" opacity="0.9"/>
 <line x1="250" y1="102" x2="350" y2="102" stroke="#9b5247" stroke-width="2" opacity="0.9"/>
-<text x="300" y="155" text-anchor="middle" fill="#5c5549" font-family="JetBrains Mono" font-size="10">Mode (2,2)</text>
+<text x="300" y="155" text-anchor="middle" fill="#5c5549" font-family="Courier Prime" font-size="10">Mode (2,2)</text>
 
 <!-- Plate 4: Diagonal pattern -->
 <rect x="20" y="175" width="100" height="100" rx="3" fill="none" stroke="#cac3b2" stroke-width="1"/>
 <line x1="20" y1="175" x2="120" y2="275" stroke="#9b5247" stroke-width="2" opacity="0.9"/>
 <line x1="120" y1="175" x2="20" y2="275" stroke="#9b5247" stroke-width="2" opacity="0.9"/>
-<text x="70" y="295" text-anchor="middle" fill="#5c5549" font-family="JetBrains Mono" font-size="10">Mode (1,1) rot.</text>
+<text x="70" y="295" text-anchor="middle" fill="#5c5549" font-family="Courier Prime" font-size="10">Mode (1,1) rot.</text>
 
 <!-- Plate 5: Circle + cross -->
 <rect x="135" y="175" width="100" height="100" rx="3" fill="none" stroke="#cac3b2" stroke-width="1"/>
 <circle cx="185" cy="225" r="30" fill="none" stroke="#9b5247" stroke-width="2" opacity="0.9"/>
 <line x1="185" y1="175" x2="185" y2="275" stroke="#9b5247" stroke-width="1.5" opacity="0.6"/>
 <line x1="135" y1="225" x2="235" y2="225" stroke="#9b5247" stroke-width="1.5" opacity="0.6"/>
-<text x="185" y="295" text-anchor="middle" fill="#5c5549" font-family="JetBrains Mono" font-size="10">Mode (2,0)</text>
+<text x="185" y="295" text-anchor="middle" fill="#5c5549" font-family="Courier Prime" font-size="10">Mode (2,0)</text>
 
 <!-- Plate 6: Star pattern -->
 <rect x="250" y="175" width="100" height="100" rx="3" fill="none" stroke="#cac3b2" stroke-width="1"/>
@@ -331,9 +331,9 @@ N<sup>2</sup> &nabla;<sup>4</sup> w + &rho; &part;<sup>2</sup>w / &part;t<sup>2<
 <line x1="300" y1="175" x2="300" y2="275" stroke="#9b5247" stroke-width="2" opacity="0.9"/>
 <line x1="257" y1="182" x2="343" y2="268" stroke="#9b5247" stroke-width="1.5" opacity="0.7"/>
 <line x1="343" y1="182" x2="257" y2="268" stroke="#9b5247" stroke-width="1.5" opacity="0.7"/>
-<text x="300" y="295" text-anchor="middle" fill="#5c5549" font-family="JetBrains Mono" font-size="10">Mode (2,2) rot.</text>
+<text x="300" y="295" text-anchor="middle" fill="#5c5549" font-family="Courier Prime" font-size="10">Mode (2,2) rot.</text>
 
-<text x="180" y="330" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="9" font-style="italic">Lines show nodal regions where displacement = 0; sand accumulates here</text>
+<text x="180" y="330" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="9" font-style="italic">Lines show nodal regions where displacement = 0; sand accumulates here</text>
 </svg>
 </div>
 </div>
@@ -449,43 +449,43 @@ N<sup>2</sup> &nabla;<sup>4</sup> w + &rho; &part;<sup>2</sup>w / &part;t<sup>2<
 
 <!-- Germain (center) -->
 <circle cx="350" cy="190" r="32" fill="#e6e2d5" stroke="#9b5247" stroke-width="2.5"/>
-<text x="350" y="186" text-anchor="middle" fill="#9b5247" font-family="Playfair Display" font-size="11" font-weight="700">Sophie</text>
-<text x="350" y="200" text-anchor="middle" fill="#9b5247" font-family="Playfair Display" font-size="11" font-weight="700">Germain</text>
+<text x="350" y="186" text-anchor="middle" fill="#9b5247" font-family="Cormorant Garamond" font-size="11" font-weight="700">Sophie</text>
+<text x="350" y="200" text-anchor="middle" fill="#9b5247" font-family="Cormorant Garamond" font-size="11" font-weight="700">Germain</text>
 
 <!-- Lagrange -->
 <circle cx="120" cy="80" r="26" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
-<text x="120" y="76" text-anchor="middle" fill="#8b6b40" font-family="DM Sans" font-size="10" font-weight="700">Lagrange</text>
-<text x="120" y="90" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Mentor</text>
+<text x="120" y="76" text-anchor="middle" fill="#8b6b40" font-family="Figtree" font-size="10" font-weight="700">Lagrange</text>
+<text x="120" y="90" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Mentor</text>
 
 <!-- Gauss -->
 <circle cx="350" cy="55" r="26" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
-<text x="350" y="51" text-anchor="middle" fill="#3e6252" font-family="DM Sans" font-size="10" font-weight="700">Gauss</text>
-<text x="350" y="65" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Correspondent</text>
+<text x="350" y="51" text-anchor="middle" fill="#3e6252" font-family="Figtree" font-size="10" font-weight="700">Gauss</text>
+<text x="350" y="65" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Correspondent</text>
 
 <!-- Legendre -->
 <circle cx="580" cy="80" r="26" fill="#e6e2d5" stroke="#6d5172" stroke-width="1.5"/>
-<text x="580" y="76" text-anchor="middle" fill="#6d5172" font-family="DM Sans" font-size="10" font-weight="700">Legendre</text>
-<text x="580" y="90" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Collaborator</text>
+<text x="580" y="76" text-anchor="middle" fill="#6d5172" font-family="Figtree" font-size="10" font-weight="700">Legendre</text>
+<text x="580" y="90" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Collaborator</text>
 
 <!-- Fourier -->
 <circle cx="120" cy="300" r="26" fill="#e6e2d5" stroke="#405477" stroke-width="1.5"/>
-<text x="120" y="296" text-anchor="middle" fill="#405477" font-family="DM Sans" font-size="10" font-weight="700">Fourier</text>
-<text x="120" y="310" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Ally</text>
+<text x="120" y="296" text-anchor="middle" fill="#405477" font-family="Figtree" font-size="10" font-weight="700">Fourier</text>
+<text x="120" y="310" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Ally</text>
 
 <!-- Poisson -->
 <circle cx="350" cy="340" r="26" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5" stroke-dasharray="4,3"/>
-<text x="350" y="336" text-anchor="middle" fill="#9b5247" font-family="DM Sans" font-size="10" font-weight="700">Poisson</text>
-<text x="350" y="350" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Rival</text>
+<text x="350" y="336" text-anchor="middle" fill="#9b5247" font-family="Figtree" font-size="10" font-weight="700">Poisson</text>
+<text x="350" y="350" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Rival</text>
 
 <!-- Navier -->
 <circle cx="580" cy="300" r="26" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
-<text x="580" y="296" text-anchor="middle" fill="#8b6b40" font-family="DM Sans" font-size="10" font-weight="700">Navier</text>
-<text x="580" y="310" text-anchor="middle" fill="#8f8676" font-family="JetBrains Mono" font-size="8">Successor</text>
+<text x="580" y="296" text-anchor="middle" fill="#8b6b40" font-family="Figtree" font-size="10" font-weight="700">Navier</text>
+<text x="580" y="310" text-anchor="middle" fill="#8f8676" font-family="Courier Prime" font-size="8">Successor</text>
 
 <!-- Labels on key edges -->
-<text x="230" y="120" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="8" font-style="italic">corrected her plate eq.</text>
-<text x="360" y="115" text-anchor="start" fill="#8f8676" font-family="DM Sans" font-size="8" font-style="italic">letters on FLT</text>
-<text x="480" y="120" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="8" font-style="italic">published her theorem</text>
+<text x="230" y="120" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="8" font-style="italic">corrected her plate eq.</text>
+<text x="360" y="115" text-anchor="start" fill="#8f8676" font-family="Figtree" font-size="8" font-style="italic">letters on FLT</text>
+<text x="480" y="120" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="8" font-style="italic">published her theorem</text>
 </svg>
 </div>
 <p style="text-align:center;">Solid lines indicate direct collaboration or mentorship. Dashed lines indicate indirect influence. The dashed border on Poisson reflects the contentious relationship&mdash;he used her insights without proper attribution.</p>
@@ -621,54 +621,54 @@ N<sup>2</sup> &nabla;<sup>4</sup> w + &rho; &part;<sup>2</sup>w / &part;t<sup>2<
 </div>
 <div class="diagram-container">
 <svg width="100%" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg">
-<text x="140" y="15" text-anchor="middle" fill="#8f8676" font-family="DM Sans" font-size="10">Life Trajectory</text>
+<text x="140" y="15" text-anchor="middle" fill="#8f8676" font-family="Figtree" font-size="10">Life Trajectory</text>
 <!-- Vertical timeline line -->
 <line x1="40" y1="30" x2="40" y2="400" stroke="#cac3b2" stroke-width="2"/>
 <!-- Year markers and bars -->
 <circle cx="40" cy="45" r="4" fill="#9b5247"/>
-<text x="30" y="49" text-anchor="end" fill="#9b5247" font-family="JetBrains Mono" font-size="9">1776</text>
+<text x="30" y="49" text-anchor="end" fill="#9b5247" font-family="Courier Prime" font-size="9">1776</text>
 <rect x="52" y="38" width="30" height="14" rx="2" fill="rgba(155,82,71,0.2)"/>
-<text x="58" y="49" fill="#5c5549" font-family="DM Sans" font-size="8">Born</text>
+<text x="58" y="49" fill="#5c5549" font-family="Figtree" font-size="8">Born</text>
 
 <circle cx="40" cy="90" r="4" fill="#8b6b40"/>
-<text x="30" y="94" text-anchor="end" fill="#8b6b40" font-family="JetBrains Mono" font-size="9">1789</text>
+<text x="30" y="94" text-anchor="end" fill="#8b6b40" font-family="Courier Prime" font-size="9">1789</text>
 <rect x="52" y="83" width="100" height="14" rx="2" fill="rgba(139,107,64,0.15)"/>
-<text x="58" y="94" fill="#5c5549" font-family="DM Sans" font-size="8">Revolution &amp; self-study</text>
+<text x="58" y="94" fill="#5c5549" font-family="Figtree" font-size="8">Revolution &amp; self-study</text>
 
 <circle cx="40" cy="135" r="4" fill="#3e6252"/>
-<text x="30" y="139" text-anchor="end" fill="#3e6252" font-family="JetBrains Mono" font-size="9">1794</text>
+<text x="30" y="139" text-anchor="end" fill="#3e6252" font-family="Courier Prime" font-size="9">1794</text>
 <rect x="52" y="128" width="120" height="14" rx="2" fill="rgba(62,98,82,0.15)"/>
-<text x="58" y="139" fill="#5c5549" font-family="DM Sans" font-size="8">&Eacute;cole Polytechnique notes</text>
+<text x="58" y="139" fill="#5c5549" font-family="Figtree" font-size="8">&Eacute;cole Polytechnique notes</text>
 
 <circle cx="40" cy="180" r="4" fill="#6d5172"/>
-<text x="30" y="184" text-anchor="end" fill="#6d5172" font-family="JetBrains Mono" font-size="9">1804</text>
+<text x="30" y="184" text-anchor="end" fill="#6d5172" font-family="Courier Prime" font-size="9">1804</text>
 <rect x="52" y="173" width="140" height="14" rx="2" fill="rgba(109,81,114,0.15)"/>
-<text x="58" y="184" fill="#5c5549" font-family="DM Sans" font-size="8">Correspondence with Gauss</text>
+<text x="58" y="184" fill="#5c5549" font-family="Figtree" font-size="8">Correspondence with Gauss</text>
 
 <circle cx="40" cy="225" r="4" fill="#405477"/>
-<text x="30" y="229" text-anchor="end" fill="#405477" font-family="JetBrains Mono" font-size="9">1808</text>
+<text x="30" y="229" text-anchor="end" fill="#405477" font-family="Courier Prime" font-size="9">1808</text>
 <rect x="52" y="218" width="160" height="14" rx="2" fill="rgba(64,84,119,0.15)"/>
-<text x="58" y="229" fill="#5c5549" font-family="DM Sans" font-size="8">Chladni &amp; elasticity prize</text>
+<text x="58" y="229" fill="#5c5549" font-family="Figtree" font-size="8">Chladni &amp; elasticity prize</text>
 
 <circle cx="40" cy="270" r="4" fill="#9b5247"/>
-<text x="30" y="274" text-anchor="end" fill="#9b5247" font-family="JetBrains Mono" font-size="9">1811</text>
+<text x="30" y="274" text-anchor="end" fill="#9b5247" font-family="Courier Prime" font-size="9">1811</text>
 <rect x="52" y="263" width="80" height="14" rx="2" fill="rgba(155,82,71,0.15)"/>
-<text x="58" y="274" fill="#5c5549" font-family="DM Sans" font-size="8">First attempt</text>
+<text x="58" y="274" fill="#5c5549" font-family="Figtree" font-size="8">First attempt</text>
 
 <circle cx="40" cy="315" r="4" fill="#3e6252"/>
-<text x="30" y="319" text-anchor="end" fill="#3e6252" font-family="JetBrains Mono" font-size="9">1816</text>
+<text x="30" y="319" text-anchor="end" fill="#3e6252" font-family="Courier Prime" font-size="9">1816</text>
 <rect x="52" y="308" width="190" height="14" rx="2" fill="rgba(62,98,82,0.25)"/>
-<text x="58" y="319" fill="#262019" font-family="DM Sans" font-size="8" font-weight="700">Wins prix extraordinaire</text>
+<text x="58" y="319" fill="#262019" font-family="Figtree" font-size="8" font-weight="700">Wins prix extraordinaire</text>
 
 <circle cx="40" cy="360" r="4" fill="#8b6b40"/>
-<text x="30" y="364" text-anchor="end" fill="#8b6b40" font-family="JetBrains Mono" font-size="9">1823</text>
+<text x="30" y="364" text-anchor="end" fill="#8b6b40" font-family="Courier Prime" font-size="9">1823</text>
 <rect x="52" y="353" width="150" height="14" rx="2" fill="rgba(139,107,64,0.15)"/>
-<text x="58" y="364" fill="#5c5549" font-family="DM Sans" font-size="8">Legendre publishes her FLT work</text>
+<text x="58" y="364" fill="#5c5549" font-family="Figtree" font-size="8">Legendre publishes her FLT work</text>
 
 <circle cx="40" cy="395" r="4" fill="#9b5247"/>
-<text x="30" y="399" text-anchor="end" fill="#9b5247" font-family="JetBrains Mono" font-size="9">1831</text>
+<text x="30" y="399" text-anchor="end" fill="#9b5247" font-family="Courier Prime" font-size="9">1831</text>
 <rect x="52" y="388" width="50" height="14" rx="2" fill="rgba(155,82,71,0.2)"/>
-<text x="58" y="399" fill="#5c5549" font-family="DM Sans" font-size="8">Death</text>
+<text x="58" y="399" fill="#5c5549" font-family="Figtree" font-size="8">Death</text>
 </svg>
 </div>
 </div>

@@ -6,7 +6,7 @@
 <title>Ernst Kummer — Ideal Numbers & the Quest for Unique Factorisation</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root {
     --bg-primary: #f4f1e9; --bg-secondary: #eae6db; --bg-card: #e6e2d5;
@@ -16,14 +16,14 @@
     --text-primary: #262019; --text-secondary: #5c5549; --text-muted: #8f8676; --border-subtle: #cac3b2;
 }
 .reveal-viewport { background: var(--bg-primary); }
-.reveal { font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
-.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Playfair Display', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
+.reveal { font-family: 'Figtree', sans-serif; color: var(--text-primary); }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Cormorant Garamond', serif; color: var(--text-primary); text-transform: none; letter-spacing: -0.01em; line-height: 1.15; }
 .reveal h1 { font-size: 2.2em; font-weight: 900; color: var(--accent); }
 .reveal h2 { font-size: 1.6em; font-weight: 700; color: var(--accent); }
 .reveal h3 { font-size: 1.15em; font-weight: 700; }
 .reveal p, .reveal li { font-size: 0.62em; line-height: 1.65; color: var(--text-secondary); }
-.reveal code { font-family: 'JetBrains Mono', monospace; font-size: 0.65em; color: var(--accent-green); }
-.reveal .slide-number { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.48em; }
+.reveal code { font-family: 'Courier Prime', monospace; font-size: 0.65em; color: var(--accent-green); }
+.reveal .slide-number { color: var(--text-muted); font-family: 'Courier Prime', monospace; font-size: 0.48em; }
 .reveal .controls { color: var(--accent); }
 .reveal .progress span { background: var(--accent); }
 .accent { color: var(--accent); }
@@ -32,19 +32,19 @@
 .accent-purple { color: var(--accent-purple); }
 .accent-rose { color: var(--accent-rose); }
 .accent-blue { color: var(--accent-blue); }
-.subtitle { font-family: 'DM Sans', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
+.subtitle { font-family: 'Figtree', sans-serif; font-size: 0.42em !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4em; }
 .quote-box { border-left: 3px solid var(--accent); padding: 0.45em 1em; margin: 0.8em auto; max-width: 80%; text-align: left; background: rgba(18,14,10,0.02); border-radius: 0 6px 6px 0; }
-.quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
-.quote-box .attribution { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
+.quote-box p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.44em !important; color: var(--text-primary); margin: 0; line-height: 1.6; }
+.quote-box .attribution { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 0.42em !important; color: var(--text-muted); margin-top: 0.4em; display: block; }
 .card-grid { display: grid; gap: 0.45em; margin: 0.6em auto; max-width: 90%; }
 .card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
 .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
 .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.55em 0.7em; text-align: left; }
 .card:hover { border-color: var(--accent); }
-.card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
+.card h4 { font-family: 'Figtree', sans-serif; font-size: 0.60em; font-weight: 700; margin: 0 0 0.3em 0; }
 .card p { font-size: 0.44em !important; color: var(--text-secondary); margin: 0; line-height: 1.55; }
 .timeline-item { display: flex; align-items: flex-start; gap: 0.8em; text-align: left; margin: 0.25em 0; }
-.timeline-item .year { font-family: 'JetBrains Mono', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
+.timeline-item .year { font-family: 'Courier Prime', monospace; font-size: 0.54em; color: var(--accent); min-width: 3.2em; padding-top: 0.15em; font-weight: 500; }
 .timeline-item .event { font-size: 0.50em; color: var(--text-secondary); line-height: 1.5; border-left: 2px solid var(--border-subtle); padding-left: 0.8em; }
 .timeline-item .event strong { color: var(--text-primary); display: block; margin-bottom: 0.1em; }
 .diagram-container { margin: 0.6em auto; max-width: 85%; }
@@ -52,19 +52,19 @@
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; text-align: left; max-width: 90%; margin: 0.6em auto; }
 .two-col.wide-left { grid-template-columns: 1.3fr 0.7fr; }
 .two-col.wide-right { grid-template-columns: 0.7fr 1.3fr; }
-.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'JetBrains Mono', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
+.tag { display: inline-block; background: rgba(109,81,114,0.12); color: var(--accent-purple); font-family: 'Courier Prime', monospace; font-size: 0.42em; padding: 0.15em 0.5em; border-radius: 4px; margin: 0.1em 0.15em; }
 .tag.amber { background: rgba(139,107,64,0.12); color: var(--accent-amber); }
 .tag.green { background: rgba(62,98,82,0.12); color: var(--accent-green); }
 .tag.rose { background: rgba(155,82,71,0.12); color: var(--accent-rose); }
 .tag.blue { background: rgba(64,84,119,0.12); color: var(--accent-blue); }
-.section-number { font-family: 'JetBrains Mono', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
+.section-number { font-family: 'Courier Prime', monospace; font-size: 0.35em; color: var(--text-muted); letter-spacing: 0.2em; display: block; margin-bottom: 0.3em; }
 .separator { width: 40px; height: 2px; background: var(--accent); margin: 0.5em auto; border-radius: 1px; }
 .mandala-container { position: relative; width: 140px; height: 140px; margin: 0 auto 0.6em auto; }
 .mandala-container svg { width: 100%; height: 100%; animation: mandala-rotate 60s linear infinite; }
 @keyframes mandala-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .process-flow { display: flex; align-items: center; justify-content: center; gap: 0.4em; margin: 0.6em auto; flex-wrap: wrap; }
 .process-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5em 0.7em; text-align: center; min-width: 100px; }
-.process-step h4 { font-family: 'DM Sans', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
+.process-step h4 { font-family: 'Figtree', sans-serif; font-size: 0.50em; margin: 0 0 0.15em 0; }
 .process-step p { font-size: 0.40em !important; margin: 0; }
 .process-arrow { color: var(--accent); font-size: 1.0em; }
 .reveal ul { list-style: none; padding-left: 0; }
@@ -97,8 +97,8 @@
                 <line x1="113" y1="27" x2="102" y2="38" stroke="#a27753" stroke-width="1"/>
                 <line x1="38" y1="102" x2="27" y2="113" stroke="#a27753" stroke-width="1"/>
             </g>
-            <text x="70" y="68" text-anchor="middle" fill="#a27753" font-family="Playfair Display, serif" font-size="18" font-weight="700">K</text>
-            <text x="70" y="82" text-anchor="middle" fill="#a27753" font-family="JetBrains Mono, monospace" font-size="8" opacity="0.6">ideals</text>
+            <text x="70" y="68" text-anchor="middle" fill="#a27753" font-family="Cormorant Garamond, serif" font-size="18" font-weight="700">K</text>
+            <text x="70" y="82" text-anchor="middle" fill="#a27753" font-family="Courier Prime, monospace" font-size="8" opacity="0.6">ideals</text>
         </svg>
     </div>
     <h1>Ernst Eduard Kummer</h1>
@@ -221,36 +221,36 @@
         <div class="diagram-container">
             <svg width="100%" viewBox="0 0 380 320" xmlns="http://www.w3.org/2000/svg">
                 <!-- Title -->
-                <text x="190" y="20" text-anchor="middle" fill="#a27753" font-family="Playfair Display, serif" font-size="14" font-weight="700">Failure &amp; Restoration of Unique Factorisation</text>
+                <text x="190" y="20" text-anchor="middle" fill="#a27753" font-family="Cormorant Garamond, serif" font-size="14" font-weight="700">Failure &amp; Restoration of Unique Factorisation</text>
                 <!-- Z box - unique factorisation holds -->
                 <rect x="20" y="40" width="160" height="60" rx="6" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
-                <text x="100" y="60" text-anchor="middle" fill="#3e6252" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">Z (integers)</text>
-                <text x="100" y="80" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="9">6 = 2 x 3 (unique!)</text>
-                <text x="100" y="93" text-anchor="middle" fill="#3e6252" font-family="DM Sans, sans-serif" font-size="8">&#10003; UF holds</text>
+                <text x="100" y="60" text-anchor="middle" fill="#3e6252" font-family="Courier Prime, monospace" font-size="11" font-weight="500">Z (integers)</text>
+                <text x="100" y="80" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="9">6 = 2 x 3 (unique!)</text>
+                <text x="100" y="93" text-anchor="middle" fill="#3e6252" font-family="Figtree, sans-serif" font-size="8">&#10003; UF holds</text>
                 <!-- Arrow down -->
                 <line x1="100" y1="100" x2="100" y2="125" stroke="#8f8676" stroke-width="1"/>
                 <polygon points="95,125 105,125 100,132" fill="#8f8676"/>
                 <!-- Z[sqrt(-5)] box - failure -->
                 <rect x="20" y="135" width="160" height="80" rx="6" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5"/>
-                <text x="100" y="155" text-anchor="middle" fill="#9b5247" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">Z[&radic;-5]</text>
-                <text x="100" y="172" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="9">6 = 2 x 3</text>
-                <text x="100" y="186" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="9">6 = (1+&radic;-5)(1-&radic;-5)</text>
-                <text x="100" y="205" text-anchor="middle" fill="#9b5247" font-family="DM Sans, sans-serif" font-size="8">&#10007; UF fails!</text>
+                <text x="100" y="155" text-anchor="middle" fill="#9b5247" font-family="Courier Prime, monospace" font-size="11" font-weight="500">Z[&radic;-5]</text>
+                <text x="100" y="172" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="9">6 = 2 x 3</text>
+                <text x="100" y="186" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="9">6 = (1+&radic;-5)(1-&radic;-5)</text>
+                <text x="100" y="205" text-anchor="middle" fill="#9b5247" font-family="Figtree, sans-serif" font-size="8">&#10007; UF fails!</text>
                 <!-- Arrow to restoration -->
                 <path d="M180 175 L210 175" stroke="#8f8676" stroke-width="1" fill="none"/>
                 <polygon points="210,171 210,179 218,175" fill="#8f8676"/>
                 <!-- Ideal numbers box - restoration -->
                 <rect x="220" y="135" width="150" height="80" rx="6" fill="#e6e2d5" stroke="#a27753" stroke-width="1.5"/>
-                <text x="295" y="155" text-anchor="middle" fill="#a27753" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">Ideal Numbers</text>
-                <text x="295" y="172" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="9">(2) = p1 &middot; p2</text>
-                <text x="295" y="186" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="9">(3) = q1 &middot; q2</text>
-                <text x="295" y="200" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="9">(6) = p1&middot;p2&middot;q1&middot;q2</text>
-                <text x="295" y="213" text-anchor="middle" fill="#a27753" font-family="DM Sans, sans-serif" font-size="8">&#10003; UF restored!</text>
+                <text x="295" y="155" text-anchor="middle" fill="#a27753" font-family="Courier Prime, monospace" font-size="11" font-weight="500">Ideal Numbers</text>
+                <text x="295" y="172" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="9">(2) = p1 &middot; p2</text>
+                <text x="295" y="186" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="9">(3) = q1 &middot; q2</text>
+                <text x="295" y="200" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="9">(6) = p1&middot;p2&middot;q1&middot;q2</text>
+                <text x="295" y="213" text-anchor="middle" fill="#a27753" font-family="Figtree, sans-serif" font-size="8">&#10003; UF restored!</text>
                 <!-- Bottom explanation -->
                 <rect x="40" y="240" width="300" height="65" rx="6" fill="rgba(162,119,83,0.08)" stroke="#a27753" stroke-width="0.5"/>
-                <text x="190" y="258" text-anchor="middle" fill="#262019" font-family="DM Sans, sans-serif" font-size="10" font-weight="500">Kummer's Insight</text>
-                <text x="190" y="275" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="9">By introducing "ideal" divisors, every algebraic</text>
-                <text x="190" y="290" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="9">integer factors uniquely into ideal prime factors.</text>
+                <text x="190" y="258" text-anchor="middle" fill="#262019" font-family="Figtree, sans-serif" font-size="10" font-weight="500">Kummer's Insight</text>
+                <text x="190" y="275" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="9">By introducing "ideal" divisors, every algebraic</text>
+                <text x="190" y="290" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="9">integer factors uniquely into ideal prime factors.</text>
             </svg>
         </div>
     </div>
@@ -303,32 +303,32 @@
         </div>
         <div class="diagram-container">
             <svg width="100%" viewBox="0 0 210 300" xmlns="http://www.w3.org/2000/svg">
-                <text x="160" y="18" text-anchor="middle" fill="#a27753" font-family="Playfair Display, serif" font-size="13" font-weight="700">Kummer's Strategy for FLT</text>
+                <text x="160" y="18" text-anchor="middle" fill="#a27753" font-family="Cormorant Garamond, serif" font-size="13" font-weight="700">Kummer's Strategy for FLT</text>
                 <!-- Step 1 -->
                 <rect x="30" y="35" width="260" height="40" rx="6" fill="#e6e2d5" stroke="#a27753" stroke-width="1"/>
-                <text x="160" y="52" text-anchor="middle" fill="#262019" font-family="JetBrains Mono, monospace" font-size="10">x^p + y^p = z^p</text>
-                <text x="160" y="68" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="8">Assume solution exists</text>
+                <text x="160" y="52" text-anchor="middle" fill="#262019" font-family="Courier Prime, monospace" font-size="10">x^p + y^p = z^p</text>
+                <text x="160" y="68" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="8">Assume solution exists</text>
                 <!-- Arrow -->
                 <line x1="160" y1="75" x2="160" y2="95" stroke="#8f8676" stroke-width="1"/>
                 <polygon points="155,95 165,95 160,102" fill="#8f8676"/>
                 <!-- Step 2 -->
                 <rect x="30" y="105" width="260" height="45" rx="6" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1"/>
-                <text x="160" y="122" text-anchor="middle" fill="#8b6b40" font-family="DM Sans, sans-serif" font-size="10" font-weight="500">Factor in Q(&zeta;_p)</text>
-                <text x="160" y="140" text-anchor="middle" fill="#5c5549" font-family="JetBrains Mono, monospace" font-size="9">x^p+y^p = &prod;(x+&zeta;^k y)</text>
+                <text x="160" y="122" text-anchor="middle" fill="#8b6b40" font-family="Figtree, sans-serif" font-size="10" font-weight="500">Factor in Q(&zeta;_p)</text>
+                <text x="160" y="140" text-anchor="middle" fill="#5c5549" font-family="Courier Prime, monospace" font-size="9">x^p+y^p = &prod;(x+&zeta;^k y)</text>
                 <!-- Arrow -->
                 <line x1="160" y1="150" x2="160" y2="170" stroke="#8f8676" stroke-width="1"/>
                 <polygon points="155,170 165,170 160,177" fill="#8f8676"/>
                 <!-- Step 3 -->
                 <rect x="30" y="180" width="260" height="40" rx="6" fill="#e6e2d5" stroke="#3e6252" stroke-width="1"/>
-                <text x="160" y="197" text-anchor="middle" fill="#3e6252" font-family="DM Sans, sans-serif" font-size="10" font-weight="500">p regular &rArr; ideals factor uniquely</text>
-                <text x="160" y="213" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="8">Each (x+&zeta;^k y) is a p-th power ideal</text>
+                <text x="160" y="197" text-anchor="middle" fill="#3e6252" font-family="Figtree, sans-serif" font-size="10" font-weight="500">p regular &rArr; ideals factor uniquely</text>
+                <text x="160" y="213" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="8">Each (x+&zeta;^k y) is a p-th power ideal</text>
                 <!-- Arrow -->
                 <line x1="160" y1="220" x2="160" y2="240" stroke="#8f8676" stroke-width="1"/>
                 <polygon points="155,240 165,240 160,247" fill="#8f8676"/>
                 <!-- Step 4 -->
                 <rect x="30" y="250" width="260" height="40" rx="6" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5"/>
-                <text x="160" y="267" text-anchor="middle" fill="#9b5247" font-family="DM Sans, sans-serif" font-size="10" font-weight="700">Contradiction!</text>
-                <text x="160" y="282" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="8">No non-trivial solution can exist</text>
+                <text x="160" y="267" text-anchor="middle" fill="#9b5247" font-family="Figtree, sans-serif" font-size="10" font-weight="700">Contradiction!</text>
+                <text x="160" y="282" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="8">No non-trivial solution can exist</text>
             </svg>
         </div>
     </div>
@@ -376,7 +376,7 @@
         </div>
         <div class="diagram-container">
             <svg width="100%" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
-                <text x="150" y="18" text-anchor="middle" fill="#a27753" font-family="Playfair Display, serif" font-size="12" font-weight="700">Kummer Surface Configuration</text>
+                <text x="150" y="18" text-anchor="middle" fill="#a27753" font-family="Cormorant Garamond, serif" font-size="12" font-weight="700">Kummer Surface Configuration</text>
                 <!-- Stylised quartic surface outline -->
                 <ellipse cx="150" cy="140" rx="100" ry="80" fill="none" stroke="#a27753" stroke-width="1" opacity="0.3"/>
                 <ellipse cx="150" cy="140" rx="70" ry="55" fill="none" stroke="#a27753" stroke-width="0.8" opacity="0.2"/>
@@ -406,8 +406,8 @@
                 <line x1="240" y1="140" x2="170" y2="110" stroke="#a27753" stroke-width="0.5" opacity="0.3"/>
                 <line x1="60" y1="140" x2="130" y2="110" stroke="#a27753" stroke-width="0.5" opacity="0.3"/>
                 <!-- Label -->
-                <text x="150" y="250" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="9">16 singular double points in (16,6) configuration</text>
-                <text x="150" y="265" text-anchor="middle" fill="#a27753" font-family="JetBrains Mono, monospace" font-size="8">Each point on 6 planes, each plane through 6 points</text>
+                <text x="150" y="250" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="9">16 singular double points in (16,6) configuration</text>
+                <text x="150" y="265" text-anchor="middle" fill="#a27753" font-family="Courier Prime, monospace" font-size="8">Each point on 6 planes, each plane through 6 points</text>
             </svg>
         </div>
     </div>
@@ -455,43 +455,43 @@
         <svg width="100%" viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
             <!-- Central node -->
             <circle cx="300" cy="140" r="35" fill="#e6e2d5" stroke="#a27753" stroke-width="2"/>
-            <text x="300" y="137" text-anchor="middle" fill="#a27753" font-family="Playfair Display, serif" font-size="12" font-weight="700">Kummer</text>
-            <text x="300" y="152" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="8">1810&ndash;1893</text>
+            <text x="300" y="137" text-anchor="middle" fill="#a27753" font-family="Cormorant Garamond, serif" font-size="12" font-weight="700">Kummer</text>
+            <text x="300" y="152" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="8">1810&ndash;1893</text>
             <!-- Dirichlet -->
             <line x1="265" y1="135" x2="140" y2="70" stroke="#405477" stroke-width="1" opacity="0.6"/>
             <circle cx="120" cy="60" r="28" fill="#e6e2d5" stroke="#405477" stroke-width="1.5"/>
-            <text x="120" y="57" text-anchor="middle" fill="#405477" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">Dirichlet</text>
-            <text x="120" y="70" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="7">mentor</text>
+            <text x="120" y="57" text-anchor="middle" fill="#405477" font-family="Figtree, sans-serif" font-size="9" font-weight="700">Dirichlet</text>
+            <text x="120" y="70" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="7">mentor</text>
             <!-- Kronecker -->
             <line x1="265" y1="150" x2="120" y2="170" stroke="#9b5247" stroke-width="1" opacity="0.6"/>
             <circle cx="100" cy="175" r="28" fill="#e6e2d5" stroke="#9b5247" stroke-width="1.5"/>
-            <text x="100" y="172" text-anchor="middle" fill="#9b5247" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">Kronecker</text>
-            <text x="100" y="185" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="7">student/colleague</text>
+            <text x="100" y="172" text-anchor="middle" fill="#9b5247" font-family="Figtree, sans-serif" font-size="9" font-weight="700">Kronecker</text>
+            <text x="100" y="185" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="7">student/colleague</text>
             <!-- Weierstrass -->
             <line x1="300" y1="175" x2="200" y2="250" stroke="#8b6b40" stroke-width="1" opacity="0.6"/>
             <circle cx="185" cy="258" r="28" fill="#e6e2d5" stroke="#8b6b40" stroke-width="1.5"/>
-            <text x="185" y="255" text-anchor="middle" fill="#8b6b40" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">Weierstrass</text>
-            <text x="185" y="268" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="7">Berlin colleague</text>
+            <text x="185" y="255" text-anchor="middle" fill="#8b6b40" font-family="Figtree, sans-serif" font-size="9" font-weight="700">Weierstrass</text>
+            <text x="185" y="268" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="7">Berlin colleague</text>
             <!-- Dedekind -->
             <line x1="335" y1="140" x2="460" y2="80" stroke="#6d5172" stroke-width="1" opacity="0.6"/>
             <circle cx="480" cy="70" r="28" fill="#e6e2d5" stroke="#6d5172" stroke-width="1.5"/>
-            <text x="480" y="67" text-anchor="middle" fill="#6d5172" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">Dedekind</text>
-            <text x="480" y="80" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="7">reformulated ideals</text>
+            <text x="480" y="67" text-anchor="middle" fill="#6d5172" font-family="Figtree, sans-serif" font-size="9" font-weight="700">Dedekind</text>
+            <text x="480" y="80" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="7">reformulated ideals</text>
             <!-- Hilbert -->
             <line x1="335" y1="155" x2="490" y2="180" stroke="#3e6252" stroke-width="1" opacity="0.6"/>
             <circle cx="508" cy="185" r="28" fill="#e6e2d5" stroke="#3e6252" stroke-width="1.5"/>
-            <text x="508" y="182" text-anchor="middle" fill="#3e6252" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">Hilbert</text>
-            <text x="508" y="195" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="7">extended class field</text>
+            <text x="508" y="182" text-anchor="middle" fill="#3e6252" font-family="Figtree, sans-serif" font-size="9" font-weight="700">Hilbert</text>
+            <text x="508" y="195" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="7">extended class field</text>
             <!-- Gauss -->
             <line x1="295" y1="105" x2="350" y2="35" stroke="#7a591d" stroke-width="1" opacity="0.4" stroke-dasharray="4,3"/>
             <circle cx="360" cy="25" r="25" fill="#e6e2d5" stroke="#7a591d" stroke-width="1"/>
-            <text x="360" y="23" text-anchor="middle" fill="#7a591d" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">Gauss</text>
-            <text x="360" y="35" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="7">inspiration</text>
+            <text x="360" y="23" text-anchor="middle" fill="#7a591d" font-family="Figtree, sans-serif" font-size="9" font-weight="700">Gauss</text>
+            <text x="360" y="35" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="7">inspiration</text>
             <!-- Wiles -->
             <line x1="315" y1="175" x2="400" y2="255" stroke="#a27753" stroke-width="1" opacity="0.4" stroke-dasharray="4,3"/>
             <circle cx="415" cy="262" r="28" fill="#e6e2d5" stroke="#a27753" stroke-width="1"/>
-            <text x="415" y="259" text-anchor="middle" fill="#a27753" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">Wiles</text>
-            <text x="415" y="272" text-anchor="middle" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="7">proved FLT (1995)</text>
+            <text x="415" y="259" text-anchor="middle" fill="#a27753" font-family="Figtree, sans-serif" font-size="9" font-weight="700">Wiles</text>
+            <text x="415" y="272" text-anchor="middle" fill="#5c5549" font-family="Figtree, sans-serif" font-size="7">proved FLT (1995)</text>
         </svg>
     </div>
     <p style="text-align:center; max-width:650px; margin:0.3em auto;">Kummer's work sat at the intersection of number theory, algebra, and geometry. His students and intellectual heirs &mdash; Kronecker, Dedekind, Hilbert &mdash; shaped the foundations of modern algebra.</p>
@@ -596,40 +596,40 @@
             <line x1="50" y1="30" x2="50" y2="330" stroke="#cac3b2" stroke-width="2"/>
             <!-- Events -->
             <circle cx="50" cy="30" r="5" fill="#a27753"/>
-            <text x="70" y="28" fill="#a27753" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500">1810</text>
-            <text x="130" y="28" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="9">Born in Sorau, Brandenburg</text>
+            <text x="70" y="28" fill="#a27753" font-family="Courier Prime, monospace" font-size="10" font-weight="500">1810</text>
+            <text x="130" y="28" fill="#5c5549" font-family="Figtree, sans-serif" font-size="9">Born in Sorau, Brandenburg</text>
 
             <circle cx="50" cy="68" r="4" fill="#8b6b40"/>
-            <text x="70" y="66" fill="#8b6b40" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500">1831</text>
-            <text x="130" y="66" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="9">PhD from University of Halle on hypergeometric series</text>
+            <text x="70" y="66" fill="#8b6b40" font-family="Courier Prime, monospace" font-size="10" font-weight="500">1831</text>
+            <text x="130" y="66" fill="#5c5549" font-family="Figtree, sans-serif" font-size="9">PhD from University of Halle on hypergeometric series</text>
 
             <circle cx="50" cy="106" r="4" fill="#405477"/>
-            <text x="70" y="104" fill="#405477" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500">1832</text>
-            <text x="130" y="104" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="9">Begins teaching at Liegnitz Gymnasium; Kronecker is his student</text>
+            <text x="70" y="104" fill="#405477" font-family="Courier Prime, monospace" font-size="10" font-weight="500">1832</text>
+            <text x="130" y="104" fill="#5c5549" font-family="Figtree, sans-serif" font-size="9">Begins teaching at Liegnitz Gymnasium; Kronecker is his student</text>
 
             <circle cx="50" cy="144" r="4" fill="#3e6252"/>
-            <text x="70" y="142" fill="#3e6252" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500">1842</text>
-            <text x="130" y="142" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="9">Professor at Breslau on Dirichlet's recommendation</text>
+            <text x="70" y="142" fill="#3e6252" font-family="Courier Prime, monospace" font-size="10" font-weight="500">1842</text>
+            <text x="130" y="142" fill="#5c5549" font-family="Figtree, sans-serif" font-size="9">Professor at Breslau on Dirichlet's recommendation</text>
 
             <circle cx="50" cy="182" r="5" fill="#9b5247"/>
-            <text x="70" y="180" fill="#9b5247" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500">1843</text>
-            <text x="130" y="180" fill="#9b5247" font-family="DM Sans, sans-serif" font-size="9">Failed FLT proof &mdash; discovers UF failure in cyclotomic rings</text>
+            <text x="70" y="180" fill="#9b5247" font-family="Courier Prime, monospace" font-size="10" font-weight="500">1843</text>
+            <text x="130" y="180" fill="#9b5247" font-family="Figtree, sans-serif" font-size="9">Failed FLT proof &mdash; discovers UF failure in cyclotomic rings</text>
 
             <circle cx="50" cy="220" r="5" fill="#a27753"/>
-            <text x="70" y="218" fill="#a27753" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500">1847</text>
-            <text x="130" y="218" fill="#262019" font-family="DM Sans, sans-serif" font-size="9" font-weight="500">Introduces ideal numbers &mdash; restores unique factorisation</text>
+            <text x="70" y="218" fill="#a27753" font-family="Courier Prime, monospace" font-size="10" font-weight="500">1847</text>
+            <text x="130" y="218" fill="#262019" font-family="Figtree, sans-serif" font-size="9" font-weight="500">Introduces ideal numbers &mdash; restores unique factorisation</text>
 
             <circle cx="50" cy="255" r="5" fill="#6d5172"/>
-            <text x="70" y="253" fill="#6d5172" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500">1850</text>
-            <text x="130" y="253" fill="#262019" font-family="DM Sans, sans-serif" font-size="9" font-weight="500">Proves FLT for all regular prime exponents</text>
+            <text x="70" y="253" fill="#6d5172" font-family="Courier Prime, monospace" font-size="10" font-weight="500">1850</text>
+            <text x="130" y="253" fill="#262019" font-family="Figtree, sans-serif" font-size="9" font-weight="500">Proves FLT for all regular prime exponents</text>
 
             <circle cx="50" cy="290" r="4" fill="#8b6b40"/>
-            <text x="70" y="288" fill="#8b6b40" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500">1855</text>
-            <text x="130" y="288" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="9">Succeeds Dirichlet at Berlin; forms triumvirate with Weierstrass, Kronecker</text>
+            <text x="70" y="288" fill="#8b6b40" font-family="Courier Prime, monospace" font-size="10" font-weight="500">1855</text>
+            <text x="130" y="288" fill="#5c5549" font-family="Figtree, sans-serif" font-size="9">Succeeds Dirichlet at Berlin; forms triumvirate with Weierstrass, Kronecker</text>
 
             <circle cx="50" cy="325" r="4" fill="#a27753"/>
-            <text x="70" y="323" fill="#a27753" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500">1893</text>
-            <text x="130" y="323" fill="#5c5549" font-family="DM Sans, sans-serif" font-size="9">Dies in Berlin, aged 83</text>
+            <text x="70" y="323" fill="#a27753" font-family="Courier Prime, monospace" font-size="10" font-weight="500">1893</text>
+            <text x="130" y="323" fill="#5c5549" font-family="Figtree, sans-serif" font-size="9">Dies in Berlin, aged 83</text>
         </svg>
     </div>
 </section>
