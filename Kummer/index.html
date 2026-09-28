@@ -122,7 +122,7 @@
         <div>
             <p>Ernst Eduard Kummer was born on <strong class="accent">29 January 1810</strong> in Sorau, Brandenburg (now Zary, Poland). His father, a physician, died of typhus during the Napoleonic campaigns when Ernst was only three years old.</p>
             <p>Despite financial hardship, Kummer's exceptional mathematical talent was recognised early. He attended the Gymnasium in Sorau, where his teachers noted his extraordinary facility with numbers and abstract reasoning.</p>
-            <p>In <strong class="accent">1828</strong>, he entered the University of Halle to study Protestant theology, but quickly shifted to mathematics under the influence of Heinrich Ferdinand Scherk. His doctoral dissertation (1831) concerned a series expansion related to the hypergeometric function.</p>
+            <p>In <strong class="accent">1828</strong>, he entered the University of Halle to study Protestant theology, but quickly shifted to mathematics under the influence of Heinrich Ferdinand Scherk. His doctorate (1831) was awarded for a prize essay on expanding powers of sines and cosines in terms of multiple angles.</p>
         </div>
         <div>
             <div class="card" style="margin-bottom:0.4em;">
@@ -131,7 +131,7 @@
             </div>
             <div class="card" style="margin-bottom:0.4em;">
                 <h4 class="accent-amber">Education</h4>
-                <p>University of Halle, 1828&ndash;1831. Switched from theology to mathematics. PhD on hypergeometric series.</p>
+                <p>University of Halle, 1828&ndash;1831. Switched from theology to mathematics. PhD for a prize essay on powers of sines and cosines.</p>
             </div>
             <div class="card">
                 <h4 class="accent-green">First Position</h4>
@@ -166,7 +166,7 @@
                 <p>Awarded the Grand Prix by the Paris Academy for work on Fermat's Last Theorem.</p>
             </div>
             <div class="card">
-                <h4 class="accent-purple">1890</h4>
+                <h4 class="accent-purple">1883</h4>
                 <p>Retires from Berlin. His legacy shapes algebraic number theory for generations.</p>
             </div>
         </div>
@@ -264,7 +264,7 @@
     <div class="two-col">
         <div>
             <p>Kummer introduced ideal numbers in his landmark <strong class="accent">1847 paper</strong> on cyclotomic fields. The key setting was the ring of integers in <code>Q(&zeta;_p)</code>, where <code>&zeta;_p</code> is a primitive p-th root of unity.</p>
-            <p>He showed that unique factorisation fails in these rings for certain primes p (the <strong class="accent-rose">irregular primes</strong>). For <strong class="accent-green">regular primes</strong> &mdash; those not dividing the class number of the cyclotomic field &mdash; unique factorisation into ideal primes holds.</p>
+            <p>He showed that unique factorisation of elements fails in these rings from p = 23 on, yet factorisation into ideal primes is always unique. The <strong class="accent-green">regular primes</strong> &mdash; those not dividing the class number of the cyclotomic field &mdash; are the ones where his FLT argument works; the rest are the <strong class="accent-rose">irregular primes</strong>.</p>
             <p>Kummer's ideal numbers were later reformulated by Dedekind as <strong class="accent-purple">ideals</strong> &mdash; subsets of a ring closed under addition and multiplication by ring elements. This reformulation became standard and is fundamental to modern commutative algebra.</p>
             <p>The concept of the <strong class="accent-amber">class number</strong> &mdash; measuring how far a ring deviates from unique factorisation &mdash; became a central invariant in algebraic number theory.</p>
         </div>
@@ -275,7 +275,7 @@
             </div>
             <div class="card" style="margin-bottom:0.4em;">
                 <h4 class="accent-rose">Irregular Primes</h4>
-                <p>37, 59, 67, 101, 103, 131, 149, ... For these primes, unique factorisation fails in the cyclotomic ring and additional analysis is needed.</p>
+                <p>37, 59, 67, 101, 103, 131, 149, ... For these primes, p divides the class number and Kummer's FLT argument needs additional analysis.</p>
             </div>
             <div class="card" style="margin-bottom:0.4em;">
                 <h4 class="accent-purple">Dedekind's Reformulation</h4>
@@ -348,7 +348,7 @@
         <div>
             <div class="card" style="margin-bottom:0.4em;">
                 <h4 class="accent">Proportion of Regular Primes</h4>
-                <p>Kummer conjectured that about e^(-1/2) &asymp; 60.65% of primes are regular. Computations up to large bounds support this estimate remarkably well.</p>
+                <p>Siegel (1964) conjectured that about e^(-1/2) &asymp; 60.65% of primes are regular. Computations up to large bounds support this estimate remarkably well.</p>
             </div>
             <div class="card" style="margin-bottom:0.4em;">
                 <h4 class="accent-amber">Impact on FLT</h4>
@@ -418,10 +418,6 @@
     <span class="section-number">09</span>
     <h2>The Method</h2>
     <div class="separator"></div>
-    <div class="quote-box">
-        <p>"Kummer's method was to enlarge the number system until unique factorisation was restored &mdash; a stroke of genius that transformed number theory."</p>
-        <span class="attribution">&mdash; Harold Edwards, on Kummer's approach</span>
-    </div>
     <div class="process-flow">
         <div class="process-step">
             <h4 class="accent">Identify</h4>
@@ -504,7 +500,7 @@
     <div class="separator"></div>
     <div class="two-col">
         <div>
-            <p>Kummer's journey to ideal numbers began with <strong class="accent-rose">failure</strong>. In 1843, he believed he had proved Fermat's Last Theorem completely by factoring in cyclotomic fields.</p>
+            <p>Kummer's journey to ideal numbers began with <strong class="accent-rose">failure</strong>. According to a later account by Hensel, in 1843 he believed he had proved Fermat's Last Theorem completely by factoring in cyclotomic fields.</p>
             <p>He sent his proof to Dirichlet, who identified the fatal flaw: Kummer had assumed unique factorisation holds in all cyclotomic integer rings. <strong class="accent">It does not.</strong></p>
             <p>Rather than abandoning the approach, Kummer spent the next four years understanding <em>exactly how</em> unique factorisation fails &mdash; and then invented ideal numbers to restore it.</p>
             <p>This is one of the great examples in mathematics of a <strong class="accent-amber">productive failure</strong>: the wrong assumption led directly to a profound new theory that proved far more important than the original goal.</p>
@@ -601,7 +597,7 @@
 
             <circle cx="50" cy="68" r="4" fill="#8b6b40"/>
             <text x="70" y="66" fill="#8b6b40" font-family="Courier Prime, monospace" font-size="10" font-weight="500">1831</text>
-            <text x="130" y="66" fill="#5c5549" font-family="Figtree, sans-serif" font-size="9">PhD from University of Halle on hypergeometric series</text>
+            <text x="130" y="66" fill="#5c5549" font-family="Figtree, sans-serif" font-size="9">PhD from University of Halle (prize essay on trigonometric series)</text>
 
             <circle cx="50" cy="106" r="4" fill="#405477"/>
             <text x="70" y="104" fill="#405477" font-family="Courier Prime, monospace" font-size="10" font-weight="500">1832</text>
@@ -670,10 +666,6 @@
 <!-- Slide 17: Closing Quote -->
 <section>
     <div style="display:flex; align-items:center; justify-content:center; min-height:60vh; flex-direction:column;">
-        <div class="quote-box" style="max-width:70%;">
-            <p>"The introduction of ideal numbers by Kummer is one of the finest achievements of the human mind in abstract mathematics."</p>
-            <span class="attribution">&mdash; Leopold Kronecker, Kummer's student and colleague</span>
-        </div>
         <div class="separator" style="margin-top:1.5em;"></div>
         <p style="text-align:center; margin-top:0.8em;"><span class="accent">Ernst Eduard Kummer</span></p>
         <p style="text-align:center; font-size:0.48em; color:var(--text-muted);">1810 &ndash; 1893</p>
